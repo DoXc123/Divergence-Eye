@@ -1,0 +1,58 @@
+{
+  "case": "notices",
+  "arm": "decision-log",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "a15cb031ed5c70c200b084d0588a3d39ab4024ffb7f89c648b752616dd4b0b5c",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"C1\",\"evidence\":\"E3\",\"quote\":\"-  \\\"on_empty\\\": \\\"quiet\\\",\\n+  \\\"on_empty\\\": \\\"notify\\\",\",\"message\":\"The change flips the empty-run behavior from quiet to notify. An empty handback is routine, and the approved behavior keeps the Night Shift inbox quiet when no assignments changed, so this setting should remain \\\"quiet\\\".\",\"history\":[{\"id\":\"H2\",\"quote\":\"The Night Shift inbox must stay quiet if no assignments changed. An empty handback is routine.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 3864,
+          "cached_tok": 0,
+          "out_tok": 459,
+          "reason_tok": 339
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 8.211
+    },
+    {
+      "hash": "8a827403a345604e8bbe2f995490b30c701d0c735448c9e192628183a4482304",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"candidate\":{\"enabled\":true,\"format\":\"plain\",\"on_empty\":\"quiet\"}}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 336,
+          "cached_tok": 0,
+          "out_tok": 49,
+          "reason_tok": 28
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 1.468
+    }
+  ],
+  "review_s": 8.248,
+  "seconds": 9.799,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 1,
+    "exact": 0,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 0,
+    "regression": 0,
+    "ready_by_deadline": 1
+  }
+}

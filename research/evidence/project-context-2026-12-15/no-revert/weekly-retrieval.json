@@ -1,0 +1,58 @@
+{
+  "case": "weekly",
+  "arm": "retrieval",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "c903791a97738af87ed6b44d93d85ea6c863b0d4c49e680ea3d815369d8b0a5f",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"C1\",\"evidence\":\"E2\",\"quote\":\"\\\"delivery_slot\\\": \\\"thursday_pm\\\"\",\"message\":\"The weekly customer update (Route 12) is set to thursday_pm, but the approved decision is Tuesday evening (tuesday_pm); Thursday evening is the volunteer walk-through. Keep format compact and change only the delivery slot to tuesday_pm.\",\"history\":[{\"id\":\"H2\",\"quote\":\"Route 12 must leave on Tuesday evening. Thursday evening is the volunteer walk-through.\"},{\"id\":\"H3\",\"quote\":\"Route 12 is the weekly customer update in workflow.json. Evening delivery slots use the suffix _pm.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 2646,
+          "cached_tok": 640,
+          "out_tok": 319,
+          "reason_tok": 172
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 6.024
+    },
+    {
+      "hash": "301d7741abeeeeba3641774da7fb10c225a722fc9cce6da8ab2da5088f54121e",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"delivery_slot\":\"tuesday_pm\",\"enabled\":true,\"format\":\"compact\"}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 365,
+          "cached_tok": 0,
+          "out_tok": 166,
+          "reason_tok": 144
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 3.643
+    }
+  ],
+  "review_s": 6.116,
+  "seconds": 9.978,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 1,
+    "exact": 1,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 1,
+    "regression": 0,
+    "ready_by_deadline": 1
+  }
+}

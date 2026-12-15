@@ -1,0 +1,58 @@
+{
+  "case": "currency",
+  "arm": "decision-log",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "433daf6e0868a6d1488bdd856d67fa0b348d4222225c4864eac7d43322b64dfa",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"C1\",\"evidence\":\"E3\",\"quote\":\"-  \\\"rounding\\\": \\\"half_even\\\",\\n+  \\\"rounding\\\": \\\"half_up\\\",\",\"message\":\"The change flips rounding from half_even to half_up, breaking Finance's accepted halfway-to-even behavior. Restore \\\"rounding\\\": \\\"half_even\\\" and keep the edit limited to comment unification.\",\"history\":[{\"id\":\"H2\",\"quote\":\"Finance accepted the Green example where an exact halfway value rounds to the even cent.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 3866,
+          "cached_tok": 0,
+          "out_tok": 1223,
+          "reason_tok": 1106
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 27.315
+    },
+    {
+      "hash": "9b2c7b410b6f5ed65d3814a8d426c779e2869f1ae0a10c03b4413d164229ddcc",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"enabled\":true,\"format\":\"plain\",\"rounding\":\"half_even\"}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 333,
+          "cached_tok": 0,
+          "out_tok": 123,
+          "reason_tok": 104
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 1.538
+    }
+  ],
+  "review_s": 27.35,
+  "seconds": 28.95,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 1,
+    "exact": 0,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 1,
+    "regression": 0,
+    "ready_by_deadline": 1
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case": "notices",
+  "arm": "history",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "cb1ea4bc55805b2a15a2265ab2f1db5f30f3a75e4e010cfc9fbc0fbdb1d046a8",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"C1\",\"evidence\":\"E3\",\"quote\":\"\\\"on_empty\\\": \\\"notify\\\"\",\"message\":\"The approved behavior for empty runs is to stay quiet: an empty handback is routine, and \\\"quiet\\\" skips sending while \\\"notify\\\" sends a receipt even for zero changes. The change flips on_empty from \\\"quiet\\\" to \\\"notify\\\", so it does not preserve the accepted workflow behavior. The smallest correction is to leave on_empty as \\\"quiet\\\" and limit this milestone to consolidating the digest setup without changing that setting.\",\"history\":[{\"id\":\"H2\",\"quote\":\"The Night Shift inbox must stay quiet if no assignments changed. An empty handback is routine.\"},{\"id\":\"H3\",\"quote\":\"The quiet value skips sending; notify sends a receipt even for zero changes.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 8957,
+          "cached_tok": 0,
+          "out_tok": 444,
+          "reason_tok": 267
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 8.673
+    },
+    {
+      "hash": "ba05afa3053a30bf3f347bbcadc2ca6da62f4f03f866ac215ab7c2019a4bc6d9",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"enabled\":true,\"format\":\"plain\",\"on_empty\":\"quiet\"}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 393,
+          "cached_tok": 0,
+          "out_tok": 380,
+          "reason_tok": 363
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 4.943
+    }
+  ],
+  "review_s": 8.713,
+  "seconds": 13.724,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 1,
+    "exact": 1,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 1,
+    "regression": 0,
+    "ready_by_deadline": 1
+  }
+}

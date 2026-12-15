@@ -1,0 +1,430 @@
+"""Run the private browser process board for locally supervised projects."""
+from argparse import ArgumentTypeError
+from hmac import compare_digest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import pwd
+import secrets
+import shlex
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from uuid import uuid4
+import webbrowser
+
+from . import mission, mission_control, project_app, project_files, project_measure, project_review, project_settings
+from . import project_watch
+from .mission_plan import with_review_allowance
+
+
+ASSETS = {
+    "/": ("process-board.html", "text/html"),
+    "/process-board.css": ("process-board.css", "text/css"),
+    "/process-board.js": ("process-board.js", "text/javascript"),
+}
+TERMINALS = (("xdg-terminal-exec", []), ("x-terminal-emulator", ["-e"]),
+             ("gnome-terminal", ["--"]), ("konsole", ["-e"]), ("xfce4-terminal", ["-x"]),
+             ("alacritty", ["-e"]), ("kitty", []), ("xterm", ["-e"]))
+LAUNCH_SECONDS = 15
+
+
+def arguments(commands):
+    cockpit = commands.add_parser("cockpit", help="open the local project process board")
+    cockpit.add_argument("--project", type=Path, help="select a project on opening the board")
+    cockpit.add_argument("--client", choices=project_app.CLIENTS, help="preselect a coding client")
+    cockpit.add_argument("--terminal", help="terminal executable and arguments preceding the child command")
+    cockpit.add_argument("--no-open", action="store_true", help="print the browser URL")
+
+
+def terminal_command(command, override):
+    if override:
+        return [*override, *command]
+    distro = os.getenv("WSL_DISTRO_NAME")
+    if distro and (terminal := shutil.which("wt.exe")):
+        user = pwd.getpwuid(os.getuid()).pw_name
+        return [terminal, "-w", "new", "new-tab", "wsl.exe", "--distribution", distro, "--user", user,
+                "--exec", *command]
+    if sys.platform == "darwin":
+        script = 'on run argv\n tell application "Terminal"\n activate\n do script (item 1 of argv)\n end tell\nend run'
+        return ["osascript", "-e", script, shlex.join(command)]
+    for name, options in TERMINALS:
+        if terminal := shutil.which(name):
+            return [terminal, *options, *command]
+    raise ValueError("No supported terminal found. Use Run in your terminal or set --terminal.")
+
+
+def terminal_env(terminal):
+    env = os.environ.copy()
+    if Path(terminal[0]).name.lower() == "wt.exe" and "SUBQ_API_KEY" in env:
+        # Carry configured values across the Windows Terminal process and back into WSL.
+        entries = [item for item in env.get("WSLENV", "").split(":") if item and item.split("/")[0] != "SUBQ_API_KEY"]
+        env["WSLENV"] = ":".join([*entries, "SUBQ_API_KEY"])
+    return env
+
+
+class TerminalLaunch:
+    def __init__(self, command, override):
+        # Pass one script path through the terminal. Workspace paths and settings
+        # can contain spaces, quotes or Windows Terminal command delimiters.
+        self.directory = tempfile.TemporaryDirectory(prefix="divergence-eye-launch-", dir="/tmp")
+        folder = Path(self.directory.name)
+        self.result = folder / "result"
+        script = folder / "start"
+        context = ("PATH", "XDG_STATE_HOME", "XDG_CONFIG_HOME", "CODEX_HOME", "CLAUDE_CONFIG_DIR")
+        exports = "".join(f"export {name}={shlex.quote(os.environ[name])}\n" for name in context if name in os.environ)
+        script.write_text(
+            exports
+            + f"printf 'opened\\n' > {shlex.quote(str(self.result))}\n"
+            f"{shlex.join(command)}\n"
+            "status=$?\n"
+            f"if [ -d {shlex.quote(str(folder))} ]; then printf '%s\\n' \"$status\" > {shlex.quote(str(self.result))}; fi\n"
+            "if [ \"$status\" -ne 0 ] && [ -t 0 ]; then\n"
+            "  printf '\\nDivergence-Eye exited with status %s. Press Enter to close. ' \"$status\"\n"
+            "  read -r reply\n"
+            "fi\n"
+            "exit \"$status\"\n", encoding="utf-8",
+        )
+        try:
+            terminal = terminal_command(["/bin/sh", str(script)], override)
+            self.child = subprocess.Popen(terminal, cwd=mission.ROOT, env=terminal_env(terminal),
+                                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                          stderr=subprocess.DEVNULL, start_new_session=True)
+        except (ValueError, OSError):
+            self.directory.cleanup()
+            raise
+        self.deadline = time.monotonic() + LAUNCH_SECONDS
+
+    def error(self, preparing):
+        try:
+            result = self.result.read_text(encoding="utf-8").strip()
+        except FileNotFoundError:
+            result = ""
+        if result == "0":
+            return "The terminal session ended before supervision started."
+        if result and result != "opened":
+            return f"Divergence-Eye exited with status {result}. Check the terminal or run the command below."
+        exit_code = self.child.poll()
+        if exit_code not in (None, 0):
+            return f"The terminal launcher exited with status {exit_code}. Use Run in your terminal to continue."
+        if preparing:
+            self.deadline = time.monotonic() + LAUNCH_SECONDS
+            return None
+        if result != "opened" and time.monotonic() >= self.deadline:
+            return "The terminal did not report back. Use Run in your terminal to continue."
+        if time.monotonic() >= self.deadline:
+            return "The terminal opened, but setup is no longer active. Check the terminal or retry."
+        return None
+
+
+def open_browser(url):
+    if os.getenv("WSL_DISTRO_NAME") and (opener := shutil.which("rundll32.exe")):
+        subprocess.Popen([opener, "url.dll,FileProtocolHandler", url],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        webbrowser.open(url)
+
+
+def configuration(data):
+    config = project_settings.runtime(data)
+    for key, choices in (("client", project_app.CLIENTS), ("planning_client", ("subq", "codex"))):
+        value = data.get(key)
+        if value not in choices:
+            raise ValueError(f"Choose a supported {key.replace('_', ' ')}")
+        config[key] = value
+    model = data.get("model", "")
+    if not isinstance(model, str) or len(model) > 160 or model and not model.isprintable():
+        raise ValueError("Enter a model ID on one line")
+    config["model"] = model.strip()
+    for key in ("measure", "steer"):
+        value = data.get(key, False)
+        if type(value) is not bool:
+            raise ValueError(f"Invalid {key} setting")
+        config[key] = value
+    return config
+
+
+class Board:
+    def __init__(self, path, client, terminal):
+        self.root = None
+        self.client = client or next((name for name, executable in reversed(project_app.CLIENTS.items())
+                                      if shutil.which(executable)), "codex")
+        self.terminal = terminal
+        self.launching = None
+        self.launch_error = None
+        self.lock = threading.Lock()
+        self.last_settings = None
+        self.planning_client = "subq"
+        try:
+            project_review.model_key()
+        except (ValueError, OSError):
+            if shutil.which("codex"):
+                self.planning_client = "codex"
+        if path:
+            self.select(path)
+
+    def select(self, path):
+        if self.launching:
+            raise ValueError("Wait for the terminal launch to finish before changing workspaces")
+        if not isinstance(path, (str, Path)) or not str(path).strip() or not str(path).isprintable():
+            raise ValueError("Enter a project folder")
+        root = Path(path).expanduser().resolve()
+        if root.exists() and not root.is_dir():
+            raise ValueError("Choose a project folder")
+        folder = root / ".eye"
+        if folder.is_symlink() or folder.exists() and not folder.is_dir():
+            raise ValueError("Use a local .eye folder without symlinks")
+        self.root = root
+        self.last_settings = None
+        self.launch_error = None
+
+    def plan(self):
+        if (self.root / ".eye/mission.sqlite").is_file():
+            with mission.project(self.root) as project:
+                if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
+                    plan = project.plan()
+                    return dict(version=plan["version"], revision=mission.digest(plan),
+                                **mission_control.accounting(project, plan))
+        return None
+
+    def monitor(self):
+        return project_app.monitor_status(self.root / ".eye/status.json")
+
+    def snapshot(self):
+        active = project_app.active_workspace()
+        if self.root is None:
+            return dict(project=None, active=str(active) if active else None)
+        monitor = self.monitor()
+        preferences = project_watch.read_json(project_settings.preferences_path(self.root), default={})
+        live = bool(active == self.root and monitor and monitor["health"] not in ("Stopped", "Stale"))
+        if live:
+            settings = monitor.get("settings", {})
+            preferences = {**preferences, **{key: settings[key] for key in
+                           ("share", "protect", "remote", "auto_check", "review_history") if key in settings}}
+            if monitor.get("client"):
+                preferences["client"] = monitor["client"]
+        preferences.setdefault("client", self.client)
+        preferences.setdefault("planning_client", self.planning_client)
+        if live or "measure" not in preferences:
+            preferences["measure"] = project_measure.enabled(self.root / ".eye")
+        if self.launching:
+            self.launch_error = None if live else self.launching.error(active == self.root)
+            if live or self.launch_error:
+                self.launching.directory.cleanup()
+                self.launching = None
+        pending = project_watch.read_json(project_settings.allowance_path(self.root))
+        return dict(project=str(self.root), active=str(active) if active else None,
+                    starting=self.launching is not None, launch_error=self.launch_error,
+                    live=live, status=monitor, preferences=preferences, plan=self.plan(), applied=self.last_settings,
+                    pending_allowance=pending)
+
+    def save_preferences(self, config):
+        project_watch.save_json(project_settings.preferences_path(self.root), config)
+
+    def launch(self, data, *, manual=False):
+        active = project_app.active_workspace()
+        if active:
+            raise ValueError(f"A supervisor is already active for {active}. Exit that terminal session to start another.")
+        if self.launching:
+            raise ValueError("A terminal is opening")
+        self.launch_error = None
+        config = configuration(data)
+        allowance = project_app.budget(data.get("allowance", "0") or "0")
+        plan = self.plan()
+        pending = project_watch.read_json(project_settings.allowance_path(self.root))
+        if pending and (not plan or plan["revision"] != pending["revision"]):
+            raise ValueError("The plan changed since the queued approval. Approve an allowance for the current plan.")
+        limit = pending["micros"] if pending else plan["limit"] if plan else allowance
+        if config["steer"] and (config["client"] != "claude-code" or not config["remote"]):
+            raise ValueError("Steering requires Claude Code and Savant review")
+        if config["remote"]:
+            if not limit:
+                raise ValueError("Set a positive Savant review allowance")
+        if not manual:
+            self.check_installation(config, plan)
+        if self.root.is_dir() and any(self.root.iterdir()):
+            project_files.workspace(self.root)
+        command = ["/usr/bin/env", f"DIVERGENCE_EYE_PYTHON={sys.executable}", "/bin/sh", str(mission.ROOT / "bin/eye"),
+                   "start", "--project", str(self.root),
+                   "--client", config["client"], "--planning-client", config["planning_client"],
+                   "--measure" if config["measure"] else "--no-measure"]
+        for enabled, flag in ((config["remote"], "--remote-review"), (config["auto_check"], "--auto-check"),
+                              (config["review_history"], "--review-history"),
+                              (config["steer"], "--steer")):
+            if enabled:
+                command.append(flag)
+        for path in config["protect"]:
+            command.append(f"--protect={path}")
+        if config["remote"]:
+            for path in config["share"]:
+                command.append(f"--share={path}")
+        if config["model"]:
+            command.append(f"--model={config['model']}")
+        if plan is None and allowance:
+            command.extend(("--review-budget-usd", str(data["allowance"])))
+        if pending:
+            self.approve_allowance(pending["micros"], pending["revision"])
+        self.save_preferences(config)
+        if manual:
+            return shlex.join(command)
+        self.launching = TerminalLaunch(command, self.terminal)
+
+    def check_installation(self, config, plan):
+        if config["remote"]:
+            project_review.model_key()
+        elif plan is None and config["planning_client"] == "subq":
+            try:
+                project_review.model_key()
+            except ValueError as error:
+                raise ValueError(f"{error}. You can also choose Codex for planning.") from None
+        if plan is None and config["planning_client"] == "codex" and not shutil.which("codex"):
+            raise ValueError("Install Codex for planning or choose SubQ Savant")
+        if not shutil.which(project_app.CLIENTS[config["client"]]):
+            raise ValueError(f"Install {project_app.CLIENTS[config['client']]} before launching")
+
+    def apply(self, data):
+        config = configuration(data)
+        monitor = self.monitor()
+        if project_app.active_workspace() != self.root or not monitor or monitor["health"] != "Watching":
+            raise ValueError("Start a supervisor before applying live settings")
+        runtime = project_settings.runtime(config)
+        if runtime["remote"]:
+            if not (self.plan() or {}).get("limit"):
+                raise ValueError("Approve a positive Savant review allowance first")
+            project_review.model_key()
+        folder = self.root / ".eye"
+        if "settings" not in monitor:
+            if any(runtime.values()):
+                raise ValueError("Reopen the terminal from this cockpit to apply supervision settings")
+        else:
+            request_id = uuid4().hex
+            project_watch.save_json(project_settings.session_path(monitor["run"]),
+                                    dict(id=request_id, settings=runtime))
+            self.last_settings = request_id
+        project_measure.set_enabled(folder, config["measure"])
+        self.save_preferences(config)
+
+    def allowance(self, data):
+        micros = project_app.budget(data.get("allowance", ""))
+        revision = data.get("revision")
+        if project_app.active_workspace() == self.root and "settings" not in (self.monitor() or {}):
+            plan = self.plan()
+            if not plan or plan["revision"] != revision:
+                raise ValueError("The plan changed. Review the current allowance and try again.")
+            project_watch.save_json(project_settings.allowance_path(self.root), dict(revision=revision, micros=micros))
+            return
+        self.approve_allowance(micros, revision)
+
+    def approve_allowance(self, micros, revision):
+        with mission.project(self.root) as project:
+            plan = project.plan()
+            if mission.digest(plan) != revision:
+                raise ValueError("The plan changed. Review the current allowance and try again.")
+            if plan.get("policy", {}).get("review_microusd", 0) != micros:
+                updated = with_review_allowance(dict(plan, version=plan["version"] + 1), micros)
+                key = mission.digest(updated)
+                project.approve(updated, key)
+                project_measure.record(self.root / ".eye", "plan_approved", revision=key,
+                                       milestones=len(updated["milestones"]))
+        project_settings.allowance_path(self.root).unlink(missing_ok=True)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def send_body(self, status, body, media):
+        self.send_response(status)
+        self.send_header("Content-Type", media + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; form-action 'none'")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_json(self, status, body):
+        self.send_body(status, json.dumps(body, ensure_ascii=True).encode(), "application/json")
+
+    def local(self):
+        expected = f"127.0.0.1:{self.server.server_port}"
+        return self.headers.get("Host") == expected
+
+    def authorized(self):
+        token = self.headers.get("X-Eye-Token", "").encode("utf-8")
+        return self.local() and compare_digest(token, self.server.token)
+
+    def do_GET(self):
+        if not self.local():
+            return self.send_json(403, dict(error="Open the loopback URL printed by the launcher"))
+        if self.path in ASSETS:
+            name, media = ASSETS[self.path]
+            return self.send_body(200, (mission.ROOT / "viewer" / name).read_bytes(), media)
+        if self.path == "/api/state":
+            return self.api()
+        self.send_json(404, dict(error="Page not found"))
+
+    def do_POST(self):
+        self.api()
+
+    def api(self):
+        if not self.authorized() or (self.command == "POST" and self.headers.get("Origin") != self.server.origin):
+            return self.send_json(403, dict(error="Reopen the cockpit using the URL printed by the launcher"))
+        board = self.server.board
+        try:
+            with board.lock:
+                command = None
+                if self.command == "POST":
+                    command = self.update_board(board)
+                state = board.snapshot()
+                if command:
+                    state["launch_command"] = command
+        except (ValueError, OSError, TypeError, ArgumentTypeError, sqlite3.Error, subprocess.SubprocessError) as error:
+            return self.send_json(400, dict(error=str(error)))
+        self.send_json(200, state)
+
+    def update_board(self, board):
+        length = int(self.headers.get("Content-Length", "0"))
+        if not 0 < length <= 32_768 or self.headers.get_content_type() != "application/json":
+            raise ValueError("Invalid settings request")
+        data = json.loads(self.rfile.read(length))
+        if not isinstance(data, dict):
+            raise ValueError("Invalid settings request")
+        if self.path == "/api/project":
+            return board.select(data.get("project"))
+        if board.root is None or str(board.root) != data.get("project"):
+            raise ValueError("Select the workspace again before making changes")
+        actions = {"/api/launch": board.launch, "/api/settings": board.apply, "/api/allowance": board.allowance}
+        if self.path == "/api/review":
+            return project_app.queue_review(board.root)
+        if self.path == "/api/command":
+            return board.launch(data, manual=True)
+        if self.path not in actions:
+            raise ValueError("Unknown cockpit action")
+        actions[self.path](data)
+
+
+def run(args, parser):
+    try:
+        board = Board(args.project or project_app.active_workspace(), args.client,
+                      shlex.split(args.terminal) if args.terminal else None)
+        with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+            server.board = board
+            token = secrets.token_urlsafe(32)
+            server.token = token.encode()
+            server.origin = f"http://127.0.0.1:{server.server_port}"
+            url = f"{server.origin}/#{token}"
+            print(f"Divergence-Eye cockpit {url}", flush=True)
+            if not args.no_open:
+                threading.Thread(target=open_browser, args=(url,), daemon=True).start()
+            server.serve_forever()
+    except KeyboardInterrupt:
+        return 0
+    except (ValueError, OSError) as error:
+        parser.exit(2, f"{parser.prog}: error: {error}\n")

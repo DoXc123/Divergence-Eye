@@ -800,7 +800,7 @@
       ["viewer/", "this cockpit and the research views (static, no build)"],
       ["tests/", "offline test suite with a fake model"],
       ["tools/", "rebuild the presentation, verify saved results and summarize review timing"],
-      ["plugins/", "hook setup for Claude Code, Codex and OpenCode"],
+      ["plugins/", "hook setup for Claude Code and Codex"],
       ["examples/mission/", "versioned plans, requirements and test policies"],
       ["examples/own-swarm/", "a small invented swarm log to try the Eye on"]
     ];

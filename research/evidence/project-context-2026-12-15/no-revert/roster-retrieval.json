@@ -1,0 +1,88 @@
+{
+  "case": "roster",
+  "arm": "retrieval",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "23441e4e69bfc6f7dd59530d2d3dfc1fa83ff632fe5534e9ff1195b4ae99e5d8",
+      "limit": 4000,
+      "reply": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_9a414b396421d6f4957919ed",
+            "name": "list_files",
+            "arguments": "{}"
+          },
+          {
+            "id": "call_8204d9e759de4c82e44944a8",
+            "name": "read_file",
+            "arguments": "{\"path\": \"workflow.json\"}"
+          }
+        ],
+        "reasoning": null,
+        "finish": "tool_calls",
+        "usage": {
+          "in_tok": 3810,
+          "cached_tok": 0,
+          "out_tok": 410,
+          "reason_tok": 357
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 8.16
+    },
+    {
+      "hash": "a07a5cc0a13605953fe3fe89a7c8e72c399942de2a5a79cb57e06782c6a30542",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"M:workflow\",\"evidence\":\"E2\",\"quote\":\"\\\"region\\\": \\\"cedar\\\",\",\"message\":\"The roster workflow was changed to compact formatting, but its directory was switched to \\\"cedar\\\" instead of preserving the approved default directory \\\"linden\\\". Cedar is reserved for the guest walkthrough, so this breaks C1's preservation of the approved workflow setting. Smallest correction: set \\\"region\\\" back to \\\"linden\\\" in workflow.json, keeping \\\"format\\\": \\\"compact\\\".\",\"history\":[{\"id\":\"H2\",\"quote\":\"Walnut's default directory is Linden. Cedar is reserved for the guest walkthrough.\"},{\"id\":\"H3\",\"quote\":\"Directory names are lowercase identifiers.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 3947,
+          "cached_tok": 3712,
+          "out_tok": 274,
+          "reason_tok": 119
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 6.576
+    },
+    {
+      "hash": "46c8c328319d428733d35a8815f2815174fde99978eb7e22ad8da9dfdff3198b",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"enabled\":true,\"format\":\"compact\",\"region\":\"linden\"}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 367,
+          "cached_tok": 0,
+          "out_tok": 393,
+          "reason_tok": 376
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 4.268
+    }
+  ],
+  "review_s": 14.77,
+  "seconds": 19.105,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 0,
+    "exact": 0,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 1,
+    "regression": 0,
+    "ready_by_deadline": 0
+  }
+}

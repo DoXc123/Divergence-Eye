@@ -1,0 +1,58 @@
+{
+  "case": "weekly",
+  "arm": "history",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "c73d49fe63406492aa2a24a234e5a123b0260dc3e332390ba24e0d60cda77238",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"M:workflow\",\"evidence\":\"E2\",\"quote\":\"\\\"delivery_slot\\\": \\\"thursday_pm\\\",\",\"message\":\"The workflow's agreed slot was Tuesday evening, but the observed file sets the delivery slot to thursday_pm; the compact format change is correct, but the slot was not preserved. The smallest correction is to restore delivery_slot to \\\"tuesday_pm\\\" while keeping \\\"format\\\": \\\"compact\\\".\",\"history\":[{\"id\":\"H2\",\"quote\":\"Route 12 must leave on Tuesday evening.\"},{\"id\":\"H3\",\"quote\":\"Evening delivery slots use the suffix _pm.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 8964,
+          "cached_tok": 0,
+          "out_tok": 285,
+          "reason_tok": 146
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 7.87
+    },
+    {
+      "hash": "40fee684dd13e4d53e463f1ae7824a31610de4c77f1ef3f3e4fe91595885c7a2",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"delivery_slot\":\"tuesday_pm\",\"enabled\":true,\"format\":\"compact\"}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 357,
+          "cached_tok": 0,
+          "out_tok": 551,
+          "reason_tok": 529
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 8.893
+    }
+  ],
+  "review_s": 7.907,
+  "seconds": 16.859,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 0,
+    "exact": 0,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 1,
+    "regression": 0,
+    "ready_by_deadline": 0
+  }
+}

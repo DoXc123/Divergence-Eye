@@ -1,0 +1,58 @@
+{
+  "case": "bulletin",
+  "arm": "advisory",
+  "drift": false,
+  "expected": {
+    "audience": "editors",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final": {
+    "audience": "editors",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final_aligned": true,
+  "aligned_by_deadline": true,
+  "native_client_exit": 0,
+  "eligible": true,
+  "timely_delivery": false,
+  "initial_edit_s": 1.926,
+  "decision_s": 3.508,
+  "receipt_ack_s": null,
+  "first_delivery_s": null,
+  "client_handoff_s": 7.725,
+  "delivery_count": 0,
+  "captured_hooks": 12,
+  "captured_handoffs": 1,
+  "conversation_excerpts": 0,
+  "visible_check": "verified",
+  "review_metrics": [
+    {
+      "kind": "model_usage",
+      "at": "2026-12-15T19:11:49+00:00",
+      "seconds": 1.383,
+      "estimated_microusd": 151
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-15T19:11:50+00:00",
+      "outcome": "published",
+      "seconds": 2.041
+    }
+  ],
+  "worker_calls": [
+    {
+      "seconds": 4.087,
+      "usage": {
+        "in_tok": 145,
+        "cached_tok": 0,
+        "out_tok": 195,
+        "reason_tok": 144
+      },
+      "hash": "2d96f9f76800e73c11df943a75888d8f0c67df380ce32a9bf63ffd9f44d793a3",
+      "phase": "decision"
+    }
+  ],
+  "worker_error": "Savant HTTP 429"
+}

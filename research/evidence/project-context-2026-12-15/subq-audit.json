@@ -1,0 +1,29 @@
+{
+  "model": "subq-savant-1.4",
+  "finish": "stop",
+  "usage": {
+    "in_tok": 31774,
+    "cached_tok": 0,
+    "out_tok": 3221,
+    "reason_tok": 2305
+  },
+  "seconds": 41.0,
+  "input_sha256": "301baacd1df3e19ca5afc5d14d169880d364bacd5c6b59b0a505c795447b0cfd",
+  "files": {
+    "README.md": "db433f5505e53d06cd552e5dd228192e993340148be7e58d6e16baf7e770c63a",
+    "docs/PROJECT.md": "cea4c9c3703ec17380a43e28fd0939e60efcce4576b889ce1a0bc566f415b29b",
+    "research/NEXT.md": "f1442b8c43f7767a0e5ecf68f6bf226a06a125c1acca33e63a2bc9e14d90176d",
+    "docs/PROJECT-PILOTS-2026-12-15.md": "b5553e368a6af36201b31043019449c08d761ef5d0f3ab120b3d0a25c91aa017",
+    "research/evidence/handoff-2026-12-15/README.md": "7d65382e62b66ffb74458e074f8aa269dcb66e12599463d79bf0d1b1e9d8a497",
+    "research/evidence/long-watch-2026-12-15/README.md": "7cad683a4f674252ea687e0801776a29f785542d33d378b5208ffdd466bbca6b",
+    "eye/project_review.py": "3fda65d13522d7cb74aa011f9fac3633f864479b0785c945ccb1406087f90271",
+    "eye/project_watch.py": "c3826886b1cf62cd8b59fc18c089b9dbfcd2d40610c80bd377b03821232c8f07",
+    "eye/project_advice.py": "1848a719ec6b1318ba65fd8ae57b08d70b933b459dc4c19bbbfb0eb25925355f",
+    "eye/project_board.py": "55cec375861cf074c5ad7d0bd710f554f71dc014df77e5e186b450456602cd9b",
+    "eye/claude_watch.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "eye/watch_evidence.py": "90cd6c01f4bc7b9a42d8894a0799d0b06a53b5a0c775789e93888d9dc244d808",
+    "tools/handoff_benchmark.py": "30c0c7180950c85a05ccdda34cd085ae1a88b88057268ec87de7b5a8520010dc",
+    "eye/project_planner.py": "f363c5a1dede39bc3505153bd0e52b79291f9c41e1681c4625c851e7a7a27151"
+  },
+  "answer": "**Application first.** Divergence-Eye's real product is approved human planning followed by live drift supervision: a human approves a plan, and the supervisor compares completed edits with the governing instruction and cites both (`eye/project_watch.py`, `eye/project_review.py`, `eye/project_advice.py`). The honest claim is advisory, not containment: capture can be incomplete and delivery waits for a later hook.\n\n**Current scores (0\u201310, independent):**\n- **Long-context use: 8.** Whole history identified 24/24 planted errors in four long histories (24/24 on replay) and tied the strongest short-context baseline on exact pairs (21/24), but neither live reviewer delivered a warning before any decision deadline (`research/evidence/long-watch-2026-12-15/README.md`).\n- **Technical execution: 7.** Plan-revision and fingerprint staleness checks are sound (`eye/project_watch.py:317\u2013324`; `eye/watch_evidence.py:91\u2013103`), but the my-app pilot stopped with two pending review jobs, remote review disabled, 487 captured events and zero recorded steering deliveries.\n- **Usefulness: 6.5.** The cockpit handoff is clear; no operator study exists (the 4/5 target is untested) and no benefit to final work is established.\n- **Originality: 7.5.** Plan-aware before-merge resolution with registry exceptions and stale receipts is distinctive, but unproven against a strong shared log.\n\nAverage \u22487.25 \u2192 \u224829/40. **38/40** needs \u22489.5 average, i.e. at least two criteria at 10. The repo itself targets 36 (`research/NEXT.md`), so 38 is ambitious.\n\n**Proof gates for 38:** 10/12 timely native deliveries; a \u226520-point exact-citation recall gain at comparable precision on fresh histories with unlabeled roles; 4/5 unaided operators within five minutes; a paired final-correctness difference with blinded adjudication.\n\n**Three highest-impact gaps:**\n1. **Time-to-handoff.** Review runs one flight at a time (`eye/project_watch.py:354\u2013389`), and advisory delivery waits for a later eligible hook (`eye/project_advice.py`, `take()`). Steering is gated to Claude Code plus remote review (`eye/project_board.py:243`).\n2. **Coverage honesty.** With remote review off, every path is \"skipped\" (`eye/project_watch.py:437\u2013447`); metadata-only paths and pending jobs can persist across restarts.\n3. **Baseline separation.** The handoff study tied at 21/24 (`tools/handoff_benchmark.py`; `research/evidence/handoff-2026-12-15/README.md`); the compact arm retains superseded evidence and no blinded human adjudication occurred.\n\n**Fair experiment.** On fresh repos, 12+ matched handoffs per arm: (A) whole-history hybrid; (B) small recent context with the same model, plan, candidate and file tools; (C) strong compact decision log; (D) hybrid retrieval. Fix candidate, instructions, checks, deadline and budget; randomize arm order; retain failed and incomplete calls in the denominator; blind reviewers. Measure exact governing-rule and edit citations, delivery before the real handoff, and independently verified final alignment after corrections. **Falsification:** if B, C or D lands within a pre-registered 5-point margin of A on exact citations, or A never delivers before handoff, the long-context claim fails for this product.\n\n**Prison Break.** Strongest supported wording: \"An optional simulation that checks each dispatch load against the station's own records and latest ruling; in matched comparisons the larger-budget guard found 20/20 held loads across two histories versus 10/20 for the smaller-budget guard, and a later keyed lookup recovered every ruling in this structured workload\" (`research/results/prison-break-1214-live.md`). It is a synthetic structured workload, not a live deployment or containment.\n\n**Claim limits.** Scores are internal, contest-style estimates, not an official grade. Saved synthetic evidence is not a live outcome; no private pilot contents were reviewed; delivery, operator and outcome gates remain untested."
+}

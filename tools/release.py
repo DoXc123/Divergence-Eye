@@ -3,13 +3,13 @@ from pathlib import Path
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from tools import build_replay, demo_data, mission_replay
+from tools import build_replay, demo_data, mission_replay, native_project_trial, project_context_trial
 
 ROOT = demo_data.ROOT
 DEST = ROOT / "dist/divergent-eye.zip"
 # No directory scans of application state, journals, untracked research or local viewer exports.
 TRACKED = (
-    "eye", "tests", "plugins", "examples", "fixtures", "viewer", "tools",
+    "bin", "eye", "tests", "plugins", "examples", "fixtures", "viewer", "tools",
     "research/evidence/long-watch-2026-12-15/*", "research/evidence/handoff-2026-12-15/*",
     "research/evidence/*-2026-12-14/*", "research/results/*1214*",
     "research/evidence/context-pilot-2026-12-13/*",
@@ -18,9 +18,28 @@ TRACKED = (
     "research/PREREG*.md", "docs/KNOWN-ISSUES.md",
 )
 DELIVERABLES = (
-    "README.md", ".gitignore", ".github/workflows/evidence.yml",
-    "docs/DEMO.md", "docs/MISSION.md", "docs/AUDIT-2.md",
+    "README.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
+    "docs/DEMO.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/AUDIT-2.md",
+    "docs/PROJECT-AUDIT-2026-12-15.md", "docs/PROJECT-PILOTS-2026-12-15.md", "tests/test_project_app.py",
     "viewer/archive.js", "research/B30-two-tier-live.md", "tests/test_archive.py", "research/NEXT.md",
+    "viewer/process-board.html", "viewer/process-board.css", "viewer/process-board.js",
+    *(f"eye/project_{name}.py" for name in (
+        "advice", "app", "board", "checks", "files", "history", "measure", "planner", "review", "settings", "watch",
+    )),
+    "tools/project_context_trial.py",
+    *(str(project_context_trial.DATA / name) for name in ("README.md", "subq-audit.json")),
+    *(str(folder / name)
+      for folder, cases in ((project_context_trial.DATA, project_context_trial.CASES),
+                            (project_context_trial.DATA / "no-revert", project_context_trial.NO_REVERT_CASES))
+      for name in ("plan.json", *(f"{case[0]}-{arm}.json" for case in cases for arm in project_context_trial.ARMS))),
+    "tools/native_project_trial.py",
+    str(native_project_trial.DATA / "README.md"),
+    *(str(folder / name)
+      for folder, names in ((native_project_trial.DATA, [case["name"] for case in native_project_trial.cases()]),
+                            (native_project_trial.DATA / "two-workers",
+                             [case["name"] for case in native_project_trial.cases()]),
+                            (native_project_trial.DATA / "after-capture-fix", native_project_trial.VALIDATION_CASES))
+      for name in ("plan.json", *(f"{case}-{arm}.json" for case in names for arm in native_project_trial.ARMS))),
     "tools/drift_probe.py", "tests/test_supervision_demo.py",
     "research/evidence/drift-2026-12-15/README.md",
     *(f"research/evidence/drift-2026-12-15/{name}.json"
@@ -39,8 +58,11 @@ DELIVERABLES = (
 
 
 def paths():
-    tracked = subprocess.check_output(["git", "ls-files", "-z", "--", *TRACKED], cwd=ROOT)
-    files = set(tracked.decode().strip("\0").split("\0")) | set(DELIVERABLES)
+    def listed(*options):
+        rows = subprocess.check_output(["git", "ls-files", "-z", *options, "--", *TRACKED], cwd=ROOT)
+        return set(rows.decode().strip("\0").split("\0")) - {""}
+
+    files = (listed() - listed("--deleted")) | set(DELIVERABLES)
     if (ROOT / "LICENSE").is_file():
         files.add("LICENSE")
     for name in sorted(files):

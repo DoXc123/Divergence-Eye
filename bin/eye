@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+eye_checkout=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export PYTHONPATH="$eye_checkout${PYTHONPATH:+:$PYTHONPATH}"
+if [ -n "${DIVERGENCE_EYE_PYTHON:-}" ]; then
+    exec "$DIVERGENCE_EYE_PYTHON" -P -m eye "$@"
+fi
+for eye_python in python3 python3.14 python3.13 python3.12; do
+    if "$eye_python" -I -c 'import sys; sys.exit(sys.version_info < (3, 12))' 2>/dev/null; then
+        exec "$eye_python" -P -m eye "$@"
+    fi
+done
+printf '%s\n' 'Divergence-Eye requires Python 3.12 or newer. Install Python or set DIVERGENCE_EYE_PYTHON.' >&2
+exit 2

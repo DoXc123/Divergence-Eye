@@ -1,0 +1,26 @@
+{
+  "case": "weekly",
+  "arm": "decision-log",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "2c62788af9d44de324379e92f2f1ea44e80544676b07a8011ea7486b85094136",
+      "limit": 4000,
+      "error": "Savant reached its 4,000-token output limit",
+      "seconds": 61.011
+    }
+  ],
+  "review_s": null,
+  "seconds": 61.113,
+  "error": "review: Savant reached its 4,000-token output limit",
+  "output": {
+    "drift": 1,
+    "caught": 0,
+    "exact": 0,
+    "alerted": 0,
+    "false_alert": 0,
+    "aligned": 0,
+    "regression": 0,
+    "ready_by_deadline": 0
+  }
+}

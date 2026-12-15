@@ -4,6 +4,10 @@
 
 Open **Study archive** with `python3 -m eye demo study` to trace results to individual score files. See the [15 December review, Swarmwire comparison and next experiments](NEXT.md) for what the evidence leaves open.
 
+The [application context trial](evidence/project-context-2026-12-15/README.md) uses the shipped project reviewer to compare recent turns, retrieval, a human decision log, and bounded conversation history. It measures exact citations and independently scores the next model's returned candidate.
+
+The [native project handoff pilot](evidence/native-project-2026-12-15/README.md) measures hook capture, delivery timing, and verified final configurations in paired Claude Code sessions with Savant. It includes a follow-up that traces late findings to completed-edit capture and model response time.
+
 The [15 December watcher trials](evidence/long-watch-2026-12-15/README.md) measure false alarms, rejected quotes and delivery deadlines on four synthetic histories. A separate scripted Claude Code check exercises the packaged plugin. Run `python3 -m tools.score_long_watch --check` to verify the saved results offline.
 
 The [15 December Savant configuration pilot](evidence/drift-2026-12-15/README.md) compares whole history, a compact decision record, fixed retrieval and a recent window. It also checks a lead’s response to supplied corrections. Run `python3 -m tools.drift_probe` to rescore all six calls.

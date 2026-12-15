@@ -84,6 +84,23 @@ class MissionChecks(unittest.TestCase):
             self.assertFalse(self.m.check("start")[0])
             self.assertEqual(self.states()["start"], "failed")
 
+    def test_explicit_pytest_runs_its_check_without_unittest_discovery(self):
+        plan = deepcopy(self.plan)
+        plan["version"] = 2
+        step = mission.task(plan, "start")
+        pytest_file = "tests/test_pytest_sample.py"
+        (self.root / pytest_file).write_text("def test_sampling():\n    assert True\n")
+        step["checks"].append(pytest_file)
+        step["commands"] = [dict(argv=["pytest", "-q", pytest_file], inputs=[pytest_file])]
+        self.m.approve(plan, mission.digest(plan))
+
+        executed = []
+        with patch.object(mission, "run_commands", return_value=(True, "pytest passed")) as commands:
+            self.assertTrue(self.m.check("start", executed=executed)[0])
+        self.assertEqual(executed, [dict(check="tests/test_start.py")])
+        commands.assert_called_once_with(self.root, step["commands"], executed=executed)
+        self.assertEqual(self.states()["start"], "verified")
+
     def test_reject_unobserved_files_and_symlinks(self):
         path = self.root / "start.txt"
         path.unlink()

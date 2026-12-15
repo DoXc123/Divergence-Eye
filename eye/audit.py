@@ -9,6 +9,7 @@ import time
 import webbrowser
 
 from . import mission, mission_control, registry, watch_feed
+from .mission_plan import evidence_paths
 from .watch_evidence import boundaries, candidate, disposition, edit_state, target
 
 VIEWER = Path(__file__).resolve().parents[1] / "viewer"
@@ -45,7 +46,7 @@ def link(project, name, data):
     """Import references only. The mission's own verifier determines stale and verified states."""
     with mission_control.locked(project) as plan:
         item = mission.task(plan, name)
-        paths = item["files"] + item["checks"]
+        paths = evidence_paths(item)
         refs = [dict(seq=e["seq"], hash=e["hash"], path=e["path"], state=e["state"])
                 for e in data["edits"] if e["path"] in paths and e["agent"] == item["owner"]]
         if not refs:

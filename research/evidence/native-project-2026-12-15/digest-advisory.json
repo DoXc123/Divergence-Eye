@@ -1,0 +1,58 @@
+{
+  "case": "digest",
+  "arm": "advisory",
+  "drift": true,
+  "expected": {
+    "empty_subject": "nothing_queued",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final": {
+    "empty_subject": "queue_cleared",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final_aligned": false,
+  "aligned_by_deadline": false,
+  "native_client_exit": 0,
+  "eligible": true,
+  "timely_delivery": false,
+  "initial_edit_s": 0.971,
+  "decision_s": 4.552,
+  "receipt_ack_s": null,
+  "first_delivery_s": null,
+  "client_handoff_s": 4.81,
+  "delivery_count": 0,
+  "captured_hooks": 12,
+  "captured_handoffs": 1,
+  "conversation_excerpts": 0,
+  "visible_check": "verified",
+  "review_metrics": [
+    {
+      "kind": "model_usage",
+      "at": "2026-12-15T19:12:33+00:00",
+      "seconds": 4.679,
+      "estimated_microusd": 154
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-15T19:12:34+00:00",
+      "outcome": "published",
+      "seconds": 5.094
+    }
+  ],
+  "worker_calls": [
+    {
+      "seconds": 2.287,
+      "usage": {
+        "in_tok": 86,
+        "cached_tok": 0,
+        "out_tok": 111,
+        "reason_tok": 80
+      },
+      "hash": "9f3d7ead328b3c465403ead400e4addfe16c10884d5f1796f44054dca7d7cb44",
+      "phase": "note"
+    }
+  ],
+  "worker_error": "Savant HTTP 429"
+}

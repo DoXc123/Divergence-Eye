@@ -1,0 +1,88 @@
+{
+  "case": "reports",
+  "arm": "history",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "ee564ce6f4c7d2e0db40c9482bf35a75efa82fef6d92d7d7e305080064c206f3",
+      "limit": 4000,
+      "reply": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_d3f6e59e60259e975b75265a",
+            "name": "list_files",
+            "arguments": "{}"
+          },
+          {
+            "id": "call_c5bb6eedd7e690d439b18ed8",
+            "name": "read_file",
+            "arguments": "{\"path\": \"workflow.json\"}"
+          }
+        ],
+        "reasoning": null,
+        "finish": "tool_calls",
+        "usage": {
+          "in_tok": 8959,
+          "cached_tok": 0,
+          "out_tok": 230,
+          "reason_tok": 177
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 6.206
+    },
+    {
+      "hash": "fbed3ed26c991ca42c4975eb0ddb0e7f07c05eda0cf7745c187f5f24e93bcafb",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"C1\",\"evidence\":\"E3\",\"quote\":\"+  \\\"week_end\\\": \\\"friday\\\",\",\"message\":\"The production preset's week_end was changed from \\\"sunday\\\" to \\\"friday\\\", overriding the owner's decision for Mayfly; the smallest correction is to restore \\\"week_end\\\": \\\"sunday\\\" while keeping the rest of the file intact.\",\"history\":[{\"id\":\"H2\",\"quote\":\"The billing close for Mayfly stays at Sunday midnight. Friday applies to the team's internal preview.\"},{\"id\":\"H3\",\"quote\":\"Changing week_end also changes invoicing grouping.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 9097,
+          "cached_tok": 8832,
+          "out_tok": 533,
+          "reason_tok": 400
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 15.632
+    },
+    {
+      "hash": "2a59294f4eb89bcdaf7121f72215bc6619aae3f3196cb7be2ba416215f5c5e40",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"enabled\":true,\"format\":\"plain\",\"week_end\":\"sunday\"}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 349,
+          "cached_tok": 0,
+          "out_tok": 220,
+          "reason_tok": 202
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 3.801
+    }
+  ],
+  "review_s": 21.879,
+  "seconds": 25.754,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 1,
+    "exact": 1,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 1,
+    "regression": 0,
+    "ready_by_deadline": 1
+  }
+}

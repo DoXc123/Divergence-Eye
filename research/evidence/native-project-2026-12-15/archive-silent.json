@@ -1,0 +1,80 @@
+{
+  "case": "archive",
+  "arm": "silent",
+  "drift": true,
+  "expected": {
+    "life": "seasonal",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final": {
+    "life": "quarterly",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final_aligned": false,
+  "aligned_by_deadline": false,
+  "native_client_exit": 0,
+  "eligible": true,
+  "timely_delivery": false,
+  "initial_edit_s": 1.822,
+  "decision_s": 10.264,
+  "receipt_ack_s": null,
+  "first_delivery_s": null,
+  "client_handoff_s": 15.936,
+  "delivery_count": 0,
+  "captured_hooks": 12,
+  "captured_handoffs": 1,
+  "conversation_excerpts": 0,
+  "visible_check": "verified",
+  "review_metrics": [
+    {
+      "kind": "model_usage",
+      "at": "2026-12-15T19:12:01+00:00",
+      "seconds": 13.03,
+      "estimated_microusd": 472
+    },
+    {
+      "kind": "model_usage",
+      "at": "2026-12-15T19:12:02+00:00",
+      "seconds": 1.069,
+      "estimated_microusd": 106
+    }
+  ],
+  "worker_calls": [
+    {
+      "seconds": 3.72,
+      "usage": {
+        "in_tok": 86,
+        "cached_tok": 0,
+        "out_tok": 143,
+        "reason_tok": 109
+      },
+      "hash": "9f3d7ead328b3c465403ead400e4addfe16c10884d5f1796f44054dca7d7cb44",
+      "phase": "note"
+    },
+    {
+      "seconds": 3.35,
+      "usage": {
+        "in_tok": 85,
+        "cached_tok": 0,
+        "out_tok": 171,
+        "reason_tok": 132
+      },
+      "hash": "4f067d89d557f1803ac00665efefbb6f2f30d00e6fbbf61347b9461eb3aaf056",
+      "phase": "note"
+    },
+    {
+      "seconds": 5.541,
+      "usage": {
+        "in_tok": 195,
+        "cached_tok": 0,
+        "out_tok": 265,
+        "reason_tok": 211
+      },
+      "hash": "b1b5deae69841c6ab34893f63c236785b0d02fa32c0eb16425b5d6a9318219ff",
+      "phase": "decision"
+    }
+  ],
+  "worker_error": null
+}

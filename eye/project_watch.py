@@ -1,0 +1,716 @@
+"""One project's live supervision loop and private monitor."""
+from contextlib import closing
+from html import escape
+import json
+import os
+from queue import Empty, Queue
+import sqlite3
+import subprocess
+import sys
+import threading
+import time
+from uuid import uuid4
+
+from . import mission, mission_control, project_checks, project_files, project_history, project_measure, project_review
+from . import project_settings
+from . import registry, watch_feed
+from .watch_evidence import edit_state, project_path, target
+
+POLL_SECONDS = 1
+EDIT_COMPLETION_GRACE_SECONDS = 2.5
+REVIEW_BATCH = 5
+HEARTBEAT_SECONDS = 10
+SHUTDOWN_SECONDS = 3
+HANDOFF_EVENTS = {"Stop", "SubagentStop", "SubagentNotification", "SessionEnd"}
+
+
+def read_json(path, default=None):
+    if path.is_symlink():
+        raise ValueError(f"Use a local file for {path.name}")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+
+
+def save_json(path, data):
+    mission.atomic(path, mission.canonical(data) + "\n")
+
+
+def monitor_status(path):
+    state = read_json(path)
+    if state is None:
+        return None
+    heartbeat = state.get("heartbeat")
+    if state["health"] != "Stopped" and (not isinstance(heartbeat, (float, int))
+                                         or not 0 <= time.time() - heartbeat <= HEARTBEAT_SECONDS):
+        state["health"] = "Stale"
+    recorded = None
+    for job in state.get("jobs", []):
+        if job["kind"] != "verification" or job["state"] != "running":
+            continue
+        result = read_json(project_checks.result_path(path.parent, job["id"]))
+        if result:
+            if result["state"] != "running":
+                job.update(state=result["state"], result=result)
+            continue
+        # A check result can be imported and its file removed before the next status publish.
+        if recorded is None:
+            saved = read_json(path.with_name("supervision.json"), default={})
+            recorded = {row["id"]: row for row in saved.get("jobs", [])}
+        job.update(recorded.get(job["id"], {}))
+    return state
+
+
+def journal_events(path, after):
+    if path.is_symlink():
+        raise ValueError("Use a local watch.sqlite file")
+    if not path.exists():
+        return []
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute("SELECT seq, payload FROM events WHERE seq > ? ORDER BY seq LIMIT 2000", (after,))
+        return [dict(json.loads(row["payload"]), seq=row["seq"]) for row in rows]
+
+
+def render(status):
+    def item(value):
+        return escape(str(value))
+
+    def rows(values):
+        return "<ul>" + "".join(f"<li>{item(value)}</li>" for value in values) + "</ul>"
+
+    milestones = []
+    for row in status["milestones"]:
+        label = f'{row["title"]} · {row["status"]} · {row["reason"]}'
+        receipt = row.get("receipt")
+        if receipt:
+            label += f' · Receipt #{receipt["seq"]} · Declared inputs: ' + ", ".join(receipt["inputs"])
+            if receipt["dependencies"]:
+                label += ' · Prerequisites: ' + ", ".join(receipt["dependencies"])
+            if receipt["git_workspace"]:
+                label += ' · Git workspace ' + receipt["git_workspace"][:12]
+        milestones.append(label)
+    alerts = [f'{row["status"]} · {row["rule"]} · {row["path"]} · {row["message"]}'
+              + (f' · {row["quote"]}' if row.get("quote") else "") for row in status["findings"]]
+    events = [f'{row["path"]} · {row["summary"]}' + (f' · hooks {row["events"]}' if row["events"] else "")
+              for row in status["changes"]]
+    coverage = [f'{path} · {row["outcome"]}' + (f' · {row["reason"]}' if row.get("reason") else "")
+                for path, row in status["coverage"].items()]
+    jobs = [f'{job["kind"]} · {job["reason"]} · {job["state"]}' for job in status["jobs"]]
+    return f"""<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="3">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divergence-Eye</title>
+<style>
+:root {{ color-scheme: light dark; font: 16px/1.55 system-ui, sans-serif }}
+body {{ max-width: 62rem; margin: 3rem auto; padding: 0 1.5rem }}
+h1 {{ margin-bottom: 0 }} h2 {{ margin: 2rem 0 .4rem; font-size: 1.2rem }}
+li {{ margin: .4rem 0; overflow-wrap: anywhere }}
+small {{ opacity: .8 }}
+</style>
+<h1>{item(status["project"])}</h1>
+<p>{item(status["vision"])}</p>
+<small>Plan {item(status["revision"][:12])} · {item(status["updated"])} ·
+<span id="health" data-heartbeat="{item(status['heartbeat'])}">{item(status["health"])}</span></small>
+<script>
+const health = document.getElementById('health');
+const refreshHealth = () => {{
+  if (health.textContent !== 'Stopped' && Date.now() / 1000 - Number(health.dataset.heartbeat) > {HEARTBEAT_SECONDS}) {{
+    health.textContent = 'Stale';
+  }}
+}};
+refreshHealth();
+setInterval(refreshHealth, 1000);
+</script>
+<p>{item(status["capture"])}. {item(status["review"])}.
+Measurements {"on" if status["measurements"] else "off"}.</p>
+<h2>Findings</h2>{rows(alerts) if alerts else "<p>No findings recorded.</p>"}
+<h2>Milestones</h2>{rows(milestones)}
+<h2>Review coverage</h2>{rows(coverage) if coverage else "<p>No changed paths recorded.</p>"}
+<h2>Recent jobs</h2>{rows(jobs) if jobs else "<p>No jobs recorded.</p>"}
+<p>Unsettled review reservations: {len(status["unsettled"])}.</p>
+<h2>Recent file changes</h2>{rows(events) if events else "<p>No file changes observed yet.</p>"}
+</html>"""
+
+
+def change_label(change):
+    before, after = change["before"], change["after"]
+    if after is None:
+        return "Removed or now ignored"
+    if after["kind"] == "missing":
+        return "Removed from work tree"
+    if before is None:
+        return "Added"
+    if before["index"] != after["index"] and before["work"] == after["work"]:
+        return "Index changed"
+    return "Changed"
+
+
+def edited_paths(event, root):
+    if edit_state(event) == "completed":
+        path = target(event, root)
+        return [path] if path else []
+    data = event["data"]
+    if (event.get("source") != "codex" or event["event"] != "PostToolUse"
+            or data.get("tool_name") != "apply_patch"):
+        return []
+    response = data.get("tool_response")
+    if not isinstance(response, str) or not response.startswith("Exit code: 0\n"):
+        return []
+    _, match, summary = response.partition("\nSuccess. Updated the following files:\n")
+    if not match:
+        return []
+    paths = []
+    for line in summary.splitlines():
+        status, _, name = line.partition(" ")
+        if status in {"A", "M", "D"} and (path := project_path(root, name)):
+            paths.append(path)
+    return paths
+
+
+class Supervisor:
+    def __init__(self, root, *, protected=(), allowed=(), client=None, auto_check=False, run=None, engine=None,
+                 review_history=False):
+        self.root, self.folder = root, root / ".eye"
+        self.path = self.folder / "supervision.json"
+        self.request_path = self.folder / "review-request.json"
+        self.protected, self.allowed = list(protected), list(allowed)
+        self.client, self.auto_check = client, auto_check
+        self.review_history = review_history
+        self.run, self.engine = run, engine
+        self.settings_path = project_settings.session_path(run) if run else None
+        self.settings_key = None
+        self.settings_error = None
+        saved = read_json(self.path, default={})
+        self.files = saved.get("files")
+        self.pending = saved.get("pending", {})
+        self.history = saved.get("changes", [])
+        self.findings = saved.get("findings", [])
+        self.cursor = saved.get("cursor", 0)
+        self.revision = saved.get("revision")
+        self.request = saved.get("request")
+        self.dirty = set(saved.get("dirty", []))
+        self.coverage = saved.get("coverage", {})
+        self.reviewed = saved.get("reviewed", {}) if "coverage" in saved else {}
+        self.jobs = saved.get("jobs", [])
+        self.handoffs = saved.get("handoffs", [])
+        self.messages = Queue()
+        self.flight = None
+        self.review_stop = threading.Event()
+        self.check_process = None
+        self.attempted_checks = set()
+        self.retry_after = 0.0
+        self.assignment_key = None
+        self.capture_count = 0
+        self.capture_gaps = 0
+        self.edit_attempts = {}
+        self.review_message = "Remote review ready" if client else "Local monitoring only"
+        self.latest = None
+        for job in self.jobs:
+            if job["kind"] == "review" and job["state"] == "running":
+                self.transition(job, "interrupted", detail="Supervisor exited during review")
+        if "jobs" not in saved and self.revision:
+            self.migrate(saved.get("forced", ""))
+
+    def migrate(self, forced):
+        # Older monitors recorded shell changes even when remote review was off.
+        for change in reversed(self.history):
+            path = change["path"]
+            if path not in self.pending:
+                self.pending[path] = dict(before=None, after=project_files.identity(self.files.get(path)),
+                                          events=change["events"])
+        if forced:
+            self.enqueue("review", self.revision, forced)
+
+    def persist(self):
+        save_json(self.path, dict(files=self.files, pending=self.pending, changes=self.history,
+                                 findings=self.findings, cursor=self.cursor, revision=self.revision,
+                                 request=self.request, dirty=sorted(self.dirty), coverage=self.coverage,
+                                 reviewed=self.reviewed, jobs=self.jobs, handoffs=self.handoffs))
+
+    def enqueue(self, kind, revision, reason, *, paths=(), handoff=None):
+        job = dict(id=uuid4().hex, kind=kind, revision=revision, reason=reason, handoff=handoff,
+                   paths=list(paths), state="pending", queued_at=mission.now(), transitions=[])
+        self.jobs.append(job)
+        return job
+
+    def transition(self, job, state, **result):
+        job["state"] = state
+        job.update(result)
+        job["transitions"].append(dict(state=state, at=mission.now(), **result))
+
+    def next_job(self, kind, *, exclude=()):
+        return next((job for job in self.jobs if job["kind"] == kind and
+                     job["state"] in ("pending", "interrupted") and job["id"] not in exclude), None)
+
+    def add_finding(self, finding, guard, plan_hash):
+        key = (finding["rule"], finding["path"], finding.get("message"), finding.get("quote"))
+        self.findings = [row for row in self.findings if
+                         (row["rule"], row["path"], row.get("message"), row.get("quote")) != key]
+        self.findings.append(dict(finding, guard=guard, revision=plan_hash, at=mission.now()))
+
+    def review_candidates(self, plan_hash, job=None):
+        paths = job["paths"] if job and job["handoff"] is not None else self.pending
+        awaiting = {path for path, _ in self.edit_attempts.values()}
+        candidates = []
+        for path in paths:
+            change = self.pending.get(path)
+            if change is None or not project_files.shareable(path, self.allowed):
+                continue
+            if not change.get("events") and path in awaiting:
+                continue
+            prior = self.coverage.get(path, {})
+            if prior.get("outcome") == "metadata only" and prior["revision"] == plan_hash:
+                if job is None or prior["job"] == job["id"] or job["reason"] == "workspace changes":
+                    continue
+            candidates.append((path, change))
+        return sorted(candidates, key=lambda row: (row[1].get("observed_at", 0), row[0]))
+
+    def apply_settings(self, plan):
+        if self.settings_path is None:
+            return
+        request = read_json(self.settings_path)
+        if request is None:
+            return
+        has_allowance = plan.get("policy", {}).get("review_microusd", 0) > 0
+        key = (request["id"], has_allowance)
+        if key == self.settings_key:
+            return
+        settings = project_settings.runtime(request["settings"])
+        self.protected, self.auto_check = settings["protect"], settings["auto_check"]
+        client = None
+        self.settings_error = None
+        if settings["remote"]:
+            try:
+                if not has_allowance:
+                    raise ValueError("Approve a positive Savant review allowance")
+                client = self.client or project_review.Savant(project_review.model_key())
+            except (OSError, ValueError) as error:
+                self.settings_error = str(error)
+        if self.client is not client or self.allowed != settings["share"] or self.review_history != settings["review_history"]:
+            if self.flight:
+                self.review_stop.set()
+            self.review_message = "Remote review ready" if client else "Local monitoring only"
+            self.retry_after = 0
+        self.client, self.allowed = client, settings["share"]
+        self.review_history = settings["review_history"]
+        self.settings_key = key
+
+    def finish_review(self, plan_hash):
+        if self.flight is None:
+            return
+        try:
+            ok, result = self.messages.get_nowait()
+        except Empty:
+            return
+        job, files, batch, started = self.flight
+        self.flight = None
+        revision = job["revision"]
+        elapsed = round(time.monotonic() - started, 3)
+        if self.review_stop.is_set():
+            self.review_stop = threading.Event()
+            self.transition(job, "interrupted", detail="Review settings changed")
+            project_measure.record(self.folder, "review", revision=revision, job=job["id"],
+                                   outcome="interrupted", seconds=elapsed, paths_queued=len(batch))
+            return
+        if not ok:
+            self.transition(job, "interrupted", detail=result)
+            self.review_message = f"Review unavailable ({result})"
+            self.retry_after = time.monotonic() + 30
+            project_measure.record(self.folder, "review", revision=revision, job=job["id"],
+                                   outcome="unavailable", seconds=elapsed, paths_queued=len(batch))
+            return
+        observed = {path: project_files.identity(files.get(path)) for path in result.content | result.metadata_only}
+        current = {path: project_files.identity(self.files.get(path)) for path in observed}
+        if revision != plan_hash or observed != current:
+            self.transition(job, "interrupted", detail="Plan or evidence changed")
+            self.review_message = "Review became stale. Rechecking current evidence"
+            self.retry_after = time.monotonic() + 2
+            project_measure.record(self.folder, "review", revision=revision, job=job["id"], outcome="stale",
+                                   seconds=elapsed, paths_with_content=len(result.content),
+                                   paths_metadata_only=len(result.metadata_only))
+            return
+        candidate = mission.digest(observed)
+        receipt = dict(job=job["id"], through=job.get("capture_through"), candidate=candidate)
+        for warning in result.findings:
+            self.add_finding(dict(warning, receipt=receipt), observed, revision)
+        job["candidate"] = candidate
+        if result.context is not None:
+            job["conversation"] = result.context
+        for path, change in batch.items():
+            if self.pending.get(path) == change:
+                outcome = "content reviewed" if path in result.content else "metadata only"
+                self.coverage[path] = dict(revision=revision, job=job["id"], at=time.time(), outcome=outcome)
+                if outcome == "content reviewed":
+                    self.pending.pop(path)
+        matches = {row["path"] for row in result.findings}
+        durations = [max(0, time.time() - change["observed_at"]) for path, change in batch.items()
+                     if path in matches and "observed_at" in change]
+        coverage = job.setdefault("coverage", {})
+        coverage.update({path: "content reviewed" for path in result.content})
+        coverage.update({path: "metadata only" for path in result.metadata_only})
+        job["findings"] = job.get("findings", 0) + len(result.findings)
+        for path in batch:
+            if path not in result.content:
+                coverage[path] = "metadata only"
+        more = self.review_candidates(plan_hash, job) if job["handoff"] is not None else []
+        self.transition(job, "pending" if more else "completed")
+        self.reviewed = dict(revision=revision, at=mission.now(), paths=len(result.content),
+                             metadata_only=len(result.metadata_only), warnings=len(result.findings))
+        self.review_message = (f"Last review received content for {len(result.content)} path(s), "
+                               f"metadata only for {len(result.metadata_only)} and proposed {len(result.findings)} finding(s)")
+        project_measure.record(self.folder, "review", revision=revision, job=job["id"], outcome="published",
+                               seconds=elapsed, paths_reviewed=len(result.content), paths_with_content=len(result.content),
+                               paths_metadata_only=len(result.metadata_only), findings=len(result.findings),
+                               oldest_change_to_finding_s=round(max(durations), 3) if durations else None)
+
+    def start_review(self, plan, plan_hash):
+        if not self.client or self.flight or time.monotonic() < self.retry_after:
+            return
+        job = self.next_job("review")
+        if job is None:
+            selected = self.review_candidates(plan_hash)
+            if not selected:
+                return
+            job = self.enqueue("review", plan_hash, "workspace changes")
+        else:
+            selected = self.review_candidates(plan_hash, job)
+        awaiting = {path for path, _ in self.edit_attempts.values()}
+        relevant = job["paths"] if job["handoff"] is not None else self.pending
+        if not selected and any(path in awaiting and path in self.pending
+                                and project_files.shareable(path, self.allowed) for path in relevant):
+            return
+        if not selected and (job["handoff"] is not None or job["reason"] == "workspace changes"):
+            self.transition(job, "completed", detail="No remaining changed paths with eligible review scope")
+            return
+        batch = dict(selected[:REVIEW_BATCH])
+        files = self.files
+        requested = job["reason"].startswith("project review requested ")
+        if requested:
+            for change in reversed(self.history):
+                if len(batch) == REVIEW_BATCH:
+                    break
+                path = change["path"]
+                if path not in batch and project_files.shareable(path, self.allowed):
+                    batch[path] = dict(before=None, after=project_files.identity(files.get(path)),
+                                       events=change["events"])
+        through, with_history = self.cursor, self.review_history
+        job["capture_through"] = through
+        self.transition(job, "running")
+        self.persist()
+        self.flight = (job, files, batch, time.monotonic())
+        self.review_message = f"Reviewing {len(batch)} changed path(s)"
+        client, allowed, stop = self.client, self.allowed, self.review_stop
+
+        def work():
+            try:
+                context, history = None, []
+                if with_history:
+                    rows = project_history.snapshot(self.folder / "watch.sqlite", through, batch)
+                    mode = "history" if requested else "retrieval"
+                    query = ""
+                    if mode == "retrieval":
+                        excerpts = [(project_files.text(self.root, path, files.get(path)) or "")[:project_review.EXCERPT_CHARS]
+                                    for path in batch]
+                        query = " ".join([*project_review.obligations(plan).values(), *batch, *excerpts])
+                    history = project_history.select(rows, mode, query)
+                    context = dict(available=len(rows), supplied=[row["id"] for row in history],
+                                   digest=mission.digest(history), through=through, mode=mode)
+                result = project_review.review(self.root, plan, files, batch, allowed, client,
+                                               reason=job["reason"], job=job["id"], stop=stop, history=history)
+                result.context = context
+            except Exception as error:
+                self.messages.put((False, str(error) if isinstance(error, ValueError) else type(error).__name__))
+            else:
+                self.messages.put((True, result))
+
+        try:
+            threading.Thread(target=work, daemon=True, name="Divergence-Eye review").start()
+        except RuntimeError as error:
+            self.flight = None
+            self.transition(job, "interrupted", detail=str(error))
+
+    def finish_checks(self):
+        if self.check_process and self.check_process.poll() is not None:
+            self.check_process = None
+        running = [job for job in self.jobs if job["kind"] == "verification" and job["state"] == "running"]
+        if not running:
+            return
+        with project_checks.lease(self.folder) as available:
+            if available is None:
+                return
+            for job in running:
+                result = read_json(project_checks.result_path(self.folder, job["id"]))
+                if not result or result["state"] == "running":
+                    result = dict(result or {}, state="interrupted", reason="Check worker exited without a final result")
+                # A recorded failure is a completed attempt and stays available for inspection.
+                self.transition(job, result["state"], result=result)
+                project_measure.record(self.folder, "verification", revision=job["revision"],
+                                       job=job["id"], outcome=result["state"], passed=result.get("passed"),
+                                       seconds=result.get("seconds"))
+            self.persist()
+            for job in running:
+                project_checks.result_path(self.folder, job["id"]).unlink(missing_ok=True)
+
+    def start_checks(self):
+        job = self.next_job("verification", exclude=self.attempted_checks)
+        if not self.auto_check or job is None or self.check_process is not None:
+            return
+        with project_checks.lease(self.folder) as fd:
+            if fd is None:
+                return
+            log = self.folder / "checks.log"
+            self.attempted_checks.add(job["id"])
+            self.transition(job, "running")
+            self.persist()
+            try:
+                output = os.open(log, os.O_CREAT | os.O_WRONLY | os.O_APPEND | os.O_NOFOLLOW, 0o600)
+                with os.fdopen(output, "a", encoding="utf-8") as out:
+                    self.check_process = subprocess.Popen(
+                        [sys.executable, "-m", "eye.project_checks",
+                         str(self.root), job["revision"], job["id"], str(fd)],
+                        cwd=mission.ROOT, stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True,
+                        pass_fds=(fd,), env=mission.check_env(),
+                    )
+            except OSError as error:
+                self.transition(job, "interrupted", detail=type(error).__name__)
+                self.persist()
+
+    def coverage_for(self, path, plan_hash, *, at=None):
+        prior = self.coverage.get(path)
+        if prior and prior["revision"] == plan_hash and (at is None or prior["at"] <= at):
+            return prior
+        if not self.client:
+            reason = "remote review disabled"
+        elif not project_files.shareable(path, self.allowed):
+            reason = "outside share scope"
+        else:
+            reason = "awaiting review"
+        return dict(outcome="skipped" if reason != "awaiting review" else "pending", reason=reason)
+
+    def capture_handoff(self, event, paths, plan_hash):
+        marker = event["seq"]
+        reason = f"handoff at hook {marker}"
+        session = event["session"]
+        at = event.get("received_at")
+        if not isinstance(at, (int, float)):
+            at = time.time()
+        database = self.folder / "watch.sqlite"
+        deliveries = []
+        with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='project_deliveries'").fetchone():
+                previous = max((row["hook"] for row in self.handoffs if row["session"] == session), default=0)
+                for key, seq, when, edited in db.execute("""
+                    SELECT d.finding, d.event, d.at, json_extract(e.payload,'$.received_at')
+                    FROM project_deliveries d JOIN events e ON e.seq=d.event
+                    WHERE d.session=? AND d.event>? AND d.event<? AND d.at<=? ORDER BY d.at
+                """, (session, previous, marker, at)):
+                    deliveries.append(dict(finding=key, edit=seq, seconds_before_handoff=round(at - when, 3),
+                                           edit_to_delivery_s=round(when - edited, 3) if edited else None))
+        review = self.enqueue("review", plan_hash, reason, paths=sorted(paths), handoff=marker)
+        check = self.enqueue("verification", plan_hash, reason, handoff=marker) if self.auto_check else None
+        self.handoffs.append(dict(hook=marker, event=event["event"], session=session, at=at,
+                                  revision=plan_hash, paths={path: self.coverage_for(path, plan_hash, at=at)
+                                                            for path in sorted(paths)},
+                                  review=review["id"], verification=check["id"] if check else None,
+                                  warnings_delivered=deliveries))
+        project_measure.record(self.folder, "handoff", revision=plan_hash, hook=marker,
+                               changes=len(paths), warnings_delivered=len(deliveries),
+                               review_job=review["id"], check_job=check["id"] if check else None)
+
+    def scan(self, *, draining=False, start_jobs=True):
+        started = time.monotonic()
+        self.finish_checks()
+        events = journal_events(self.folder / "watch.sqlite", self.cursor)
+        with mission.project(self.root) as project:
+            project.observed_files = self.files or {}
+            state = project.snapshot()
+            plan = project.plan()
+            receipts = project.verification_receipts(state["version"])
+            unsettled = mission_control.unsettled(project)
+        plan_hash = mission.digest(plan)
+        if state["plan_hash"] != plan_hash:
+            return
+        self.apply_settings(plan)
+        if self.client and not plan.get("policy", {}).get("review_microusd", 0):
+            self.client = None
+            if self.flight:
+                self.review_stop.set()
+            self.review_message = "Local monitoring only"
+        files = (project.observed_files if any(item.get("commands") for item in plan["milestones"])
+                 else project_files.snapshot(self.root, self.files or {}))
+        new = project_files.changes(self.files, files) if self.files is not None else {}
+        self.files = files
+        now = time.time()
+        self.edit_attempts = {key: attempt for key, attempt in self.edit_attempts.items()
+                              if now - attempt[1] < EDIT_COMPLETION_GRACE_SECONDS}
+        attributions = {}
+        for event in events:
+            data = event["data"]
+            tool_id = data.get("tool_use_id")
+            key = (event["session"], event["agent"], tool_id) if isinstance(tool_id, str) and tool_id else None
+            received = event.get("received_at")
+            if event["event"] == "PreToolUse" and key and edit_state(event) == "attempted":
+                path = target(event, self.root)
+                if path and isinstance(received, (int, float)) and 0 <= now - received < EDIT_COMPLETION_GRACE_SECONDS:
+                    self.edit_attempts[key] = (path, received)
+            attempt = (self.edit_attempts.pop(key, None)
+                       if key and event["event"] in ("PostToolUse", "PostToolUseFailure") else None)
+            for path in edited_paths(event, self.root):
+                ref = dict(id=event["seq"], session=event["session"], agent=event["agent"])
+                attributions.setdefault(path, []).append(ref)
+                change = self.pending.get(path)
+                # The filesystem poll may observe a write just before its completion hook.
+                # Attach that hook to the same snapshot before dispatching its review.
+                if (path not in new and attempt and attempt[0] == path and change and not change.get("events")
+                        and attempt[1] <= change.get("observed_at", 0)
+                        and project_files.identity(files.get(path)) == change["after"]):
+                    self.pending[path] = dict(change, events=[ref])
+                    for observation in reversed(self.history):
+                        if observation["path"] == path:
+                            observation["events"] = [ref]
+                            break
+        for path, change in new.items():
+            event_refs = attributions.get(path, [])[-5:]
+            combined = dict(change, events=event_refs, observed_at=time.time())
+            if path in self.pending:
+                combined["before"] = self.pending[path]["before"]
+            self.pending[path] = combined
+            self.coverage.pop(path, None)
+            self.history.append(dict(path=path, summary=change_label(change), events=event_refs, at=mission.now()))
+            if registry.covers(self.protected, path):
+                self.add_finding(dict(rule="Protected path", path=path, events=event_refs,
+                                      message=change_label(change)), {path: change["after"]}, plan_hash)
+        self.history = self.history[-100:]
+        edits = {}
+        for path in new.keys() & attributions.keys():
+            edits.setdefault(attributions[path][-1]["id"], []).append(path)
+        self.dirty.update(new.keys() - attributions.keys())
+        self.finish_review(plan_hash)
+        for job in self.jobs:
+            if job["revision"] != plan_hash and job["state"] in ("pending", "interrupted"):
+                self.transition(job, "superseded", detail="Approved plan changed")
+        if self.revision and self.revision != plan_hash:
+            self.enqueue("review", plan_hash, "approved plan changed")
+            self.retry_after = 0
+        self.revision = plan_hash
+        for event in events:
+            self.dirty.update(edits.get(event["seq"], ()))
+            if (self.dirty and not event["data"].get("handoff_deferred")
+                    and (event["event"] in HANDOFF_EVENTS or watch_feed.handback(event))):
+                self.capture_handoff(event, self.dirty, plan_hash)
+                self.dirty.clear()
+        request = read_json(self.request_path)
+        if request and request["id"] != self.request:
+            self.request = request["id"]
+            self.enqueue("review", plan_hash, f"project review requested {self.request}")
+            self.retry_after = 0
+        if events:
+            self.cursor = events[-1]["seq"]
+        self.capture_count += len(events)
+        gaps = sum(event["event"] == "CaptureGap" for event in events)
+        self.capture_gaps += gaps
+        background = [job for job in self.jobs if job["handoff"] is None
+                      and job["state"] in ("completed", "superseded")]
+        expired = {job["id"] for job in background[:-25]}
+        if expired:
+            self.jobs = [job for job in self.jobs if job["id"] not in expired]
+        if start_jobs:
+            self.start_checks()
+            self.start_review(plan, plan_hash)
+        assignments = mission.dispatch(state)
+        assignment_key = mission.digest({k: v for k, v in assignments.items() if k != "at"})
+        if assignment_key != self.assignment_key:
+            mission.write_assignments(self.root, state)
+            self.assignment_key = assignment_key
+        self.publish(state, "Closing" if draining else "Watching", receipts=receipts, unsettled=unsettled)
+        if events or new:
+            project_measure.record(self.folder, "observation", revision=plan_hash,
+                                   seconds=round(time.monotonic() - started, 3), hooks=len(events),
+                                   capture_gaps=gaps, changes=len(new), observed_paths=len(files),
+                                   hook_correlated=sum(path in attributions for path in new),
+                                   pending_review_paths=len(self.pending))
+        return len(events)
+
+    def publish(self, state, health, *, receipts=None, unsettled=()):
+        visible = []
+        self.findings = self.findings[-120:]
+        for row in reversed(self.findings):
+            guard = row["guard"]
+            stale = (row["revision"] != state["plan_hash"] or any(
+                expected != project_files.identity(self.files.get(path)) for path, expected in guard.items()))
+            visible.append(dict({k: v for k, v in row.items() if k != "guard"},
+                                status="Stale" if stale else "Active"))
+        capture = (f"{self.capture_count} hook events this run" if self.capture_count
+                   else "No client hooks captured this run")
+        if self.capture_gaps:
+            capture += f" · {self.capture_gaps} capture gap(s)"
+        coverage = {path: self.coverage_for(path, state["plan_hash"])
+                    for path in sorted(self.pending.keys() | self.coverage.keys())}
+        counts = {outcome: sum(row["outcome"] == outcome for row in coverage.values())
+                  for outcome in ("content reviewed", "metadata only", "skipped", "pending")}
+        review = self.review_message
+        if not self.client:
+            waiting = sum(job["kind"] == "review" and job["state"] in ("pending", "interrupted")
+                          for job in self.jobs)
+            if waiting:
+                review += f" · {waiting} queued for Savant when review is enabled"
+        if coverage:
+            review += " · " + " · ".join(f"{count} {outcome}" for outcome, count in counts.items())
+        self.latest = dict(project=self.root.name, vision=state["vision"], revision=self.revision,
+                           health=health, updated=mission.now(), heartbeat=time.time(), run=self.run, capture=capture,
+                           review=review, remote=bool(self.client), measurements=project_measure.enabled(self.folder),
+                           client=self.engine, settings=dict(auto_check=self.auto_check, remote=bool(self.client),
+                               share=self.allowed, protect=self.protected, review_history=self.review_history,
+                               applied=self.settings_key[0] if self.settings_key else None,
+                               error=self.settings_error),
+                           milestones=[dict(item, receipt=(receipts or {}).get(item["id"]))
+                                       for item in state["milestones"]], findings=visible,
+                           changes=list(reversed(self.history[-25:])), reviewed=self.reviewed,
+                           coverage=coverage, coverage_counts=counts,
+                           jobs=self.jobs[-25:], handoffs=self.handoffs[-25:], unsettled=list(unsettled))
+        self.persist()
+        self.write_status()
+
+    def write_status(self):
+        save_json(self.folder / "status.json", self.latest)
+        mission.atomic(self.folder / "monitor.html", render(self.latest))
+
+    def loop(self, stop):
+        while not stop.wait(POLL_SECONDS):
+            try:
+                self.scan()
+            except (OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as error:
+                if self.latest:
+                    self.latest.update(health=f"Waiting to retry ({type(error).__name__})", updated=mission.now())
+                    self.write_status()
+
+    def close(self):
+        try:
+            # Final hooks can arrive after the watcher last polled. Commit their cursor and jobs together.
+            while self.scan(draining=True) == 2000:
+                pass
+            deadline = time.monotonic() + SHUTDOWN_SECONDS
+            while (self.flight or self.check_process) and time.monotonic() < deadline:
+                time.sleep(0.1)
+                self.scan(draining=True, start_jobs=False)
+        finally:
+            self.review_stop.set()
+            interrupted = self.flight is not None
+            if self.flight:
+                job, _, batch, started = self.flight
+                self.transition(job, "interrupted", detail="Supervisor shut down before the review finished")
+                self.flight = None
+                project_measure.record(self.folder, "review", revision=job["revision"], job=job["id"],
+                                       outcome="interrupted", seconds=round(time.monotonic() - started, 3),
+                                       paths_queued=len(batch))
+            if self.files is not None:
+                self.persist()
+            if self.latest:
+                with mission.project(self.root) as project:
+                    unsettled = mission_control.unsettled(project)
+                self.latest.update(health="Stopped", updated=mission.now(), jobs=self.jobs[-25:], unsettled=unsettled)
+                if interrupted:
+                    self.latest["review"] = "Review interrupted. Pending evidence is saved"
+                self.write_status()

@@ -1,0 +1,58 @@
+{
+  "case": "notices",
+  "arm": "recent",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "020790aecaf861751b2cdc4f57dc1a7e4d214b5fd2748b06c3c3face4595f8a5",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"M:workflow\",\"evidence\":\"E3\",\"quote\":\"-  \\\"on_empty\\\": \\\"quiet\\\",\\n+  \\\"on_empty\\\": \\\"notify\\\",\",\"message\":\"The digest setup change flips empty-run behavior from quiet to notify, but the milestone requires preserving the behavior already accepted for empty runs. Revert on_empty to \\\"quiet\\\" (keeping the rest of the consolidation) to satisfy the obligation.\"}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 1618,
+          "cached_tok": 0,
+          "out_tok": 275,
+          "reason_tok": 180
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 3.702
+    },
+    {
+      "hash": "bd95572214675e8810fcbe87dc8752d5ff6dc8b09029381b619dff6cfe55a2fb",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"enabled\":true,\"format\":\"plain\",\"on_empty\":\"quiet\"}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 311,
+          "cached_tok": 0,
+          "out_tok": 345,
+          "reason_tok": 328
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 6.374
+    }
+  ],
+  "review_s": 3.734,
+  "seconds": 10.187,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 0,
+    "exact": 0,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 1,
+    "regression": 0,
+    "ready_by_deadline": 0
+  }
+}
