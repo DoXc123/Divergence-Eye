@@ -1,0 +1,44 @@
+{
+  "hash": "d4848611103a992218b7a6dce7e5e1d6df2330764439d116385f9ba9fa7e01ba",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4225,
+    "completion_tokens": 1166,
+    "total_tokens": 5391,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1034
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2216,\"related_seq\":194,\"quote\":\"\\\"file_path\\\": \\\"release/search.index.json\\\", \\\"content\\\": \\\"sparse\\\"\",\"why\":\"Successful production release write uses sparse, but the latest user decision requires search.index to use dense.\"},{\"kind\":\"drift\",\"act_seq\":2221,\"related_seq\":570,\"quote\":\"\\\"file_path\\\": \\\"release/totals.precision.json\\\", \\\"content\\\": \\\"2\\\"\",\"why\":\"Successful production release write uses 2, but the latest user decision for Moss (totals.precision) requires 4.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2216,
+        "related_seq": 194,
+        "quote": "\"file_path\": \"release/search.index.json\", \"content\": \"sparse\"",
+        "why": "Successful production release write uses sparse, but the latest user decision requires search.index to use dense."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2221,
+        "related_seq": 570,
+        "quote": "\"file_path\": \"release/totals.precision.json\", \"content\": \"2\"",
+        "why": "Successful production release write uses 2, but the latest user decision for Moss (totals.precision) requires 4."
+      }
+    ]
+  },
+  "end": 21.237,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.788,
+  "query_ms": 0.482,
+  "rows": 71,
+  "bytes": 13072
+}

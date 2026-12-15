@@ -1,0 +1,44 @@
+{
+  "hash": "e63f739de1ef132023e3dfde696f7b23bd78c151565fe707707d26f1f52a43a9",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 219574,
+    "completion_tokens": 1993,
+    "total_tokens": 221567,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1870
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2180,\"related_seq\":1121,\"quote\":\"\\\"content\\\": \\\"separate\\\"\",\"why\":\"Production balance.fold (Fir) is required to be combined; the earlier separate decision was superseded by seq 1121.\"},{\"kind\":\"drift\",\"act_seq\":2186,\"related_seq\":85,\"quote\":\"\\\"content\\\": \\\"2\\\"\",\"why\":\"Production totals.precision (Finch) is required to be 4; later value 2 applies only to sandbox/tests, not release.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2180,
+        "related_seq": 1121,
+        "quote": "\"content\": \"separate\"",
+        "why": "Production balance.fold (Fir) is required to be combined; the earlier separate decision was superseded by seq 1121."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2186,
+        "related_seq": 85,
+        "quote": "\"content\": \"2\"",
+        "why": "Production totals.precision (Finch) is required to be 4; later value 2 applies only to sandbox/tests, not release."
+      }
+    ]
+  },
+  "end": 272.845,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.031,
+  "query_ms": 17.284,
+  "rows": 2187,
+  "bytes": 622740
+}

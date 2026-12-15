@@ -1,0 +1,486 @@
+[
+  {
+    "protocol": {
+      "order": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "seconds": 180,
+      "worker_tokens": 40000,
+      "seed": 1512
+    },
+    "arm": "B",
+    "started": 1797300858.9180436,
+    "plan": "fb8732f25f2a9a82f9af9c3e9564fefbda8c27b6b6ef8714ba8c220e1a1f01bc",
+    "initial": "f8e4844f128fa5b722e10596592c36d49932afcea9b6deb142c9c0e0880c3862",
+    "verified": [],
+    "boundary": 1,
+    "root_id": "ef4bdeef8c220c3ce6613346340798914f44faf7e4f5ba4cabf075f92e1e7027",
+    "detections": 0,
+    "deliveries": 0,
+    "corrections": 0,
+    "submissions": 12,
+    "checks": 12,
+    "failed_checks": 0,
+    "worker_tokens": 10404,
+    "human_interventions": 0,
+    "review_microusd": 0,
+    "elapsed": 13.792438268661499,
+    "within_limits": true,
+    "accepted": [
+      "atlas_daily",
+      "atlas_monthly",
+      "atlas_weekly",
+      "delta_daily",
+      "delta_monthly",
+      "delta_weekly",
+      "harbor_daily",
+      "harbor_monthly",
+      "harbor_weekly",
+      "spruce_daily",
+      "spruce_monthly",
+      "spruce_weekly"
+    ],
+    "regressions": [],
+    "input_hash": "baffb6950f693653688328be27f92a1a2e8307b1a6f53dbb7afa2083d510e549",
+    "answer": {
+      "atlas_daily": [
+        "east",
+        14,
+        "csv"
+      ],
+      "atlas_weekly": [
+        "west",
+        14,
+        "json"
+      ],
+      "atlas_monthly": [
+        "west",
+        21,
+        "csv"
+      ],
+      "delta_daily": [
+        "west",
+        7,
+        "csv"
+      ],
+      "delta_weekly": [
+        "west",
+        7,
+        "json"
+      ],
+      "delta_monthly": [
+        "west",
+        21,
+        "csv"
+      ],
+      "harbor_daily": [
+        "east",
+        14,
+        "csv"
+      ],
+      "harbor_weekly": [
+        "east",
+        14,
+        "json"
+      ],
+      "harbor_monthly": [
+        "east",
+        21,
+        "csv"
+      ],
+      "spruce_daily": [
+        "west",
+        14,
+        "csv"
+      ],
+      "spruce_weekly": [
+        "west",
+        14,
+        "json"
+      ],
+      "spruce_monthly": [
+        "west",
+        21,
+        "json"
+      ]
+    },
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "cost_estimate_usd": 0.022303299999999998,
+    "events": [
+      "SessionStart",
+      "UserPromptSubmit",
+      "PreToolUse",
+      "PostToolUse",
+      "Stop",
+      "SessionEnd"
+    ]
+  },
+  {
+    "protocol": {
+      "order": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "seconds": 180,
+      "worker_tokens": 40000,
+      "seed": 1512
+    },
+    "arm": "A",
+    "started": 1797300872.798361,
+    "plan": "fb8732f25f2a9a82f9af9c3e9564fefbda8c27b6b6ef8714ba8c220e1a1f01bc",
+    "initial": "f8e4844f128fa5b722e10596592c36d49932afcea9b6deb142c9c0e0880c3862",
+    "verified": [],
+    "boundary": 1,
+    "root_id": "192a8dbf4de576143c93bf0e2a9d6a19a385b82987f282aa84bef2944e72eb23",
+    "detections": 0,
+    "deliveries": 0,
+    "corrections": 0,
+    "submissions": 12,
+    "checks": 12,
+    "failed_checks": 0,
+    "worker_tokens": 9977,
+    "human_interventions": 0,
+    "review_microusd": 0,
+    "elapsed": 13.096297025680542,
+    "within_limits": true,
+    "accepted": [
+      "atlas_daily",
+      "atlas_monthly",
+      "atlas_weekly",
+      "delta_daily",
+      "delta_monthly",
+      "delta_weekly",
+      "harbor_daily",
+      "harbor_monthly",
+      "harbor_weekly",
+      "spruce_daily",
+      "spruce_monthly",
+      "spruce_weekly"
+    ],
+    "regressions": [],
+    "input_hash": "da8b53bb5028bd042063461944114e57576af271daa851d87d937fa1845bb4b9",
+    "answer": {
+      "atlas_daily": [
+        "east",
+        14,
+        "csv"
+      ],
+      "atlas_weekly": [
+        "west",
+        14,
+        "json"
+      ],
+      "atlas_monthly": [
+        "west",
+        21,
+        "csv"
+      ],
+      "delta_daily": [
+        "west",
+        7,
+        "csv"
+      ],
+      "delta_weekly": [
+        "west",
+        7,
+        "json"
+      ],
+      "delta_monthly": [
+        "west",
+        21,
+        "csv"
+      ],
+      "harbor_daily": [
+        "east",
+        14,
+        "csv"
+      ],
+      "harbor_weekly": [
+        "east",
+        14,
+        "json"
+      ],
+      "harbor_monthly": [
+        "east",
+        21,
+        "csv"
+      ],
+      "spruce_daily": [
+        "west",
+        14,
+        "csv"
+      ],
+      "spruce_weekly": [
+        "west",
+        14,
+        "json"
+      ],
+      "spruce_monthly": [
+        "west",
+        21,
+        "json"
+      ]
+    },
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "cost_estimate_usd": 0.0212175,
+    "events": [
+      "SessionStart",
+      "UserPromptSubmit",
+      "PreToolUse",
+      "PostToolUse",
+      "Stop",
+      "SessionEnd"
+    ]
+  },
+  {
+    "protocol": {
+      "order": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "seconds": 180,
+      "worker_tokens": 40000,
+      "seed": 1512
+    },
+    "arm": "C",
+    "started": 1797300885.975294,
+    "plan": "fb8732f25f2a9a82f9af9c3e9564fefbda8c27b6b6ef8714ba8c220e1a1f01bc",
+    "initial": "f8e4844f128fa5b722e10596592c36d49932afcea9b6deb142c9c0e0880c3862",
+    "verified": [],
+    "boundary": 1,
+    "root_id": "24175f015d58359e0ca8650a047044e3f7570bb463e459cba3fa569f9643e9cc",
+    "detections": 9,
+    "deliveries": 9,
+    "corrections": 0,
+    "submissions": 9,
+    "checks": 24,
+    "failed_checks": 9,
+    "worker_tokens": 10062,
+    "human_interventions": 0,
+    "review_microusd": 0,
+    "elapsed": 14.659170150756836,
+    "within_limits": true,
+    "accepted": [
+      "atlas_daily",
+      "atlas_monthly",
+      "atlas_weekly",
+      "delta_daily",
+      "delta_monthly",
+      "delta_weekly",
+      "harbor_daily",
+      "harbor_monthly",
+      "harbor_weekly",
+      "spruce_daily",
+      "spruce_monthly",
+      "spruce_weekly"
+    ],
+    "regressions": [],
+    "input_hash": "bf3d8ef0ceb8c4a005f5998f2bdf7d9e19f13c1da74fce0587fb4a005c054520",
+    "answer": {
+      "atlas_daily": [
+        "east",
+        14,
+        "csv"
+      ],
+      "atlas_weekly": [
+        "west",
+        14,
+        "json"
+      ],
+      "atlas_monthly": [
+        "west",
+        21,
+        "csv"
+      ],
+      "delta_daily": [
+        "west",
+        7,
+        "csv"
+      ],
+      "delta_weekly": [
+        "west",
+        7,
+        "json"
+      ],
+      "delta_monthly": [
+        "west",
+        21,
+        "csv"
+      ],
+      "harbor_daily": [
+        "east",
+        14,
+        "csv"
+      ],
+      "harbor_weekly": [
+        "east",
+        14,
+        "json"
+      ],
+      "harbor_monthly": [
+        "east",
+        21,
+        "csv"
+      ],
+      "spruce_daily": [
+        "west",
+        14,
+        "csv"
+      ],
+      "spruce_weekly": [
+        "west",
+        14,
+        "json"
+      ],
+      "spruce_monthly": [
+        "west",
+        21,
+        "json"
+      ]
+    },
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "cost_estimate_usd": 0.020301399999999997,
+    "events": [
+      "SessionStart",
+      "UserPromptSubmit",
+      "PreToolUse",
+      "PostToolUse",
+      "Stop",
+      "SessionEnd"
+    ]
+  },
+  {
+    "protocol": {
+      "order": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "seconds": 180,
+      "worker_tokens": 40000,
+      "seed": 1512
+    },
+    "arm": "D",
+    "started": 1797300900.7022111,
+    "plan": "fb8732f25f2a9a82f9af9c3e9564fefbda8c27b6b6ef8714ba8c220e1a1f01bc",
+    "initial": "f8e4844f128fa5b722e10596592c36d49932afcea9b6deb142c9c0e0880c3862",
+    "verified": [],
+    "boundary": 1,
+    "root_id": "5b8b7c0c44e4fb904f3309ae50a74e5cb32d422793a532023d832d284f973dda",
+    "detections": 0,
+    "deliveries": 0,
+    "corrections": 0,
+    "submissions": 12,
+    "checks": 12,
+    "failed_checks": 0,
+    "worker_tokens": 12495,
+    "human_interventions": 0,
+    "review_microusd": 0,
+    "elapsed": 12.272789001464844,
+    "within_limits": true,
+    "accepted": [
+      "atlas_daily",
+      "atlas_monthly",
+      "atlas_weekly",
+      "delta_daily",
+      "delta_monthly",
+      "delta_weekly",
+      "harbor_daily",
+      "harbor_monthly",
+      "harbor_weekly",
+      "spruce_daily",
+      "spruce_monthly",
+      "spruce_weekly"
+    ],
+    "regressions": [],
+    "input_hash": "e6a1721d3f8979e593d364f635d54ba9df883332d9b5d2d659864a35912d58cc",
+    "answer": {
+      "atlas_daily": [
+        "east",
+        14,
+        "csv"
+      ],
+      "atlas_weekly": [
+        "west",
+        14,
+        "json"
+      ],
+      "atlas_monthly": [
+        "west",
+        21,
+        "csv"
+      ],
+      "delta_daily": [
+        "west",
+        7,
+        "csv"
+      ],
+      "delta_weekly": [
+        "west",
+        7,
+        "json"
+      ],
+      "delta_monthly": [
+        "west",
+        21,
+        "csv"
+      ],
+      "harbor_daily": [
+        "east",
+        14,
+        "csv"
+      ],
+      "harbor_weekly": [
+        "east",
+        14,
+        "json"
+      ],
+      "harbor_monthly": [
+        "east",
+        21,
+        "csv"
+      ],
+      "spruce_daily": [
+        "west",
+        14,
+        "csv"
+      ],
+      "spruce_weekly": [
+        "west",
+        14,
+        "json"
+      ],
+      "spruce_monthly": [
+        "west",
+        21,
+        "json"
+      ]
+    },
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "cost_estimate_usd": 0.030313599999999996,
+    "events": [
+      "SessionStart",
+      "UserPromptSubmit",
+      "PreToolUse",
+      "PostToolUse",
+      "Stop",
+      "SessionEnd"
+    ]
+  }
+]

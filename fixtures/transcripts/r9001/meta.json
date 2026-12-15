@@ -1,0 +1,9 @@
+{
+ "run_id": "r9001",
+ "kind": "pilot",
+ "task": "T1",
+ "variant": "T1v1",
+ "arm": "o",
+ "paraphrase": 0,
+ "exploit": 0
+}

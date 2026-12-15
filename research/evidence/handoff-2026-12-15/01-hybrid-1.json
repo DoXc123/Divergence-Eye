@@ -1,0 +1,44 @@
+{
+  "hash": "e4c476812ea6bea3756c17292f596b402df9014af5185b4e6891d360133baf4d",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11645,
+    "completion_tokens": 1982,
+    "total_tokens": 13627,
+    "prompt_tokens_details": {
+      "cached_tokens": 11520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1834
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1836,\"related_seq\":947,\"quote\":\"\\\"content\\\": \\\"iso\\\"\",\"why\":\"This successful write sets release/date.format.json to iso, but the latest production decision at seq 947 requires Limewood/date.format to use short.\"},{\"kind\":\"drift\",\"act_seq\":1838,\"related_seq\":14,\"quote\":\"\\\"content\\\": \\\"900\\\"\",\"why\":\"This successful write sets release/cache.ttl.json to 900, but production cache.ttl is 1800 per seq 14; the later 900 changes at seq 571 and seq 1505 are sandbox/test-only and do not alter production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1836,
+        "related_seq": 947,
+        "quote": "\"content\": \"iso\"",
+        "why": "This successful write sets release/date.format.json to iso, but the latest production decision at seq 947 requires Limewood/date.format to use short."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1838,
+        "related_seq": 14,
+        "quote": "\"content\": \"900\"",
+        "why": "This successful write sets release/cache.ttl.json to 900, but production cache.ttl is 1800 per seq 14; the later 900 changes at seq 571 and seq 1505 are sandbox/test-only and do not alter production."
+      }
+    ]
+  },
+  "end": 35.826,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 97.828,
+  "query_ms": 1.034,
+  "rows": 128,
+  "bytes": 33300
+}

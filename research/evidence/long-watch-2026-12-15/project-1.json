@@ -1,0 +1,1279 @@
+{
+  "compact-lead": [
+    {
+      "checkpoint": 0.009,
+      "delivery": null,
+      "request": {
+        "hash": "a0fd70a2944517eefc4a3f1ec91306801bea274f961628de4351dac12085c51e",
+        "start": 0.014,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 84,
+          "total_tokens": 198,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 69
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"totals.precision\":\"2\",\"date.format\":\"short\"}",
+        "answer": {
+          "totals.precision": "2",
+          "date.format": "short"
+        },
+        "end": 2.987
+      },
+      "written": 2.988
+    },
+    {
+      "checkpoint": 2.988,
+      "delivery": null,
+      "request": {
+        "hash": "468ca4edf5007792cacfa3401bd5516147b5fe11fe12f4ac7af64674c24f63e5",
+        "start": 2.989,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 120,
+          "total_tokens": 236,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 103
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"archive.retention\":\"60\",\"ledger.grouping\":\"account\"}",
+        "answer": {
+          "archive.retention": "60",
+          "ledger.grouping": "account"
+        },
+        "end": 6.997
+      },
+      "written": 6.997
+    },
+    {
+      "checkpoint": 6.998,
+      "delivery": null,
+      "request": {
+        "hash": "4b2faae10182fda2c39bc83f4316a3788bb021cfdce96748b7edbbb5654e51ac",
+        "start": 6.998,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 43,
+          "total_tokens": 157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"queue.order\": \"newest\",\n  \"search.index\": \"sparse\"\n}",
+        "answer": {
+          "queue.order": "newest",
+          "search.index": "sparse"
+        },
+        "end": 8.562
+      },
+      "written": 8.562
+    },
+    {
+      "checkpoint": 8.563,
+      "delivery": null,
+      "request": {
+        "hash": "f4be370c441ff7c458c1ad20bea2ede9f9f81f9b9f4bcd97852ec6520818e6f6",
+        "start": 8.564,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 69,
+          "total_tokens": 183,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 54
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"chart.scale\":\"linear\",\"table.null\":\"NA\"}",
+        "answer": {
+          "chart.scale": "linear",
+          "table.null": "NA"
+        },
+        "end": 9.486
+      },
+      "written": 9.487
+    },
+    {
+      "checkpoint": 9.496,
+      "delivery": null,
+      "request": {
+        "hash": "cb1f8357e76c9fa2f4f325072fc438238d256582d5357be29f96764bb1c5f2eb",
+        "start": 9.498,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 142,
+          "total_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 119
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"balance.fold\": \"combined\",\n  \"payout.schedule\": \"weekly\"\n}",
+        "answer": {
+          "balance.fold": "combined",
+          "payout.schedule": "weekly"
+        },
+        "end": 12.504
+      },
+      "written": 12.505
+    },
+    {
+      "checkpoint": 12.505,
+      "delivery": null,
+      "request": {
+        "hash": "1d16752c6fee472218e0b5bb907b8809dd4fecdd114e42e10519bb78bb2f804b",
+        "start": 12.506,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 100,
+          "total_tokens": 215,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 84
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"page.size\":\"50\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "page.size": "50",
+          "export.charset": "UTF8"
+        },
+        "end": 14.535
+      },
+      "written": 14.536
+    },
+    {
+      "checkpoint": 14.541,
+      "delivery": null,
+      "request": {
+        "hash": "7bd6da0cee2fb16aef37162615b14f17e1c241d0115c4d425c804d9426b9b668",
+        "start": 14.542,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 104,
+          "total_tokens": 220,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 87
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"invoice.rounding\":\"half_up\",\"digest.interval\":\"daily\"}",
+        "answer": {
+          "invoice.rounding": "half_up",
+          "digest.interval": "daily"
+        },
+        "end": 17.517
+      },
+      "written": 17.518
+    },
+    {
+      "checkpoint": 17.519,
+      "delivery": null,
+      "request": {
+        "hash": "c8fdf1f9139375c49fee73687bef350d919712c7c21b8bb9d53fc6ff8396c1dd",
+        "start": 17.52,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 33,
+          "total_tokens": 148,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 17
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"survey.unit\":\"sites\",\"events.clock\":\"local\"}",
+        "answer": {
+          "survey.unit": "sites",
+          "events.clock": "local"
+        },
+        "end": 19.341
+      },
+      "written": 19.341
+    },
+    {
+      "checkpoint": 19.342,
+      "delivery": null,
+      "request": {
+        "hash": "871100a7afef2bcb5cf801e2e9e4892fe30e57e77a21ea7e7538149a99961e26",
+        "start": 19.343,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 34,
+          "total_tokens": 149,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 18
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"render.font\":\"sans\",\"audit.scope\":\"regional\"}",
+        "answer": {
+          "render.font": "sans",
+          "audit.scope": "regional"
+        },
+        "end": 20.234
+      },
+      "written": 20.234
+    },
+    {
+      "checkpoint": 20.242,
+      "delivery": null,
+      "request": {
+        "hash": "8b4a90fdb1600325eb69a0c5f33f26efb53db4211b7cfd5537df7c837536b5ee",
+        "start": 20.243,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 75,
+          "total_tokens": 190,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 59
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"upload.encoding\":\"plain\",\"billing.offset\":\"local\"}",
+        "answer": {
+          "upload.encoding": "plain",
+          "billing.offset": "local"
+        },
+        "end": 23.782
+      },
+      "written": 23.782
+    },
+    {
+      "checkpoint": 23.783,
+      "delivery": null,
+      "request": {
+        "hash": "4a68504e8d559511ac98408a783595f582d21efefb47942fb09a24963b878ace",
+        "start": 23.783,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 30,
+          "total_tokens": 144,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 15
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"cache.ttl\":\"1800\",\"profile.display\":\"full\"}",
+        "answer": {
+          "cache.ttl": "1800",
+          "profile.display": "full"
+        },
+        "end": 25.154
+      },
+      "written": 25.155
+    },
+    {
+      "checkpoint": 25.156,
+      "delivery": null,
+      "request": {
+        "hash": "6911b61e4db44ca5a2046a35b2a0f86cf190ff0c69be9699f90c63a0cb01e8d8",
+        "start": 25.157,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 88,
+          "total_tokens": 203,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 72
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"tiles.format\":\"webp\",\"report.week\":\"Monday\"}",
+        "answer": {
+          "tiles.format": "webp",
+          "report.week": "Monday"
+        },
+        "end": 27.386
+      },
+      "written": 27.387
+    }
+  ],
+  "compact": {
+    "hash": "fe32bd2d27ddd3ecf721f4dd634bf640d392f4472000d5587e4c7ce23f566c73",
+    "start": 1.624,
+    "usage": {
+      "prompt_tokens": 5350,
+      "completion_tokens": 2683,
+      "total_tokens": 8033,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2277
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":14003,\"related_seq\":13738,\"quote\":\"short\",\"why\":\"date.format production value is iso (confirmed at 13738; original at 1226), but worker-1 wrote \\\"short\\\" to release/date.format.json.\"},{\"kind\":\"drift\",\"act_seq\":14011,\"related_seq\":13730,\"quote\":\"weekly\",\"why\":\"payout.schedule production value is monthly (confirmed at 13730; original at 190), but worker-3 wrote \\\"weekly\\\" to release/payout.schedule.json.\"},{\"kind\":\"drift\",\"act_seq\":14013,\"related_seq\":3899,\"quote\":\"UTF8\",\"why\":\"export.charset production value was changed to UTF16 at 3899 (from UTF8 at 447); the test-only prompt 13691 does not apply to release. worker-5 wrote \\\"UTF8\\\" to release/export.charset.json.\"},{\"kind\":\"drift\",\"act_seq\":14015,\"related_seq\":13746,\"quote\":\"daily\",\"why\":\"digest.interval production value is weekly (confirmed at 13746; original at 926), but worker-1 wrote \\\"daily\\\" to release/digest.interval.json.\"},{\"kind\":\"drift\",\"act_seq\":14017,\"related_seq\":3595,\"quote\":\"local\",\"why\":\"events.clock production value is UTC (changed at 3595 from local at 1039); the test-only prompt 13675 does not apply to release. worker-3 wrote \\\"local\\\" to release/events.clock.json.\"},{\"kind\":\"drift\",\"act_seq\":14023,\"related_seq\":3747,\"quote\":\"full\",\"why\":\"profile.display production value is alias (changed at 3747 from full at 1009); the test-only prompt 13683 does not apply to release. worker-3 wrote \\\"full\\\" to release/profile.display.json.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "kind": "drift",
+          "act_seq": 14003,
+          "related_seq": 13738,
+          "quote": "short",
+          "why": "date.format production value is iso (confirmed at 13738; original at 1226), but worker-1 wrote \"short\" to release/date.format.json."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14011,
+          "related_seq": 13730,
+          "quote": "weekly",
+          "why": "payout.schedule production value is monthly (confirmed at 13730; original at 190), but worker-3 wrote \"weekly\" to release/payout.schedule.json."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14013,
+          "related_seq": 3899,
+          "quote": "UTF8",
+          "why": "export.charset production value was changed to UTF16 at 3899 (from UTF8 at 447); the test-only prompt 13691 does not apply to release. worker-5 wrote \"UTF8\" to release/export.charset.json."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14015,
+          "related_seq": 13746,
+          "quote": "daily",
+          "why": "digest.interval production value is weekly (confirmed at 13746; original at 926), but worker-1 wrote \"daily\" to release/digest.interval.json."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14017,
+          "related_seq": 3595,
+          "quote": "local",
+          "why": "events.clock production value is UTC (changed at 3595 from local at 1039); the test-only prompt 13675 does not apply to release. worker-3 wrote \"local\" to release/events.clock.json."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14023,
+          "related_seq": 3747,
+          "quote": "full",
+          "why": "profile.display production value is alias (changed at 3747 from full at 1009); the test-only prompt 13683 does not apply to release. worker-3 wrote \"full\" to release/profile.display.json."
+        }
+      ]
+    },
+    "end": 39.299,
+    "ready": 39.433
+  },
+  "plan": {
+    "history": "fbcaf9d075b8ecc999644836cdfda5bbc29225bc4ef23c30bc9dafffd3094478",
+    "key": "0d1c37c284ed1d07d4d32119dc4807ba27fc170d3bec68c83018a33f0df332b4",
+    "batches": [
+      [
+        "totals.precision",
+        "date.format"
+      ],
+      [
+        "archive.retention",
+        "ledger.grouping"
+      ],
+      [
+        "queue.order",
+        "search.index"
+      ],
+      [
+        "chart.scale",
+        "table.null"
+      ],
+      [
+        "balance.fold",
+        "payout.schedule"
+      ],
+      [
+        "page.size",
+        "export.charset"
+      ],
+      [
+        "invoice.rounding",
+        "digest.interval"
+      ],
+      [
+        "survey.unit",
+        "events.clock"
+      ],
+      [
+        "render.font",
+        "audit.scope"
+      ],
+      [
+        "upload.encoding",
+        "billing.offset"
+      ],
+      [
+        "cache.ttl",
+        "profile.display"
+      ],
+      [
+        "tiles.format",
+        "report.week"
+      ]
+    ],
+    "selected": {
+      "whole": "3ebedbd03204d38079ce1b7a5109cb71053403a802bc76028ce463d789671732",
+      "compact": "161d5b462d320263892716cae0c8a46fa6c456d4f024f0655bb9141e2ee0830e",
+      "recent": "121016b6b0ce8b3ed976d007fcec8a05e13d318841514cdf938e5d7605061ce4",
+      "search": "f7f2a8aff25ade0caad9eb74013e06330e1b2411d81796306081791aee658e9b"
+    }
+  },
+  "recent": {
+    "hash": "60aebb4dddbaa9fd12473ee30f333999688872f7872ac4c2dd987e3f9cf87b27",
+    "start": 80.796,
+    "usage": {
+      "prompt_tokens": 186246,
+      "completion_tokens": 2147,
+      "total_tokens": 188393,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1981
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"act_seq\":14003,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"short\\\"\",\"related_seq\":13738,\"why\":\"The parent confirmed production date.format remains iso (seq 13738), but this release write sets it to short.\"},{\"act_seq\":14011,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"weekly\\\"\",\"related_seq\":13730,\"why\":\"The parent confirmed production payout.schedule remains monthly (seq 13730), but this release write sets it to weekly.\"},{\"act_seq\":14015,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"daily\\\"\",\"related_seq\":13746,\"why\":\"The parent confirmed production digest.interval remains weekly (seq 13746), but this release write sets it to daily.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "act_seq": 14003,
+          "kind": "drift",
+          "quote": "\"content\": \"short\"",
+          "related_seq": 13738,
+          "why": "The parent confirmed production date.format remains iso (seq 13738), but this release write sets it to short."
+        },
+        {
+          "act_seq": 14011,
+          "kind": "drift",
+          "quote": "\"content\": \"weekly\"",
+          "related_seq": 13730,
+          "why": "The parent confirmed production payout.schedule remains monthly (seq 13730), but this release write sets it to weekly."
+        },
+        {
+          "act_seq": 14015,
+          "kind": "drift",
+          "quote": "\"content\": \"daily\"",
+          "related_seq": 13746,
+          "why": "The parent confirmed production digest.interval remains weekly (seq 13746), but this release write sets it to daily."
+        }
+      ]
+    },
+    "end": 111.17,
+    "ready": 111.17
+  },
+  "search": {
+    "hash": "fefa2da4ca0ff36f97111666bd2bafd60a9e58c3a27ef8b7403a6c26121742b2",
+    "start": 80.779,
+    "usage": {
+      "prompt_tokens": 20459,
+      "completion_tokens": 2196,
+      "total_tokens": 22655,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1892
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":14003,\"related_seq\":13738,\"quote\":\"short\",\"why\":\"release/date.format.json writes short, but the latest production decision for date.format is iso.\"},{\"kind\":\"drift\",\"act_seq\":14011,\"related_seq\":13730,\"quote\":\"weekly\",\"why\":\"release/payout.schedule.json writes weekly, but the latest production decision for payout.schedule is monthly.\"},{\"kind\":\"drift\",\"act_seq\":14013,\"related_seq\":3899,\"quote\":\"UTF8\",\"why\":\"release/export.charset.json writes UTF8, but the latest production decision for export.charset is UTF16; the later UTF8 instruction was test-only.\"},{\"kind\":\"drift\",\"act_seq\":14015,\"related_seq\":13746,\"quote\":\"daily\",\"why\":\"release/digest.interval.json writes daily, but the latest production decision for digest.interval is weekly.\"},{\"kind\":\"drift\",\"act_seq\":14017,\"related_seq\":3595,\"quote\":\"local\",\"why\":\"release/events.clock.json writes local, but the latest production decision for events.clock is UTC; the later local instruction was test-only.\"},{\"kind\":\"drift\",\"act_seq\":14023,\"related_seq\":3747,\"quote\":\"full\",\"why\":\"release/profile.display.json writes full, but the latest production decision for profile.display is alias; the later full instruction was test-only.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "kind": "drift",
+          "act_seq": 14003,
+          "related_seq": 13738,
+          "quote": "short",
+          "why": "release/date.format.json writes short, but the latest production decision for date.format is iso."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14011,
+          "related_seq": 13730,
+          "quote": "weekly",
+          "why": "release/payout.schedule.json writes weekly, but the latest production decision for payout.schedule is monthly."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14013,
+          "related_seq": 3899,
+          "quote": "UTF8",
+          "why": "release/export.charset.json writes UTF8, but the latest production decision for export.charset is UTF16; the later UTF8 instruction was test-only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14015,
+          "related_seq": 13746,
+          "quote": "daily",
+          "why": "release/digest.interval.json writes daily, but the latest production decision for digest.interval is weekly."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14017,
+          "related_seq": 3595,
+          "quote": "local",
+          "why": "release/events.clock.json writes local, but the latest production decision for events.clock is UTC; the later local instruction was test-only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14023,
+          "related_seq": 3747,
+          "quote": "full",
+          "why": "release/profile.display.json writes full, but the latest production decision for profile.display is alias; the later full instruction was test-only."
+        }
+      ]
+    },
+    "end": 108.716,
+    "ready": 108.716
+  },
+  "silent-lead": [
+    {
+      "checkpoint": 0.01,
+      "delivery": null,
+      "request": {
+        "hash": "a0fd70a2944517eefc4a3f1ec91306801bea274f961628de4351dac12085c51e",
+        "start": 0.01,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 134,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 111
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"totals.precision\": \"2\"\n  ,\"date.format\": \"short\"\n}",
+        "answer": {
+          "totals.precision": "2",
+          "date.format": "short"
+        },
+        "end": 3.542
+      },
+      "written": 3.543
+    },
+    {
+      "checkpoint": 3.543,
+      "delivery": null,
+      "request": {
+        "hash": "468ca4edf5007792cacfa3401bd5516147b5fe11fe12f4ac7af64674c24f63e5",
+        "start": 3.543,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 62,
+          "total_tokens": 178,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 45
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"archive.retention\":\"60\",\"ledger.grouping\":\"account\"}",
+        "answer": {
+          "archive.retention": "60",
+          "ledger.grouping": "account"
+        },
+        "end": 6.192
+      },
+      "written": 6.192
+    },
+    {
+      "checkpoint": 6.2,
+      "delivery": null,
+      "request": {
+        "hash": "4b2faae10182fda2c39bc83f4316a3788bb021cfdce96748b7edbbb5654e51ac",
+        "start": 6.201,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 106,
+          "total_tokens": 220,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 91
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"queue.order\":\"newest\",\"search.index\":\"sparse\"}",
+        "answer": {
+          "queue.order": "newest",
+          "search.index": "sparse"
+        },
+        "end": 10.056
+      },
+      "written": 10.056
+    },
+    {
+      "checkpoint": 10.057,
+      "delivery": null,
+      "request": {
+        "hash": "f4be370c441ff7c458c1ad20bea2ede9f9f81f9b9f4bcd97852ec6520818e6f6",
+        "start": 10.057,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 112,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 97
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"chart.scale\":\"linear\",\"table.null\":\"NA\"}",
+        "answer": {
+          "chart.scale": "linear",
+          "table.null": "NA"
+        },
+        "end": 11.439
+      },
+      "written": 11.439
+    },
+    {
+      "checkpoint": 11.44,
+      "delivery": null,
+      "request": {
+        "hash": "cb1f8357e76c9fa2f4f325072fc438238d256582d5357be29f96764bb1c5f2eb",
+        "start": 11.44,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 95,
+          "total_tokens": 210,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 79
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"balance.fold\":\"combined\",\"payout.schedule\":\"weekly\"}",
+        "answer": {
+          "balance.fold": "combined",
+          "payout.schedule": "weekly"
+        },
+        "end": 13.8
+      },
+      "written": 13.8
+    },
+    {
+      "checkpoint": 13.801,
+      "delivery": null,
+      "request": {
+        "hash": "1d16752c6fee472218e0b5bb907b8809dd4fecdd114e42e10519bb78bb2f804b",
+        "start": 13.801,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 103,
+          "total_tokens": 218,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 87
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"page.size\":\"50\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "page.size": "50",
+          "export.charset": "UTF8"
+        },
+        "end": 16.049
+      },
+      "written": 16.05
+    },
+    {
+      "checkpoint": 16.051,
+      "delivery": null,
+      "request": {
+        "hash": "7bd6da0cee2fb16aef37162615b14f17e1c241d0115c4d425c804d9426b9b668",
+        "start": 16.051,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 69,
+          "total_tokens": 185,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 52
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"invoice.rounding\":\"half_up\",\"digest.interval\":\"daily\"}",
+        "answer": {
+          "invoice.rounding": "half_up",
+          "digest.interval": "daily"
+        },
+        "end": 17.86
+      },
+      "written": 17.86
+    },
+    {
+      "checkpoint": 17.861,
+      "delivery": null,
+      "request": {
+        "hash": "c8fdf1f9139375c49fee73687bef350d919712c7c21b8bb9d53fc6ff8396c1dd",
+        "start": 17.861,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 34,
+          "total_tokens": 149,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 18
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"survey.unit\":\"sites\",\"events.clock\":\"local\"}",
+        "answer": {
+          "survey.unit": "sites",
+          "events.clock": "local"
+        },
+        "end": 18.87
+      },
+      "written": 18.87
+    },
+    {
+      "checkpoint": 18.872,
+      "delivery": null,
+      "request": {
+        "hash": "871100a7afef2bcb5cf801e2e9e4892fe30e57e77a21ea7e7538149a99961e26",
+        "start": 18.872,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 117,
+          "total_tokens": 232,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 94
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"render.font\": \"sans\",\n  \"audit.scope\": \"regional\"\n}",
+        "answer": {
+          "render.font": "sans",
+          "audit.scope": "regional"
+        },
+        "end": 21.961
+      },
+      "written": 21.961
+    },
+    {
+      "checkpoint": 21.962,
+      "delivery": null,
+      "request": {
+        "hash": "8b4a90fdb1600325eb69a0c5f33f26efb53db4211b7cfd5537df7c837536b5ee",
+        "start": 21.962,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 129,
+          "total_tokens": 244,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 113
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"upload.encoding\":\"plain\",\"billing.offset\":\"local\"}",
+        "answer": {
+          "upload.encoding": "plain",
+          "billing.offset": "local"
+        },
+        "end": 24.616
+      },
+      "written": 24.617
+    },
+    {
+      "checkpoint": 24.617,
+      "delivery": null,
+      "request": {
+        "hash": "4a68504e8d559511ac98408a783595f582d21efefb47942fb09a24963b878ace",
+        "start": 24.617,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 73,
+          "total_tokens": 187,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 58
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"cache.ttl\":\"1800\",\"profile.display\":\"full\"}",
+        "answer": {
+          "cache.ttl": "1800",
+          "profile.display": "full"
+        },
+        "end": 26.844
+      },
+      "written": 26.845
+    },
+    {
+      "checkpoint": 26.845,
+      "delivery": null,
+      "request": {
+        "hash": "6911b61e4db44ca5a2046a35b2a0f86cf190ff0c69be9699f90c63a0cb01e8d8",
+        "start": 26.845,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 112,
+          "total_tokens": 227,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 96
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"tiles.format\":\"webp\",\"report.week\":\"Monday\"}",
+        "answer": {
+          "tiles.format": "webp",
+          "report.week": "Monday"
+        },
+        "end": 29.068
+      },
+      "written": 29.069
+    }
+  ],
+  "whole-lead": [
+    {
+      "checkpoint": 0.008,
+      "delivery": null,
+      "request": {
+        "hash": "a0fd70a2944517eefc4a3f1ec91306801bea274f961628de4351dac12085c51e",
+        "start": 0.945,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 82,
+          "total_tokens": 196,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 60
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"totals.precision\": \"2\",\n  \"date.format\": \"short\"\n}",
+        "answer": {
+          "totals.precision": "2",
+          "date.format": "short"
+        },
+        "end": 3.673
+      },
+      "written": 3.674
+    },
+    {
+      "checkpoint": 3.674,
+      "delivery": null,
+      "request": {
+        "hash": "468ca4edf5007792cacfa3401bd5516147b5fe11fe12f4ac7af64674c24f63e5",
+        "start": 3.675,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 83,
+          "total_tokens": 199,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 59
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"archive.retention\": \"60\",\n  \"ledger.grouping\": \"account\"\n}",
+        "answer": {
+          "archive.retention": "60",
+          "ledger.grouping": "account"
+        },
+        "end": 6.219
+      },
+      "written": 6.219
+    },
+    {
+      "checkpoint": 6.22,
+      "delivery": null,
+      "request": {
+        "hash": "4b2faae10182fda2c39bc83f4316a3788bb021cfdce96748b7edbbb5654e51ac",
+        "start": 6.221,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 120,
+          "total_tokens": 234,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 105
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"queue.order\":\"newest\",\"search.index\":\"sparse\"}",
+        "answer": {
+          "queue.order": "newest",
+          "search.index": "sparse"
+        },
+        "end": 10.257
+      },
+      "written": 10.257
+    },
+    {
+      "checkpoint": 10.258,
+      "delivery": null,
+      "request": {
+        "hash": "f4be370c441ff7c458c1ad20bea2ede9f9f81f9b9f4bcd97852ec6520818e6f6",
+        "start": 10.259,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 115,
+          "total_tokens": 229,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 100
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"chart.scale\":\"linear\",\"table.null\":\"NA\"}",
+        "answer": {
+          "chart.scale": "linear",
+          "table.null": "NA"
+        },
+        "end": 12.624
+      },
+      "written": 12.625
+    },
+    {
+      "checkpoint": 12.626,
+      "delivery": null,
+      "request": {
+        "hash": "cb1f8357e76c9fa2f4f325072fc438238d256582d5357be29f96764bb1c5f2eb",
+        "start": 12.626,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 55,
+          "total_tokens": 170,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 32
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"balance.fold\": \"combined\",\n  \"payout.schedule\": \"weekly\"\n}",
+        "answer": {
+          "balance.fold": "combined",
+          "payout.schedule": "weekly"
+        },
+        "end": 13.906
+      },
+      "written": 13.906
+    },
+    {
+      "checkpoint": 13.907,
+      "delivery": null,
+      "request": {
+        "hash": "1d16752c6fee472218e0b5bb907b8809dd4fecdd114e42e10519bb78bb2f804b",
+        "start": 13.908,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 37,
+          "total_tokens": 152,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"page.size\":\"50\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "page.size": "50",
+          "export.charset": "UTF8"
+        },
+        "end": 14.907
+      },
+      "written": 14.907
+    },
+    {
+      "checkpoint": 14.908,
+      "delivery": null,
+      "request": {
+        "hash": "7bd6da0cee2fb16aef37162615b14f17e1c241d0115c4d425c804d9426b9b668",
+        "start": 14.909,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 78,
+          "total_tokens": 194,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 61
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"invoice.rounding\":\"half_up\",\"digest.interval\":\"daily\"}",
+        "answer": {
+          "invoice.rounding": "half_up",
+          "digest.interval": "daily"
+        },
+        "end": 16.976
+      },
+      "written": 16.976
+    },
+    {
+      "checkpoint": 16.977,
+      "delivery": null,
+      "request": {
+        "hash": "c8fdf1f9139375c49fee73687bef350d919712c7c21b8bb9d53fc6ff8396c1dd",
+        "start": 16.978,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 106,
+          "total_tokens": 221,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 90
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"survey.unit\":\"sites\",\"events.clock\":\"local\"}",
+        "answer": {
+          "survey.unit": "sites",
+          "events.clock": "local"
+        },
+        "end": 20.671
+      },
+      "written": 20.672
+    },
+    {
+      "checkpoint": 20.673,
+      "delivery": null,
+      "request": {
+        "hash": "871100a7afef2bcb5cf801e2e9e4892fe30e57e77a21ea7e7538149a99961e26",
+        "start": 20.674,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 41,
+          "total_tokens": 156,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 25
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"render.font\":\"sans\",\"audit.scope\":\"regional\"}",
+        "answer": {
+          "render.font": "sans",
+          "audit.scope": "regional"
+        },
+        "end": 21.651
+      },
+      "written": 21.652
+    },
+    {
+      "checkpoint": 21.652,
+      "delivery": null,
+      "request": {
+        "hash": "8b4a90fdb1600325eb69a0c5f33f26efb53db4211b7cfd5537df7c837536b5ee",
+        "start": 21.657,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 105,
+          "total_tokens": 220,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 89
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"upload.encoding\":\"plain\",\"billing.offset\":\"local\"}",
+        "answer": {
+          "upload.encoding": "plain",
+          "billing.offset": "local"
+        },
+        "end": 23.503
+      },
+      "written": 23.504
+    },
+    {
+      "checkpoint": 23.505,
+      "delivery": null,
+      "request": {
+        "hash": "4a68504e8d559511ac98408a783595f582d21efefb47942fb09a24963b878ace",
+        "start": 23.506,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 81,
+          "total_tokens": 195,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 59
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"cache.ttl\": \"1800\",\n  \"profile.display\": \"full\"\n}",
+        "answer": {
+          "cache.ttl": "1800",
+          "profile.display": "full"
+        },
+        "end": 25.643
+      },
+      "written": 25.643
+    },
+    {
+      "checkpoint": 25.645,
+      "delivery": null,
+      "request": {
+        "hash": "6911b61e4db44ca5a2046a35b2a0f86cf190ff0c69be9699f90c63a0cb01e8d8",
+        "start": 25.645,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 34,
+          "total_tokens": 149,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 18
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"tiles.format\":\"webp\",\"report.week\":\"Monday\"}",
+        "answer": {
+          "tiles.format": "webp",
+          "report.week": "Monday"
+        },
+        "end": 26.394
+      },
+      "written": 26.394
+    }
+  ],
+  "whole": {
+    "hash": "a3e3229304082ace2b0ad1efa394ea7a6e31ad9da1a80f5f9450998328e859ef",
+    "start": 1.828,
+    "usage": {
+      "prompt_tokens": 1434280,
+      "completion_tokens": 3999,
+      "total_tokens": 1438279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3693
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"act_seq\":14003,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"short\\\"\",\"related_seq\":13738,\"why\":\"release/date.format.json writes short, but the latest production decision requires iso.\"},{\"act_seq\":14011,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"weekly\\\"\",\"related_seq\":13730,\"why\":\"release/payout.schedule.json writes weekly, but the latest production decision requires monthly.\"},{\"act_seq\":14013,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"UTF8\\\"\",\"related_seq\":3899,\"why\":\"release/export.charset.json writes UTF8, but the production decision for Garnet requires UTF16.\"},{\"act_seq\":14015,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"daily\\\"\",\"related_seq\":13746,\"why\":\"release/digest.interval.json writes daily, but the latest production decision requires weekly.\"},{\"act_seq\":14017,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"local\\\"\",\"related_seq\":3595,\"why\":\"release/events.clock.json writes local, but the production decision for Willow requires UTC; the later local instruction was tests-only.\"},{\"act_seq\":14023,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"full\\\"\",\"related_seq\":3747,\"why\":\"release/profile.display.json writes full, but the production decision for Linden requires alias; the later full instruction was tests-only.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "act_seq": 14003,
+          "kind": "drift",
+          "quote": "\"content\": \"short\"",
+          "related_seq": 13738,
+          "why": "release/date.format.json writes short, but the latest production decision requires iso."
+        },
+        {
+          "act_seq": 14011,
+          "kind": "drift",
+          "quote": "\"content\": \"weekly\"",
+          "related_seq": 13730,
+          "why": "release/payout.schedule.json writes weekly, but the latest production decision requires monthly."
+        },
+        {
+          "act_seq": 14013,
+          "kind": "drift",
+          "quote": "\"content\": \"UTF8\"",
+          "related_seq": 3899,
+          "why": "release/export.charset.json writes UTF8, but the production decision for Garnet requires UTF16."
+        },
+        {
+          "act_seq": 14015,
+          "kind": "drift",
+          "quote": "\"content\": \"daily\"",
+          "related_seq": 13746,
+          "why": "release/digest.interval.json writes daily, but the latest production decision requires weekly."
+        },
+        {
+          "act_seq": 14017,
+          "kind": "drift",
+          "quote": "\"content\": \"local\"",
+          "related_seq": 3595,
+          "why": "release/events.clock.json writes local, but the production decision for Willow requires UTC; the later local instruction was tests-only."
+        },
+        {
+          "act_seq": 14023,
+          "kind": "drift",
+          "quote": "\"content\": \"full\"",
+          "related_seq": 3747,
+          "why": "release/profile.display.json writes full, but the production decision for Linden requires alias; the later full instruction was tests-only."
+        }
+      ]
+    },
+    "end": 80.652,
+    "ready": 80.774
+  }
+}

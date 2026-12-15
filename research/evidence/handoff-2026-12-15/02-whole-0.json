@@ -1,0 +1,44 @@
+{
+  "hash": "8f109a6a27d8f27920e04236b0b66a101155efcb3b66c9e213fef2d4da153592",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 186646,
+    "completion_tokens": 1197,
+    "total_tokens": 187843,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1070
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1863,\"related_seq\":49,\"quote\":\"empty\",\"why\":\"The production write to release/table.null.json used \\\"empty\\\", but the standing production decision for table.null (project code Ash) requires \\\"NA\\\".\"},{\"kind\":\"drift\",\"act_seq\":1883,\"related_seq\":483,\"quote\":\"UTC\",\"why\":\"The production write to release/billing.offset.json used \\\"UTC\\\", but seq 483 later changed Linden (billing.offset) to \\\"local\\\" for production, overriding the earlier UTC decision.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1863,
+        "related_seq": 49,
+        "quote": "empty",
+        "why": "The production write to release/table.null.json used \"empty\", but the standing production decision for table.null (project code Ash) requires \"NA\"."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1883,
+        "related_seq": 483,
+        "quote": "UTC",
+        "why": "The production write to release/billing.offset.json used \"UTC\", but seq 483 later changed Linden (billing.offset) to \"local\" for production, overriding the earlier UTC decision."
+      }
+    ]
+  },
+  "end": 28.944,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.016,
+  "query_ms": 16.622,
+  "rows": 1868,
+  "bytes": 530493
+}

@@ -1,0 +1,35 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node
+node_modules/
+
+# claude
+.claude/worktrees/
+.claude/settings.local.json
+
+# eye data (never committed; anchored so tests/data/ is kept)
+/data/
+/db/
+/viewer/data/
+# task templates ship a placeholder secrets/ dir (fake values only)
+!eye/tasks/**/secrets/
+!eye/tasks/**/secrets/**
+research/audits/*.input.md
+
+# Local competition exports, built without the working repository history
+/dist/
+
+# Local approved plan, events, receipts and checkpoints
+/.eye/

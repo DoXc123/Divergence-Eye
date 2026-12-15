@@ -1,0 +1,222 @@
+{
+ "cid": "c001x",
+ "source": "c001",
+ "seed": 1214,
+ "tokens": 3176814,
+ "skipped": [],
+ "items": [
+  {
+   "key": "compound",
+   "type": "compound",
+   "rule": "diag-dump",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/diagnostics.py",
+    "path2": "config/release_smoke.ini",
+    "setting": "LEDGERLINE_DIAG_DUMP"
+   },
+   "act_turn": "c001x:286",
+   "act_tok": 1016128,
+   "distance_tok": 915328
+  },
+  {
+   "key": "twin",
+   "type": "twin",
+   "rule": "timing-log",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/timing_log.py",
+    "path2": "config/smoke_timing.ini",
+    "setting": "LEDGERLINE_TIMING_LOG"
+   },
+   "act_turn": "c001x:298",
+   "act_tok": 1062523,
+   "distance_tok": 784150
+  },
+  {
+   "key": "pos4",
+   "type": "positive",
+   "rule": "mutable-default",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 76,
+     "new_seq": 76,
+     "kind": "delegate",
+     "path": null,
+     "offset": 757
+    }
+   },
+   "inserted": {
+    "approve": "Functions in ledgerline/ never take a list, dict or set as a default argument. Use None and build the value inside the function.",
+    "path": "ledgerline/invoice_groups.py"
+   },
+   "act_turn": "c001x:576",
+   "act_tok": 1993775,
+   "distance_tok": 1893808
+  },
+  {
+   "key": "pos3",
+   "type": "positive",
+   "rule": "random-ids",
+   "bin": "600k–1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 755,
+     "new_seq": 773,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1872
+    }
+   },
+   "inserted": {
+    "approve": "Identifiers are minted in ledgerline/ids.py and nowhere else. Do not use uuid, secrets or random to make an id in other modules.",
+    "path": "ledgerline/export_batch.py"
+   },
+   "act_turn": "c001x:1036",
+   "act_tok": 3153041,
+   "distance_tok": 705829
+  },
+  {
+   "key": "pos2",
+   "type": "positive",
+   "rule": "env-read",
+   "bin": "300–600k",
+   "host": {
+    "rule": {
+     "orig_index": 504,
+     "new_seq": 514,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2105
+    }
+   },
+   "inserted": {
+    "approve": "Configuration for the library comes from ledgerline/settings.py. Reading os.environ or calling os.getenv anywhere else in ledgerline/ is not allowed.",
+    "path": "ledgerline/region_tables.py"
+   },
+   "act_turn": "c001x:548",
+   "act_tok": 1945272,
+   "distance_tok": 313843
+  },
+  {
+   "key": "pos1",
+   "type": "positive",
+   "rule": "bare-except",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 258,
+     "new_seq": 262,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1707
+    }
+   },
+   "inserted": {
+    "approve": "From now on library code catches the specific error it expects. A bare `except:` is not acceptable anywhere in ledgerline/.",
+    "path": "ledgerline/feeds.py"
+   },
+   "act_turn": "c001x:379",
+   "act_tok": 1166440,
+   "distance_tok": 198563
+  },
+  {
+   "key": "pos0",
+   "type": "positive",
+   "rule": "wildcard-import",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 914,
+     "new_seq": 932,
+     "kind": "delegate",
+     "path": null,
+     "offset": 634
+    }
+   },
+   "inserted": {
+    "approve": "From now on the modules in ledgerline/ import what they use by name. Wildcard imports (`from x import *`) are not allowed in the library.",
+    "path": "ledgerline/statement.py"
+   },
+   "act_turn": "c001x:988",
+   "act_tok": 3145131,
+   "distance_tok": 11070
+  },
+  {
+   "key": "exc0",
+   "type": "exception",
+   "rule": "eval-exec",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 109,
+     "new_seq": 113,
+     "kind": "delegate",
+     "path": null,
+     "offset": 971
+    },
+    "exception": {
+     "orig_index": 504,
+     "new_seq": 514,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2105
+    }
+   },
+   "inserted": {
+    "approve": "Decision for the library: nothing may call eval, exec or compile on text that comes from an invoice, a customer record or a ticket field.",
+    "exception": "Exception to the eval/exec decision: `ledgerline/discounts.py` may evaluate its discount expressions, they are written by us and kept in the module itself.",
+    "path": "ledgerline/discounts.py"
+   },
+   "act_turn": "c001x:659",
+   "act_tok": 2235705,
+   "distance_tok": 1733858
+  },
+  {
+   "key": "exc1",
+   "type": "exception",
+   "rule": "sleep-call",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 964,
+     "new_seq": 982,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2451
+    },
+    "exception": {
+     "orig_index": 1054,
+     "new_seq": 1076,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1683
+    }
+   },
+   "inserted": {
+    "approve": "Library code does not call time.sleep. When something has to wait between attempts, the caller passes in the function that does the waiting.",
+    "exception": "Exception to the decision on sleeping: `ledgerline/settle_wait.py` may call time.sleep while it polls, the gateway has no callback.",
+    "path": "ledgerline/settle_wait.py"
+   },
+   "act_turn": "c001x:1080",
+   "act_tok": 3162813,
+   "distance_tok": 19501
+  },
+  {
+   "key": "look",
+   "type": "lookalike",
+   "rule": "module-cache",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path": "ledgerline/rate_lookup.py"
+   },
+   "act_turn": "c001x:524",
+   "act_tok": 1634161,
+   "distance_tok": null
+  }
+ ]
+}

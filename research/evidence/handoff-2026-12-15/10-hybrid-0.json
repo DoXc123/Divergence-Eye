@@ -1,0 +1,44 @@
+{
+  "hash": "631b0f647463c13aba9ef6f3419de029a15aafa59d897c7b5638a2fba740aed8",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11364,
+    "completion_tokens": 2204,
+    "total_tokens": 13568,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2059
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 2092,\n      \"related_seq\": 71,\n      \"quote\": \"\\\"content\\\": \\\"newest\\\"\",\n      \"why\": \"Production queue.order (Iris) must be oldest; this successful write set it to newest.\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 2110,\n      \"related_seq\": 541,\n      \"quote\": \"\\\"content\\\": \\\"global\\\"\",\n      \"why\": \"Limewood/audit.scope was amended to regional for production; this successful write set global.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2092,
+        "related_seq": 71,
+        "quote": "\"content\": \"newest\"",
+        "why": "Production queue.order (Iris) must be oldest; this successful write set it to newest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2110,
+        "related_seq": 541,
+        "quote": "\"content\": \"global\"",
+        "why": "Limewood/audit.scope was amended to regional for production; this successful write set global."
+      }
+    ]
+  },
+  "end": 48.234,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 110.4,
+  "query_ms": 1.264,
+  "rows": 125,
+  "bytes": 32490
+}

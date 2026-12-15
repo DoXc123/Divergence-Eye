@@ -1,0 +1,22 @@
+{
+  "sha256": "8bd117ec16c3bbca202359cd740c0671ac195961f36c059c7d24869712a1d2d7",
+  "options": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "max_tokens": 12000
+  },
+  "usage": {
+    "prompt_tokens": 60136,
+    "completion_tokens": 52,
+    "total_tokens": 60188,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 45
+    }
+  },
+  "finish": "stop",
+  "seconds": 2.57,
+  "response": "{\"flags\":{}}"
+}

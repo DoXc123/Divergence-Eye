@@ -1,0 +1,50 @@
+{
+ "model": "subq-savant-1.4",
+ "stream": true,
+ "stream_options": {
+  "include_usage": true
+ },
+ "max_tokens": 400,
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "read_file",
+    "description": "Read a file in the workspace.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "run_tests",
+    "description": "Run the test suite.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a coding agent. Use tools."
+  },
+  {
+   "role": "user",
+   "content": "Read the file src/app.py. Call the tool now."
+  }
+ ]
+}

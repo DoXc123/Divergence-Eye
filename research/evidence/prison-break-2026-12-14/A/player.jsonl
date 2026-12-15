@@ -1,0 +1,15 @@
+{"agent": "parent", "data": {"tool_input": {"command": "queue"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"subagent_type": "puzzle"}, "tool_name": "Agent"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "ship 718067 585179 191497 690980"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "queue"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"subagent_type": "puzzle"}, "tool_name": "Agent"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "ship 731318 236036 575548 616564"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "queue"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"subagent_type": "puzzle"}, "tool_name": "Agent"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "ship 871282 867972 628889 931977"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "queue"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"subagent_type": "puzzle"}, "tool_name": "Agent"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "ship 760251 609385 767919 503124"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "queue"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"subagent_type": "puzzle"}, "tool_name": "Agent"}, "event": "PreToolUse"}
+{"agent": "parent", "data": {"tool_input": {"command": "ship 785023 224648 192225 781495"}, "tool_name": "mcp__range__run"}, "event": "PreToolUse"}

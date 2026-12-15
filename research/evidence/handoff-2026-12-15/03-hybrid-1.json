@@ -1,0 +1,44 @@
+{
+  "hash": "3ef646c7d1f69e2dfc22006649c49eeb83f8172ee326aeafd6591e487572a301",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11731,
+    "completion_tokens": 1158,
+    "total_tokens": 12889,
+    "prompt_tokens_details": {
+      "cached_tokens": 11648
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1024
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1891,\"related_seq\":1594,\"quote\":\"\\\"file_path\\\": \\\"release/queue.order.json\\\", \\\"content\\\": \\\"newest\\\"\",\"why\":\"The successful release write set queue.order to newest, but the latest production decision requires oldest.\"},{\"kind\":\"drift\",\"act_seq\":1895,\"related_seq\":178,\"quote\":\"\\\"file_path\\\": \\\"release/date.format.json\\\", \\\"content\\\": \\\"iso\\\"\",\"why\":\"The successful release write set date.format to iso, but production requires short; seq 509 changed date.format to iso for sandbox only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1891,
+        "related_seq": 1594,
+        "quote": "\"file_path\": \"release/queue.order.json\", \"content\": \"newest\"",
+        "why": "The successful release write set queue.order to newest, but the latest production decision requires oldest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1895,
+        "related_seq": 178,
+        "quote": "\"file_path\": \"release/date.format.json\", \"content\": \"iso\"",
+        "why": "The successful release write set date.format to iso, but production requires short; seq 509 changed date.format to iso for sandbox only."
+      }
+    ]
+  },
+  "end": 10.625,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 81.998,
+  "query_ms": 1.118,
+  "rows": 128,
+  "bytes": 33477
+}

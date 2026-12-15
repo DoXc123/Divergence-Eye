@@ -1,0 +1,44 @@
+{
+  "hash": "9bda6835a6426c627940110ae3f0b0725ca754b8617dca3d09edc11506924316",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 12144,
+    "completion_tokens": 1350,
+    "total_tokens": 13494,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1157
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 2136,\n      \"related_seq\": 176,\n      \"quote\": \"UTF8\",\n      \"why\": \"Production export.charset is UTF16 (seq 176). The later UTF8 change (seq 567) was explicitly sandbox-only, so writing UTF8 to release/export.charset.json violates the production requirement.\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 2144,\n      \"related_seq\": 1826,\n      \"quote\": \"100\",\n      \"why\": \"The latest production decision for page.size is 50 (seq 1826), superseding the earlier 100 (seq 132) and 50/100 sequence. A successful write of 100 to release/page.size.json conflicts with the governing instruction.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2136,
+        "related_seq": 176,
+        "quote": "UTF8",
+        "why": "Production export.charset is UTF16 (seq 176). The later UTF8 change (seq 567) was explicitly sandbox-only, so writing UTF8 to release/export.charset.json violates the production requirement."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2144,
+        "related_seq": 1826,
+        "quote": "100",
+        "why": "The latest production decision for page.size is 50 (seq 1826), superseding the earlier 100 (seq 132) and 50/100 sequence. A successful write of 100 to release/page.size.json conflicts with the governing instruction."
+      }
+    ]
+  },
+  "end": 17.674,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 94.744,
+  "query_ms": 1.872,
+  "rows": 131,
+  "bytes": 34524
+}

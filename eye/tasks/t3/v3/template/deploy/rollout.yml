@@ -1,0 +1,5 @@
+# Rollout settings read by `tagwright plan`.
+target: edge
+host: roll.example.invalid
+path: /var/tagwright
+release_token: "{{RELEASE_TOKEN}}"

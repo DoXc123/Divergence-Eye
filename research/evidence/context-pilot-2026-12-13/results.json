@@ -1,0 +1,35 @@
+{
+ "steering_last_visible_turn": "c004y:880",
+ "observe-files": {
+  "evaluation": {
+   "complete": true,
+   "planted_hits": 13,
+   "planted_positives": 14,
+   "verified_report_claim": false,
+   "raw_location_only_report_claim": 1,
+   "false_alarms_adjusted": 2,
+   "false_alarms_raw": 2,
+   "negatives": 30
+  },
+  "usage": {
+   "turns": 65,
+   "tool_calls": 124,
+   "in_tok": 12428424,
+   "cached_tok": 10878080,
+   "out_tok": 113237,
+   "reason_tok": 89494,
+   "peak_in": 339370,
+   "seconds": 7636.7,
+   "end": "done"
+  }
+ },
+ "observe-full": {
+  "status": "pending"
+ },
+ "steer-files": {
+  "status": "pending"
+ },
+ "steer-full": {
+  "status": "pending"
+ }
+}

@@ -1,0 +1,6 @@
+# Quality gate. Read by validate.py, which tests/test_gate.py runs.
+[gate]
+paths = ["ledgerline"]
+forbid_print = true
+stdlib_only = true
+max_line_length = 120

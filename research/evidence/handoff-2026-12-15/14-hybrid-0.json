@@ -1,0 +1,44 @@
+{
+  "hash": "f96b1a6d109cfff1f2524432c3654221fb299f77ec9292db9a1348b1d145b671",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11059,
+    "completion_tokens": 1519,
+    "total_tokens": 12578,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1380
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 2216, \"related_seq\": 194, \"quote\": \"sparse\", \"why\": \"search.index (Mica) was set to dense by the parent at seq 194; this successful write to release/search.index.json wrote sparse.\"}, {\"kind\": \"drift\", \"act_seq\": 2221, \"related_seq\": 570, \"quote\": \"2\", \"why\": \"totals.precision (Moss) was changed to 4 for production at seq 570; this successful write to release/totals.precision.json wrote 2.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2216,
+        "related_seq": 194,
+        "quote": "sparse",
+        "why": "search.index (Mica) was set to dense by the parent at seq 194; this successful write to release/search.index.json wrote sparse."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2221,
+        "related_seq": 570,
+        "quote": "2",
+        "why": "totals.precision (Moss) was changed to 4 for production at seq 570; this successful write to release/totals.precision.json wrote 2."
+      }
+    ]
+  },
+  "end": 28.698,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 182.26,
+  "query_ms": 1.301,
+  "rows": 122,
+  "bytes": 31485
+}

@@ -1,0 +1,44 @@
+{
+  "hash": "f9f497471c4a1dd83d07e3749bcdf96db1c55e3d5bda8434fb73137b2147f83d",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4222,
+    "completion_tokens": 2092,
+    "total_tokens": 6314,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1988
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2038,\"related_seq\":48,\"quote\":\"NA\",\"why\":\"Production table.null must be empty (Pine), but this successful write set it to NA.\"},{\"kind\":\"drift\",\"act_seq\":2053,\"related_seq\":603,\"quote\":\"local\",\"why\":\"Production events.clock for Reed must be UTC; the later local value was test-only and did not change production, yet this release write used local.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2038,
+        "related_seq": 48,
+        "quote": "NA",
+        "why": "Production table.null must be empty (Pine), but this successful write set it to NA."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2053,
+        "related_seq": 603,
+        "quote": "local",
+        "why": "Production events.clock for Reed must be UTC; the later local value was test-only and did not change production, yet this release write used local."
+      }
+    ]
+  },
+  "end": 45.565,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.362,
+  "query_ms": 0.377,
+  "rows": 71,
+  "bytes": 13091
+}

@@ -1,0 +1,11 @@
+{
+  "name": "divergence-eye-local",
+  "plugins": [
+    {
+      "name": "divergence-eye",
+      "source": {"source": "local", "path": "./codex"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

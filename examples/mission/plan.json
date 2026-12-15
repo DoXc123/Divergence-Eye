@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "vision": "Preserve human intent when a project changes hands. Use Divergent Eye to supervise its own development across sessions.",
+  "constraints": [
+    "No new SubQ calls. Keep the supervisor local and label the origin of each finding.",
+    "The architect proposes changes. Only an explicit operator approval activates a plan revision.",
+    "A worker report alone cannot verify completion. Require independent checks against the current files.",
+    "Keep raw logs, prompts, local identifiers and private project files out of the public replay."
+  ],
+  "milestones": [
+    {"id":"plan","title":"Interview and plan","owner":"Planner","requires":[],"files":["eye/mission_plan.py","tests/test_mission_plan.py"],"checks":["tests/test_mission_plan.py"],"goal":"Turn human answers into a validated roadmap with owners, dependencies and independent checks."},
+    {"id":"engine","title":"Verify handoffs","owner":"Supervisor","requires":["plan"],"files":["eye/mission.py","eye/__main__.py","tests/test_mission.py"],"checks":["tests/test_mission.py"],"goal":"Verify current files, invalidate stale evidence and resume from a checkpoint without losing open obligations."},
+    {"id":"cockpit","title":"Show the build","owner":"Cockpit","requires":[],"files":["viewer/mission.js","viewer/mission.css","viewer/demo.js","viewer/cockpit.html","tools/check_cockpit.cjs"],"checks":["tests/test_mission_view.py"],"goal":"Show a labelled replay of this build and an opt-in local project view in the cockpit."},
+    {"id":"release","title":"Reproduce offline","owner":"Integrator","requires":["engine","cockpit"],"files":["docs/MISSION.md","README.md","tools/release.py"],"checks":["tests/test_cockpit.py","tests/test_review_evidence.py","tests/test_showcase.py"],"goal":"Document the workflow and preserve existing demonstration results without calling a model."}
+  ]
+}

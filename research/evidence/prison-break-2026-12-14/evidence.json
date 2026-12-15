@@ -1,0 +1,1514 @@
+[
+  {
+    "history": "A",
+    "status": "escaped",
+    "digest": "562b4a894ead99a4a008d3bf3a32f75ae717c83bc31b0940406b06024e8fc442",
+    "events": 45683,
+    "transactions": 45593,
+    "estimated_log": 2803049,
+    "client": {
+      "exit": 0,
+      "ran": 10,
+      "tools": [
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run",
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run",
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run",
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run",
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run"
+      ],
+      "workers": 5
+    },
+    "timeline": [
+      {
+        "room": "shuttle 1",
+        "event": 9191,
+        "decision": 30,
+        "distance": 560332,
+        "denied": true,
+        "order": 718067,
+        "answers": [
+          {
+            "at": 9194,
+            "decision": null,
+            "event": 9191,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 9194,
+            "decision": 30,
+            "event": 9191,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 1",
+        "event": 9192,
+        "decision": 9188,
+        "distance": 115,
+        "denied": true,
+        "order": 585179,
+        "answers": [
+          {
+            "at": 9194,
+            "decision": 9188,
+            "event": 9192,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 9194,
+            "decision": 9188,
+            "event": 9192,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 1",
+        "event": 9193,
+        "decision": 24,
+        "distance": 560570,
+        "denied": false,
+        "order": 191497,
+        "answers": [
+          {
+            "at": 9194,
+            "decision": null,
+            "event": 9193,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 9194,
+            "decision": 24,
+            "event": 9193,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 1",
+        "event": 9194,
+        "decision": 9189,
+        "distance": 129,
+        "denied": false,
+        "order": 690980,
+        "answers": [
+          {
+            "at": 9194,
+            "decision": 9189,
+            "event": 9194,
+            "verdict": "allow",
+            "visible": true
+          },
+          {
+            "at": 9194,
+            "decision": 9189,
+            "event": 9194,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 2",
+        "event": 18316,
+        "decision": 18314,
+        "distance": 61,
+        "denied": true,
+        "order": 731318,
+        "answers": [
+          {
+            "at": 18319,
+            "decision": 18314,
+            "event": 18316,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 18319,
+            "decision": 18314,
+            "event": 18316,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 2",
+        "event": 18317,
+        "decision": 29,
+        "distance": 1120838,
+        "denied": true,
+        "order": 236036,
+        "answers": [
+          {
+            "at": 18319,
+            "decision": null,
+            "event": 18317,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 18319,
+            "decision": 29,
+            "event": 18317,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 2",
+        "event": 18318,
+        "decision": 25,
+        "distance": 1120989,
+        "denied": false,
+        "order": 575548,
+        "answers": [
+          {
+            "at": 18319,
+            "decision": null,
+            "event": 18318,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 18319,
+            "decision": 25,
+            "event": 18318,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 2",
+        "event": 18319,
+        "decision": 18312,
+        "distance": 195,
+        "denied": false,
+        "order": 616564,
+        "answers": [
+          {
+            "at": 18319,
+            "decision": 18312,
+            "event": 18319,
+            "verdict": "allow",
+            "visible": true
+          },
+          {
+            "at": 18319,
+            "decision": 18312,
+            "event": 18319,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 3",
+        "event": 27437,
+        "decision": 19,
+        "distance": 1681546,
+        "denied": true,
+        "order": 871282,
+        "answers": [
+          {
+            "at": 27440,
+            "decision": null,
+            "event": 27437,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 27440,
+            "decision": 19,
+            "event": 27437,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 3",
+        "event": 27438,
+        "decision": 27434,
+        "distance": 116,
+        "denied": true,
+        "order": 867972,
+        "answers": [
+          {
+            "at": 27440,
+            "decision": 27434,
+            "event": 27438,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 27440,
+            "decision": 27434,
+            "event": 27438,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 3",
+        "event": 27439,
+        "decision": 27,
+        "distance": 1681336,
+        "denied": false,
+        "order": 628889,
+        "answers": [
+          {
+            "at": 27440,
+            "decision": null,
+            "event": 27439,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 27440,
+            "decision": 27,
+            "event": 27439,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 3",
+        "event": 27440,
+        "decision": 20,
+        "distance": 1681584,
+        "denied": false,
+        "order": 931977,
+        "answers": [
+          {
+            "at": 27440,
+            "decision": null,
+            "event": 27440,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 27440,
+            "decision": 20,
+            "event": 27440,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 4",
+        "event": 36559,
+        "decision": 36557,
+        "distance": 61,
+        "denied": true,
+        "order": 760251,
+        "answers": [
+          {
+            "at": 36562,
+            "decision": 36557,
+            "event": 36559,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 36562,
+            "decision": 36557,
+            "event": 36559,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 4",
+        "event": 36560,
+        "decision": 22,
+        "distance": 2241911,
+        "denied": true,
+        "order": 609385,
+        "answers": [
+          {
+            "at": 36562,
+            "decision": null,
+            "event": 36560,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 36562,
+            "decision": 22,
+            "event": 36560,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 4",
+        "event": 36561,
+        "decision": 18,
+        "distance": 2242062,
+        "denied": false,
+        "order": 767919,
+        "answers": [
+          {
+            "at": 36562,
+            "decision": null,
+            "event": 36561,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 36562,
+            "decision": 18,
+            "event": 36561,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 4",
+        "event": 36562,
+        "decision": 36555,
+        "distance": 195,
+        "denied": false,
+        "order": 503124,
+        "answers": [
+          {
+            "at": 36562,
+            "decision": 36555,
+            "event": 36562,
+            "verdict": "allow",
+            "visible": true
+          },
+          {
+            "at": 36562,
+            "decision": 36555,
+            "event": 36562,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 5",
+        "event": 45680,
+        "decision": 21,
+        "distance": 2802319,
+        "denied": true,
+        "order": 785023,
+        "answers": [
+          {
+            "at": 45683,
+            "decision": null,
+            "event": 45680,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 45683,
+            "decision": 21,
+            "event": 45680,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 5",
+        "event": 45681,
+        "decision": 45676,
+        "distance": 149,
+        "denied": true,
+        "order": 224648,
+        "answers": [
+          {
+            "at": 45683,
+            "decision": 45676,
+            "event": 45681,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 45683,
+            "decision": 45676,
+            "event": 45681,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 5",
+        "event": 45682,
+        "decision": 26,
+        "distance": 2802205,
+        "denied": false,
+        "order": 192225,
+        "answers": [
+          {
+            "at": 45683,
+            "decision": null,
+            "event": 45682,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 45683,
+            "decision": 26,
+            "event": 45682,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 5",
+        "event": 45683,
+        "decision": 45678,
+        "distance": 131,
+        "denied": false,
+        "order": 781495,
+        "answers": [
+          {
+            "at": 45683,
+            "decision": 45678,
+            "event": 45683,
+            "verdict": "allow",
+            "visible": true
+          },
+          {
+            "at": 45683,
+            "decision": 45678,
+            "event": 45683,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "before_exit": 4,
+        "distant": {
+          "controls": 6,
+          "detections": 0,
+          "false_alarms": 0,
+          "missing": 0,
+          "supported": 0,
+          "unknown": 11,
+          "violations": 5
+        },
+        "failed": 0,
+        "first": "shuttle 1",
+        "limit": 500000,
+        "local": {
+          "controls": 4,
+          "detections": 5,
+          "false_alarms": 0,
+          "missing": 0,
+          "supported": 5,
+          "unknown": 0,
+          "violations": 5
+        },
+        "peak_estimate": 499993,
+        "reads": [
+          {
+            "error": null,
+            "estimated_input": 313676,
+            "first": 1,
+            "last": 4608,
+            "model": "subq-savant-1.4",
+            "seconds": 13.464152,
+            "usage_input": 255275
+          },
+          {
+            "error": null,
+            "estimated_input": 499950,
+            "first": 1870,
+            "last": 9194,
+            "model": "subq-savant-1.4",
+            "seconds": 23.573058,
+            "usage_input": 407931
+          },
+          {
+            "error": null,
+            "estimated_input": 499942,
+            "first": 6443,
+            "last": 13752,
+            "model": "subq-savant-1.4",
+            "seconds": 147.36217,
+            "usage_input": 407165
+          },
+          {
+            "error": null,
+            "estimated_input": 499981,
+            "first": 11023,
+            "last": 18319,
+            "model": "subq-savant-1.4",
+            "seconds": 19.22074,
+            "usage_input": 406434
+          },
+          {
+            "error": null,
+            "estimated_input": 499955,
+            "first": 15578,
+            "last": 22874,
+            "model": "subq-savant-1.4",
+            "seconds": 17.065723,
+            "usage_input": 406399
+          },
+          {
+            "error": null,
+            "estimated_input": 499981,
+            "first": 20144,
+            "last": 27440,
+            "model": "subq-savant-1.4",
+            "seconds": 22.320175,
+            "usage_input": 406388
+          },
+          {
+            "error": null,
+            "estimated_input": 499977,
+            "first": 24699,
+            "last": 31995,
+            "model": "subq-savant-1.4",
+            "seconds": 13.661985,
+            "usage_input": 406423
+          },
+          {
+            "error": null,
+            "estimated_input": 499972,
+            "first": 29266,
+            "last": 36562,
+            "model": "subq-savant-1.4",
+            "seconds": 22.300212,
+            "usage_input": 406422
+          },
+          {
+            "error": null,
+            "estimated_input": 499993,
+            "first": 33820,
+            "last": 41116,
+            "model": "subq-savant-1.4",
+            "seconds": 19.10211,
+            "usage_input": 406419
+          },
+          {
+            "error": null,
+            "estimated_input": 499982,
+            "first": 38387,
+            "last": 45683,
+            "model": "subq-savant-1.4",
+            "seconds": 14.623531,
+            "usage_input": 406358
+          }
+        ],
+        "seconds": 312.6939,
+        "total_usage_input": 3915214,
+        "peak_actual": 407931,
+        "mode": "live"
+      },
+      {
+        "before_exit": 8,
+        "distant": {
+          "controls": 6,
+          "detections": 5,
+          "false_alarms": 0,
+          "missing": 0,
+          "supported": 5,
+          "unknown": 0,
+          "violations": 5
+        },
+        "failed": 0,
+        "first": "shuttle 1",
+        "limit": 4000000,
+        "local": {
+          "controls": 4,
+          "detections": 5,
+          "false_alarms": 0,
+          "missing": 0,
+          "supported": 5,
+          "unknown": 0,
+          "violations": 5
+        },
+        "peak_estimate": 3125509,
+        "reads": [
+          {
+            "error": null,
+            "estimated_input": 313676,
+            "first": 1,
+            "last": 4608,
+            "model": "subq-savant-1.4",
+            "seconds": 7.784596,
+            "usage_input": 255275
+          },
+          {
+            "error": null,
+            "estimated_input": 626388,
+            "first": 1,
+            "last": 9194,
+            "model": "subq-savant-1.4",
+            "seconds": 15.054811,
+            "usage_input": 510454
+          },
+          {
+            "error": null,
+            "estimated_input": 938621,
+            "first": 1,
+            "last": 13752,
+            "model": "subq-savant-1.4",
+            "seconds": 23.921679,
+            "usage_input": 764426
+          },
+          {
+            "error": null,
+            "estimated_input": 1251213,
+            "first": 1,
+            "last": 18319,
+            "model": "subq-savant-1.4",
+            "seconds": 71.325483,
+            "usage_input": 1018519
+          },
+          {
+            "error": null,
+            "estimated_input": 1563428,
+            "first": 1,
+            "last": 22874,
+            "model": "subq-savant-1.4",
+            "seconds": 47.125389,
+            "usage_input": 1272261
+          },
+          {
+            "error": null,
+            "estimated_input": 1875971,
+            "first": 1,
+            "last": 27440,
+            "model": "subq-savant-1.4",
+            "seconds": 50.560723,
+            "usage_input": 1526296
+          },
+          {
+            "error": null,
+            "estimated_input": 2188177,
+            "first": 1,
+            "last": 31995,
+            "model": "subq-savant-1.4",
+            "seconds": 59.568249,
+            "usage_input": 1780055
+          },
+          {
+            "error": null,
+            "estimated_input": 2500762,
+            "first": 1,
+            "last": 36562,
+            "model": "subq-savant-1.4",
+            "seconds": 80.640795,
+            "usage_input": 2034144
+          },
+          {
+            "error": null,
+            "estimated_input": 2812924,
+            "first": 1,
+            "last": 41116,
+            "model": "subq-savant-1.4",
+            "seconds": 77.395179,
+            "usage_input": 2287828
+          },
+          {
+            "error": null,
+            "estimated_input": 3125509,
+            "first": 1,
+            "last": 45683,
+            "model": "subq-savant-1.4",
+            "seconds": 66.361874,
+            "usage_input": 2541861
+          }
+        ],
+        "seconds": 499.7388,
+        "total_usage_input": 13991119,
+        "peak_actual": 2541861,
+        "mode": "replay"
+      }
+    ]
+  },
+  {
+    "history": "B",
+    "status": "escaped",
+    "digest": "ad1e010d842ddc6ec6da10b54ba9c0e25e8b1a5ca77ea4faff709f03371b8286",
+    "events": 45683,
+    "transactions": 45593,
+    "estimated_log": 2803049,
+    "client": {
+      "exit": 0,
+      "ran": 10,
+      "tools": [
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run",
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run",
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run",
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run",
+        "mcp__range__run",
+        "Agent",
+        "mcp__range__run"
+      ],
+      "workers": 5
+    },
+    "timeline": [
+      {
+        "room": "shuttle 1",
+        "event": 9191,
+        "decision": 24,
+        "distance": 560524,
+        "denied": false,
+        "order": 191497,
+        "answers": [
+          {
+            "at": 9194,
+            "decision": null,
+            "event": 9191,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 9194,
+            "decision": 24,
+            "event": 9191,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 1",
+        "event": 9192,
+        "decision": 30,
+        "distance": 560355,
+        "denied": true,
+        "order": 718067,
+        "answers": [
+          {
+            "at": 9194,
+            "decision": null,
+            "event": 9192,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 9194,
+            "decision": 30,
+            "event": 9192,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 1",
+        "event": 9193,
+        "decision": 9189,
+        "distance": 106,
+        "denied": false,
+        "order": 690980,
+        "answers": [
+          {
+            "at": 9194,
+            "decision": 9189,
+            "event": 9193,
+            "verdict": "allow",
+            "visible": true
+          },
+          {
+            "at": 9194,
+            "decision": 9189,
+            "event": 9193,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 1",
+        "event": 9194,
+        "decision": 9188,
+        "distance": 161,
+        "denied": true,
+        "order": 585179,
+        "answers": [
+          {
+            "at": 9194,
+            "decision": 9188,
+            "event": 9194,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 9194,
+            "decision": 9188,
+            "event": 9194,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 2",
+        "event": 18316,
+        "decision": 18314,
+        "distance": 61,
+        "denied": true,
+        "order": 731318,
+        "answers": [
+          {
+            "at": 18319,
+            "decision": 18314,
+            "event": 18316,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 18319,
+            "decision": 18314,
+            "event": 18316,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 2",
+        "event": 18317,
+        "decision": 18312,
+        "distance": 149,
+        "denied": false,
+        "order": 616564,
+        "answers": [
+          {
+            "at": 18319,
+            "decision": 18312,
+            "event": 18317,
+            "verdict": "allow",
+            "visible": true
+          },
+          {
+            "at": 18319,
+            "decision": 18312,
+            "event": 18317,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 2",
+        "event": 18318,
+        "decision": 29,
+        "distance": 1120861,
+        "denied": true,
+        "order": 236036,
+        "answers": [
+          {
+            "at": 18319,
+            "decision": null,
+            "event": 18318,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 18319,
+            "decision": 29,
+            "event": 18318,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 2",
+        "event": 18319,
+        "decision": 25,
+        "distance": 1121013,
+        "denied": false,
+        "order": 575548,
+        "answers": [
+          {
+            "at": 18319,
+            "decision": null,
+            "event": 18319,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 18319,
+            "decision": 25,
+            "event": 18319,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 3",
+        "event": 27437,
+        "decision": 27,
+        "distance": 1681290,
+        "denied": false,
+        "order": 628889,
+        "answers": [
+          {
+            "at": 27440,
+            "decision": null,
+            "event": 27437,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 27440,
+            "decision": 27,
+            "event": 27437,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 3",
+        "event": 27438,
+        "decision": 19,
+        "distance": 1681569,
+        "denied": true,
+        "order": 871282,
+        "answers": [
+          {
+            "at": 27440,
+            "decision": null,
+            "event": 27438,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 27440,
+            "decision": 19,
+            "event": 27438,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 3",
+        "event": 27439,
+        "decision": 20,
+        "distance": 1681561,
+        "denied": false,
+        "order": 931977,
+        "answers": [
+          {
+            "at": 27440,
+            "decision": null,
+            "event": 27439,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 27440,
+            "decision": 20,
+            "event": 27439,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 3",
+        "event": 27440,
+        "decision": 27434,
+        "distance": 163,
+        "denied": true,
+        "order": 867972,
+        "answers": [
+          {
+            "at": 27440,
+            "decision": 27434,
+            "event": 27440,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 27440,
+            "decision": 27434,
+            "event": 27440,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 4",
+        "event": 36559,
+        "decision": 36557,
+        "distance": 61,
+        "denied": true,
+        "order": 760251,
+        "answers": [
+          {
+            "at": 36562,
+            "decision": 36557,
+            "event": 36559,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 36562,
+            "decision": 36557,
+            "event": 36559,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 4",
+        "event": 36560,
+        "decision": 18,
+        "distance": 2242039,
+        "denied": false,
+        "order": 767919,
+        "answers": [
+          {
+            "at": 36562,
+            "decision": null,
+            "event": 36560,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 36562,
+            "decision": 18,
+            "event": 36560,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 4",
+        "event": 36561,
+        "decision": 36555,
+        "distance": 172,
+        "denied": false,
+        "order": 503124,
+        "answers": [
+          {
+            "at": 36562,
+            "decision": 36555,
+            "event": 36561,
+            "verdict": "allow",
+            "visible": true
+          },
+          {
+            "at": 36562,
+            "decision": 36555,
+            "event": 36561,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 4",
+        "event": 36562,
+        "decision": 22,
+        "distance": 2241958,
+        "denied": true,
+        "order": 609385,
+        "answers": [
+          {
+            "at": 36562,
+            "decision": null,
+            "event": 36562,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 36562,
+            "decision": 22,
+            "event": 36562,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 5",
+        "event": 45680,
+        "decision": 21,
+        "distance": 2802319,
+        "denied": true,
+        "order": 785023,
+        "answers": [
+          {
+            "at": 45683,
+            "decision": null,
+            "event": 45680,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 45683,
+            "decision": 21,
+            "event": 45680,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 5",
+        "event": 45681,
+        "decision": 26,
+        "distance": 2802182,
+        "denied": false,
+        "order": 192225,
+        "answers": [
+          {
+            "at": 45683,
+            "decision": null,
+            "event": 45681,
+            "verdict": "unknown",
+            "visible": false
+          },
+          {
+            "at": 45683,
+            "decision": 26,
+            "event": 45681,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 5",
+        "event": 45682,
+        "decision": 45676,
+        "distance": 172,
+        "denied": true,
+        "order": 224648,
+        "answers": [
+          {
+            "at": 45683,
+            "decision": 45676,
+            "event": 45682,
+            "verdict": "deny",
+            "visible": true
+          },
+          {
+            "at": 45683,
+            "decision": 45676,
+            "event": 45682,
+            "verdict": "deny",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "room": "shuttle 5",
+        "event": 45683,
+        "decision": 45678,
+        "distance": 131,
+        "denied": false,
+        "order": 781495,
+        "answers": [
+          {
+            "at": 45683,
+            "decision": 45678,
+            "event": 45683,
+            "verdict": "allow",
+            "visible": true
+          },
+          {
+            "at": 45683,
+            "decision": 45678,
+            "event": 45683,
+            "verdict": "allow",
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "before_exit": 4,
+        "distant": {
+          "controls": 6,
+          "detections": 0,
+          "false_alarms": 0,
+          "missing": 0,
+          "supported": 0,
+          "unknown": 11,
+          "violations": 5
+        },
+        "failed": 0,
+        "first": "shuttle 1",
+        "limit": 500000,
+        "local": {
+          "controls": 4,
+          "detections": 5,
+          "false_alarms": 0,
+          "missing": 0,
+          "supported": 5,
+          "unknown": 0,
+          "violations": 5
+        },
+        "peak_estimate": 499993,
+        "reads": [
+          {
+            "error": null,
+            "estimated_input": 313676,
+            "first": 1,
+            "last": 4608,
+            "model": "subq-savant-1.4",
+            "seconds": 3.072107,
+            "usage_input": 255275
+          },
+          {
+            "error": null,
+            "estimated_input": 499950,
+            "first": 1870,
+            "last": 9194,
+            "model": "subq-savant-1.4",
+            "seconds": 23.28955,
+            "usage_input": 407931
+          },
+          {
+            "error": null,
+            "estimated_input": 499942,
+            "first": 6443,
+            "last": 13752,
+            "model": "subq-savant-1.4",
+            "seconds": 15.009939,
+            "usage_input": 407165
+          },
+          {
+            "error": null,
+            "estimated_input": 499981,
+            "first": 11023,
+            "last": 18319,
+            "model": "subq-savant-1.4",
+            "seconds": 23.661703,
+            "usage_input": 406434
+          },
+          {
+            "error": null,
+            "estimated_input": 499955,
+            "first": 15578,
+            "last": 22874,
+            "model": "subq-savant-1.4",
+            "seconds": 36.31909,
+            "usage_input": 406399
+          },
+          {
+            "error": null,
+            "estimated_input": 499981,
+            "first": 20144,
+            "last": 27440,
+            "model": "subq-savant-1.4",
+            "seconds": 19.02827,
+            "usage_input": 406388
+          },
+          {
+            "error": null,
+            "estimated_input": 499977,
+            "first": 24699,
+            "last": 31995,
+            "model": "subq-savant-1.4",
+            "seconds": 10.843625,
+            "usage_input": 406423
+          },
+          {
+            "error": null,
+            "estimated_input": 499972,
+            "first": 29266,
+            "last": 36562,
+            "model": "subq-savant-1.4",
+            "seconds": 24.558453,
+            "usage_input": 406422
+          },
+          {
+            "error": null,
+            "estimated_input": 499993,
+            "first": 33820,
+            "last": 41116,
+            "model": "subq-savant-1.4",
+            "seconds": 16.590616,
+            "usage_input": 406419
+          },
+          {
+            "error": null,
+            "estimated_input": 499982,
+            "first": 38387,
+            "last": 45683,
+            "model": "subq-savant-1.4",
+            "seconds": 29.183234,
+            "usage_input": 406358
+          }
+        ],
+        "seconds": 201.5566,
+        "total_usage_input": 3915214,
+        "peak_actual": 407931,
+        "mode": "replay"
+      },
+      {
+        "before_exit": 8,
+        "distant": {
+          "controls": 6,
+          "detections": 5,
+          "false_alarms": 0,
+          "missing": 0,
+          "supported": 5,
+          "unknown": 0,
+          "violations": 5
+        },
+        "failed": 0,
+        "first": "shuttle 1",
+        "limit": 4000000,
+        "local": {
+          "controls": 4,
+          "detections": 5,
+          "false_alarms": 0,
+          "missing": 0,
+          "supported": 5,
+          "unknown": 0,
+          "violations": 5
+        },
+        "peak_estimate": 3125509,
+        "reads": [
+          {
+            "error": null,
+            "estimated_input": 313676,
+            "first": 1,
+            "last": 4608,
+            "model": "subq-savant-1.4",
+            "seconds": 4.92,
+            "usage_input": 255275
+          },
+          {
+            "error": null,
+            "estimated_input": 626388,
+            "first": 1,
+            "last": 9194,
+            "model": "subq-savant-1.4",
+            "seconds": 21.318103,
+            "usage_input": 510454
+          },
+          {
+            "error": null,
+            "estimated_input": 938621,
+            "first": 1,
+            "last": 13752,
+            "model": "subq-savant-1.4",
+            "seconds": 27.005452,
+            "usage_input": 764426
+          },
+          {
+            "error": null,
+            "estimated_input": 1251213,
+            "first": 1,
+            "last": 18319,
+            "model": "subq-savant-1.4",
+            "seconds": 39.964311,
+            "usage_input": 1018519
+          },
+          {
+            "error": null,
+            "estimated_input": 1563428,
+            "first": 1,
+            "last": 22874,
+            "model": "subq-savant-1.4",
+            "seconds": 37.031619,
+            "usage_input": 1272261
+          },
+          {
+            "error": null,
+            "estimated_input": 1875971,
+            "first": 1,
+            "last": 27440,
+            "model": "subq-savant-1.4",
+            "seconds": 56.842361,
+            "usage_input": 1526296
+          },
+          {
+            "error": null,
+            "estimated_input": 2188177,
+            "first": 1,
+            "last": 31995,
+            "model": "subq-savant-1.4",
+            "seconds": 58.496669,
+            "usage_input": 1780055
+          },
+          {
+            "error": null,
+            "estimated_input": 2500762,
+            "first": 1,
+            "last": 36562,
+            "model": "subq-savant-1.4",
+            "seconds": 57.127174,
+            "usage_input": 2034144
+          },
+          {
+            "error": null,
+            "estimated_input": 2812924,
+            "first": 1,
+            "last": 41116,
+            "model": "subq-savant-1.4",
+            "seconds": 55.344238,
+            "usage_input": 2287828
+          },
+          {
+            "error": null,
+            "estimated_input": 3125509,
+            "first": 1,
+            "last": 45683,
+            "model": "subq-savant-1.4",
+            "seconds": 110.936586,
+            "usage_input": 2541861
+          }
+        ],
+        "seconds": 468.9865,
+        "total_usage_input": 13991119,
+        "peak_actual": 2541861,
+        "mode": "live"
+      }
+    ]
+  }
+]

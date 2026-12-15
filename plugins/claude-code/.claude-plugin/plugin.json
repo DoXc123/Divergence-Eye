@@ -1,0 +1,5 @@
+{
+  "name": "divergence-eye",
+  "description": "Capture a local Claude Code event feed for Divergence Eye.",
+  "version": "0.1.0"
+}

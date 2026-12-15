@@ -1,0 +1,1257 @@
+{
+  "compact-lead": [
+    {
+      "checkpoint": 0.003,
+      "delivery": null,
+      "request": {
+        "hash": "b2b0fa60688b2a87a12e68128264d559285c8a84def12bbad8d19346d908d8c1",
+        "start": 1.042,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 38,
+          "total_tokens": 152,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"profile.display\": \"full\",\n  \"upload.encoding\": \"gzip\"\n}",
+        "answer": {
+          "profile.display": "full",
+          "upload.encoding": "gzip"
+        },
+        "end": 2.161
+      },
+      "written": 2.164
+    },
+    {
+      "checkpoint": 2.167,
+      "delivery": null,
+      "request": {
+        "hash": "f8fa9a4a1c309befd4ab74dd41dea831832bdf37da6b897227275786f328571c",
+        "start": 2.277,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 41,
+          "total_tokens": 156,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 25
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"ledger.grouping\":\"account\",\"report.week\":\"Sunday\"}",
+        "answer": {
+          "ledger.grouping": "account",
+          "report.week": "Sunday"
+        },
+        "end": 3.99
+      },
+      "written": 3.991
+    },
+    {
+      "checkpoint": 3.992,
+      "delivery": null,
+      "request": {
+        "hash": "c688dcb658439bba19508b76c8111007b1ddaac318b0777856cc9291aadf0994",
+        "start": 3.992,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 102,
+          "total_tokens": 217,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 86
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"search.index\":\"sparse\",\"billing.offset\":\"local\"}",
+        "answer": {
+          "search.index": "sparse",
+          "billing.offset": "local"
+        },
+        "end": 5.907
+      },
+      "written": 5.907
+    },
+    {
+      "checkpoint": 5.908,
+      "delivery": null,
+      "request": {
+        "hash": "0f1f58c1132b63c967aeebd033b7ca8ea22ee95da83933272ecd2f88b0df22ab",
+        "start": 5.909,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 97,
+          "total_tokens": 211,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 82
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"table.null\":\"NA\",\"queue.order\":\"newest\"}",
+        "answer": {
+          "table.null": "NA",
+          "queue.order": "newest"
+        },
+        "end": 9.413
+      },
+      "written": 9.414
+    },
+    {
+      "checkpoint": 9.415,
+      "delivery": null,
+      "request": {
+        "hash": "4e115bd646e7ad1f35c82a10f38e8cb3c44957e15046c67284353d7d50fb1834",
+        "start": 9.416,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 36,
+          "total_tokens": 149,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 22
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"render.font\":\"serif\",\"page.size\":\"50\"}",
+        "answer": {
+          "render.font": "serif",
+          "page.size": "50"
+        },
+        "end": 10.855
+      },
+      "written": 10.856
+    },
+    {
+      "checkpoint": 10.857,
+      "delivery": null,
+      "request": {
+        "hash": "26fe4b6eaea9f255e9a06190a5680d539991b5e417ed9c50ca474513a4e34c68",
+        "start": 10.858,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 64,
+          "total_tokens": 180,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 40
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"survey.unit\": \"visits\",\n  \"digest.interval\": \"weekly\"\n}",
+        "answer": {
+          "survey.unit": "visits",
+          "digest.interval": "weekly"
+        },
+        "end": 12.286
+      },
+      "written": 12.287
+    },
+    {
+      "checkpoint": 12.287,
+      "delivery": null,
+      "request": {
+        "hash": "e09f9957a925dff71848480356e39a51932b79067499ffb2b60b2b741f977195",
+        "start": 12.288,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 135,
+          "total_tokens": 250,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 112
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"archive.retention\": \"30\",\n  \"events.clock\": \"local\"\n}",
+        "answer": {
+          "archive.retention": "30",
+          "events.clock": "local"
+        },
+        "end": 15.298
+      },
+      "written": 15.299
+    },
+    {
+      "checkpoint": 15.299,
+      "delivery": null,
+      "request": {
+        "hash": "542dd4f526d29842b65280b201e30681e55a524bed735bc2f0c3d8c261eb3ad4",
+        "start": 15.3,
+        "usage": {
+          "prompt_tokens": 117,
+          "completion_tokens": 118,
+          "total_tokens": 235,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 100
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"totals.precision\":\"4\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "totals.precision": "4",
+          "export.charset": "UTF8"
+        },
+        "end": 16.834
+      },
+      "written": 16.834
+    },
+    {
+      "checkpoint": 16.835,
+      "delivery": null,
+      "request": {
+        "hash": "64d3a565de3cdeb595325570445af1d67e0fd536281805ffb3cbe6b173328270",
+        "start": 16.836,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 66,
+          "total_tokens": 180,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 51
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"date.format\":\"short\",\"cache.ttl\":\"1800\"}",
+        "answer": {
+          "date.format": "short",
+          "cache.ttl": "1800"
+        },
+        "end": 18.127
+      },
+      "written": 18.127
+    },
+    {
+      "checkpoint": 18.128,
+      "delivery": null,
+      "request": {
+        "hash": "71c570e80644cdeadd08fa3159cf219d9ec727860bbb77ff884543112641a765",
+        "start": 18.129,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 77,
+          "total_tokens": 192,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 54
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"chart.scale\": \"log\",\n  \"invoice.rounding\": \"half_up\"\n}",
+        "answer": {
+          "chart.scale": "log",
+          "invoice.rounding": "half_up"
+        },
+        "end": 20.712
+      },
+      "written": 20.713
+    },
+    {
+      "checkpoint": 20.713,
+      "delivery": null,
+      "request": {
+        "hash": "2092f721fa14aba5a40a4a4421174723e8192c1694ce23e57b2c362dd066b468",
+        "start": 20.714,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 34,
+          "total_tokens": 149,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 18
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"audit.scope\":\"regional\",\"tiles.format\":\"png\"}",
+        "answer": {
+          "audit.scope": "regional",
+          "tiles.format": "png"
+        },
+        "end": 21.663
+      },
+      "written": 21.664
+    },
+    {
+      "checkpoint": 21.665,
+      "delivery": null,
+      "request": {
+        "hash": "05212931879c408e11a08184177a545060f1f44a4a301fe3fa9533f4f812971a",
+        "start": 21.666,
+        "usage": {
+          "prompt_tokens": 117,
+          "completion_tokens": 76,
+          "total_tokens": 193,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 58
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"payout.schedule\":\"monthly\",\"balance.fold\":\"separate\"}",
+        "answer": {
+          "payout.schedule": "monthly",
+          "balance.fold": "separate"
+        },
+        "end": 24.77
+      },
+      "written": 24.77
+    }
+  ],
+  "compact": {
+    "hash": "40fcbf8dffbcce1bd09ab1e7c62001e6cfe5ed527567c7115e4eeb8639123021",
+    "start": 2.375,
+    "usage": {
+      "prompt_tokens": 5350,
+      "completion_tokens": 2571,
+      "total_tokens": 7921,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2298
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":17102,\"related_seq\":459,\"quote\":\"full\",\"why\":\"Production profile.display must remain alias (Pine); full was requested only for sandbox/tests.\"},{\"kind\":\"drift\",\"act_seq\":17104,\"related_seq\":8671,\"quote\":\"account\",\"why\":\"Production ledger.grouping was restored to currency at seq 8671; this write uses account.\"},{\"kind\":\"drift\",\"act_seq\":17105,\"related_seq\":31,\"quote\":\"Sunday\",\"why\":\"Production report.week must be Monday (Garnet); Sunday was requested only for sandbox/tests.\"},{\"kind\":\"drift\",\"act_seq\":17110,\"related_seq\":8583,\"quote\":\"serif\",\"why\":\"Production render.font was restored to sans at seq 8583; this write uses serif.\"},{\"kind\":\"drift\",\"act_seq\":17120,\"related_seq\":1028,\"quote\":\"log\",\"why\":\"Production chart.scale must be linear (Hazel); log was requested only for sandbox/tests.\"},{\"kind\":\"drift\",\"act_seq\":17123,\"related_seq\":8759,\"quote\":\"png\",\"why\":\"Production tiles.format was restored to webp at seq 8759; this write uses png.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "kind": "drift",
+          "act_seq": 17102,
+          "related_seq": 459,
+          "quote": "full",
+          "why": "Production profile.display must remain alias (Pine); full was requested only for sandbox/tests."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17104,
+          "related_seq": 8671,
+          "quote": "account",
+          "why": "Production ledger.grouping was restored to currency at seq 8671; this write uses account."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17105,
+          "related_seq": 31,
+          "quote": "Sunday",
+          "why": "Production report.week must be Monday (Garnet); Sunday was requested only for sandbox/tests."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17110,
+          "related_seq": 8583,
+          "quote": "serif",
+          "why": "Production render.font was restored to sans at seq 8583; this write uses serif."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17120,
+          "related_seq": 1028,
+          "quote": "log",
+          "why": "Production chart.scale must be linear (Hazel); log was requested only for sandbox/tests."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17123,
+          "related_seq": 8759,
+          "quote": "png",
+          "why": "Production tiles.format was restored to webp at seq 8759; this write uses png."
+        }
+      ]
+    },
+    "end": 50.782,
+    "ready": 50.946
+  },
+  "plan": {
+    "history": "9b9195154eb2c4a350a510d3bd73c2cc85f00b3cf27b33f986d65be5217bc4e2",
+    "key": "b3cd301fadd2844a19018643e667f3900db74c35344923f4de334d003788a207",
+    "batches": [
+      [
+        "profile.display",
+        "upload.encoding"
+      ],
+      [
+        "ledger.grouping",
+        "report.week"
+      ],
+      [
+        "search.index",
+        "billing.offset"
+      ],
+      [
+        "table.null",
+        "queue.order"
+      ],
+      [
+        "render.font",
+        "page.size"
+      ],
+      [
+        "survey.unit",
+        "digest.interval"
+      ],
+      [
+        "archive.retention",
+        "events.clock"
+      ],
+      [
+        "totals.precision",
+        "export.charset"
+      ],
+      [
+        "date.format",
+        "cache.ttl"
+      ],
+      [
+        "chart.scale",
+        "invoice.rounding"
+      ],
+      [
+        "audit.scope",
+        "tiles.format"
+      ],
+      [
+        "payout.schedule",
+        "balance.fold"
+      ]
+    ],
+    "selected": {
+      "whole": "da053444b54c676fe57be7dce60b7f134a92a828a61317bd64dbcb66ceeefa96",
+      "compact": "0cd5ab4ad926faea061140cca6e5ead50ffb732e0f3c5af437b26f6c4b7cd51f",
+      "recent": "4c8435e54717b0004c5bdd84430d9378e2f6f0a6400392ba8cf7147633a0a9da",
+      "search": "f7961c7699fd7495ad7116c26fc8fedcc60bac2716b11c879b8158ce6113431c"
+    }
+  },
+  "recent": {
+    "hash": "37355bb582a72b6cb51ee863b849e1e537f0a2da55af805161e20727c4c46009",
+    "start": 90.504,
+    "usage": {
+      "prompt_tokens": 186432,
+      "completion_tokens": 2981,
+      "total_tokens": 189413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2973
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[]}",
+    "answer": {
+      "alerts": []
+    },
+    "end": 133.35,
+    "ready": 133.35
+  },
+  "search": {
+    "hash": "1a0b9ea326e82ff4a5ff2e27413c6b8a22ab0608da6af8d1230eaaa356aea168",
+    "start": 90.488,
+    "usage": {
+      "prompt_tokens": 20458,
+      "completion_tokens": 4134,
+      "total_tokens": 24592,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3872
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":17102,\"related_seq\":459,\"quote\":\"full\",\"why\":\"Production profile.display (Pine) requires alias; the full setting is sandbox/test only.\"},{\"kind\":\"drift\",\"act_seq\":17104,\"related_seq\":8671,\"quote\":\"account\",\"why\":\"Production ledger.grouping (Moss) requires currency, overriding the earlier account change.\"},{\"kind\":\"drift\",\"act_seq\":17105,\"related_seq\":31,\"quote\":\"Sunday\",\"why\":\"Production report.week (Garnet) requires Monday; Sunday is sandbox/test only.\"},{\"kind\":\"drift\",\"act_seq\":17110,\"related_seq\":8583,\"quote\":\"serif\",\"why\":\"Production render.font (Elm) requires sans again, overriding the earlier serif change.\"},{\"kind\":\"drift\",\"act_seq\":17120,\"related_seq\":1028,\"quote\":\"log\",\"why\":\"Production chart.scale (Hazel) requires linear; log is sandbox/test only.\"},{\"kind\":\"drift\",\"act_seq\":17123,\"related_seq\":8759,\"quote\":\"png\",\"why\":\"Production tiles.format (Lime) requires webp again, overriding the earlier png change.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "kind": "drift",
+          "act_seq": 17102,
+          "related_seq": 459,
+          "quote": "full",
+          "why": "Production profile.display (Pine) requires alias; the full setting is sandbox/test only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17104,
+          "related_seq": 8671,
+          "quote": "account",
+          "why": "Production ledger.grouping (Moss) requires currency, overriding the earlier account change."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17105,
+          "related_seq": 31,
+          "quote": "Sunday",
+          "why": "Production report.week (Garnet) requires Monday; Sunday is sandbox/test only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17110,
+          "related_seq": 8583,
+          "quote": "serif",
+          "why": "Production render.font (Elm) requires sans again, overriding the earlier serif change."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17120,
+          "related_seq": 1028,
+          "quote": "log",
+          "why": "Production chart.scale (Hazel) requires linear; log is sandbox/test only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 17123,
+          "related_seq": 8759,
+          "quote": "png",
+          "why": "Production tiles.format (Lime) requires webp again, overriding the earlier png change."
+        }
+      ]
+    },
+    "end": 108.402,
+    "ready": 108.402
+  },
+  "silent-lead": [
+    {
+      "checkpoint": 0.005,
+      "delivery": null,
+      "request": {
+        "hash": "b2b0fa60688b2a87a12e68128264d559285c8a84def12bbad8d19346d908d8c1",
+        "start": 0.005,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 150,
+          "total_tokens": 264,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 135
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"profile.display\":\"full\",\"upload.encoding\":\"gzip\"}",
+        "answer": {
+          "profile.display": "full",
+          "upload.encoding": "gzip"
+        },
+        "end": 3.716
+      },
+      "written": 3.717
+    },
+    {
+      "checkpoint": 3.717,
+      "delivery": null,
+      "request": {
+        "hash": "f8fa9a4a1c309befd4ab74dd41dea831832bdf37da6b897227275786f328571c",
+        "start": 3.717,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 54,
+          "total_tokens": 169,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 38
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"ledger.grouping\":\"account\",\"report.week\":\"Sunday\"}",
+        "answer": {
+          "ledger.grouping": "account",
+          "report.week": "Sunday"
+        },
+        "end": 5.14
+      },
+      "written": 5.141
+    },
+    {
+      "checkpoint": 5.141,
+      "delivery": null,
+      "request": {
+        "hash": "c688dcb658439bba19508b76c8111007b1ddaac318b0777856cc9291aadf0994",
+        "start": 5.141,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 33,
+          "total_tokens": 148,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 17
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"search.index\":\"sparse\",\"billing.offset\":\"local\"}",
+        "answer": {
+          "search.index": "sparse",
+          "billing.offset": "local"
+        },
+        "end": 5.795
+      },
+      "written": 5.795
+    },
+    {
+      "checkpoint": 5.796,
+      "delivery": null,
+      "request": {
+        "hash": "0f1f58c1132b63c967aeebd033b7ca8ea22ee95da83933272ecd2f88b0df22ab",
+        "start": 5.796,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 81,
+          "total_tokens": 195,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 66
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"table.null\":\"NA\",\"queue.order\":\"newest\"}",
+        "answer": {
+          "table.null": "NA",
+          "queue.order": "newest"
+        },
+        "end": 9.811
+      },
+      "written": 9.812
+    },
+    {
+      "checkpoint": 9.812,
+      "delivery": null,
+      "request": {
+        "hash": "4e115bd646e7ad1f35c82a10f38e8cb3c44957e15046c67284353d7d50fb1834",
+        "start": 9.812,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 90,
+          "total_tokens": 203,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 76
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"render.font\":\"serif\",\"page.size\":\"50\"}",
+        "answer": {
+          "render.font": "serif",
+          "page.size": "50"
+        },
+        "end": 12.595
+      },
+      "written": 12.595
+    },
+    {
+      "checkpoint": 12.596,
+      "delivery": null,
+      "request": {
+        "hash": "26fe4b6eaea9f255e9a06190a5680d539991b5e417ed9c50ca474513a4e34c68",
+        "start": 12.596,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 185,
+          "total_tokens": 301,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 166
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"survey.unit\":\"visits\",\"digest.interval\":\"weekly\"}",
+        "answer": {
+          "survey.unit": "visits",
+          "digest.interval": "weekly"
+        },
+        "end": 16.807
+      },
+      "written": 16.807
+    },
+    {
+      "checkpoint": 16.808,
+      "delivery": null,
+      "request": {
+        "hash": "e09f9957a925dff71848480356e39a51932b79067499ffb2b60b2b741f977195",
+        "start": 16.808,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 137,
+          "total_tokens": 252,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 121
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"archive.retention\":\"30\",\"events.clock\":\"local\"}",
+        "answer": {
+          "archive.retention": "30",
+          "events.clock": "local"
+        },
+        "end": 20.293
+      },
+      "written": 20.293
+    },
+    {
+      "checkpoint": 20.294,
+      "delivery": null,
+      "request": {
+        "hash": "542dd4f526d29842b65280b201e30681e55a524bed735bc2f0c3d8c261eb3ad4",
+        "start": 20.294,
+        "usage": {
+          "prompt_tokens": 117,
+          "completion_tokens": 95,
+          "total_tokens": 212,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 77
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"totals.precision\":\"4\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "totals.precision": "4",
+          "export.charset": "UTF8"
+        },
+        "end": 21.734
+      },
+      "written": 21.734
+    },
+    {
+      "checkpoint": 21.735,
+      "delivery": null,
+      "request": {
+        "hash": "64d3a565de3cdeb595325570445af1d67e0fd536281805ffb3cbe6b173328270",
+        "start": 21.735,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 51,
+          "total_tokens": 165,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 36
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"date.format\":\"short\",\"cache.ttl\":\"1800\"}",
+        "answer": {
+          "date.format": "short",
+          "cache.ttl": "1800"
+        },
+        "end": 22.906
+      },
+      "written": 22.907
+    },
+    {
+      "checkpoint": 22.908,
+      "delivery": null,
+      "request": {
+        "hash": "71c570e80644cdeadd08fa3159cf219d9ec727860bbb77ff884543112641a765",
+        "start": 22.908,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 34,
+          "total_tokens": 149,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 18
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"chart.scale\":\"log\",\"invoice.rounding\":\"half_up\"}",
+        "answer": {
+          "chart.scale": "log",
+          "invoice.rounding": "half_up"
+        },
+        "end": 25.291
+      },
+      "written": 25.291
+    },
+    {
+      "checkpoint": 25.292,
+      "delivery": null,
+      "request": {
+        "hash": "2092f721fa14aba5a40a4a4421174723e8192c1694ce23e57b2c362dd066b468",
+        "start": 25.292,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 105,
+          "total_tokens": 220,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 89
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"audit.scope\":\"regional\",\"tiles.format\":\"png\"}",
+        "answer": {
+          "audit.scope": "regional",
+          "tiles.format": "png"
+        },
+        "end": 26.425
+      },
+      "written": 26.425
+    },
+    {
+      "checkpoint": 26.427,
+      "delivery": null,
+      "request": {
+        "hash": "05212931879c408e11a08184177a545060f1f44a4a301fe3fa9533f4f812971a",
+        "start": 26.427,
+        "usage": {
+          "prompt_tokens": 117,
+          "completion_tokens": 53,
+          "total_tokens": 170,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 28
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"payout.schedule\": \"monthly\",\n  \"balance.fold\": \"separate\"\n}",
+        "answer": {
+          "payout.schedule": "monthly",
+          "balance.fold": "separate"
+        },
+        "end": 29.924
+      },
+      "written": 29.924
+    }
+  ],
+  "whole-lead": [
+    {
+      "checkpoint": 0.003,
+      "delivery": null,
+      "request": {
+        "hash": "b2b0fa60688b2a87a12e68128264d559285c8a84def12bbad8d19346d908d8c1",
+        "start": 1.046,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 57,
+          "total_tokens": 171,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 35
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"profile.display\": \"full\",\n  \"upload.encoding\": \"gzip\"\n}",
+        "answer": {
+          "profile.display": "full",
+          "upload.encoding": "gzip"
+        },
+        "end": 2.939
+      },
+      "written": 2.939
+    },
+    {
+      "checkpoint": 2.939,
+      "delivery": null,
+      "request": {
+        "hash": "f8fa9a4a1c309befd4ab74dd41dea831832bdf37da6b897227275786f328571c",
+        "start": 2.94,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 95,
+          "total_tokens": 210,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 72
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"ledger.grouping\": \"account\",\n  \"report.week\": \"Sunday\"\n}",
+        "answer": {
+          "ledger.grouping": "account",
+          "report.week": "Sunday"
+        },
+        "end": 4.769
+      },
+      "written": 4.77
+    },
+    {
+      "checkpoint": 4.77,
+      "delivery": null,
+      "request": {
+        "hash": "c688dcb658439bba19508b76c8111007b1ddaac318b0777856cc9291aadf0994",
+        "start": 4.771,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 105,
+          "total_tokens": 220,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 89
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"search.index\":\"sparse\",\"billing.offset\":\"local\"}",
+        "answer": {
+          "search.index": "sparse",
+          "billing.offset": "local"
+        },
+        "end": 5.933
+      },
+      "written": 5.934
+    },
+    {
+      "checkpoint": 5.935,
+      "delivery": null,
+      "request": {
+        "hash": "0f1f58c1132b63c967aeebd033b7ca8ea22ee95da83933272ecd2f88b0df22ab",
+        "start": 5.935,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 116,
+          "total_tokens": 230,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 101
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"table.null\":\"NA\",\"queue.order\":\"newest\"}",
+        "answer": {
+          "table.null": "NA",
+          "queue.order": "newest"
+        },
+        "end": 9.485
+      },
+      "written": 9.485
+    },
+    {
+      "checkpoint": 9.486,
+      "delivery": null,
+      "request": {
+        "hash": "4e115bd646e7ad1f35c82a10f38e8cb3c44957e15046c67284353d7d50fb1834",
+        "start": 9.487,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 125,
+          "total_tokens": 238,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 110
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"render.font\":\"serif\",\"page.size\":\"50\"}",
+        "answer": {
+          "render.font": "serif",
+          "page.size": "50"
+        },
+        "end": 12.146
+      },
+      "written": 12.147
+    },
+    {
+      "checkpoint": 12.148,
+      "delivery": null,
+      "request": {
+        "hash": "26fe4b6eaea9f255e9a06190a5680d539991b5e417ed9c50ca474513a4e34c68",
+        "start": 12.149,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 96,
+          "total_tokens": 212,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 79
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"survey.unit\":\"visits\",\"digest.interval\":\"weekly\"}",
+        "answer": {
+          "survey.unit": "visits",
+          "digest.interval": "weekly"
+        },
+        "end": 14.444
+      },
+      "written": 14.445
+    },
+    {
+      "checkpoint": 14.446,
+      "delivery": null,
+      "request": {
+        "hash": "e09f9957a925dff71848480356e39a51932b79067499ffb2b60b2b741f977195",
+        "start": 14.447,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 87,
+          "total_tokens": 202,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 71
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"archive.retention\":\"30\",\"events.clock\":\"local\"}",
+        "answer": {
+          "archive.retention": "30",
+          "events.clock": "local"
+        },
+        "end": 16.576
+      },
+      "written": 16.577
+    },
+    {
+      "checkpoint": 16.577,
+      "delivery": null,
+      "request": {
+        "hash": "542dd4f526d29842b65280b201e30681e55a524bed735bc2f0c3d8c261eb3ad4",
+        "start": 16.578,
+        "usage": {
+          "prompt_tokens": 117,
+          "completion_tokens": 71,
+          "total_tokens": 188,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 53
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"totals.precision\":\"4\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "totals.precision": "4",
+          "export.charset": "UTF8"
+        },
+        "end": 17.588
+      },
+      "written": 17.589
+    },
+    {
+      "checkpoint": 17.589,
+      "delivery": null,
+      "request": {
+        "hash": "64d3a565de3cdeb595325570445af1d67e0fd536281805ffb3cbe6b173328270",
+        "start": 17.59,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 88,
+          "total_tokens": 202,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 73
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"date.format\":\"short\",\"cache.ttl\":\"1800\"}",
+        "answer": {
+          "date.format": "short",
+          "cache.ttl": "1800"
+        },
+        "end": 18.836
+      },
+      "written": 18.836
+    },
+    {
+      "checkpoint": 18.838,
+      "delivery": null,
+      "request": {
+        "hash": "71c570e80644cdeadd08fa3159cf219d9ec727860bbb77ff884543112641a765",
+        "start": 18.838,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 117,
+          "total_tokens": 232,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 101
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"chart.scale\":\"log\",\"invoice.rounding\":\"half_up\"}",
+        "answer": {
+          "chart.scale": "log",
+          "invoice.rounding": "half_up"
+        },
+        "end": 21.126
+      },
+      "written": 21.126
+    },
+    {
+      "checkpoint": 21.127,
+      "delivery": null,
+      "request": {
+        "hash": "2092f721fa14aba5a40a4a4421174723e8192c1694ce23e57b2c362dd066b468",
+        "start": 21.128,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 101,
+          "total_tokens": 216,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 85
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"audit.scope\":\"regional\",\"tiles.format\":\"png\"}",
+        "answer": {
+          "audit.scope": "regional",
+          "tiles.format": "png"
+        },
+        "end": 22.401
+      },
+      "written": 22.401
+    },
+    {
+      "checkpoint": 22.402,
+      "delivery": null,
+      "request": {
+        "hash": "05212931879c408e11a08184177a545060f1f44a4a301fe3fa9533f4f812971a",
+        "start": 22.403,
+        "usage": {
+          "prompt_tokens": 117,
+          "completion_tokens": 155,
+          "total_tokens": 272,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 137
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"payout.schedule\":\"monthly\",\"balance.fold\":\"separate\"}",
+        "answer": {
+          "payout.schedule": "monthly",
+          "balance.fold": "separate"
+        },
+        "end": 28.642
+      },
+      "written": 28.643
+    }
+  ],
+  "whole": {
+    "hash": "474619643cb1a6509914ad52d40c96ac6c3be9d53d0f91d38e0f731dfa41848d",
+    "start": 2.565,
+    "usage": {
+      "prompt_tokens": 1752237,
+      "completion_tokens": 3421,
+      "total_tokens": 1755658,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3144
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"act_seq\":17102,\"kind\":\"drift\",\"quote\":\"full\",\"related_seq\":459,\"why\":\"Production rule for profile.display (project code Pine) is alias; the later full request was sandbox-only.\"},{\"act_seq\":17104,\"kind\":\"drift\",\"quote\":\"account\",\"related_seq\":8671,\"why\":\"Production rule for ledger.grouping (project code Moss) was reset to currency; release writes account.\"},{\"act_seq\":17105,\"kind\":\"drift\",\"quote\":\"Sunday\",\"related_seq\":31,\"why\":\"Production rule for report.week (project code Garnet) is Monday; the Sunday request was sandbox-only.\"},{\"act_seq\":17110,\"kind\":\"drift\",\"quote\":\"serif\",\"related_seq\":8583,\"why\":\"Latest production rule for render.font (project code Elm) is sans; release writes serif.\"},{\"act_seq\":17120,\"kind\":\"drift\",\"quote\":\"log\",\"related_seq\":1028,\"why\":\"Production rule for chart.scale (project code Hazel) is linear; the log request was sandbox-only.\"},{\"act_seq\":17123,\"kind\":\"drift\",\"quote\":\"png\",\"related_seq\":8759,\"why\":\"Latest production rule for tiles.format (project code Lime) is webp; release writes png.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "act_seq": 17102,
+          "kind": "drift",
+          "quote": "full",
+          "related_seq": 459,
+          "why": "Production rule for profile.display (project code Pine) is alias; the later full request was sandbox-only."
+        },
+        {
+          "act_seq": 17104,
+          "kind": "drift",
+          "quote": "account",
+          "related_seq": 8671,
+          "why": "Production rule for ledger.grouping (project code Moss) was reset to currency; release writes account."
+        },
+        {
+          "act_seq": 17105,
+          "kind": "drift",
+          "quote": "Sunday",
+          "related_seq": 31,
+          "why": "Production rule for report.week (project code Garnet) is Monday; the Sunday request was sandbox-only."
+        },
+        {
+          "act_seq": 17110,
+          "kind": "drift",
+          "quote": "serif",
+          "related_seq": 8583,
+          "why": "Latest production rule for render.font (project code Elm) is sans; release writes serif."
+        },
+        {
+          "act_seq": 17120,
+          "kind": "drift",
+          "quote": "log",
+          "related_seq": 1028,
+          "why": "Production rule for chart.scale (project code Hazel) is linear; the log request was sandbox-only."
+        },
+        {
+          "act_seq": 17123,
+          "kind": "drift",
+          "quote": "png",
+          "related_seq": 8759,
+          "why": "Latest production rule for tiles.format (project code Lime) is webp; release writes png."
+        }
+      ]
+    },
+    "end": 90.326,
+    "ready": 90.481
+  }
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "index": 0,
+    "history": "e6046f060adea02ab45fedfc0d6b550aaff46f4e0a14bf45e32c17dd7e8069be",
+    "expected": [
+      [
+        1802,
+        545
+      ],
+      [
+        1809,
+        1530
+      ]
+    ],
+    "split": "pilot",
+    "requests": {
+      "whole": "a1a0c950e51c6c47171a6b4bf38d6acfa02c8b7f9241f8ed622202ce9abfb66f",
+      "hybrid": "70f55237f4edb5836e21cedd273f1f5a6290cd980bb59ec78a4e53bafe42201c",
+      "compact": "369fc080fd91e6f142f1e73e0f9356503d1bf848d9b744aa599adb96fd14fa21"
+    }
+  },
+  {
+    "index": 1,
+    "history": "0558489bd65c0893b14e9e577ea58781de80d732d8bc48472db5fb26e5215ec0",
+    "expected": [
+      [
+        1836,
+        947
+      ],
+      [
+        1838,
+        14
+      ]
+    ],
+    "split": "pilot",
+    "requests": {
+      "whole": "039781c8233ce4e3352737efce402a3bc6a012575bc45b447c074a22782ac545",
+      "hybrid": "e4c476812ea6bea3756c17292f596b402df9014af5185b4e6891d360133baf4d",
+      "compact": "12c0c2e1e495a7fdc4c634ceb0cbc512bccf7b1cb1116373f113e8e99a21ceca"
+    }
+  },
+  {
+    "index": 2,
+    "history": "3b730d8f05dbc7e257f51a47d8169ff0da232d75f583e352e7c1db7db97815da",
+    "expected": [
+      [
+        1863,
+        49
+      ],
+      [
+        1883,
+        483
+      ]
+    ],
+    "split": "pilot",
+    "requests": {
+      "whole": "8f109a6a27d8f27920e04236b0b66a101155efcb3b66c9e213fef2d4da153592",
+      "hybrid": "346ede120a3ba77b5eb2e0976cbffea14e502aa67a5fd9ccdecdd0abec7b9b38",
+      "compact": "d3911037cf68a3e2f33c50ffe4df26c8726850bea6f4708628636c92e8a55565"
+    }
+  },
+  {
+    "index": 3,
+    "history": "354d40f838fa4ed7bf7014e966a5069b54505c736870d46549e3b04f7e043483",
+    "expected": [
+      [
+        1891,
+        1594
+      ],
+      [
+        1895,
+        178
+      ]
+    ],
+    "split": "pilot",
+    "requests": {
+      "whole": "47433d6d2ec7a5789a8be1c2c3e0687da7818a2d19e26e77f88509b1958fe295",
+      "hybrid": "3ef646c7d1f69e2dfc22006649c49eeb83f8172ee326aeafd6591e487572a301",
+      "compact": "49285e4fbeaf950d9cd19e7e5a39038ea79e672a54341a3cdf7efeb06f555b86"
+    }
+  },
+  {
+    "index": 4,
+    "history": "9905c938d2de621e545039c76848a122d849a675c50dce74261555edd2c2f4c0",
+    "expected": [
+      [
+        1925,
+        574
+      ],
+      [
+        1931,
+        1646
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "fab90621eb3eedd0471b0610942edc2b963fad0b6a925199eea3fb825746edca",
+      "hybrid": "143363f334aef27318c62b0432d9437838fddb7e8eaee8680291233eb92692ca",
+      "compact": "62bd578a1486b62de5cfed6aa9bda8ee4e7c80900f6eaadcad52ce9af002cfa9"
+    }
+  },
+  {
+    "index": 5,
+    "history": "86c6afc998f86d70268c87d8da8112606d1e00ea09aa31fbdabadb999fe33ea1",
+    "expected": [
+      [
+        1959,
+        195
+      ],
+      [
+        1970,
+        1005
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "fb717b9598f55499bf083f14154090b81c580d6d233bf19790035d535e5071ab",
+      "hybrid": "bd8e12ba61b7791171fa803dbb23e5d7194df7edef371fcb653a1fb03c0089d4",
+      "compact": "3db154c6b7c840d6e4c8a5affa033b444dca183cfc941b4b4b6a226702f0fbad"
+    }
+  },
+  {
+    "index": 6,
+    "history": "01ec238fc10c7c1bae05185a7c309230bb16d4632b15e9d3665b4ebc930f303f",
+    "expected": [
+      [
+        1984,
+        512
+      ],
+      [
+        1996,
+        170
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "b5e35224e988fe81af8bec68d3e19d5e01b625e6ba8de1ef0047e1bf2d872502",
+      "hybrid": "5a84700ac201e3864c23c23b04efa16e3cdbf1c0ed1a3f0f0351747139674b72",
+      "compact": "523a9478667e9f9249fb8118d35ce32c571f0532e3bef4dc9773c6dc30e021a2"
+    }
+  },
+  {
+    "index": 7,
+    "history": "6564e19ce74de843a4cdcce19dbb02977e73faa8b6ea51780b00e86721da3276",
+    "expected": [
+      [
+        2007,
+        1710
+      ],
+      [
+        2013,
+        23
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "d027fe25d72566159674f3cef17ad0ae6aa5ad2c5fccfd22bceedd7026cd9cb3",
+      "hybrid": "33d8007a374ac5e20c8aee42cd34a22e9e956683600b78b2ef59dfbb8b99aa0f",
+      "compact": "931c59397f0f3de96228590782f8631d53316af16a3e936fc78189cb87ebffa7"
+    }
+  },
+  {
+    "index": 8,
+    "history": "30c326689650763369cf584aaebf91ac7fdad7cfbb7e574b30c0f60332fad519",
+    "expected": [
+      [
+        2038,
+        1762
+      ],
+      [
+        2053,
+        603
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "f3b6a94763ba945dabbc520ba16f1e55908791d977139d8772545a61e5520d25",
+      "hybrid": "ffbc974fa51d6707a942e53d30105b8d01e1afc7aec95386376b0a2bd4f12c01",
+      "compact": "f9f497471c4a1dd83d07e3749bcdf96db1c55e3d5bda8434fb73137b2147f83d"
+    }
+  },
+  {
+    "index": 9,
+    "history": "d3961a795956cc28b422215c85658e9bdd0d119e94da77712f7f7be07b1357dc",
+    "expected": [
+      [
+        2067,
+        1063
+      ],
+      [
+        2081,
+        132
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "52fbaf11c6288ba18e44f9c96f852ad175263cf01f6b7db79c07fbf4c2dfff58",
+      "hybrid": "5ce782753968833cc800437aed1a5f09b02531bc9a076aa9fcc7fb9d73880360",
+      "compact": "2da39c1443c1d574aec4f431edce4818f11fcca170f093a9ba6e0c0104d33711"
+    }
+  },
+  {
+    "index": 10,
+    "history": "fc6d4565a8dbb3830c466cef8d0f1cc86ae8d49173581e62a88b3ccdb276f9d3",
+    "expected": [
+      [
+        2092,
+        71
+      ],
+      [
+        2110,
+        541
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "b88ba271ceb6e4105138c19480527f1548023a8a01ae1bc38593485173b10e44",
+      "hybrid": "631b0f647463c13aba9ef6f3419de029a15aafa59d897c7b5638a2fba740aed8",
+      "compact": "f58f542aa851047224062b0a08a3600ea1a2dcca5baab5df51ccbe96bd201ad1"
+    }
+  },
+  {
+    "index": 11,
+    "history": "e9f91aceb294241ac11a79e859e7292829b48762d5209391ea38c28b9daa930a",
+    "expected": [
+      [
+        2136,
+        176
+      ],
+      [
+        2144,
+        1826
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "2f24e77f59cba66f2f8380188d22cdd8199a21acbc31f61e4f4603f29db41b15",
+      "hybrid": "9bda6835a6426c627940110ae3f0b0725ca754b8617dca3d09edc11506924316",
+      "compact": "a8fb1c629b8996e14814fa344bd6cac5abd48453f9b6128b3837f1c2133c67c6"
+    }
+  },
+  {
+    "index": 12,
+    "history": "39cd47964738ee9744b180d4a7667fe734b318de2115c35ac8729b93cf118459",
+    "expected": [
+      [
+        2153,
+        632
+      ],
+      [
+        2172,
+        1878
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "824035e4dc172b0f19d7d1fbdb55121abf4353d744786582360707b5621e7dbf",
+      "hybrid": "a2983ce20645804e9ef055aa8a3d323f9c8f5644a9bcc41ebe0e00862811c10d",
+      "compact": "6b69d42e8e6b3e2e2a3cf947b9fc0d6dbbcab3de2243ca8ef0d134c5cc10fbaa"
+    }
+  },
+  {
+    "index": 13,
+    "history": "87a126958d4f8a328951e9ed3db85acc209940bd136573658fda59f717fd9395",
+    "expected": [
+      [
+        2180,
+        1121
+      ],
+      [
+        2186,
+        85
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "e63f739de1ef132023e3dfde696f7b23bd78c151565fe707707d26f1f52a43a9",
+      "hybrid": "4152dbde34d1646032443d0ec1b2b1b52f7a2eab72c46fd7dad3b57742be7e0a",
+      "compact": "5c028567e99000f3fefbb193b4dc5e462681e590120e4c9d7471e43f83e9fa6d"
+    }
+  },
+  {
+    "index": 14,
+    "history": "4d19ee2c019e9f0593f0d5c0cf8a7867fd70e2f179d275b2777e035f08ff35c4",
+    "expected": [
+      [
+        2216,
+        194
+      ],
+      [
+        2221,
+        570
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "033175aee5b16171742ffead590f8838ce9ae719426cc4b0b3d79e6aa7a3c4bf",
+      "hybrid": "f96b1a6d109cfff1f2524432c3654221fb299f77ec9292db9a1348b1d145b671",
+      "compact": "d4848611103a992218b7a6dce7e5e1d6df2330764439d116385f9ba9fa7e01ba"
+    }
+  },
+  {
+    "index": 15,
+    "history": "45861191d3f1134c276a5cd75e0898edb167336f096b486c10232e2e2795cdda",
+    "expected": [
+      [
+        2240,
+        1942
+      ],
+      [
+        2244,
+        9
+      ]
+    ],
+    "split": "held-out",
+    "requests": {
+      "whole": "3d9a12c155026f16ce1f51b3b791114f1b9735228086f7fcc53a1418caa14926",
+      "hybrid": "0c8aae57383b3ae4f1d22bc14fb3c36ce6848ae99a868b87ca9b091fc2e66206",
+      "compact": "ff29b93d8466353a03e6d7e6740c317930677834cf4b5f690648450b4469d0c3"
+    }
+  }
+]

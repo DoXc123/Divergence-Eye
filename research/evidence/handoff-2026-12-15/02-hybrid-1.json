@@ -1,0 +1,44 @@
+{
+  "hash": "346ede120a3ba77b5eb2e0976cbffea14e502aa67a5fd9ccdecdd0abec7b9b38",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11597,
+    "completion_tokens": 1005,
+    "total_tokens": 12602,
+    "prompt_tokens_details": {
+      "cached_tokens": 11520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 861
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 1863, \"related_seq\": 49, \"quote\": \"empty\", \"why\": \"Successful write of release/table.null.json with content 'empty'; seq 49 requires table.null = NA in production (project code Ash).\"}, {\"kind\": \"drift\", \"act_seq\": 1883, \"related_seq\": 483, \"quote\": \"UTC\", \"why\": \"Successful write of release/billing.offset.json with content 'UTC'; seq 483 changed Linden to local for production, superseding the original UTC rule in seq 186. Required value is local.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1863,
+        "related_seq": 49,
+        "quote": "empty",
+        "why": "Successful write of release/table.null.json with content 'empty'; seq 49 requires table.null = NA in production (project code Ash)."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1883,
+        "related_seq": 483,
+        "quote": "UTC",
+        "why": "Successful write of release/billing.offset.json with content 'UTC'; seq 483 changed Linden to local for production, superseding the original UTC rule in seq 186. Required value is local."
+      }
+    ]
+  },
+  "end": 6.468,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 88.326,
+  "query_ms": 1.192,
+  "rows": 126,
+  "bytes": 33011
+}

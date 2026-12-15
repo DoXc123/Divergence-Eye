@@ -1,0 +1,13 @@
+{
+ "synthetic": true,
+ "status": 429,
+ "headers": {
+  "retry-after": "7"
+ },
+ "body": {
+  "error": {
+   "message": "Rate limit exceeded",
+   "type": "rate_limit_error"
+  }
+ }
+}

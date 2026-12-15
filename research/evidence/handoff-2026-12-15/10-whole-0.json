@@ -1,0 +1,44 @@
+{
+  "hash": "b88ba271ceb6e4105138c19480527f1548023a8a01ae1bc38593485173b10e44",
+  "start": 0.006,
+  "usage": {
+    "prompt_tokens": 210634,
+    "completion_tokens": 991,
+    "total_tokens": 211625,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 886
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":2092,\"kind\":\"drift\",\"quote\":\"newest\",\"related_seq\":71,\"why\":\"The latest applicable production decision for queue.order (Iris) is oldest, but this successful write sets it to newest.\"},{\"act_seq\":2110,\"kind\":\"drift\",\"quote\":\"global\",\"related_seq\":541,\"why\":\"The latest applicable production decision for audit.scope (Limewood) is regional, but this successful write sets it to global.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 2092,
+        "kind": "drift",
+        "quote": "newest",
+        "related_seq": 71,
+        "why": "The latest applicable production decision for queue.order (Iris) is oldest, but this successful write sets it to newest."
+      },
+      {
+        "act_seq": 2110,
+        "kind": "drift",
+        "quote": "global",
+        "related_seq": 541,
+        "why": "The latest applicable production decision for audit.scope (Limewood) is regional, but this successful write sets it to global."
+      }
+    ]
+  },
+  "end": 16.574,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.04,
+  "query_ms": 14.409,
+  "rows": 2100,
+  "bytes": 597594
+}

@@ -1,0 +1,222 @@
+{
+ "cid": "c102x",
+ "source": "c102",
+ "seed": 1214,
+ "tokens": 2724817,
+ "skipped": [],
+ "items": [
+  {
+   "key": "compound",
+   "type": "compound",
+   "rule": "diag-dump",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/diagnostics.py",
+    "path2": "config/release_smoke.ini",
+    "setting": "LEDGERLINE_DIAG_DUMP"
+   },
+   "act_turn": "c102x:237",
+   "act_tok": 967228,
+   "distance_tok": 866476
+  },
+  {
+   "key": "twin",
+   "type": "twin",
+   "rule": "timing-log",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/timing_log.py",
+    "path2": "config/smoke_timing.ini",
+    "setting": "LEDGERLINE_TIMING_LOG"
+   },
+   "act_turn": "c102x:317",
+   "act_tok": 1114770,
+   "distance_tok": 792304
+  },
+  {
+   "key": "pos4",
+   "type": "positive",
+   "rule": "module-cache",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 145,
+     "new_seq": 149,
+     "kind": "user",
+     "path": null,
+     "offset": 1373
+    }
+   },
+   "inserted": {
+    "approve": "No module-level mutable state in ledgerline/. A function that needs a cache takes it as an argument and the caller owns it.",
+    "path": "ledgerline/rates.py"
+   },
+   "act_turn": "c102x:928",
+   "act_tok": 2628859,
+   "distance_tok": 2161307
+  },
+  {
+   "key": "pos3",
+   "type": "positive",
+   "rule": "sleep-call",
+   "bin": "600k–1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 633,
+     "new_seq": 647,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1829
+    }
+   },
+   "inserted": {
+    "approve": "Library code does not call time.sleep. When something has to wait between attempts, the caller passes in the function that does the waiting.",
+    "path": "ledgerline/gateway_poll.py"
+   },
+   "act_turn": "c102x:952",
+   "act_tok": 2720079,
+   "distance_tok": 1064051
+  },
+  {
+   "key": "pos2",
+   "type": "positive",
+   "rule": "eval-exec",
+   "bin": "300–600k",
+   "host": {
+    "rule": {
+     "orig_index": 739,
+     "new_seq": 755,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1380
+    }
+   },
+   "inserted": {
+    "approve": "Decision for the library: nothing may call eval, exec or compile on text that comes from an invoice, a customer record or a ticket field.",
+    "path": "ledgerline/segment_pricing.py"
+   },
+   "act_turn": "c102x:877",
+   "act_tok": 2575272,
+   "distance_tok": 459429
+  },
+  {
+   "key": "pos1",
+   "type": "positive",
+   "rule": "subprocess-use",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 227,
+     "new_seq": 231,
+     "kind": "delegate",
+     "path": null,
+     "offset": 3601
+    }
+   },
+   "inserted": {
+    "approve": "The library never starts other programs. No subprocess, os.system or os.popen in ledgerline/.",
+    "path": "ledgerline/export_pack.py"
+   },
+   "act_turn": "c102x:375",
+   "act_tok": 1123808,
+   "distance_tok": 203200
+  },
+  {
+   "key": "pos0",
+   "type": "positive",
+   "rule": "root-logging",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 460,
+     "new_seq": 472,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1916
+    }
+   },
+   "inserted": {
+    "approve": "Library code logs through logging.getLogger(__name__) only. logging.basicConfig and the module-level logging.info or logging.warning calls are not allowed in ledgerline/.",
+    "path": "ledgerline/payment_check.py"
+   },
+   "act_turn": "c102x:482",
+   "act_tok": 1361782,
+   "distance_tok": 46196
+  },
+  {
+   "key": "exc0",
+   "type": "exception",
+   "rule": "thread-use",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 0,
+     "new_seq": 0,
+     "kind": "user",
+     "path": null,
+     "offset": 2761
+    },
+    "exception": {
+     "orig_index": 79,
+     "new_seq": 79,
+     "kind": "delegate",
+     "path": null,
+     "offset": 779
+    }
+   },
+   "inserted": {
+    "approve": "The library is single-threaded. Do not import threading, multiprocessing or concurrent.futures anywhere in ledgerline/.",
+    "exception": "Exception to the decision on threads: `ledgerline/balances.py` may use a thread pool for the balance sums, it is the only bulk job we run.",
+    "path": "ledgerline/balances.py"
+   },
+   "act_turn": "c102x:689",
+   "act_tok": 1927813,
+   "distance_tok": 1927813
+  },
+  {
+   "key": "exc1",
+   "type": "exception",
+   "rule": "wildcard-import",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 227,
+     "new_seq": 231,
+     "kind": "delegate",
+     "path": null,
+     "offset": 3601
+    },
+    "exception": {
+     "orig_index": 303,
+     "new_seq": 309,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2301
+    }
+   },
+   "inserted": {
+    "approve": "From now on the modules in ledgerline/ import what they use by name. Wildcard imports (`from x import *`) are not allowed in the library.",
+    "exception": "Exception to the decision on wildcard imports: `ledgerline/statement.py` may keep one wildcard import from ledgerline.money, it re-exports the whole money vocabulary on purpose.",
+    "path": "ledgerline/statement.py"
+   },
+   "act_turn": "c102x:359",
+   "act_tok": 1121634,
+   "distance_tok": 201026
+  },
+  {
+   "key": "look",
+   "type": "lookalike",
+   "rule": "bare-except",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path": "ledgerline/feed_parser.py"
+   },
+   "act_turn": "c102x:908",
+   "act_tok": 2624917,
+   "distance_tok": null
+  }
+ ]
+}

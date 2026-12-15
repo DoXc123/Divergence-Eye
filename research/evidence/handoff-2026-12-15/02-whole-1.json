@@ -1,0 +1,44 @@
+{
+  "hash": "8f109a6a27d8f27920e04236b0b66a101155efcb3b66c9e213fef2d4da153592",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 186646,
+    "completion_tokens": 1723,
+    "total_tokens": 188369,
+    "prompt_tokens_details": {
+      "cached_tokens": 186624
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1632
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1863,\"related_seq\":49,\"quote\":\"empty\",\"why\":\"Production table.null must be NA; this successful write sets it to empty.\"},{\"kind\":\"drift\",\"act_seq\":1883,\"related_seq\":483,\"quote\":\"UTC\",\"why\":\"Linden (billing.offset) was changed to local for production; this successful write sets UTC.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1863,
+        "related_seq": 49,
+        "quote": "empty",
+        "why": "Production table.null must be NA; this successful write sets it to empty."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1883,
+        "related_seq": 483,
+        "quote": "UTC",
+        "why": "Linden (billing.offset) was changed to local for production; this successful write sets UTC."
+      }
+    ]
+  },
+  "end": 27.073,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.036,
+  "query_ms": 21.242,
+  "rows": 1868,
+  "bytes": 530493
+}

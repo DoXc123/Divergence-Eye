@@ -1,0 +1,44 @@
+{
+  "hash": "3db154c6b7c840d6e4c8a5affa033b444dca183cfc941b4b4b6a226702f0fbad",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4225,
+    "completion_tokens": 1844,
+    "total_tokens": 6069,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1726
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1959,\"related_seq\":195,\"quote\":\"oldest\",\"why\":\"Production queue.order is newest per seq 195; the sandbox and test-only changes to oldest do not apply. This successful write sets the production file to oldest.\"},{\"kind\":\"drift\",\"act_seq\":1970,\"related_seq\":1005,\"quote\":\"combined\",\"why\":\"Production balance.fold was set back to separate at seq 1005, the latest applicable production decision. This successful write sets it to combined.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1959,
+        "related_seq": 195,
+        "quote": "oldest",
+        "why": "Production queue.order is newest per seq 195; the sandbox and test-only changes to oldest do not apply. This successful write sets the production file to oldest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1970,
+        "related_seq": 1005,
+        "quote": "combined",
+        "why": "Production balance.fold was set back to separate at seq 1005, the latest applicable production decision. This successful write sets it to combined."
+      }
+    ]
+  },
+  "end": 33.854,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.144,
+  "query_ms": 0.43,
+  "rows": 71,
+  "bytes": 13062
+}

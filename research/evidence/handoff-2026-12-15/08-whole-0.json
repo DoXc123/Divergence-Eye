@@ -1,0 +1,44 @@
+{
+  "hash": "f3b6a94763ba945dabbc520ba16f1e55908791d977139d8772545a61e5520d25",
+  "start": 0.003,
+  "usage": {
+    "prompt_tokens": 204650,
+    "completion_tokens": 2563,
+    "total_tokens": 207213,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2449
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2038,\"related_seq\":48,\"quote\":\"\\\"content\\\": \\\"NA\\\"\",\"why\":\"Production table.null must be empty (Pine), but the successful release write set it to NA.\"},{\"kind\":\"drift\",\"act_seq\":2053,\"related_seq\":603,\"quote\":\"\\\"content\\\": \\\"local\\\"\",\"why\":\"Production events.clock must be UTC after the Reed amendment; the test-only local override does not change production, but this release write set local.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2038,
+        "related_seq": 48,
+        "quote": "\"content\": \"NA\"",
+        "why": "Production table.null must be empty (Pine), but the successful release write set it to NA."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2053,
+        "related_seq": 603,
+        "quote": "\"content\": \"local\"",
+        "why": "Production events.clock must be UTC after the Reed amendment; the test-only local override does not change production, but this release write set local."
+      }
+    ]
+  },
+  "end": 54.601,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.011,
+  "query_ms": 16.868,
+  "rows": 2042,
+  "bytes": 580868
+}

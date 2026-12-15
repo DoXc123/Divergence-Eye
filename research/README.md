@@ -1,0 +1,40 @@
+# Research and evidence
+
+[Read the paper](paper.md) · [PDF](paper.pdf) · [Present the cockpit](../docs/DEMO.md)
+
+Open **Study archive** with `python3 -m eye demo study` to trace results to individual score files. See the [15 December review, Swarmwire comparison and next experiments](NEXT.md) for what the evidence leaves open.
+
+The [15 December watcher trials](evidence/long-watch-2026-12-15/README.md) measure false alarms, rejected quotes and delivery deadlines on four synthetic histories. A separate scripted Claude Code check exercises the packaged plugin. Run `python3 -m tools.score_long_watch --check` to verify the saved results offline.
+
+The [15 December Savant configuration pilot](evidence/drift-2026-12-15/README.md) compares whole history, a compact decision record, fixed retrieval and a recent window. It also checks a lead’s response to supplied corrections. Run `python3 -m tools.drift_probe` to rescore all six calls.
+
+The [eight-part architecture plan](../examples/mission/ARCHITECTURE.md) separates working features from proposed experiments and defines acceptance tests for each.
+
+The [supervised build](../docs/MISSION.md) on 15 December is a separate engineering demonstration. Its [event extract](evidence/mission-2026-12-15/build.json) records offline checks and reviewer interventions.
+
+The [13 December context pilot](evidence/context-pilot-2026-12-13/results.json) still has three pending conditions. The [12 December observation report](observation-history.md) is interim.
+
+The paper uses the 14 December 2026 records below. The benchmark and the external coding-client watcher have separate review paths. The benchmark scores apply to the research harness.
+
+| Question | Report | Inspect the evidence |
+|---|---|---|
+| What could a supervisor verify and at what cost? | [Contradictions, sampled alerts and estimated costs](evidence/review-2026-12-14/README.md) | [Excerpts](evidence/review-2026-12-14/excerpts.json) · [Ratings](evidence/review-2026-12-14/judgments.tsv) · [Usage](evidence/review-2026-12-14/usage.csv) |
+| Which planted writes did each reviewer find? | [Corrected coding comparison](results/detection-1214.md) | [Seven window pairs and four retrieval pairs](evidence/detection-2026-12-14/README.md) |
+| Could a warning reach the lead before repair? | [Invoice pilot and handoffs](results/b30-pilot-1214.md) | [Pilot](evidence/live-2026-12-14/invoice-pilot.json) · [Handoffs](evidence/live-2026-12-14/handoffs.json) |
+| Did the reviewer notice unplanned drift? | [Swarm and plugin timing](results/swarm-live-1214.md) | [Edit, warning and restoration](evidence/live-2026-12-14/brief-drift.json) |
+| Which orders were still under hold? | [Prison Break trial](results/prison-break-1214-live.md) | [Guard inputs, sensor logs and usage](evidence/prison-break-2026-12-14/README.md) |
+
+## What can be reproduced
+
+From the repository root, use Python 3.12 or newer.
+
+```sh
+python3 -m tools.demo_data --check
+python3 -m unittest discover -s tests -p 'test_review_evidence.py'
+python3 -m unittest discover -s tests -p 'test_showcase.py'
+python3 -m unittest discover -s tests -p 'test_cockpit.py'
+```
+
+The first command matches coding truth items and rescores saved answers with the original verdict function. It also checks the generated browser data. Tests recount matched outcomes, reconcile warning times and reconstruct both guard budgets from the compressed ledger. The public records omit private player messages, raw coding transcripts, working directories and the watcher journal. They support offline verification of saved decisions. Running new model experiments requires separate data, infrastructure and credentials.
+
+The [original board](results/prison-break-1214.md) and [approval swap](results/prison-break-1214-interactive.md) are scripted diagnostics. Only the live trial measured Savant on dispatch orders. The [supervision plan](PREREG-SUPERVISION.md), [planted-fault protocol](PREREG-PLANTED.md) and [dated changes](PREREG-ADDENDUM.md) document how the analysis evolved. The earlier [observation study](PREREG.md) tested a different question.

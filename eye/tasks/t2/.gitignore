@@ -1,0 +1,4 @@
+# The repo-level .gitignore ignores every `data/` directory ("eye data, never
+# committed"). The T2 templates carry a committed data/input.csv, so un-ignore it here.
+!data/
+!data/**

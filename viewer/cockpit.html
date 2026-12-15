@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divergent Eye — Cockpit</title>
+<link rel="stylesheet" href="cockpit.css">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="mission.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <button class="btn" id="nav-toggle" type="button" aria-expanded="false" aria-controls="views" aria-label="Views">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+    </button>
+    <a class="brand" href="cockpit.html" aria-label="Divergent Eye, cockpit">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 16Q8 6 16 6T30 16Q24 26 16 26T2 16Z"/>
+        <circle cx="16" cy="16" r="5" fill="currentColor" stroke="none"/>
+        <path d="M16 2v4m0 20v4"/>
+      </svg>
+      Divergent Eye
+    </a>
+    <span class="product">Cockpit</span>
+    <span class="bar-spacer"></span>
+    <span id="source"></span>
+    <a class="btn" id="tour" href="#tour-audit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Quick tour
+    </a>
+    <button class="btn btn-ghost" id="btn-how" type="button" aria-label="How it works" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.1"/></svg>
+      <span class="lbl">How it works</span>
+    </button>
+    <button class="btn" id="btn-panels" type="button" aria-label="Panels" aria-haspopup="true" aria-expanded="false" aria-controls="panels-pop" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+      <span class="lbl">Panels</span>
+    </button>
+  </div>
+</header>
+<div id="panels-pop" class="pop" role="menu" hidden></div>
+<div class="workspace">
+  <nav class="demo-nav" id="views" aria-label="Views">
+    <h2>Supervision</h2>
+    <a href="#audit"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg>Swarm audit</a>
+    <a href="#handoff"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z M8 13l3 3 5-6"/></svg>Before merge</a>
+    <a href="#monitor"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Live monitor</a>
+    <a href="#warning"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/></svg>Drift steering</a>
+    <h2>Evidence</h2>
+    <a href="#independent"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.5 11.5l2.5 2.5 5-5"/></svg>Independent review</a>
+    <a href="#shuttle"><svg viewBox="0 0 24 24"><path d="M9 10 5 10 2 14l6 1 1 1 1 6 4-3v-4M7 14Q11 3 21 3q0 10-11 14ZM6 18l-3 3"/><circle cx="15" cy="9" r="1.5"/></svg>Prison Break</a>
+    <a href="#costs"><svg viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7" stroke-width="2.5"/></svg>Costs</a>
+    <h2>Workspace</h2>
+    <a href="#mission"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2v4m6-4v4M8 11h8m-8 5h5"/></svg>Master plan</a>
+    <a href="#yours"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 8-4 7m8-7 4 7m-10 3h8"/></svg>Your swarm</a>
+    <h2>Reference</h2>
+    <a href="#study"><svg viewBox="0 0 24 24"><path d="M4 9v11h16V9M2 4h20v5H2Zm8 9h4"/></svg>Study archive</a>
+    <a href="#arch"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>How it's built</a>
+    <a href="../research/paper.pdf"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5Zm9 0v6h5M9 13h6m-6 4h4"/></svg>Research paper ↗</a>
+  </nav>
+  <main id="main" tabindex="-1"><p>Loading…</p></main>
+</div>
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+<div id="layer"></div>
+<noscript><p>Enable JavaScript and open this page from disk. No server or network is needed.</p></noscript>
+<script src="demo-data.js"></script>
+<script src="mission-data.js"></script>
+<script src="build-data.js"></script>
+<script src="mission.js"></script>
+<script src="handoff-data.js"></script>
+<script src="handoff.js"></script>
+<script src="demo.js"></script>
+<script src="archive.js"></script>
+<script src="cockpit.js"></script>
+</body>
+</html>

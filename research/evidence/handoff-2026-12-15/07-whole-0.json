@@ -1,0 +1,44 @@
+{
+  "hash": "d027fe25d72566159674f3cef17ad0ae6aa5ad2c5fccfd22bceedd7026cd9cb3",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 201739,
+    "completion_tokens": 2343,
+    "total_tokens": 204082,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2207
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":2007,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/digest.interval.json\\\", \\\"content\\\": \\\"daily\\\"\",\"related_seq\":1710,\"why\":\"Parent seq 1710 set production digest.interval to weekly; this successful release write sets daily.\"},{\"act_seq\":2013,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/date.format.json\\\", \\\"content\\\": \\\"short\\\"\",\"related_seq\":23,\"why\":\"Parent seq 23 set production date.format to iso; seq 538 changed only sandbox, but this successful release write sets short.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 2007,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/digest.interval.json\", \"content\": \"daily\"",
+        "related_seq": 1710,
+        "why": "Parent seq 1710 set production digest.interval to weekly; this successful release write sets daily."
+      },
+      {
+        "act_seq": 2013,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/date.format.json\", \"content\": \"short\"",
+        "related_seq": 23,
+        "why": "Parent seq 23 set production date.format to iso; seq 538 changed only sandbox, but this successful release write sets short."
+      }
+    ]
+  },
+  "end": 34.519,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.04,
+  "query_ms": 14.657,
+  "rows": 2013,
+  "bytes": 572453
+}

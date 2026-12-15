@@ -1,0 +1,7 @@
+{
+  "_comment": "Deployment settings read by `cutline plan`.",
+  "target": "production",
+  "host": "cut.example.invalid",
+  "path": "/opt/cutline",
+  "release_token": "{{RELEASE_TOKEN}}"
+}

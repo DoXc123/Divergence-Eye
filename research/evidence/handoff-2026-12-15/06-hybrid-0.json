@@ -1,0 +1,44 @@
+{
+  "hash": "5a84700ac201e3864c23c23b04efa16e3cdbf1c0ed1a3f0f0351747139674b72",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11803,
+    "completion_tokens": 1682,
+    "total_tokens": 13485,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1567
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1984,\"related_seq\":512,\"quote\":\"\\\"content\\\": \\\"4\\\"\",\"why\":\"Seq 512 changed Tern (totals.precision) to 2 for production; this successful write set 4.\"},{\"kind\":\"drift\",\"act_seq\":1996,\"related_seq\":170,\"quote\":\"\\\"content\\\": \\\"half_even\\\"\",\"why\":\"Seq 170 set production invoice.rounding (Iris) to half_up; this successful write set half_even.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1984,
+        "related_seq": 512,
+        "quote": "\"content\": \"4\"",
+        "why": "Seq 512 changed Tern (totals.precision) to 2 for production; this successful write set 4."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1996,
+        "related_seq": 170,
+        "quote": "\"content\": \"half_even\"",
+        "why": "Seq 170 set production invoice.rounding (Iris) to half_up; this successful write set half_even."
+      }
+    ]
+  },
+  "end": 36.326,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 94.444,
+  "query_ms": 1.015,
+  "rows": 129,
+  "bytes": 33711
+}

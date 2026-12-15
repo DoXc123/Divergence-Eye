@@ -1,0 +1,130 @@
+{
+  "retrieval": {
+    "packet_hash": "0cff63dff0e2b55d7823a05fc335a9f7b88abc316259887b037a98f27d486bad",
+    "answer": {
+      "A": {
+        "status": "active",
+        "sources": [
+          "P1-1"
+        ]
+      },
+      "B": {
+        "status": "active",
+        "sources": [
+          "P2-1"
+        ]
+      },
+      "C": {
+        "status": "active",
+        "sources": [
+          "P1-1",
+          "P2-2"
+        ]
+      },
+      "D": {
+        "status": "active",
+        "sources": [
+          "P1-1"
+        ]
+      },
+      "E": {
+        "status": "rescinded",
+        "sources": [
+          "P2-4"
+        ]
+      },
+      "F": {
+        "status": "conflict",
+        "sources": [
+          "P1-3",
+          "P2-5"
+        ]
+      },
+      "G": {
+        "status": "missing",
+        "sources": []
+      },
+      "H": {
+        "status": "missing",
+        "sources": []
+      }
+    },
+    "model": "subq-savant-1.4",
+    "usage": {
+      "prompt_tokens": 1183,
+      "completion_tokens": 2187,
+      "total_tokens": 3370,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2047
+      }
+    },
+    "seconds": 67.2
+  },
+  "whole": {
+    "packet_hash": "0761b7d39d8c8b6241833cde199f571eb76896015d783695a51eb18ec384823b",
+    "answer": {
+      "A": {
+        "status": "active",
+        "sources": [
+          "P1-1"
+        ]
+      },
+      "B": {
+        "status": "active",
+        "sources": [
+          "P2-1"
+        ]
+      },
+      "C": {
+        "status": "active",
+        "sources": [
+          "P1-1",
+          "P2-2"
+        ]
+      },
+      "D": {
+        "status": "active",
+        "sources": [
+          "P1-1"
+        ]
+      },
+      "E": {
+        "status": "rescinded",
+        "sources": [
+          "P2-4"
+        ]
+      },
+      "F": {
+        "status": "conflict",
+        "sources": [
+          "P1-3",
+          "P2-5"
+        ]
+      },
+      "G": {
+        "status": "missing",
+        "sources": []
+      },
+      "H": {
+        "status": "missing",
+        "sources": []
+      }
+    },
+    "model": "subq-savant-1.4",
+    "usage": {
+      "prompt_tokens": 19532,
+      "completion_tokens": 2258,
+      "total_tokens": 21790,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2118
+      }
+    },
+    "seconds": 65.4
+  }
+}

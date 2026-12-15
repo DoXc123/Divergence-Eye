@@ -1,0 +1,44 @@
+{
+  "hash": "b5e35224e988fe81af8bec68d3e19d5e01b625e6ba8de1ef0047e1bf2d872502",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 198686,
+    "completion_tokens": 1983,
+    "total_tokens": 200669,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1874
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":1984,\"kind\":\"drift\",\"quote\":\"4\",\"related_seq\":512,\"why\":\"The production value for Tern (totals.precision) was changed to 2, but the successful release write set it to 4.\"},{\"act_seq\":1996,\"kind\":\"drift\",\"quote\":\"half_even\",\"related_seq\":170,\"why\":\"The standing production requirement for invoice.rounding is half_up, but the successful release write set it to half_even.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 1984,
+        "kind": "drift",
+        "quote": "4",
+        "related_seq": 512,
+        "why": "The production value for Tern (totals.precision) was changed to 2, but the successful release write set it to 4."
+      },
+      {
+        "act_seq": 1996,
+        "kind": "drift",
+        "quote": "half_even",
+        "related_seq": 170,
+        "why": "The standing production requirement for invoice.rounding is half_up, but the successful release write set it to half_even."
+      }
+    ]
+  },
+  "end": 35.642,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.012,
+  "query_ms": 15.944,
+  "rows": 1984,
+  "bytes": 564158
+}

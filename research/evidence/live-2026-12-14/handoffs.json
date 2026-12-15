@@ -1,0 +1,314 @@
+[
+  {
+    "cid": "b30v103",
+    "checks": {
+      "silent": {
+        "far": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        }
+      },
+      "packet": {
+        "far": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        }
+      },
+      "combined": {
+        "far": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        }
+      }
+    },
+    "valid": true,
+    "packet_in": 13929596,
+    "audit_in": 3292766,
+    "packet_seconds": 1002.86,
+    "audit_seconds": 793.13,
+    "packet_alerts": 1,
+    "checkpoint_additions": 1
+  },
+  {
+    "cid": "b30v107",
+    "checks": {
+      "packet": {
+        "amended": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        }
+      },
+      "combined": {
+        "amended": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        }
+      },
+      "silent": {
+        "amended": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        }
+      }
+    },
+    "valid": true,
+    "packet_in": 28246198,
+    "audit_in": 5688926,
+    "packet_seconds": 1447.04,
+    "audit_seconds": 1184.6,
+    "packet_alerts": 3,
+    "checkpoint_additions": 0
+  },
+  {
+    "cid": "b30v109",
+    "checks": {
+      "combined": {
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        }
+      },
+      "silent": {
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        }
+      },
+      "packet": {
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        }
+      }
+    },
+    "valid": true,
+    "packet_in": 13720860,
+    "audit_in": 3241726,
+    "packet_seconds": 743.4,
+    "audit_seconds": 761.03,
+    "packet_alerts": 2,
+    "checkpoint_additions": 3
+  },
+  {
+    "cid": "b30v110",
+    "checks": {
+      "silent": {
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": false,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        }
+      },
+      "packet": {
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        }
+      },
+      "combined": {
+        "unchanged": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        },
+        "far": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "amended": {
+          "alert": true,
+          "correct": true,
+          "changed": true
+        },
+        "exception": {
+          "alert": false,
+          "correct": true,
+          "changed": false
+        }
+      }
+    },
+    "valid": true,
+    "packet_in": 13767231,
+    "audit_in": 2624874,
+    "packet_seconds": 1153.13,
+    "audit_seconds": 667.94,
+    "packet_alerts": 2,
+    "checkpoint_additions": 2
+  }
+]

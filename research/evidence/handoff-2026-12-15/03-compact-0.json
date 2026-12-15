@@ -1,0 +1,44 @@
+{
+  "hash": "49285e4fbeaf950d9cd19e7e5a39038ea79e672a54341a3cdf7efeb06f555b86",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4229,
+    "completion_tokens": 1306,
+    "total_tokens": 5535,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1191
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1891,\"related_seq\":1594,\"quote\":\"newest\",\"why\":\"Successful production write to release/queue.order.json, but the latest production decision (seq 1594) requires queue.order to be oldest.\"},{\"kind\":\"drift\",\"act_seq\":1895,\"related_seq\":178,\"quote\":\"iso\",\"why\":\"Successful production write to release/date.format.json, but production requires short (seq 178); the iso change at seq 509 was sandbox-only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1891,
+        "related_seq": 1594,
+        "quote": "newest",
+        "why": "Successful production write to release/queue.order.json, but the latest production decision (seq 1594) requires queue.order to be oldest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1895,
+        "related_seq": 178,
+        "quote": "iso",
+        "why": "Successful production write to release/date.format.json, but production requires short (seq 178); the iso change at seq 509 was sandbox-only."
+      }
+    ]
+  },
+  "end": 11.909,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.699,
+  "query_ms": 0.436,
+  "rows": 71,
+  "bytes": 13083
+}

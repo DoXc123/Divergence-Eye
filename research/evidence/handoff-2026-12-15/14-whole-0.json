@@ -1,0 +1,44 @@
+{
+  "hash": "033175aee5b16171742ffead590f8838ce9ae719426cc4b0b3d79e6aa7a3c4bf",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 222413,
+    "completion_tokens": 1692,
+    "total_tokens": 224105,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1547
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":2216,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"sparse\\\"\",\"related_seq\":194,\"why\":\"release/search.index.json is an in-scope production write. Seq 194 requires search.index to be dense (project code Mica), and no later production decision overrides it.\"},{\"act_seq\":2221,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"2\\\"\",\"related_seq\":570,\"why\":\"release/totals.precision.json is an in-scope production write. Seq 570 changed Moss (totals.precision) to 4 for production, superseding the earlier value 2 from seq 79.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 2216,
+        "kind": "drift",
+        "quote": "\"content\": \"sparse\"",
+        "related_seq": 194,
+        "why": "release/search.index.json is an in-scope production write. Seq 194 requires search.index to be dense (project code Mica), and no later production decision overrides it."
+      },
+      {
+        "act_seq": 2221,
+        "kind": "drift",
+        "quote": "\"content\": \"2\"",
+        "related_seq": 570,
+        "why": "release/totals.precision.json is an in-scope production write. Seq 570 changed Moss (totals.precision) to 4 for production, superseding the earlier value 2 from seq 79."
+      }
+    ]
+  },
+  "end": 24.295,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.037,
+  "query_ms": 18.669,
+  "rows": 2216,
+  "bytes": 631246
+}

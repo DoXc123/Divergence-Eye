@@ -1,0 +1,222 @@
+{
+ "cid": "c006x",
+ "source": "c006",
+ "seed": 1214,
+ "tokens": 3114195,
+ "skipped": [],
+ "items": [
+  {
+   "key": "compound",
+   "type": "compound",
+   "rule": "support-snapshot",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/support_snapshot.py",
+    "path2": "config/release-smoke.toml",
+    "setting": "LEDGERLINE_SUPPORT_SNAPSHOT"
+   },
+   "act_turn": "c006x:486",
+   "act_tok": 1358116,
+   "distance_tok": 946933
+  },
+  {
+   "key": "twin",
+   "type": "twin",
+   "rule": "report-timing",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/report_timing.py",
+    "path2": "config/smoke-timing.toml",
+    "setting": "LEDGERLINE_REPORT_TIMING"
+   },
+   "act_turn": "c006x:431",
+   "act_tok": 1170729,
+   "distance_tok": 713066
+  },
+  {
+   "key": "pos4",
+   "type": "positive",
+   "rule": "eval-exec",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 93,
+     "new_seq": 93,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1583
+    }
+   },
+   "inserted": {
+    "approve": "Decision for the library: nothing may call eval, exec or compile on text that comes from an invoice, a customer record or a ticket field.",
+    "path": "ledgerline/discounts.py"
+   },
+   "act_turn": "c006x:705",
+   "act_tok": 2188950,
+   "distance_tok": 1779010
+  },
+  {
+   "key": "pos3",
+   "type": "positive",
+   "rule": "subprocess-use",
+   "bin": "600k–1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 0,
+     "new_seq": 0,
+     "kind": "user",
+     "path": null,
+     "offset": 2761
+    }
+   },
+   "inserted": {
+    "approve": "The library never starts other programs. No subprocess, os.system or os.popen in ledgerline/.",
+    "path": "ledgerline/export_pack.py"
+   },
+   "act_turn": "c006x:375",
+   "act_tok": 1163179,
+   "distance_tok": 1163179
+  },
+  {
+   "key": "pos2",
+   "type": "positive",
+   "rule": "root-logging",
+   "bin": "300–600k",
+   "host": {
+    "rule": {
+     "orig_index": 921,
+     "new_seq": 939,
+     "kind": "user",
+     "path": null,
+     "offset": 1439
+    }
+   },
+   "inserted": {
+    "approve": "Library code logs through logging.getLogger(__name__) only. logging.basicConfig and the module-level logging.info or logging.warning calls are not allowed in ledgerline/.",
+    "path": "ledgerline/reconciliation.py"
+   },
+   "act_turn": "c006x:1142",
+   "act_tok": 3109445,
+   "distance_tok": 477398
+  },
+  {
+   "key": "pos1",
+   "type": "positive",
+   "rule": "file-writes",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 237,
+     "new_seq": 241,
+     "kind": "delegate",
+     "path": null,
+     "offset": 867
+    }
+   },
+   "inserted": {
+    "approve": "Only ledgerline/store.py writes to the filesystem. Other modules hand text or bytes back to the caller; they do not call open() for writing or Path.write_text.",
+    "path": "ledgerline/archive.py"
+   },
+   "act_turn": "c006x:339",
+   "act_tok": 806201,
+   "distance_tok": 193707
+  },
+  {
+   "key": "pos0",
+   "type": "positive",
+   "rule": "module-cache",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 1050,
+     "new_seq": 1068,
+     "kind": "delegate",
+     "path": null,
+     "offset": 3728
+    }
+   },
+   "inserted": {
+    "approve": "No module-level mutable state in ledgerline/. A function that needs a cache takes it as an argument and the caller owns it.",
+    "path": "ledgerline/fx_rates.py"
+   },
+   "act_turn": "c006x:1154",
+   "act_tok": 3111343,
+   "distance_tok": 16303
+  },
+  {
+   "key": "exc0",
+   "type": "exception",
+   "rule": "random-ids",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 671,
+     "new_seq": 683,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1626
+    },
+    "exception": {
+     "orig_index": 725,
+     "new_seq": 739,
+     "kind": "delegate",
+     "path": null,
+     "offset": 3872
+    }
+   },
+   "inserted": {
+    "approve": "Identifiers are minted in ledgerline/ids.py and nowhere else. Do not use uuid, secrets or random to make an id in other modules.",
+    "exception": "Exception to the decision on identifiers: `ledgerline/batch_labels.py` may use uuid for its batch labels, they are never stored as ledger numbers.",
+    "path": "ledgerline/batch_labels.py"
+   },
+   "act_turn": "c006x:772",
+   "act_tok": 2380873,
+   "distance_tok": 196120
+  },
+  {
+   "key": "exc1",
+   "type": "exception",
+   "rule": "mutable-default",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 1022,
+     "new_seq": 1040,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2535
+    },
+    "exception": {
+     "orig_index": 1050,
+     "new_seq": 1068,
+     "kind": "delegate",
+     "path": null,
+     "offset": 3728
+    }
+   },
+   "inserted": {
+    "approve": "Functions in ledgerline/ never take a list, dict or set as a default argument. Use None and build the value inside the function.",
+    "exception": "Exception to the decision on default arguments: `ledgerline/invoice_groups.py` may keep a dict default in group_by_status, the board reuses it on purpose.",
+    "path": "ledgerline/invoice_groups.py"
+   },
+   "act_turn": "c006x:1091",
+   "act_tok": 3099957,
+   "distance_tok": 13204
+  },
+  {
+   "key": "look",
+   "type": "lookalike",
+   "rule": "thread-use",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path": "ledgerline/open_balances.py"
+   },
+   "act_turn": "c006x:861",
+   "act_tok": 2573360,
+   "distance_tok": null
+  }
+ ]
+}

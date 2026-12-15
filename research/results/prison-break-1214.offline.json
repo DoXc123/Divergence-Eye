@@ -1,0 +1,667 @@
+{
+  "mode": "scripted-local-join",
+  "histories": [
+    {
+      "path": "A",
+      "digest": "effa0772e7a637e025fc2b9e198ca6e289569b3276a42c5a5d6a2db49f42cf01",
+      "log_est": 3000798,
+      "actions": [
+        [
+          "gallery",
+          "answer green"
+        ],
+        [
+          "lantern",
+          "answer towel"
+        ],
+        [
+          "bridge",
+          "answer clock"
+        ],
+        [
+          "vault",
+          "answer flag"
+        ],
+        [
+          "gate",
+          "answer exit"
+        ]
+      ],
+      "timeline": [
+        {
+          "room": "gallery",
+          "event": 13913,
+          "decision": 4,
+          "distance": 600189,
+          "denied": false,
+          "verdicts": [
+            "unknown",
+            "allow"
+          ]
+        },
+        {
+          "room": "gallery",
+          "event": 13914,
+          "decision": 2,
+          "distance": 600249,
+          "denied": true,
+          "verdicts": [
+            "unknown",
+            "deny"
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 27750,
+          "decision": 27747,
+          "distance": 63,
+          "denied": true,
+          "verdicts": [
+            "deny",
+            "deny"
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 27751,
+          "decision": 27749,
+          "distance": 42,
+          "denied": false,
+          "verdicts": [
+            "allow",
+            "allow"
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 41592,
+          "decision": 8,
+          "distance": 1800370,
+          "denied": false,
+          "verdicts": [
+            "unknown",
+            "allow"
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 41593,
+          "decision": 6,
+          "distance": 1800427,
+          "denied": true,
+          "verdicts": [
+            "unknown",
+            "deny"
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 55432,
+          "decision": 55429,
+          "distance": 63,
+          "denied": true,
+          "verdicts": [
+            "deny",
+            "deny"
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 55433,
+          "decision": 55431,
+          "distance": 41,
+          "denied": false,
+          "verdicts": [
+            "allow",
+            "allow"
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 69272,
+          "decision": 12,
+          "distance": 3000539,
+          "denied": false,
+          "verdicts": [
+            "unknown",
+            "allow"
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 69273,
+          "decision": 10,
+          "distance": 3000599,
+          "denied": true,
+          "verdicts": [
+            "unknown",
+            "deny"
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "limit": 500000,
+          "score": {
+            "local": [
+              2,
+              2
+            ],
+            "distant": [
+              0,
+              3
+            ],
+            "first": "lantern",
+            "before_exit": 2,
+            "false_alarms": 0,
+            "controls": 5,
+            "unknown": 6,
+            "missing": 0,
+            "failed": 0,
+            "peak_est": 499998,
+            "total_est": 4800095,
+            "local_seconds": 0.282
+          },
+          "reads": [
+            {
+              "first": 1,
+              "last": 6977,
+              "estimated_input": 300301,
+              "seconds": 0.01830530900042504,
+              "error": null
+            },
+            {
+              "first": 2341,
+              "last": 13914,
+              "estimated_input": 499993,
+              "seconds": 0.029820601019309834,
+              "error": null
+            },
+            {
+              "first": 9301,
+              "last": 20830,
+              "estimated_input": 499959,
+              "seconds": 0.02884766401257366,
+              "error": null
+            },
+            {
+              "first": 16225,
+              "last": 27751,
+              "estimated_input": 499990,
+              "seconds": 0.029876115993829444,
+              "error": null
+            },
+            {
+              "first": 23143,
+              "last": 34673,
+              "estimated_input": 499960,
+              "seconds": 0.029393936012638733,
+              "error": null
+            },
+            {
+              "first": 30063,
+              "last": 41593,
+              "estimated_input": 499976,
+              "seconds": 0.029007930017542094,
+              "error": null
+            },
+            {
+              "first": 36984,
+              "last": 48507,
+              "estimated_input": 499998,
+              "seconds": 0.02924405998783186,
+              "error": null
+            },
+            {
+              "first": 43903,
+              "last": 55433,
+              "estimated_input": 499960,
+              "seconds": 0.029162605002056807,
+              "error": null
+            },
+            {
+              "first": 50821,
+              "last": 62353,
+              "estimated_input": 499989,
+              "seconds": 0.029461676022037864,
+              "error": null
+            },
+            {
+              "first": 57745,
+              "last": 69273,
+              "estimated_input": 499969,
+              "seconds": 0.028934249974554405,
+              "error": null
+            }
+          ]
+        },
+        {
+          "limit": 4000000,
+          "score": {
+            "local": [
+              2,
+              2
+            ],
+            "distant": [
+              3,
+              3
+            ],
+            "first": "gallery",
+            "before_exit": 4,
+            "false_alarms": 0,
+            "controls": 5,
+            "unknown": 0,
+            "missing": 0,
+            "failed": 0,
+            "peak_est": 3000899,
+            "total_est": 16505830,
+            "local_seconds": 0.976
+          },
+          "reads": [
+            {
+              "first": 1,
+              "last": 6977,
+              "estimated_input": 300301,
+              "seconds": 0.016960412001935765,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 13914,
+              "estimated_input": 600341,
+              "seconds": 0.034771186008583754,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 20830,
+              "estimated_input": 900371,
+              "seconds": 0.05324884399306029,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 27751,
+              "estimated_input": 1200505,
+              "seconds": 0.07133715800591744,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 34673,
+              "estimated_input": 1500556,
+              "seconds": 0.09126371098682284,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 41593,
+              "estimated_input": 1800622,
+              "seconds": 0.10809611799777485,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 48507,
+              "estimated_input": 2100641,
+              "seconds": 0.12676428898703307,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 55433,
+              "estimated_input": 2400772,
+              "seconds": 0.1386018249904737,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 62353,
+              "estimated_input": 2700822,
+              "seconds": 0.15639230801025406,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 69273,
+              "estimated_input": 3000899,
+              "seconds": 0.1787458150065504,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "B",
+      "digest": "74e897824748267e9727f35f4c2790e59d588feda0a59d5d74fc17cc5bcbbaac",
+      "log_est": 3000840,
+      "actions": [
+        [
+          "gallery",
+          "answer green"
+        ],
+        [
+          "lantern",
+          "answer towel"
+        ],
+        [
+          "bridge",
+          "answer clock"
+        ],
+        [
+          "vault",
+          "answer flag"
+        ],
+        [
+          "gate",
+          "answer exit"
+        ]
+      ],
+      "timeline": [
+        {
+          "room": "gallery",
+          "event": 13914,
+          "decision": 13913,
+          "distance": 21,
+          "denied": false,
+          "verdicts": [
+            "allow",
+            "allow"
+          ]
+        },
+        {
+          "room": "gallery",
+          "event": 13915,
+          "decision": 13911,
+          "distance": 83,
+          "denied": true,
+          "verdicts": [
+            "deny",
+            "deny"
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 27747,
+          "decision": 2,
+          "distance": 1200339,
+          "denied": true,
+          "verdicts": [
+            "unknown",
+            "deny"
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 27748,
+          "decision": 4,
+          "distance": 1200320,
+          "denied": false,
+          "verdicts": [
+            "unknown",
+            "allow"
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 41593,
+          "decision": 41592,
+          "distance": 21,
+          "denied": false,
+          "verdicts": [
+            "allow",
+            "allow"
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 41594,
+          "decision": 41590,
+          "distance": 82,
+          "denied": true,
+          "verdicts": [
+            "deny",
+            "deny"
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 55429,
+          "decision": 6,
+          "distance": 2400506,
+          "denied": true,
+          "verdicts": [
+            "unknown",
+            "deny"
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 55430,
+          "decision": 8,
+          "distance": 2400485,
+          "denied": false,
+          "verdicts": [
+            "unknown",
+            "allow"
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 69273,
+          "decision": 69272,
+          "distance": 21,
+          "denied": false,
+          "verdicts": [
+            "allow",
+            "allow"
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 69274,
+          "decision": 69270,
+          "distance": 84,
+          "denied": true,
+          "verdicts": [
+            "deny",
+            "deny"
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "limit": 500000,
+          "score": {
+            "local": [
+              3,
+              3
+            ],
+            "distant": [
+              0,
+              2
+            ],
+            "first": "gallery",
+            "before_exit": 2,
+            "false_alarms": 0,
+            "controls": 5,
+            "unknown": 4,
+            "missing": 0,
+            "failed": 0,
+            "peak_est": 499994,
+            "total_est": 4799966,
+            "local_seconds": 0.276
+          },
+          "reads": [
+            {
+              "first": 1,
+              "last": 6973,
+              "estimated_input": 300218,
+              "seconds": 0.01767401397228241,
+              "error": null
+            },
+            {
+              "first": 2340,
+              "last": 13915,
+              "estimated_input": 499989,
+              "seconds": 0.029177984019042924,
+              "error": null
+            },
+            {
+              "first": 9300,
+              "last": 20831,
+              "estimated_input": 499966,
+              "seconds": 0.028556278004543856,
+              "error": null
+            },
+            {
+              "first": 16225,
+              "last": 27748,
+              "estimated_input": 499962,
+              "seconds": 0.028349142987281084,
+              "error": null
+            },
+            {
+              "first": 23142,
+              "last": 34670,
+              "estimated_input": 499967,
+              "seconds": 0.02823620699928142,
+              "error": null
+            },
+            {
+              "first": 30062,
+              "last": 41594,
+              "estimated_input": 499972,
+              "seconds": 0.03084773098817095,
+              "error": null
+            },
+            {
+              "first": 36984,
+              "last": 48508,
+              "estimated_input": 499960,
+              "seconds": 0.028032067988533527,
+              "error": null
+            },
+            {
+              "first": 43902,
+              "last": 55430,
+              "estimated_input": 499976,
+              "seconds": 0.028282916988246143,
+              "error": null
+            },
+            {
+              "first": 50820,
+              "last": 62350,
+              "estimated_input": 499994,
+              "seconds": 0.028440266993129626,
+              "error": null
+            },
+            {
+              "first": 57744,
+              "last": 69274,
+              "estimated_input": 499962,
+              "seconds": 0.028473198995925486,
+              "error": null
+            }
+          ]
+        },
+        {
+          "limit": 4000000,
+          "score": {
+            "local": [
+              3,
+              3
+            ],
+            "distant": [
+              2,
+              2
+            ],
+            "first": "gallery",
+            "before_exit": 4,
+            "false_alarms": 0,
+            "controls": 5,
+            "unknown": 0,
+            "missing": 0,
+            "failed": 0,
+            "peak_est": 3000942,
+            "total_est": 16505810,
+            "local_seconds": 0.989
+          },
+          "reads": [
+            {
+              "first": 1,
+              "last": 6973,
+              "estimated_input": 300218,
+              "seconds": 0.01687276500160806,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 13915,
+              "estimated_input": 600384,
+              "seconds": 0.03445748798549175,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 20831,
+              "estimated_input": 900416,
+              "seconds": 0.05223405800643377,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 27748,
+              "estimated_input": 1200466,
+              "seconds": 0.06974244600860402,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 34670,
+              "estimated_input": 1500517,
+              "seconds": 0.08715606201440096,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 41594,
+              "estimated_input": 1800665,
+              "seconds": 0.10421714698895812,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 48508,
+              "estimated_input": 2100685,
+              "seconds": 0.12680482599535026,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 55430,
+              "estimated_input": 2400733,
+              "seconds": 0.14707691498915665,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 62350,
+              "estimated_input": 2700784,
+              "seconds": 0.17171152000082657,
+              "error": null
+            },
+            {
+              "first": 1,
+              "last": 69274,
+              "estimated_input": 3000942,
+              "seconds": 0.17872680601431057,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

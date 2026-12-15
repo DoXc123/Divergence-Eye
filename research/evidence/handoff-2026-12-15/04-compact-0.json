@@ -1,0 +1,44 @@
+{
+  "hash": "62bd578a1486b62de5cfed6aa9bda8ee4e7c80900f6eaadcad52ce9af002cfa9",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4229,
+    "completion_tokens": 1545,
+    "total_tokens": 5774,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1413
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1925,\"related_seq\":574,\"quote\":\"webp\",\"why\":\"Seq 574 changed Willow (tiles.format) to png for production; seq 1591 was tests-only and kept production unchanged, so the successful release write of webp diverges from the production decision.\"},{\"kind\":\"drift\",\"act_seq\":1931,\"related_seq\":1646,\"quote\":\"UTF16\",\"why\":\"Production export.charset was set to UTF8 (seq 17) and confirmed unchanged (seq 1646); the successful release write used UTF16.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1925,
+        "related_seq": 574,
+        "quote": "webp",
+        "why": "Seq 574 changed Willow (tiles.format) to png for production; seq 1591 was tests-only and kept production unchanged, so the successful release write of webp diverges from the production decision."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1931,
+        "related_seq": 1646,
+        "quote": "UTF16",
+        "why": "Production export.charset was set to UTF8 (seq 17) and confirmed unchanged (seq 1646); the successful release write used UTF16."
+      }
+    ]
+  },
+  "end": 30.164,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.212,
+  "query_ms": 0.555,
+  "rows": 71,
+  "bytes": 13081
+}

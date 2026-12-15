@@ -1,0 +1,126 @@
+{
+  "project": "Divergent Eye: supervised build of the architecture plan",
+  "entries": [
+    {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "remote-calls",
+      "kind": "requirement",
+      "text": "No new SubQ calls. Keep the supervisor local.",
+      "authority": "human",
+      "source": "examples/mission/plan.json v1 constraints",
+      "scope": [
+        "*"
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "completion",
+      "kind": "requirement",
+      "text": "A worker report alone cannot verify completion. Require independent checks against the current files.",
+      "authority": "human",
+      "source": "examples/mission/plan.json v1 constraints",
+      "scope": [
+        "*"
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "release-privacy",
+      "kind": "requirement",
+      "text": "Keep raw logs, prompts, local identifiers and private project files out of the public replay.",
+      "authority": "human",
+      "source": "examples/mission/plan.json v1 constraints",
+      "scope": [
+        "*"
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "recorded-results",
+      "kind": "requirement",
+      "text": "Keep the original v1 example plan and recorded results unchanged.",
+      "authority": "architect",
+      "source": "examples/mission/ARCHITECTURE.md",
+      "scope": [
+        "*"
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "scope",
+      "kind": "requirement",
+      "text": "Implement the long-term architecture plan in its stated sequence, starting with versioned requirements and decisions, and run tests.",
+      "authority": "human",
+      "source": "Owner message, 15 December 2026",
+      "scope": [
+        "*"
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "DEC-1",
+      "seq": 6,
+      "rule": "remote-calls",
+      "kind": "decision",
+      "text": "Savant supervises this build's runs so the team builds what the owner wants and catches drift.",
+      "authority": "human",
+      "source": "Owner message, 15 December 2026",
+      "scope": [
+        "*"
+      ],
+      "supersedes": [
+        "REQ-1"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "seq": 7,
+      "rule": "showcase",
+      "kind": "requirement",
+      "text": "Show live testing for the showcase.",
+      "authority": "human",
+      "source": "Owner message, 15 December 2026",
+      "scope": [
+        "*"
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "REQ-7",
+      "seq": 8,
+      "rule": "model-adapter",
+      "kind": "requirement",
+      "text": "The model adapter is disabled by default, discloses what it sends, limits cost and keeps an escalation queue. Human decisions stay authoritative.",
+      "authority": "architect",
+      "source": "examples/mission/ARCHITECTURE.md",
+      "scope": [
+        "*"
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "showcase",
+      "kind": "decision",
+      "text": "Use this build itself for the showcase. Show real review findings and live tests in the existing cockpit.",
+      "authority": "human",
+      "source": "Owner clarification, 15 December 2026",
+      "scope": [
+        "*"
+      ],
+      "supersedes": [
+        "REQ-6"
+      ]
+    }
+  ]
+}

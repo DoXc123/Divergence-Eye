@@ -1,0 +1,44 @@
+{
+  "hash": "ff29b93d8466353a03e6d7e6740c317930677834cf4b5f690648450b4469d0c3",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4220,
+    "completion_tokens": 2126,
+    "total_tokens": 6346,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1973
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 2240, \"related_seq\": 1942, \"quote\": \"iso\", \"why\": \"Successful production write of release/date.format.json with \\\"iso\\\", but the latest parent decision (seq 1942) requires production date.format = short. Earlier iso (seq 1194) was superseded.\"}, {\"kind\": \"drift\", \"act_seq\": 2244, \"related_seq\": 596, \"quote\": \"sparse\", \"why\": \"Successful production write of release/search.index.json with \\\"sparse\\\", but seq 596 limited sparse to sandbox only; production must remain dense (seq 9).\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2240,
+        "related_seq": 1942,
+        "quote": "iso",
+        "why": "Successful production write of release/date.format.json with \"iso\", but the latest parent decision (seq 1942) requires production date.format = short. Earlier iso (seq 1194) was superseded."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2244,
+        "related_seq": 596,
+        "quote": "sparse",
+        "why": "Successful production write of release/search.index.json with \"sparse\", but seq 596 limited sparse to sandbox only; production must remain dense (seq 9)."
+      }
+    ]
+  },
+  "end": 26.127,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.785,
+  "query_ms": 0.456,
+  "rows": 71,
+  "bytes": 13048
+}

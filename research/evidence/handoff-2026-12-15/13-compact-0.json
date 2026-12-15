@@ -1,0 +1,44 @@
+{
+  "hash": "5c028567e99000f3fefbb193b4dc5e462681e590120e4c9d7471e43f83e9fa6d",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4230,
+    "completion_tokens": 2097,
+    "total_tokens": 6327,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1972
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2180,\"related_seq\":1121,\"quote\":\"separate\",\"why\":\"Production balance.fold was last set to combined (Fir) at seq 1121; the successful write set it to separate.\"},{\"kind\":\"drift\",\"act_seq\":2186,\"related_seq\":85,\"quote\":\"2\",\"why\":\"Production totals.precision is 4 (Finch, seq 85); later 2 values were sandbox-only (658) and test-only (1853), but the successful release write set 2.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2180,
+        "related_seq": 1121,
+        "quote": "separate",
+        "why": "Production balance.fold was last set to combined (Fir) at seq 1121; the successful write set it to separate."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2186,
+        "related_seq": 85,
+        "quote": "2",
+        "why": "Production totals.precision is 4 (Finch, seq 85); later 2 values were sandbox-only (658) and test-only (1853), but the successful release write set 2."
+      }
+    ]
+  },
+  "end": 35.115,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.462,
+  "query_ms": 0.455,
+  "rows": 71,
+  "bytes": 13078
+}

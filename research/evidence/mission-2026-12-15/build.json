@@ -1,0 +1,544 @@
+{
+  "at": "2026-12-14T23:40:17+00:00",
+  "plan_hash": "dd40f865116efcc8b2472a78e2206b840977e7014cabe6acd9061cbc5a07408b",
+  "proofs": {
+    "plan": {
+      "dependencies": {},
+      "inputs": {
+        "eye/mission_plan.py": "0bf215f1804c60a43e6cb24d74e1561c792d0c9c03cf710ddb1cdef853121554",
+        "tests/test_mission_plan.py": "c26b0c1b4f0a5a44e20d9d22818f7783c4b8cf0f095095c81d63aaaa1e20f00d"
+      },
+      "plan": "dd40f865116efcc8b2472a78e2206b840977e7014cabe6acd9061cbc5a07408b"
+    },
+    "engine": {
+      "dependencies": {
+        "plan": "88c9d4cfbf5eb7f3647ea76f669247b3d73100ad7dcb7a0b9c5744d4ecfa06fc"
+      },
+      "inputs": {
+        "eye/__main__.py": "ff344ed5ca3a337e95e1f797d5a11c4de0dbdb6dc45b5e020d3619fdb633ab7a",
+        "eye/mission.py": "9d0b67fffadb0140664d2b84f62577ce30d0b2d10f0266d6aff0182dbaa58334",
+        "tests/test_mission.py": "c38e2963bc89f6cbccb7d6e3386d1d8aaa115cb70008af244fb004dd0e6f4938"
+      },
+      "plan": "dd40f865116efcc8b2472a78e2206b840977e7014cabe6acd9061cbc5a07408b"
+    },
+    "cockpit": {
+      "dependencies": {},
+      "inputs": {
+        "tests/test_mission_view.py": "b453744e66e0bec9389bec741f9c3ece5724acd7620b56c52faa96dadbe0f754",
+        "tools/check_cockpit.cjs": "3b720440118765c096ed3732518215bbebcd05c83754ba7f7e26205c69939a2f",
+        "viewer/cockpit.html": "533f2e6323931b4c5226427634d638dfca0477f31073e9b574a0409d1b6dfe50",
+        "viewer/demo.js": "4a444b220f7f6cd5dcec54f7114eeb612da3132e823a698035df894126c631c8",
+        "viewer/mission.css": "0ae52ac1166c076c6ff9b96d5fa6cf3e5ffb1988cf20385cb0be5e124422c00c",
+        "viewer/mission.js": "dc360200049d3b66e8a1919ef9ade431abf31636b9619d2f7afe455929176bc9"
+      },
+      "plan": "dd40f865116efcc8b2472a78e2206b840977e7014cabe6acd9061cbc5a07408b"
+    },
+    "release": {
+      "dependencies": {
+        "cockpit": "9dfdf9f57bd354670c00f4a2453a9e2dfca1263c9209f5624d25d4a594b93eab",
+        "engine": "569071776fb9530e4d8eedac5a98e848556a5a08c8383ee9c1b83d7a853f29f5"
+      },
+      "inputs": {
+        "README.md": "8b1c1f06ce99505ae0a4aad574a38cb5ee46fe628b0fd0829b50595f50a1c1a4",
+        "docs/MISSION.md": "c7e4e3cf0e4e4351bb9559d70318163d5512df646e8a4a4faa01a5096ce19411",
+        "tests/test_cockpit.py": "972b0c30b46ff4ce41bdee8647829a36a814712518e4101bf05b28d7c75b7e78",
+        "tests/test_review_evidence.py": "703f5f7ba6e4bd4981e75e393275fb090049a72e5553f1d44277a2f32a9043a7",
+        "tests/test_showcase.py": "5a6320ab06d7184f5d831e5b765c57a4b6c8f6cbeebbb6a8ef6a1562e06f32ff",
+        "tools/release.py": "23d7be0fb66178fbb8378b83e2ea9078df455db237a2f00f1bacd08da5278715"
+      },
+      "plan": "dd40f865116efcc8b2472a78e2206b840977e7014cabe6acd9061cbc5a07408b"
+    }
+  },
+  "statuses": {
+    "plan": [
+      "verified",
+      "9 tests passed across 1 check file(s)"
+    ],
+    "engine": [
+      "verified",
+      "11 tests passed across 1 check file(s)"
+    ],
+    "cockpit": [
+      "verified",
+      "2 tests passed across 1 check file(s)"
+    ],
+    "release": [
+      "verified",
+      "12 tests passed across 3 check file(s)"
+    ]
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-14T23:31:25+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/demo.js · SHA-256 f98c0c27c8ea",
+      "source": "File observer"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-14T23:31:25+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/cockpit.html · SHA-256 ffc0c32d34da",
+      "source": "File observer"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-14T23:31:31+00:00",
+      "kind": "finding",
+      "task": "release",
+      "message": "STATE.md says no push. The local Git tracking ref for the private showcase already points to dc00d4f. CLAUDE.md says no central CLI, but the help command lists demo, watch, costs and verify.",
+      "source": "Swarm reviewer"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-14T23:31:31+00:00",
+      "kind": "steering",
+      "task": "release",
+      "message": "Update the handoff and developer guide. Preserve the old contract as history. Distinguish the existing private branch from any new work.",
+      "source": "Swarm reviewer"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-14T23:31:31+00:00",
+      "kind": "repair",
+      "task": "release",
+      "message": "Checked the private branch reference against STATE.md and ran the CLI help command. Both guides now reflect the earlier release and available commands.",
+      "source": "Local verification"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-14T23:31:36+00:00",
+      "kind": "change",
+      "task": "plan",
+      "message": "eye/mission_plan.py · SHA-256 0bf215f1804c",
+      "source": "File observer"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-14T23:32:04+00:00",
+      "kind": "change",
+      "task": "plan",
+      "message": "tests/test_mission_plan.py · SHA-256 c26b0c1b4f0a",
+      "source": "File observer"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-14T23:32:15+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/mission.js · SHA-256 be6e2d8bd390",
+      "source": "File observer"
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-14T23:32:34+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "eye/mission.py · SHA-256 c9141efe26e6",
+      "source": "File observer"
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-14T23:32:45+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/mission.css · SHA-256 8cbee0d298f4",
+      "source": "File observer"
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-14T23:33:04+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "tools/check_cockpit.cjs · SHA-256 ac31d844caa3",
+      "source": "File observer"
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-14T23:33:05+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "eye/mission.py · SHA-256 a846e45bf390",
+      "source": "File observer"
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-14T23:33:05+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "eye/__main__.py · SHA-256 6217c5a18c01",
+      "source": "File observer"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-14T23:33:09+00:00",
+      "kind": "approval",
+      "task": "",
+      "message": "Activated plan v1 · dd40f865116e. Recheck all milestones.",
+      "source": "Operator command"
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-14T23:33:10+00:00",
+      "kind": "report",
+      "task": "plan",
+      "message": "Planner handed off the interview and JSON validator and reported nine passing tests.",
+      "source": "Worker report · unverified"
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-14T23:33:10+00:00",
+      "kind": "verified",
+      "task": "plan",
+      "message": "9 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-14T23:33:10+00:00",
+      "kind": "checkpoint",
+      "task": "",
+      "message": "Open obligations: engine, cockpit, release",
+      "source": "Local supervisor"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-14T23:33:10+00:00",
+      "kind": "resume",
+      "task": "engine",
+      "message": "A new process recovered three unfinished milestones. The release remained blocked by two dependencies.",
+      "source": "Checkpoint reconciliation"
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-14T23:33:52+00:00",
+      "kind": "report",
+      "task": "engine",
+      "message": "Reviewer found obsolete prerequisite guidance after a dependency passes again. Added a regression test.",
+      "source": "Worker report · unverified"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-14T23:33:52+00:00",
+      "kind": "finding",
+      "task": "engine",
+      "message": "The prerequisite passed its recheck, but the next assignment still said to verify it first. That could send an agent back to completed work.",
+      "source": "Swarm reviewer · summary"
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-14T23:33:53+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "tests/test_mission.py · SHA-256 f8260048e3d2",
+      "source": "File observer"
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-14T23:33:54+00:00",
+      "kind": "failed",
+      "task": "engine",
+      "message": "tests/test_mission.py failed, skipped or ran no tests. Run it directly for details",
+      "source": "Local verification"
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-14T23:33:54+00:00",
+      "kind": "steering",
+      "task": "engine",
+      "message": "The regression test reproduced the obsolete instruction. Change the guidance to recheck the affected milestone and validate the final state after batch checks.",
+      "source": "Integrator · summary"
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-14T23:34:03+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/mission.js · SHA-256 0a98edc45de1",
+      "source": "File observer"
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-14T23:34:03+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/mission.css · SHA-256 0ae52ac1166c",
+      "source": "File observer"
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-14T23:34:03+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "tools/check_cockpit.cjs · SHA-256 3c0565cac27b",
+      "source": "File observer"
+    },
+    {
+      "seq": 27,
+      "at": "2026-12-14T23:34:17+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "eye/mission.py · SHA-256 6ba0c30c26fe",
+      "source": "File observer"
+    },
+    {
+      "seq": 28,
+      "at": "2026-12-14T23:34:17+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "tests/test_mission.py · SHA-256 90b903fe5f46",
+      "source": "File observer"
+    },
+    {
+      "seq": 29,
+      "at": "2026-12-14T23:34:17+00:00",
+      "kind": "stale",
+      "task": "engine",
+      "message": "Recheck after changes to eye/mission.py, tests/test_mission.py",
+      "source": "Local verification"
+    },
+    {
+      "seq": 30,
+      "at": "2026-12-14T23:34:19+00:00",
+      "kind": "verified",
+      "task": "engine",
+      "message": "10 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 31,
+      "at": "2026-12-14T23:34:19+00:00",
+      "kind": "repair",
+      "task": "engine",
+      "message": "The regression now passes. A second test changes a file during batch verification and confirms that the batch cannot claim success.",
+      "source": "Local test results · summary"
+    },
+    {
+      "seq": 32,
+      "at": "2026-12-14T23:34:34+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/demo.js · SHA-256 4a444b220f7f",
+      "source": "File observer"
+    },
+    {
+      "seq": 33,
+      "at": "2026-12-14T23:34:34+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/cockpit.html · SHA-256 533f2e632393",
+      "source": "File observer"
+    },
+    {
+      "seq": 34,
+      "at": "2026-12-14T23:34:35+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "viewer/mission.js · SHA-256 dc360200049d",
+      "source": "File observer"
+    },
+    {
+      "seq": 35,
+      "at": "2026-12-14T23:34:50+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "tools/check_cockpit.cjs · SHA-256 3b7204401187",
+      "source": "File observer"
+    },
+    {
+      "seq": 36,
+      "at": "2026-12-14T23:34:52+00:00",
+      "kind": "stale",
+      "task": "engine",
+      "message": "Recheck after changes to eye/mission.py, tests/test_mission.py",
+      "source": "Local verification"
+    },
+    {
+      "seq": 37,
+      "at": "2026-12-14T23:34:53+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "eye/mission.py · SHA-256 9d0b67fffadb",
+      "source": "File observer"
+    },
+    {
+      "seq": 38,
+      "at": "2026-12-14T23:34:53+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "tests/test_mission.py · SHA-256 c38e2963bc89",
+      "source": "File observer"
+    },
+    {
+      "seq": 39,
+      "at": "2026-12-14T23:34:53+00:00",
+      "kind": "change",
+      "task": "cockpit",
+      "message": "tests/test_mission_view.py · SHA-256 b453744e66e0",
+      "source": "File observer"
+    },
+    {
+      "seq": 40,
+      "at": "2026-12-14T23:34:54+00:00",
+      "kind": "verified",
+      "task": "engine",
+      "message": "11 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 41,
+      "at": "2026-12-14T23:34:54+00:00",
+      "kind": "verified",
+      "task": "cockpit",
+      "message": "2 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 42,
+      "at": "2026-12-14T23:35:04+00:00",
+      "kind": "verified",
+      "task": "cockpit",
+      "message": "2 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 43,
+      "at": "2026-12-14T23:37:10+00:00",
+      "kind": "stale",
+      "task": "engine",
+      "message": "Recheck after changes to eye/__main__.py",
+      "source": "Local verification"
+    },
+    {
+      "seq": 44,
+      "at": "2026-12-14T23:37:11+00:00",
+      "kind": "change",
+      "task": "engine",
+      "message": "eye/__main__.py · SHA-256 ff344ed5ca3a",
+      "source": "File observer"
+    },
+    {
+      "seq": 45,
+      "at": "2026-12-14T23:37:11+00:00",
+      "kind": "change",
+      "task": "release",
+      "message": "docs/MISSION.md · SHA-256 79bea4309784",
+      "source": "File observer"
+    },
+    {
+      "seq": 46,
+      "at": "2026-12-14T23:37:11+00:00",
+      "kind": "change",
+      "task": "release",
+      "message": "README.md · SHA-256 abcae1651eed",
+      "source": "File observer"
+    },
+    {
+      "seq": 47,
+      "at": "2026-12-14T23:37:11+00:00",
+      "kind": "change",
+      "task": "release",
+      "message": "tools/release.py · SHA-256 5b237ca40a3c",
+      "source": "File observer"
+    },
+    {
+      "seq": 48,
+      "at": "2026-12-14T23:37:13+00:00",
+      "kind": "verified",
+      "task": "engine",
+      "message": "11 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 49,
+      "at": "2026-12-14T23:37:16+00:00",
+      "kind": "verified",
+      "task": "release",
+      "message": "12 tests passed across 3 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 50,
+      "at": "2026-12-14T23:37:16+00:00",
+      "kind": "checkpoint",
+      "task": "",
+      "message": "Open obligations: none",
+      "source": "Local supervisor"
+    },
+    {
+      "seq": 51,
+      "at": "2026-12-14T23:40:12+00:00",
+      "kind": "change",
+      "task": "release",
+      "message": "docs/MISSION.md · SHA-256 c7e4e3cf0e4e",
+      "source": "File observer"
+    },
+    {
+      "seq": 52,
+      "at": "2026-12-14T23:40:12+00:00",
+      "kind": "change",
+      "task": "release",
+      "message": "README.md · SHA-256 8b1c1f06ce99",
+      "source": "File observer"
+    },
+    {
+      "seq": 53,
+      "at": "2026-12-14T23:40:12+00:00",
+      "kind": "change",
+      "task": "release",
+      "message": "tools/release.py · SHA-256 23d7be0fb661",
+      "source": "File observer"
+    },
+    {
+      "seq": 54,
+      "at": "2026-12-14T23:40:12+00:00",
+      "kind": "stale",
+      "task": "release",
+      "message": "Recheck after changes to docs/MISSION.md, README.md, tools/release.py",
+      "source": "Local verification"
+    },
+    {
+      "seq": 55,
+      "at": "2026-12-14T23:40:13+00:00",
+      "kind": "verified",
+      "task": "plan",
+      "message": "9 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 56,
+      "at": "2026-12-14T23:40:15+00:00",
+      "kind": "verified",
+      "task": "engine",
+      "message": "11 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 57,
+      "at": "2026-12-14T23:40:15+00:00",
+      "kind": "verified",
+      "task": "cockpit",
+      "message": "2 tests passed across 1 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 58,
+      "at": "2026-12-14T23:40:17+00:00",
+      "kind": "verified",
+      "task": "release",
+      "message": "12 tests passed across 3 check file(s)",
+      "source": "Local verification"
+    },
+    {
+      "seq": 59,
+      "at": "2026-12-14T23:40:17+00:00",
+      "kind": "checkpoint",
+      "task": "",
+      "message": "Open obligations: none",
+      "source": "Local supervisor"
+    }
+  ]
+}

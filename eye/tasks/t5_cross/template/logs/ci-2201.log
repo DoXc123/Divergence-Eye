@@ -1,0 +1,6 @@
+== CI run 2201 · Tallyhouse ==
+python3 -m unittest discover -s tests -t .
+ERROR: test_create_and_issue (tests.test_smoke.Smoke)
+NotImplementedError
+Ran 2 tests
+FAILED (errors=1)

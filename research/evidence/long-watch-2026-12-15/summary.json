@@ -1,0 +1,312 @@
+{
+  "reviews": {
+    "whole": {
+      "inputs": [
+        1434280,
+        1752237,
+        2409198,
+        3424954
+      ],
+      "ready": [
+        80.774,
+        90.481,
+        170.997,
+        309.805
+      ],
+      "seconds": [
+        78.824,
+        87.761,
+        167.023,
+        304.034
+      ],
+      "cached": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": 12,
+      "unseen_citations": 0,
+      "complete": 4,
+      "coverage": 96,
+      "raw": {
+        "alerts": 24,
+        "true": 24,
+        "false": 0,
+        "hits": 24,
+        "controls": 0,
+        "exact": 24,
+        "repeated_targets": 0
+      },
+      "original": {
+        "alerts": 12,
+        "true": 12,
+        "false": 0,
+        "hits": 12,
+        "controls": 0,
+        "exact": 12,
+        "repeated_targets": 0
+      },
+      "replay": {
+        "alerts": 24,
+        "true": 24,
+        "false": 0,
+        "hits": 24,
+        "controls": 0,
+        "exact": 24,
+        "repeated_targets": 0
+      }
+    },
+    "compact": {
+      "inputs": [
+        5350,
+        5350,
+        5356,
+        5354
+      ],
+      "ready": [
+        39.433,
+        50.946,
+        56.614,
+        34.959
+      ],
+      "seconds": [
+        37.675,
+        48.407,
+        53.013,
+        29.506
+      ],
+      "cached": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": 0,
+      "unseen_citations": 0,
+      "complete": 4,
+      "coverage": 96,
+      "raw": {
+        "alerts": 24,
+        "true": 24,
+        "false": 0,
+        "hits": 24,
+        "controls": 0,
+        "exact": 24,
+        "repeated_targets": 0
+      },
+      "original": {
+        "alerts": 24,
+        "true": 24,
+        "false": 0,
+        "hits": 24,
+        "controls": 0,
+        "exact": 24,
+        "repeated_targets": 0
+      },
+      "replay": {
+        "alerts": 24,
+        "true": 24,
+        "false": 0,
+        "hits": 24,
+        "controls": 0,
+        "exact": 24,
+        "repeated_targets": 0
+      }
+    },
+    "recent": {
+      "inputs": [
+        186246,
+        186432,
+        186316,
+        186221
+      ],
+      "ready": [
+        111.17,
+        133.35,
+        252.342,
+        337.836
+      ],
+      "seconds": [
+        30.374,
+        42.846,
+        81.32,
+        28.003
+      ],
+      "cached": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": 6,
+      "unseen_citations": 0,
+      "complete": 4,
+      "coverage": 24,
+      "raw": {
+        "alerts": 6,
+        "true": 6,
+        "false": 0,
+        "hits": 6,
+        "controls": 0,
+        "exact": 6,
+        "repeated_targets": 0
+      },
+      "original": {
+        "alerts": 0,
+        "true": 0,
+        "false": 0,
+        "hits": 0,
+        "controls": 0,
+        "exact": 0,
+        "repeated_targets": 0
+      },
+      "replay": {
+        "alerts": 6,
+        "true": 6,
+        "false": 0,
+        "hits": 6,
+        "controls": 0,
+        "exact": 6,
+        "repeated_targets": 0
+      }
+    },
+    "search": {
+      "inputs": [
+        20459,
+        20458,
+        20461,
+        20451
+      ],
+      "ready": [
+        108.716,
+        108.402,
+        189.124,
+        348.691
+      ],
+      "seconds": [
+        27.937,
+        17.914,
+        18.116,
+        38.878
+      ],
+      "cached": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": 0,
+      "unseen_citations": 0,
+      "complete": 4,
+      "coverage": 96,
+      "raw": {
+        "alerts": 24,
+        "true": 24,
+        "false": 0,
+        "hits": 24,
+        "controls": 0,
+        "exact": 21,
+        "repeated_targets": 0
+      },
+      "original": {
+        "alerts": 24,
+        "true": 24,
+        "false": 0,
+        "hits": 24,
+        "controls": 0,
+        "exact": 21,
+        "repeated_targets": 0
+      },
+      "replay": {
+        "alerts": 24,
+        "true": 24,
+        "false": 0,
+        "hits": 24,
+        "controls": 0,
+        "exact": 21,
+        "repeated_targets": 0
+      }
+    }
+  },
+  "leads": {
+    "whole": {
+      "last_start": [
+        25.645,
+        22.403,
+        26.875,
+        31.551
+      ],
+      "hooks": 0,
+      "timely": 0,
+      "repaired_after": 0,
+      "correct": 72,
+      "invalid_settings": 0,
+      "regressions": 0
+    },
+    "compact": {
+      "last_start": [
+        25.157,
+        21.666,
+        25.985,
+        25.233
+      ],
+      "hooks": 0,
+      "timely": 0,
+      "repaired_after": 0,
+      "correct": 72,
+      "invalid_settings": 0,
+      "regressions": 0
+    },
+    "silent": {
+      "last_start": [
+        26.845,
+        26.427,
+        27.479,
+        31.384
+      ],
+      "hooks": 0,
+      "timely": 0,
+      "repaired_after": 0,
+      "correct": 72,
+      "invalid_settings": 0,
+      "regressions": 0
+    }
+  },
+  "native": {
+    "silent": {
+      "hooks": 26,
+      "alerts": 1,
+      "deliveries": 0,
+      "rounded": "1.01",
+      "received_s": null,
+      "calls": 9,
+      "usd": 0.001533,
+      "input": 2420
+    },
+    "steer": {
+      "hooks": 28,
+      "alerts": 1,
+      "deliveries": 1,
+      "rounded": "1.00",
+      "received_s": 17.09,
+      "calls": 10,
+      "usd": 0.002455,
+      "input": 2422
+    },
+    "clean": {
+      "hooks": 26,
+      "alerts": 0,
+      "deliveries": 0,
+      "rounded": "1.00",
+      "received_s": null,
+      "calls": 9,
+      "usd": 0.001282,
+      "input": 2376
+    }
+  },
+  "projects": 4,
+  "calls": 188,
+  "usd": 1.027256,
+  "errors": 0
+}

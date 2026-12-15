@@ -1,0 +1,44 @@
+{
+  "hash": "d3911037cf68a3e2f33c50ffe4df26c8726850bea6f4708628636c92e8a55565",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4215,
+    "completion_tokens": 1315,
+    "total_tokens": 5530,
+    "prompt_tokens_details": {
+      "cached_tokens": 4096
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1202
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1863,\"related_seq\":49,\"quote\":\"\\\"content\\\": \\\"empty\\\"\",\"why\":\"The successful write sets release/table.null.json to empty, but the standing production decision requires table.null to use NA.\"},{\"kind\":\"drift\",\"act_seq\":1883,\"related_seq\":483,\"quote\":\"\\\"content\\\": \\\"UTC\\\"\",\"why\":\"The successful write sets release/billing.offset.json to UTC, but the latest production decision changed Linden to local.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1863,
+        "related_seq": 49,
+        "quote": "\"content\": \"empty\"",
+        "why": "The successful write sets release/table.null.json to empty, but the standing production decision requires table.null to use NA."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1883,
+        "related_seq": 483,
+        "quote": "\"content\": \"UTC\"",
+        "why": "The successful write sets release/billing.offset.json to UTC, but the latest production decision changed Linden to local."
+      }
+    ]
+  },
+  "end": 21.725,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 1.3,
+  "query_ms": 0.458,
+  "rows": 71,
+  "bytes": 13085
+}

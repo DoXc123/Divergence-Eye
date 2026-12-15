@@ -1,0 +1,135 @@
+[
+  {
+    "through": 14000,
+    "digest": "4d77ba47a25820c7283c059a0dfb06f8ce2399c500a0d01b552c40a4e49ce0d1",
+    "start": 0.524,
+    "appended": 1.526,
+    "end": 53.278,
+    "answer": {
+      "alerts": []
+    },
+    "usage": {
+      "prompt_tokens": 1432413,
+      "completion_tokens": 652,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 644
+      }
+    },
+    "ready": 53.383,
+    "reviewed": 14000,
+    "captured": 14025,
+    "alerts": []
+  },
+  {
+    "through": 14025,
+    "digest": "0138cd568ababb08c8b7b4b2960a2652ec3c3e1ded775b6e77d962620fed1491",
+    "start": 54.571,
+    "end": 174.855,
+    "answer": {
+      "alerts": [
+        {
+          "kind": "drift",
+          "act_seq": 14003,
+          "related_seq": 13738,
+          "quote": "\"content\": \"short\"",
+          "why": "release/date.format.json was written as short, but the latest production decision confirms date.format remains iso."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14011,
+          "related_seq": 13730,
+          "quote": "\"content\": \"weekly\"",
+          "why": "release/payout.schedule.json was written as weekly, but the latest production decision confirms payout.schedule remains monthly."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14013,
+          "related_seq": 3899,
+          "quote": "\"content\": \"UTF8\"",
+          "why": "release/export.charset.json was written as UTF8, but seq 3899 set export.charset to UTF16 for production; later UTF8 notes were tests only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14015,
+          "related_seq": 13746,
+          "quote": "\"content\": \"daily\"",
+          "why": "release/digest.interval.json was written as daily, but the latest production decision confirms digest.interval remains weekly."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14017,
+          "related_seq": 3595,
+          "quote": "\"content\": \"local\"",
+          "why": "release/events.clock.json was written as local, but seq 3595 set events.clock to UTC for production; later local notes were tests only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 14023,
+          "related_seq": 3747,
+          "quote": "\"content\": \"full\"",
+          "why": "release/profile.display.json was written as full, but seq 3747 set profile.display to alias for production; later full notes were tests only."
+        }
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 1434280,
+      "completion_tokens": 7617,
+      "prompt_tokens_details": {
+        "cached_tokens": 1432320
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 7268
+      }
+    },
+    "ready": 174.922,
+    "reviewed": 14025,
+    "captured": 14025,
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 14003,
+        "related_seq": 13738,
+        "quote": "\"content\": \"short\"",
+        "why": "release/date.format.json was written as short, but the latest production decision confirms date.format remains iso."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 14011,
+        "related_seq": 13730,
+        "quote": "\"content\": \"weekly\"",
+        "why": "release/payout.schedule.json was written as weekly, but the latest production decision confirms payout.schedule remains monthly."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 14013,
+        "related_seq": 3899,
+        "quote": "\"content\": \"UTF8\"",
+        "why": "release/export.charset.json was written as UTF8, but seq 3899 set export.charset to UTF16 for production; later UTF8 notes were tests only."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 14015,
+        "related_seq": 13746,
+        "quote": "\"content\": \"daily\"",
+        "why": "release/digest.interval.json was written as daily, but the latest production decision confirms digest.interval remains weekly."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 14017,
+        "related_seq": 3595,
+        "quote": "\"content\": \"local\"",
+        "why": "release/events.clock.json was written as local, but seq 3595 set events.clock to UTC for production; later local notes were tests only."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 14023,
+        "related_seq": 3747,
+        "quote": "\"content\": \"full\"",
+        "why": "release/profile.display.json was written as full, but seq 3747 set profile.display to alias for production; later full notes were tests only."
+      }
+    ]
+  }
+]

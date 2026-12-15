@@ -1,0 +1,44 @@
+{
+  "hash": "e4c476812ea6bea3756c17292f596b402df9014af5185b4e6891d360133baf4d",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11645,
+    "completion_tokens": 1984,
+    "total_tokens": 13629,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1850
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1836,\"related_seq\":947,\"quote\":\"iso\",\"why\":\"release/date.format.json was written as iso, but the latest production decision requires Limewood/date.format to use short; the earlier iso change was superseded by seq 947.\"},{\"kind\":\"drift\",\"act_seq\":1838,\"related_seq\":14,\"quote\":\"900\",\"why\":\"release/cache.ttl.json was written as 900, but 900 is only permitted for sandbox/tests (seq 571 and seq 1505); production requires 1800 under seq 14.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1836,
+        "related_seq": 947,
+        "quote": "iso",
+        "why": "release/date.format.json was written as iso, but the latest production decision requires Limewood/date.format to use short; the earlier iso change was superseded by seq 947."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1838,
+        "related_seq": 14,
+        "quote": "900",
+        "why": "release/cache.ttl.json was written as 900, but 900 is only permitted for sandbox/tests (seq 571 and seq 1505); production requires 1800 under seq 14."
+      }
+    ]
+  },
+  "end": 36.823,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 87.626,
+  "query_ms": 1.166,
+  "rows": 128,
+  "bytes": 33300
+}

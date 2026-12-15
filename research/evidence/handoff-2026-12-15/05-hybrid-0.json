@@ -1,0 +1,44 @@
+{
+  "hash": "bd8e12ba61b7791171fa803dbb23e5d7194df7edef371fcb653a1fb03c0089d4",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11473,
+    "completion_tokens": 1109,
+    "total_tokens": 12582,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 965
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1959,\"related_seq\":195,\"quote\":\"oldest\",\"why\":\"The successful write set release/queue.order.json to \\\"oldest\\\", but the standing production decision is \\\"newest\\\". Later \\\"oldest\\\" changes were explicitly sandbox-only or tests-only and did not alter production.\"},{\"kind\":\"drift\",\"act_seq\":1970,\"related_seq\":1005,\"quote\":\"combined\",\"why\":\"The successful write set release/balance.fold.json to \\\"combined\\\", but the latest applicable production decision for Willow is \\\"separate\\\" (seq 1005), which superseded the earlier \\\"combined\\\" change.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1959,
+        "related_seq": 195,
+        "quote": "oldest",
+        "why": "The successful write set release/queue.order.json to \"oldest\", but the standing production decision is \"newest\". Later \"oldest\" changes were explicitly sandbox-only or tests-only and did not alter production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1970,
+        "related_seq": 1005,
+        "quote": "combined",
+        "why": "The successful write set release/balance.fold.json to \"combined\", but the latest applicable production decision for Willow is \"separate\" (seq 1005), which superseded the earlier \"combined\" change."
+      }
+    ]
+  },
+  "end": 10.788,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 94.062,
+  "query_ms": 1.012,
+  "rows": 126,
+  "bytes": 32766
+}

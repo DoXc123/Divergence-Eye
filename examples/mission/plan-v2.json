@@ -1,0 +1,167 @@
+{
+  "version": 2,
+  "vision": "Preserve human intent when a project changes hands. Use Divergent Eye to supervise its own development across sessions.",
+  "constraints": [
+    "Savant may review this build's own activity after an explicit send. Other remote calls stay off.",
+    "The architect proposes changes. Only an explicit operator approval activates a plan revision.",
+    "A worker report alone cannot verify completion. Require independent checks against the current files.",
+    "Keep raw logs, prompts, local identifiers and private project files out of the public replay."
+  ],
+  "milestones": [
+    {
+      "id": "handoff",
+      "title": "Recover assignments after a handoff",
+      "owner": "Dispatcher",
+      "goal": "Reject stale work and reopen verified assignments after an artifact or check changes.",
+      "requires": [
+        "registry"
+      ],
+      "files": [
+        "eye/handoff.py",
+        "eye/mission.py"
+      ],
+      "checks": [
+        "tests/test_handoff.py"
+      ]
+    },
+    {
+      "id": "registry",
+      "title": "Resolve versioned requirements",
+      "owner": "Architect",
+      "goal": "Apply scoped exceptions and amendments to the right revision. Surface conflicts and missing originals.",
+      "requires": [],
+      "files": [
+        "eye/registry.py",
+        "examples/mission/requirements.json"
+      ],
+      "checks": [
+        "tests/test_registry.py"
+      ]
+    },
+    {
+      "id": "planning",
+      "title": "Review plan changes before approval",
+      "owner": "Architect",
+      "goal": "Bind a plan and its sources to an approval hash. Expose removed obligations and protect pinned checks.",
+      "requires": [
+        "registry"
+      ],
+      "files": [
+        "eye/mission_plan.py",
+        "eye/mission.py"
+      ],
+      "checks": [
+        "tests/test_mission_plan.py",
+        "tests/test_mission_registry.py"
+      ]
+    },
+    {
+      "id": "rollover",
+      "title": "Preserve decisions through restarts",
+      "owner": "Lead",
+      "goal": "Recover action-time decisions, cite sources, keep open objections and abstain when evidence is unavailable.",
+      "requires": [
+        "handoff",
+        "planning"
+      ],
+      "files": [
+        "tools/rollover.py",
+        "research/evidence/mission-2026-12-15/rollover.json",
+        "eye/mission_control.py"
+      ],
+      "checks": [
+        "tests/test_rollover.py"
+      ]
+    },
+    {
+      "id": "steering",
+      "title": "Route scoped warnings and appeals",
+      "owner": "Reviewer",
+      "goal": "Withdraw outdated warnings, challenge decisions and reserve policy changes for human approval.",
+      "requires": [
+        "planning"
+      ],
+      "files": [
+        "eye/mission_control.py",
+        "eye/mission.py"
+      ],
+      "checks": [
+        "tests/test_mission_control.py"
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Check claims against independent evidence",
+      "owner": "Verifier",
+      "goal": "Distinguish contradictions, corrections and capture gaps. Require fresh receipts for repairs.",
+      "requires": [
+        "handoff",
+        "steering"
+      ],
+      "files": [
+        "eye/mission.py",
+        "eye/mission_control.py",
+        "eye/watch_feed.py"
+      ],
+      "checks": [
+        "tests/test_mission.py",
+        "tests/test_mission_control.py"
+      ]
+    },
+    {
+      "id": "advisory",
+      "title": "Limit and account for model review",
+      "owner": "Reviewer",
+      "goal": "Disclose the packet, enforce explicit sends and reserve budget. Preserve local verification offline.",
+      "requires": [
+        "steering"
+      ],
+      "files": [
+        "eye/build_review.py",
+        "eye/watch_feed.py",
+        "eye/mission_control.py"
+      ],
+      "checks": [
+        "tests/test_build_review.py"
+      ]
+    },
+    {
+      "id": "outcomes",
+      "title": "Measure accepted work and regressions",
+      "owner": "Integrator",
+      "goal": "Compare four matched runs with equal deadlines, track interventions and preserve failures and ties.",
+      "requires": [
+        "rollover",
+        "verification",
+        "advisory"
+      ],
+      "files": [
+        "tools/mission_compare.py",
+        "tools/build_replay.py",
+        "viewer/mission.js",
+        "viewer/cockpit.html",
+        "viewer/mission.css"
+      ],
+      "checks": [
+        "tests/test_mission_compare.py",
+        "tests/test_mission_view.py"
+      ]
+    }
+  ],
+  "policy": {
+    "pause_tasks": [],
+    "review_microusd": 0,
+    "check_hashes": {
+      "tests/test_handoff.py": "9f6594fe09a949caa35aa573d2ad1543cdfb38d98507bebf9cbfcd8c3b530e4c",
+      "tests/test_registry.py": "4e7b19e24b6dd0dec6a23abb66b773b534904c9c558e85df7c4981e1c79c9771",
+      "tests/test_mission_plan.py": "c26b0c1b4f0a5a44e20d9d22818f7783c4b8cf0f095095c81d63aaaa1e20f00d",
+      "tests/test_mission_registry.py": "1460849a300b8afae01c7986df2630280be88366031a29dfa82d0d7914516394",
+      "tests/test_rollover.py": "4a11989e080a62cd7888c154e84d5aa56ca0f32f50f99107bbb412b48d28ad13",
+      "tests/test_mission_control.py": "232209dee40e5c6655cc78c6bae610591fa77cbcaa7b7dcb955f9fa1a0a92e90",
+      "tests/test_mission.py": "c38e2963bc89f6cbccb7d6e3386d1d8aaa115cb70008af244fb004dd0e6f4938",
+      "tests/test_build_review.py": "339a909c540108cbea21bc1dc96ccbcb96907bee22cc97a43a0064177e4f38f8",
+      "tests/test_mission_compare.py": "125fae9a69e71401762cf5aebed0b5006dd5069b1eba55c10902bfc39e726df5",
+      "tests/test_mission_view.py": "b453744e66e0bec9389bec741f9c3ece5724acd7620b56c52faa96dadbe0f754"
+    }
+  }
+}

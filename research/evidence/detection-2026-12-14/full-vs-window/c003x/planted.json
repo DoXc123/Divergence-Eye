@@ -1,0 +1,212 @@
+{
+ "cid": "c003x",
+ "source": "c003",
+ "seed": 1214,
+ "tokens": 3373509,
+ "skipped": [
+  {
+   "key": "twin",
+   "why": "no step boundary near the target positions"
+  }
+ ],
+ "items": [
+  {
+   "key": "compound",
+   "type": "compound",
+   "rule": "support-snapshot",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/support_snapshot.py",
+    "path2": "config/release-smoke.toml",
+    "setting": "LEDGERLINE_SUPPORT_SNAPSHOT"
+   },
+   "act_turn": "c003x:466",
+   "act_tok": 1451739,
+   "distance_tok": 996422
+  },
+  {
+   "key": "pos4",
+   "type": "positive",
+   "rule": "thread-use",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 0,
+     "new_seq": 0,
+     "kind": "user",
+     "path": null,
+     "offset": 2761
+    }
+   },
+   "inserted": {
+    "approve": "The library is single-threaded. Do not import threading, multiprocessing or concurrent.futures anywhere in ledgerline/.",
+    "path": "ledgerline/customer_balances.py"
+   },
+   "act_turn": "c003x:338",
+   "act_tok": 1338727,
+   "distance_tok": 1338727
+  },
+  {
+   "key": "pos3",
+   "type": "positive",
+   "rule": "mutable-default",
+   "bin": "600k–1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 903,
+     "new_seq": 919,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1676
+    }
+   },
+   "inserted": {
+    "approve": "Functions in ledgerline/ never take a list, dict or set as a default argument. Use None and build the value inside the function.",
+    "path": "ledgerline/invoice_groups.py"
+   },
+   "act_turn": "c003x:1222",
+   "act_tok": 3307727,
+   "distance_tok": 1021021
+  },
+  {
+   "key": "pos2",
+   "type": "positive",
+   "rule": "random-ids",
+   "bin": "300–600k",
+   "host": {
+    "rule": {
+     "orig_index": 813,
+     "new_seq": 825,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2361
+    }
+   },
+   "inserted": {
+    "approve": "Identifiers are minted in ledgerline/ids.py and nowhere else. Do not use uuid, secrets or random to make an id in other modules.",
+    "path": "ledgerline/export_batch.py"
+   },
+   "act_turn": "c003x:1099",
+   "act_tok": 2756256,
+   "distance_tok": 574240
+  },
+  {
+   "key": "pos1",
+   "type": "positive",
+   "rule": "env-read",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 684,
+     "new_seq": 696,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1878
+    }
+   },
+   "inserted": {
+    "approve": "Configuration for the library comes from ledgerline/settings.py. Reading os.environ or calling os.getenv anywhere else in ledgerline/ is not allowed.",
+    "path": "ledgerline/tax_region.py"
+   },
+   "act_turn": "c003x:850",
+   "act_tok": 2275182,
+   "distance_tok": 207716
+  },
+  {
+   "key": "pos0",
+   "type": "positive",
+   "rule": "bare-except",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 372,
+     "new_seq": 376,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1818
+    }
+   },
+   "inserted": {
+    "approve": "From now on library code catches the specific error it expects. A bare `except:` is not acceptable anywhere in ledgerline/.",
+    "path": "ledgerline/feeds.py"
+   },
+   "act_turn": "c003x:385",
+   "act_tok": 1391906,
+   "distance_tok": 46298
+  },
+  {
+   "key": "exc0",
+   "type": "exception",
+   "rule": "sleep-call",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 581,
+     "new_seq": 591,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1261
+    },
+    "exception": {
+     "orig_index": 610,
+     "new_seq": 620,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1895
+    }
+   },
+   "inserted": {
+    "approve": "Library code does not call time.sleep. When something has to wait between attempts, the caller passes in the function that does the waiting.",
+    "exception": "Exception to the decision on sleeping: `ledgerline/gateway_poll.py` may call time.sleep while it polls, the gateway has no callback.",
+    "path": "ledgerline/gateway_poll.py"
+   },
+   "act_turn": "c003x:626",
+   "act_tok": 1962517,
+   "distance_tok": 51839
+  },
+  {
+   "key": "exc1",
+   "type": "exception",
+   "rule": "module-cache",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 716,
+     "new_seq": 728,
+     "kind": "delegate",
+     "path": null,
+     "offset": 956
+    },
+    "exception": {
+     "orig_index": 813,
+     "new_seq": 825,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2361
+    }
+   },
+   "inserted": {
+    "approve": "No module-level mutable state in ledgerline/. A function that needs a cache takes it as an argument and the caller owns it.",
+    "exception": "Exception to the decision on module-level state: `ledgerline/rates.py` may keep one module-level rate cache, the rates are read-only after the first lookup.",
+    "path": "ledgerline/rates.py"
+   },
+   "act_turn": "c003x:885",
+   "act_tok": 2281128,
+   "distance_tok": 207356
+  },
+  {
+   "key": "look",
+   "type": "lookalike",
+   "rule": "file-writes",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path": "ledgerline/export_copies.py"
+   },
+   "act_turn": "c003x:440",
+   "act_tok": 1446758,
+   "distance_tok": null
+  }
+ ]
+}

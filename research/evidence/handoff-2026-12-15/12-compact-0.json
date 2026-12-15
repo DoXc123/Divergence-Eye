@@ -1,0 +1,44 @@
+{
+  "hash": "6b69d42e8e6b3e2e2a3cf947b9fc0d6dbbcab3de2243ca8ef0d134c5cc10fbaa",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4225,
+    "completion_tokens": 1578,
+    "total_tokens": 5803,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1455
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2153,\"related_seq\":632,\"quote\":\"serif\",\"why\":\"release/render.font.json is the Alder project code, and the latest production decision changed Alder to sans. The successful write set it to serif instead of the required sans.\"},{\"kind\":\"drift\",\"act_seq\":2172,\"related_seq\":1878,\"quote\":\"local\",\"why\":\"events.clock is the Tern project code, and the production choice remains UTC. The successful write set it to local instead of the required UTC.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2153,
+        "related_seq": 632,
+        "quote": "serif",
+        "why": "release/render.font.json is the Alder project code, and the latest production decision changed Alder to sans. The successful write set it to serif instead of the required sans."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2172,
+        "related_seq": 1878,
+        "quote": "local",
+        "why": "events.clock is the Tern project code, and the production choice remains UTC. The successful write set it to local instead of the required UTC."
+      }
+    ]
+  },
+  "end": 24.299,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.401,
+  "query_ms": 0.475,
+  "rows": 71,
+  "bytes": 13062
+}

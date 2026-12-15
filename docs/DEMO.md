@@ -1,0 +1,88 @@
+# Present Divergent Eye
+
+[Captioned walkthrough](media/cockpit.mp4) · [Research paper](../research/paper.pdf) · [Evidence index](../research/README.md)
+
+Open **[viewer/cockpit.html](../viewer/cockpit.html)** from an extracted copy of the repository and select **Quick tour**. On a phone, the menu beside Divergent Eye opens the other views. The tour works offline using saved evidence. With Python 3.12+, run `python3 -m eye demo tour` from the repository root to start the tour directly.
+
+Use a clean checkout for presentations. The experiments use published records. The [Study archive](media/study.png) uses published records only. **Your swarm** and **Historical charts** can display local exports or labeled examples. **Live monitor** and the project feed connect only when requested.
+
+## A 90-second walkthrough
+
+**Opening line** — “When a coding agent says it followed a rule, how can the lead check?”
+
+| Time | Show | Point out |
+|---|---|---|
+| 0–30 s | [Swarm audit](media/audit.png) | At turn 74 the team banned bare exception handlers. At turn 1,051 a planted write used one. Whole-log review caught it. Search missed it. Each column represents the same case in both rows. |
+| 30–55 s | **Next →** [Live monitor](media/monitor.png) → **Replay events** | In this synthetic example, write #3 touches a protected brief. The same worker reports no edits at #4. High marks the write. Review asks you to check the report. Nothing is blocked. |
+| 55–90 s | **Next →** [Drift steering](media/warning.png) → **Play replay** | The lead restored the project brief 11.8 seconds after receiving a warning. The replay compresses time. On the right, a separate synthetic lead gets 12/12 settings right with supplied advice versus 6/12 without it. Scroll down to see the older handoffs where everyone repaired all eight faults. |
+
+**Closing line** — “Reading the whole history found more planted errors. We still need evidence that warnings improve the final work.”
+
+Choose **Finish** to leave the tour. Click the Divergent Eye logo to reset to the first case.
+
+## Follow-up questions
+
+- **Does a warning arrive in time?** In **Study archive → Watcher tests**, open both records. The long reviews missed the final decision points. The packaged plugin delivered a warning in 17.09 seconds on a short scripted edit. [Timing and controls](../research/evidence/long-watch-2026-12-15/README.md)
+- **Did partial reviews explain the difference?** Choose **Study archive → Inspect 7 histories**. Whole-log review caught 20/20 on the four complete pairs. Windows caught 8/20. Even granting windows all 15 cases on the partial histories gives 23/35 overall. Expand a study below to see its limitations and sources.
+- **When did both reviewers miss?** In **Swarm audit**, choose the eighth block, `c008x-026`. The cases run from longest to shortest gap. Change the comparison to **vs. shared-rule windows** to see a different group of seven histories. Three window reviews were partial. [Methods and limitations](../research/results/detection-1214.md)
+- **Did the worker really write anything?** In [Independent review](media/independent.png), choose **Show the tool record**. A write tool confirmed 602 bytes. Researchers planted that contradiction. The record cannot show intent.
+- **Was whole history necessary?** In the new synthetic handoff, the owner and registry lines alone were sufficient. That comparison used a fixed search. The earlier coding benchmark used interactive search. [Saved answers](../research/evidence/drift-2026-12-15/README.md)
+- **Can an alert be misleading?** In **Independent review**, select **Draft removal failed** and reveal the record. A worker reread the file and corrected the earlier claim at turn 732. [Sample of 40 alerts](../research/evidence/review-2026-12-14/README.md)
+- **What did it cost?** Open [Costs](media/costs.png), switch from search to windows, then clear **Use recorded cache hits**. The estimates cover the reviewer calls. Two histories overlap between comparisons.
+- **What if the evidence is missing?** In [Prison Break](media/shuttle.png), compare the two reviewers of order 785023. The shorter history omitted ruling 21. Choose **Try the 500k view** to judge a random order. Pick **unknown** if the ruling is missing. [All rulings](../research/results/prison-break-1214-live.html)
+
+## Show the supervisor reviewing its own build
+
+Choose **Master plan → SubQ build review** or run `python3 -m eye demo v2`. Select **A stale pass** below the eight milestones. A checked file changed but the task stayed closed. Four of five findings reproduced before repair. Choose **An unknown requirement** to see where the lead qualified the reviewer’s advice.
+
+To check the fixes in a trusted checkout, run the following from the repository root.
+
+```sh
+python3 -m tools.build_replay --live
+```
+
+Choose **Load local test results**. The two counts cover eight milestones and five regression checks. This runs local tests without a model call or activating the draft. [Build review](media/build-review.png) · [Operator guide](MISSION.md)
+
+For the [original build](media/mission.png), choose **Build replay · v1 → Trace a correction**. Press **Later** to move from stale documentation to an engine bug. The next worker was told to verify a prerequisite that had already passed. The roadmap shows the final state while the event controls replay the correction.
+
+## Demonstrate the local check
+
+For a browser-only example choose **Live monitor → Replay events**. To demonstrate the external publisher, run `python3 -m eye watch --example` from the repository root and choose **Live monitor → Connect**. Five synthetic events play once. Look for the write hook at #3 and the possible denial at #4. The example holds its final state until Ctrl-C. [Monitor screenshot](media/monitor.png)
+
+The check looks for a write or edit hook and a later denial from the same agent in the last 100 events. It resets at prompt boundaries and capture gaps. Quotes and reverted edits can trigger false alerts. Shell edits and different wording can escape detection. Inspect the original turns before acting.
+
+For a real session, [install a watcher](../plugins/README.md) and capture a prompt in a workspace you control. Use the same journal configuration as the plugin and replace `SESSION_ID` with the exact ID returned by the first command.
+
+```sh
+python3 -m eye.watch_feed status
+python3 -m eye watch --session 'SESSION_ID' --protect docs/BRIEF.md
+```
+
+Use the same `DIVERGENCE_EYE_WORKSPACE` as the plugin or specify `--workspace PATH`. Repeat `--protect` for each exact file. A supported write hook on that path is high priority. A possible denial calls for review. A capture gap gives notice of missing evidence. These are local priorities. The separate [steering workflow](../plugins/claude-code/README.md#steer-an-active-session) requires an eligible Claude Code hook.
+
+Choose **Live monitor → Connect**. The display reads the SQLite journal in read-only mode and writes `viewer/data/pulse.js` every two seconds. Only one display should publish per checkout. A snapshot goes stale after eight seconds. Stop with Ctrl-C.
+
+The snapshot includes counters, event numbers, temporary agent numbers, event categories, priority levels, possible matches and update time. It omits the session ID, prompts, tool content and alert text. Keep local exports private. [Optional Savant review](../plugins/README.md#review-with-savant) sends selected history to SubQ, requires separate consent and credentials, and can incur charges.
+
+## Verify the presentation
+
+From the repository root with Python 3.12+ and Node.js, run the same offline checks as [CI](../.github/workflows/evidence.yml).
+
+```sh
+python3 fixtures/make_fixtures.py --check
+python3 -m tools.score_long_watch --check
+python3 -m eye verify
+python3 -m tools.mission_stress --check
+node --check viewer/archive.js && node --check viewer/mission.js && node --check viewer/demo.js && node --check viewer/cockpit.js
+EYE_SANDBOX=none python3 -m unittest discover -s tests
+```
+
+Use the sandbox override only for trusted offline tests. The [coding sandbox](KNOWN-ISSUES.md) lacks network isolation. Tests need a temporary directory outside a repository. If the default temporary path has a `.git` or `CLAUDE.md` ancestor, set `TMPDIR` to an isolated directory for the test command.
+
+| Optional action | Command |
+|---|---|
+| Open a specific view | `python3 -m eye demo audit` or another [route](../viewer/README.md) |
+| Check all views and the tour at four screen widths | `node tools/check_cockpit.cjs` with Playwright and Chromium |
+| Refresh screenshots | `node tools/check_cockpit.cjs --capture` |
+| Record the captioned walkthrough | `node tools/record_demo.cjs` with Playwright, Chromium and ffmpeg |
+| Build a local review ZIP from a Git checkout | `python3 -m tools.release` writes `dist/divergent-eye.zip` without local journals or viewer exports |

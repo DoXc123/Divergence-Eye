@@ -1,0 +1,101 @@
+/* The archived roadmap and local snapshot share the same read-only evidence view. */
+#mission { overflow-wrap: anywhere; }
+#mission .m-toolbar, #mission .m-brief {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#mission .m-toolbar, #mission-events .d-row {
+  color: var(--muted);
+  font: var(--mono);
+  align-items: center;
+}
+#mission button:disabled { opacity: .48; cursor: default; border-color: var(--line); }
+#mission button { font-family: var(--font-body); }
+#mission button[aria-pressed="true"] { border-color: #31826e; }
+#mission .m-brief {
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-top: 16px;
+}
+#mission .m-brief > div:first-child { flex: 1 1 510px; min-width: 0; }
+#mission .m-meter { flex: 0 1 195px; min-width: 0; }
+#mission .m-meter strong { font: 600 21px var(--font-mono); color: var(--mint); }
+#mission progress { display: block; width: 100%; height: 12px; margin-top: 8px; accent-color: var(--mint); }
+#mission p { margin: 8px 0; }
+#mission-vision { color: var(--color-foreground); font-size: 17px; }
+#mission summary { color: var(--muted); font-size: 13px; cursor: pointer; }
+#mission summary:hover { color: var(--mint); }
+#mission ul { padding-left: 1.25em; font-size: 14px; }
+#mission .m-columns {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+#mission .d-bar { flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 12px; }
+#mission .d-bar b { min-width: 0; }
+#mission-roadmap { display: grid; gap: 7px; max-height: 370px; overflow-y: auto; padding: 4px; margin: -4px; }
+#mission-roadmap button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  min-width: 0;
+  scroll-margin-top: 130px;
+  border-left-width: 3px;
+}
+#mission-roadmap button[aria-pressed="true"] { border-left-color: var(--mint); }
+#mission-roadmap small { display: block; color: var(--muted); font: var(--mono); }
+#mission .tag { flex-shrink: 0; }
+#mission .m-verified { color: var(--mint); background: #123534; }
+#mission .m-stale, #mission .m-blocked { color: #ffcd81; background: #392d24; }
+#mission .m-failed { color: #ffb5b5; background: #412834; }
+#mission .m-ready { color: #addeff; background: #163149; }
+#mission-reason { font-size: 14px; padding: 10px 12px; background: var(--color-background); border-radius: 7px; }
+#mission-dependencies { margin: 12px 0; align-items: center; }
+#mission-dependencies button, #mission-events button { padding: 4px 8px; font-size: 12px; }
+#mission code { display: block; margin-top: 3px; font: var(--mono); color: #bfd4ed; }
+#mission-detail details { margin-top: 10px; }
+#mission-events { margin-bottom: 14px; }
+#mission-filter { max-width: 220px; }
+#mission .d-bar .d-row { min-width: 0; max-width: 100%; }
+#mission-trace { color: var(--mint); }
+#mission-events p { white-space: pre-wrap; }
+#mission .note a { display: inline-block; margin-right: 10px; }
+@media (max-width: 850px) {
+  #mission .m-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  #mission .m-brief { padding: 16px; }
+  #mission .m-toolbar button { font-size: 12px; padding: 7px 8px; }
+  #mission .d-row { gap: 5px; }
+  #mission-roadmap button { flex-wrap: wrap; padding-inline: 8px; }
+  #mission .m-meter strong { font-size: 17px; }
+  #mission-vision { font-size: 15px; }
+  #mission-filter { max-width: 100%; }
+}
+
+#mission-cases button { text-align: left; flex-wrap: wrap; }
+#mission-case .d-label { margin-top: 12px; }
+#mission-case .tag.ok { display: inline-block; margin: 8px 0; white-space: normal; }
+#mission-pilot { margin-top: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; }
+#mission-pilot summary { color: var(--mint); font-size: 15px; }
+#mission-pilot td, #mission-pilot th { padding: 6px 4px; }
+
+#mission-v2 { margin-top: 16px; }
+#mission-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#mission-steps button { display: flex; align-items: center; gap: 10px; text-align: left; }
+#mission-steps button b { flex: 1; }
+#mission-step { margin: 14px 0; padding: 12px 14px; border-radius: 8px; background: var(--color-background); }
+#mission-step p { margin: 4px 0; }
+#mission-rules pre { max-height: 220px; overflow-y: auto; }
+@media (max-width: 760px) {
+  #mission-steps { grid-template-columns: minmax(0, 1fr); }
+  #mission-steps button { flex-wrap: wrap; }
+}

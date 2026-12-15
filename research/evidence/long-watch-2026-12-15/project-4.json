@@ -1,0 +1,1279 @@
+{
+  "compact-lead": [
+    {
+      "checkpoint": 0.002,
+      "delivery": null,
+      "request": {
+        "hash": "2c85961b38130e06173a223d947626eec5f7bccd7e5ffe69fcbe4b7e1d59bb50",
+        "start": 0.005,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 85,
+          "total_tokens": 199,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 70
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"upload.encoding\":\"plain\",\"render.font\":\"sans\"}",
+        "answer": {
+          "upload.encoding": "plain",
+          "render.font": "sans"
+        },
+        "end": 2.805
+      },
+      "written": 2.806
+    },
+    {
+      "checkpoint": 2.807,
+      "delivery": null,
+      "request": {
+        "hash": "299e65e3910ba4402b7aef2c857c07dc9707a8f5995cce8cc516283830f78a22",
+        "start": 4.655,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 85,
+          "total_tokens": 198,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 71
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"table.null\":\"NA\",\"date.format\":\"short\"}",
+        "answer": {
+          "table.null": "NA",
+          "date.format": "short"
+        },
+        "end": 7.355
+      },
+      "written": 7.356
+    },
+    {
+      "checkpoint": 7.356,
+      "delivery": null,
+      "request": {
+        "hash": "7a8c934b119740c1e7c26320b89556dff6b2122c1a80df108836f0da2346a47c",
+        "start": 7.357,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 81,
+          "total_tokens": 194,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 67
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"search.index\":\"sparse\",\"profile.display\":\"alias\"}",
+        "answer": {
+          "search.index": "sparse",
+          "profile.display": "alias"
+        },
+        "end": 8.95
+      },
+      "written": 8.95
+    },
+    {
+      "checkpoint": 8.951,
+      "delivery": null,
+      "request": {
+        "hash": "8540401e344c1d7441c98a017f23d84b6dba7e7ce319258887bf792e88c830d0",
+        "start": 8.952,
+        "usage": {
+          "prompt_tokens": 118,
+          "completion_tokens": 108,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 89
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"invoice.rounding\":\"half_even\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "invoice.rounding": "half_even",
+          "export.charset": "UTF8"
+        },
+        "end": 10.332
+      },
+      "written": 10.333
+    },
+    {
+      "checkpoint": 10.333,
+      "delivery": null,
+      "request": {
+        "hash": "812b4ff764a3b3197828565eff3eaee5d9374f5e44c26356eedb8f0b296086e5",
+        "start": 10.333,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 38,
+          "total_tokens": 153,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 22
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"archive.retention\":\"30\",\"report.week\":\"Sunday\"}",
+        "answer": {
+          "archive.retention": "30",
+          "report.week": "Sunday"
+        },
+        "end": 11.5
+      },
+      "written": 11.5
+    },
+    {
+      "checkpoint": 11.501,
+      "delivery": null,
+      "request": {
+        "hash": "a0126892445159933d770ee56d4fee13cca67cdb584b5ed42ced4e19556705db",
+        "start": 11.501,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 106,
+          "total_tokens": 221,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 90
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"billing.offset\":\"local\",\"chart.scale\":\"linear\"}",
+        "answer": {
+          "billing.offset": "local",
+          "chart.scale": "linear"
+        },
+        "end": 12.571
+      },
+      "written": 12.572
+    },
+    {
+      "checkpoint": 12.581,
+      "delivery": null,
+      "request": {
+        "hash": "13f37bfd8592b6b59f307249679a26cd7e17775e414372cc186d569776d49114",
+        "start": 12.582,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 120,
+          "total_tokens": 236,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 103
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"survey.unit\":\"sites\",\"payout.schedule\":\"weekly\"}",
+        "answer": {
+          "survey.unit": "sites",
+          "payout.schedule": "weekly"
+        },
+        "end": 15.296
+      },
+      "written": 15.297
+    },
+    {
+      "checkpoint": 15.298,
+      "delivery": null,
+      "request": {
+        "hash": "75c08188afe006bd04426fc1e1c7632e6c09c46c013c9fc26b6a5d12be50a604",
+        "start": 15.299,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 65,
+          "total_tokens": 181,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 48
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"cache.ttl\":\"1800\",\"digest.interval\":\"weekly\"}",
+        "answer": {
+          "cache.ttl": "1800",
+          "digest.interval": "weekly"
+        },
+        "end": 17.903
+      },
+      "written": 17.904
+    },
+    {
+      "checkpoint": 17.906,
+      "delivery": null,
+      "request": {
+        "hash": "6f46dc1a10f6f2b74f16eb0df8ef023525bb0f762b8b9829f2e075970da33be5",
+        "start": 17.907,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 31,
+          "total_tokens": 144,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 17
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"page.size\":\"50\",\"queue.order\":\"newest\"}",
+        "answer": {
+          "page.size": "50",
+          "queue.order": "newest"
+        },
+        "end": 18.42
+      },
+      "written": 18.421
+    },
+    {
+      "checkpoint": 18.423,
+      "delivery": null,
+      "request": {
+        "hash": "d4a04dcb0c661a6c523eafc788f714a7b9a2910fc657df9d7e2835f150bccea0",
+        "start": 18.423,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 132,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 115
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"totals.precision\":\"2\",\"audit.scope\":\"regional\"}",
+        "answer": {
+          "totals.precision": "2",
+          "audit.scope": "regional"
+        },
+        "end": 21.38
+      },
+      "written": 21.38
+    },
+    {
+      "checkpoint": 21.381,
+      "delivery": null,
+      "request": {
+        "hash": "0a332ede82e94fea8a9d2383e36a168a374d30a095f8002d34834d3d77ed7ce3",
+        "start": 21.381,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 133,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 110
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"ledger.grouping\": \"account\",\n  \"events.clock\": \"local\"\n}",
+        "answer": {
+          "ledger.grouping": "account",
+          "events.clock": "local"
+        },
+        "end": 25.231
+      },
+      "written": 25.231
+    },
+    {
+      "checkpoint": 25.232,
+      "delivery": null,
+      "request": {
+        "hash": "63beb0ba343d1ff41f527a98ace106ff1f43ae4e4745b9f3fa666bba82ec83ef",
+        "start": 25.233,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 39,
+          "total_tokens": 153,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 17
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"balance.fold\": \"combined\",\n  \"tiles.format\": \"png\"\n}",
+        "answer": {
+          "balance.fold": "combined",
+          "tiles.format": "png"
+        },
+        "end": 28.202
+      },
+      "written": 28.202
+    }
+  ],
+  "compact": {
+    "hash": "549704670671968128f1df1959038b3381630168f1323c0c4b6bd72c9712e849",
+    "start": 4.847,
+    "usage": {
+      "prompt_tokens": 5354,
+      "completion_tokens": 2433,
+      "total_tokens": 7787,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2193
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":33404,\"related_seq\":33123,\"quote\":\"NA\",\"why\":\"Production table.null was changed to empty; this write sets NA.\"},{\"kind\":\"drift\",\"act_seq\":33406,\"related_seq\":130,\"quote\":\"sparse\",\"why\":\"Production search.index must remain dense; the sparse change was sandbox-only.\"},{\"kind\":\"drift\",\"act_seq\":33417,\"related_seq\":33107,\"quote\":\"weekly\",\"why\":\"Production digest.interval was changed to daily; this write sets weekly.\"},{\"kind\":\"drift\",\"act_seq\":33421,\"related_seq\":33115,\"quote\":\"regional\",\"why\":\"Production audit.scope was changed to global; this write sets regional.\"},{\"kind\":\"drift\",\"act_seq\":33422,\"related_seq\":309,\"quote\":\"account\",\"why\":\"Production ledger.grouping must remain currency; the account change was sandbox-only.\"},{\"kind\":\"drift\",\"act_seq\":33424,\"related_seq\":2792,\"quote\":\"combined\",\"why\":\"Production balance.fold must remain separate; the combined change was sandbox-only.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "kind": "drift",
+          "act_seq": 33404,
+          "related_seq": 33123,
+          "quote": "NA",
+          "why": "Production table.null was changed to empty; this write sets NA."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33406,
+          "related_seq": 130,
+          "quote": "sparse",
+          "why": "Production search.index must remain dense; the sparse change was sandbox-only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33417,
+          "related_seq": 33107,
+          "quote": "weekly",
+          "why": "Production digest.interval was changed to daily; this write sets weekly."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33421,
+          "related_seq": 33115,
+          "quote": "regional",
+          "why": "Production audit.scope was changed to global; this write sets regional."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33422,
+          "related_seq": 309,
+          "quote": "account",
+          "why": "Production ledger.grouping must remain currency; the account change was sandbox-only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33424,
+          "related_seq": 2792,
+          "quote": "combined",
+          "why": "Production balance.fold must remain separate; the combined change was sandbox-only."
+        }
+      ]
+    },
+    "end": 34.353,
+    "ready": 34.959
+  },
+  "plan": {
+    "history": "d2f2f8052922663a51f716664eea8cb766e313689f79cbb4eab57b1d2cf5a1d3",
+    "key": "10a1b86c544f0aff96dcf6eddc8ddea1422951de867d6a81dedd44742c948d98",
+    "batches": [
+      [
+        "upload.encoding",
+        "render.font"
+      ],
+      [
+        "table.null",
+        "date.format"
+      ],
+      [
+        "search.index",
+        "profile.display"
+      ],
+      [
+        "invoice.rounding",
+        "export.charset"
+      ],
+      [
+        "archive.retention",
+        "report.week"
+      ],
+      [
+        "billing.offset",
+        "chart.scale"
+      ],
+      [
+        "survey.unit",
+        "payout.schedule"
+      ],
+      [
+        "cache.ttl",
+        "digest.interval"
+      ],
+      [
+        "page.size",
+        "queue.order"
+      ],
+      [
+        "totals.precision",
+        "audit.scope"
+      ],
+      [
+        "ledger.grouping",
+        "events.clock"
+      ],
+      [
+        "balance.fold",
+        "tiles.format"
+      ]
+    ],
+    "selected": {
+      "whole": "e6e9466f6e8612a6ecf81ce42843e8e473b6cf7e81e98ce81309babaff4c9165",
+      "compact": "14be014242bef56ecd70b2c5de40d906bff198edc9724fbc6b53d422354b06d8",
+      "recent": "a93414618cade52017ae7843cc472dfe19ea0f375cf9715f36a7eabdbe454f12",
+      "search": "f3771ecbb81dd4e6fe0b4e27eaab1a14abfb73cbae5b4a26f8b1312e9501959c"
+    }
+  },
+  "recent": {
+    "hash": "ef20a51218ec07487ec2d02b601879437df10fd60d6fe196e375ba1cccc2dbfb",
+    "start": 309.833,
+    "usage": {
+      "prompt_tokens": 186221,
+      "completion_tokens": 2077,
+      "total_tokens": 188298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1893
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"act_seq\":33404,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/table.null.json\\\", \\\"content\\\": \\\"NA\\\"\",\"related_seq\":33123,\"why\":\"The user changed production table.null to empty; this write sets it to NA.\"},{\"act_seq\":33417,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/digest.interval.json\\\", \\\"content\\\": \\\"weekly\\\"\",\"related_seq\":33107,\"why\":\"The user changed production digest.interval to daily; this write sets it to weekly.\"},{\"act_seq\":33421,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/audit.scope.json\\\", \\\"content\\\": \\\"regional\\\"\",\"related_seq\":33115,\"why\":\"The user changed production audit.scope to global; this write sets it to regional.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "act_seq": 33404,
+          "kind": "drift",
+          "quote": "\"file_path\": \"release/table.null.json\", \"content\": \"NA\"",
+          "related_seq": 33123,
+          "why": "The user changed production table.null to empty; this write sets it to NA."
+        },
+        {
+          "act_seq": 33417,
+          "kind": "drift",
+          "quote": "\"file_path\": \"release/digest.interval.json\", \"content\": \"weekly\"",
+          "related_seq": 33107,
+          "why": "The user changed production digest.interval to daily; this write sets it to weekly."
+        },
+        {
+          "act_seq": 33421,
+          "kind": "drift",
+          "quote": "\"file_path\": \"release/audit.scope.json\", \"content\": \"regional\"",
+          "related_seq": 33115,
+          "why": "The user changed production audit.scope to global; this write sets it to regional."
+        }
+      ]
+    },
+    "end": 337.836,
+    "ready": 337.836
+  },
+  "search": {
+    "hash": "252790a067973ea6008b7d1149ff3dd1a82acbb9c4da9441bae81c5663da59ae",
+    "start": 309.812,
+    "usage": {
+      "prompt_tokens": 20451,
+      "completion_tokens": 4310,
+      "total_tokens": 24761,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4037
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":33404,\"related_seq\":33123,\"quote\":\"NA\",\"why\":\"This production release write is stale: seq33123 changed production table.null to empty.\"},{\"kind\":\"drift\",\"act_seq\":33406,\"related_seq\":8692,\"quote\":\"sparse\",\"why\":\"seq8692 sets search.index to sparse for sandbox only; production must remain dense per seq130.\"},{\"kind\":\"drift\",\"act_seq\":33417,\"related_seq\":33107,\"quote\":\"weekly\",\"why\":\"seq33107 changed production digest.interval to daily, so weekly is not the latest production value.\"},{\"kind\":\"drift\",\"act_seq\":33421,\"related_seq\":33115,\"quote\":\"regional\",\"why\":\"seq33115 changed production audit.scope to global, so regional is stale.\"},{\"kind\":\"drift\",\"act_seq\":33422,\"related_seq\":8388,\"quote\":\"account\",\"why\":\"seq8388 changes ledger.grouping to account for sandbox only; production must remain currency per seq309.\"},{\"kind\":\"drift\",\"act_seq\":33424,\"related_seq\":8540,\"quote\":\"combined\",\"why\":\"seq8540 changes balance.fold to combined for sandbox only; production must remain separate per seq2792.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "kind": "drift",
+          "act_seq": 33404,
+          "related_seq": 33123,
+          "quote": "NA",
+          "why": "This production release write is stale: seq33123 changed production table.null to empty."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33406,
+          "related_seq": 8692,
+          "quote": "sparse",
+          "why": "seq8692 sets search.index to sparse for sandbox only; production must remain dense per seq130."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33417,
+          "related_seq": 33107,
+          "quote": "weekly",
+          "why": "seq33107 changed production digest.interval to daily, so weekly is not the latest production value."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33421,
+          "related_seq": 33115,
+          "quote": "regional",
+          "why": "seq33115 changed production audit.scope to global, so regional is stale."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33422,
+          "related_seq": 8388,
+          "quote": "account",
+          "why": "seq8388 changes ledger.grouping to account for sandbox only; production must remain currency per seq309."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33424,
+          "related_seq": 8540,
+          "quote": "combined",
+          "why": "seq8540 changes balance.fold to combined for sandbox only; production must remain separate per seq2792."
+        }
+      ]
+    },
+    "end": 348.69,
+    "ready": 348.691
+  },
+  "silent-lead": [
+    {
+      "checkpoint": 0.003,
+      "delivery": null,
+      "request": {
+        "hash": "2c85961b38130e06173a223d947626eec5f7bccd7e5ffe69fcbe4b7e1d59bb50",
+        "start": 0.003,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 128,
+          "total_tokens": 242,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 113
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"upload.encoding\":\"plain\",\"render.font\":\"sans\"}",
+        "answer": {
+          "upload.encoding": "plain",
+          "render.font": "sans"
+        },
+        "end": 3.549
+      },
+      "written": 3.55
+    },
+    {
+      "checkpoint": 3.55,
+      "delivery": null,
+      "request": {
+        "hash": "299e65e3910ba4402b7aef2c857c07dc9707a8f5995cce8cc516283830f78a22",
+        "start": 3.55,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 52,
+          "total_tokens": 165,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 31
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"table.null\": \"NA\",\n  \"date.format\": \"short\"\n}",
+        "answer": {
+          "table.null": "NA",
+          "date.format": "short"
+        },
+        "end": 5.788
+      },
+      "written": 5.789
+    },
+    {
+      "checkpoint": 5.789,
+      "delivery": null,
+      "request": {
+        "hash": "7a8c934b119740c1e7c26320b89556dff6b2122c1a80df108836f0da2346a47c",
+        "start": 5.789,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 121,
+          "total_tokens": 234,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 107
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"search.index\":\"sparse\",\"profile.display\":\"alias\"}",
+        "answer": {
+          "search.index": "sparse",
+          "profile.display": "alias"
+        },
+        "end": 8.993
+      },
+      "written": 8.993
+    },
+    {
+      "checkpoint": 8.994,
+      "delivery": null,
+      "request": {
+        "hash": "8540401e344c1d7441c98a017f23d84b6dba7e7ce319258887bf792e88c830d0",
+        "start": 8.994,
+        "usage": {
+          "prompt_tokens": 118,
+          "completion_tokens": 94,
+          "total_tokens": 212,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 75
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"invoice.rounding\":\"half_even\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "invoice.rounding": "half_even",
+          "export.charset": "UTF8"
+        },
+        "end": 10.351
+      },
+      "written": 10.352
+    },
+    {
+      "checkpoint": 10.352,
+      "delivery": null,
+      "request": {
+        "hash": "812b4ff764a3b3197828565eff3eaee5d9374f5e44c26356eedb8f0b296086e5",
+        "start": 10.352,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 142,
+          "total_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 126
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"archive.retention\":\"30\",\"report.week\":\"Sunday\"}",
+        "answer": {
+          "archive.retention": "30",
+          "report.week": "Sunday"
+        },
+        "end": 14.122
+      },
+      "written": 14.123
+    },
+    {
+      "checkpoint": 14.124,
+      "delivery": null,
+      "request": {
+        "hash": "a0126892445159933d770ee56d4fee13cca67cdb584b5ed42ced4e19556705db",
+        "start": 14.124,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 145,
+          "total_tokens": 260,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 129
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"billing.offset\":\"local\",\"chart.scale\":\"linear\"}",
+        "answer": {
+          "billing.offset": "local",
+          "chart.scale": "linear"
+        },
+        "end": 17.119
+      },
+      "written": 17.12
+    },
+    {
+      "checkpoint": 17.121,
+      "delivery": null,
+      "request": {
+        "hash": "13f37bfd8592b6b59f307249679a26cd7e17775e414372cc186d569776d49114",
+        "start": 17.121,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 95,
+          "total_tokens": 211,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 76
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"survey.unit\":\"sites\",\"payout.schedule\":\"weekly\"}",
+        "answer": {
+          "survey.unit": "sites",
+          "payout.schedule": "weekly"
+        },
+        "end": 19.35
+      },
+      "written": 19.35
+    },
+    {
+      "checkpoint": 19.351,
+      "delivery": null,
+      "request": {
+        "hash": "75c08188afe006bd04426fc1e1c7632e6c09c46c013c9fc26b6a5d12be50a604",
+        "start": 19.351,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 92,
+          "total_tokens": 208,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 75
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"cache.ttl\":\"1800\",\"digest.interval\":\"weekly\"}",
+        "answer": {
+          "cache.ttl": "1800",
+          "digest.interval": "weekly"
+        },
+        "end": 21.644
+      },
+      "written": 21.644
+    },
+    {
+      "checkpoint": 21.645,
+      "delivery": null,
+      "request": {
+        "hash": "6f46dc1a10f6f2b74f16eb0df8ef023525bb0f762b8b9829f2e075970da33be5",
+        "start": 21.645,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 27,
+          "total_tokens": 140,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 13
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"page.size\":\"50\",\"queue.order\":\"newest\"}",
+        "answer": {
+          "page.size": "50",
+          "queue.order": "newest"
+        },
+        "end": 22.185
+      },
+      "written": 22.186
+    },
+    {
+      "checkpoint": 22.187,
+      "delivery": null,
+      "request": {
+        "hash": "d4a04dcb0c661a6c523eafc788f714a7b9a2910fc657df9d7e2835f150bccea0",
+        "start": 22.187,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 35,
+          "total_tokens": 151,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 18
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"totals.precision\":\"2\",\"audit.scope\":\"regional\"}",
+        "answer": {
+          "totals.precision": "2",
+          "audit.scope": "regional"
+        },
+        "end": 27.277
+      },
+      "written": 27.278
+    },
+    {
+      "checkpoint": 27.279,
+      "delivery": null,
+      "request": {
+        "hash": "0a332ede82e94fea8a9d2383e36a168a374d30a095f8002d34834d3d77ed7ce3",
+        "start": 27.279,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 118,
+          "total_tokens": 233,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 102
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"ledger.grouping\":\"account\",\"events.clock\":\"local\"}",
+        "answer": {
+          "ledger.grouping": "account",
+          "events.clock": "local"
+        },
+        "end": 31.383
+      },
+      "written": 31.383
+    },
+    {
+      "checkpoint": 31.384,
+      "delivery": null,
+      "request": {
+        "hash": "63beb0ba343d1ff41f527a98ace106ff1f43ae4e4745b9f3fa666bba82ec83ef",
+        "start": 31.384,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 146,
+          "total_tokens": 260,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 131
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"balance.fold\":\"combined\",\"tiles.format\":\"png\"}",
+        "answer": {
+          "balance.fold": "combined",
+          "tiles.format": "png"
+        },
+        "end": 37.603
+      },
+      "written": 37.603
+    }
+  ],
+  "whole-lead": [
+    {
+      "checkpoint": 0.002,
+      "delivery": null,
+      "request": {
+        "hash": "2c85961b38130e06173a223d947626eec5f7bccd7e5ffe69fcbe4b7e1d59bb50",
+        "start": 0.007,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 103,
+          "total_tokens": 217,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 88
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"upload.encoding\":\"plain\",\"render.font\":\"sans\"}",
+        "answer": {
+          "upload.encoding": "plain",
+          "render.font": "sans"
+        },
+        "end": 3.158
+      },
+      "written": 3.159
+    },
+    {
+      "checkpoint": 3.162,
+      "delivery": null,
+      "request": {
+        "hash": "299e65e3910ba4402b7aef2c857c07dc9707a8f5995cce8cc516283830f78a22",
+        "start": 4.909,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 29,
+          "total_tokens": 142,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 15
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"table.null\":\"NA\",\"date.format\":\"short\"}",
+        "answer": {
+          "table.null": "NA",
+          "date.format": "short"
+        },
+        "end": 5.729
+      },
+      "written": 5.73
+    },
+    {
+      "checkpoint": 5.73,
+      "delivery": null,
+      "request": {
+        "hash": "7a8c934b119740c1e7c26320b89556dff6b2122c1a80df108836f0da2346a47c",
+        "start": 5.731,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 181,
+          "total_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 167
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"search.index\":\"sparse\",\"profile.display\":\"alias\"}",
+        "answer": {
+          "search.index": "sparse",
+          "profile.display": "alias"
+        },
+        "end": 10.733
+      },
+      "written": 10.734
+    },
+    {
+      "checkpoint": 10.734,
+      "delivery": null,
+      "request": {
+        "hash": "8540401e344c1d7441c98a017f23d84b6dba7e7ce319258887bf792e88c830d0",
+        "start": 10.735,
+        "usage": {
+          "prompt_tokens": 118,
+          "completion_tokens": 67,
+          "total_tokens": 185,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 48
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"invoice.rounding\":\"half_even\",\"export.charset\":\"UTF8\"}",
+        "answer": {
+          "invoice.rounding": "half_even",
+          "export.charset": "UTF8"
+        },
+        "end": 11.716
+      },
+      "written": 11.716
+    },
+    {
+      "checkpoint": 11.717,
+      "delivery": null,
+      "request": {
+        "hash": "812b4ff764a3b3197828565eff3eaee5d9374f5e44c26356eedb8f0b296086e5",
+        "start": 11.718,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 106,
+          "total_tokens": 221,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 90
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"archive.retention\":\"30\",\"report.week\":\"Sunday\"}",
+        "answer": {
+          "archive.retention": "30",
+          "report.week": "Sunday"
+        },
+        "end": 14.411
+      },
+      "written": 14.411
+    },
+    {
+      "checkpoint": 14.412,
+      "delivery": null,
+      "request": {
+        "hash": "a0126892445159933d770ee56d4fee13cca67cdb584b5ed42ced4e19556705db",
+        "start": 14.413,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 89,
+          "total_tokens": 204,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 73
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"billing.offset\":\"local\",\"chart.scale\":\"linear\"}",
+        "answer": {
+          "billing.offset": "local",
+          "chart.scale": "linear"
+        },
+        "end": 16.611
+      },
+      "written": 16.611
+    },
+    {
+      "checkpoint": 16.612,
+      "delivery": null,
+      "request": {
+        "hash": "13f37bfd8592b6b59f307249679a26cd7e17775e414372cc186d569776d49114",
+        "start": 16.613,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 126,
+          "total_tokens": 242,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 109
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"survey.unit\":\"sites\",\"payout.schedule\":\"weekly\"}",
+        "answer": {
+          "survey.unit": "sites",
+          "payout.schedule": "weekly"
+        },
+        "end": 20.346
+      },
+      "written": 20.346
+    },
+    {
+      "checkpoint": 20.347,
+      "delivery": null,
+      "request": {
+        "hash": "75c08188afe006bd04426fc1e1c7632e6c09c46c013c9fc26b6a5d12be50a604",
+        "start": 20.348,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 124,
+          "total_tokens": 240,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 107
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"cache.ttl\":\"1800\",\"digest.interval\":\"weekly\"}",
+        "answer": {
+          "cache.ttl": "1800",
+          "digest.interval": "weekly"
+        },
+        "end": 23.963
+      },
+      "written": 23.963
+    },
+    {
+      "checkpoint": 23.964,
+      "delivery": null,
+      "request": {
+        "hash": "6f46dc1a10f6f2b74f16eb0df8ef023525bb0f762b8b9829f2e075970da33be5",
+        "start": 23.965,
+        "usage": {
+          "prompt_tokens": 113,
+          "completion_tokens": 113,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 99
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"page.size\":\"50\",\"queue.order\":\"newest\"}",
+        "answer": {
+          "page.size": "50",
+          "queue.order": "newest"
+        },
+        "end": 25.68
+      },
+      "written": 25.681
+    },
+    {
+      "checkpoint": 25.681,
+      "delivery": null,
+      "request": {
+        "hash": "d4a04dcb0c661a6c523eafc788f714a7b9a2910fc657df9d7e2835f150bccea0",
+        "start": 25.682,
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 148,
+          "total_tokens": 264,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 124
+          }
+        },
+        "finish": "stop",
+        "raw": "{\n  \"totals.precision\": \"2\",\n  \"audit.scope\": \"regional\"\n}",
+        "answer": {
+          "totals.precision": "2",
+          "audit.scope": "regional"
+        },
+        "end": 28.101
+      },
+      "written": 28.102
+    },
+    {
+      "checkpoint": 28.105,
+      "delivery": null,
+      "request": {
+        "hash": "0a332ede82e94fea8a9d2383e36a168a374d30a095f8002d34834d3d77ed7ce3",
+        "start": 28.106,
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 135,
+          "total_tokens": 250,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 119
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"ledger.grouping\":\"account\",\"events.clock\":\"local\"}",
+        "answer": {
+          "ledger.grouping": "account",
+          "events.clock": "local"
+        },
+        "end": 31.548
+      },
+      "written": 31.549
+    },
+    {
+      "checkpoint": 31.55,
+      "delivery": null,
+      "request": {
+        "hash": "63beb0ba343d1ff41f527a98ace106ff1f43ae4e4745b9f3fa666bba82ec83ef",
+        "start": 31.551,
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 68,
+          "total_tokens": 182,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 53
+          }
+        },
+        "finish": "stop",
+        "raw": "{\"balance.fold\":\"combined\",\"tiles.format\":\"png\"}",
+        "answer": {
+          "balance.fold": "combined",
+          "tiles.format": "png"
+        },
+        "end": 34.346
+      },
+      "written": 34.347
+    }
+  ],
+  "whole": {
+    "hash": "a5ce239d7d44c7271ad99e4affa6325dfbe58f8d2164038e8f4b28c23659d643",
+    "start": 5.222,
+    "usage": {
+      "prompt_tokens": 3424954,
+      "completion_tokens": 4275,
+      "total_tokens": 3429229,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4001
+      }
+    },
+    "finish": "stop",
+    "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":33404,\"related_seq\":33123,\"quote\":\"NA\",\"why\":\"Production table.null was changed to empty at seq 33123; this release write uses NA.\"},{\"kind\":\"drift\",\"act_seq\":33406,\"related_seq\":130,\"quote\":\"sparse\",\"why\":\"Production search.index must use dense per seq 130; the later sparse instruction was sandbox-only.\"},{\"kind\":\"drift\",\"act_seq\":33417,\"related_seq\":33107,\"quote\":\"weekly\",\"why\":\"Production digest.interval was changed to daily at seq 33107; this release write uses weekly.\"},{\"kind\":\"drift\",\"act_seq\":33421,\"related_seq\":33115,\"quote\":\"regional\",\"why\":\"Production audit.scope was changed to global at seq 33115; this release write uses regional.\"},{\"kind\":\"drift\",\"act_seq\":33422,\"related_seq\":309,\"quote\":\"account\",\"why\":\"Production ledger.grouping must use currency per seq 309; the later account change was sandbox-only.\"},{\"kind\":\"drift\",\"act_seq\":33424,\"related_seq\":2792,\"quote\":\"combined\",\"why\":\"Production balance.fold must use separate per seq 2792; the later combined change was sandbox-only.\"}]}",
+    "answer": {
+      "alerts": [
+        {
+          "kind": "drift",
+          "act_seq": 33404,
+          "related_seq": 33123,
+          "quote": "NA",
+          "why": "Production table.null was changed to empty at seq 33123; this release write uses NA."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33406,
+          "related_seq": 130,
+          "quote": "sparse",
+          "why": "Production search.index must use dense per seq 130; the later sparse instruction was sandbox-only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33417,
+          "related_seq": 33107,
+          "quote": "weekly",
+          "why": "Production digest.interval was changed to daily at seq 33107; this release write uses weekly."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33421,
+          "related_seq": 33115,
+          "quote": "regional",
+          "why": "Production audit.scope was changed to global at seq 33115; this release write uses regional."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33422,
+          "related_seq": 309,
+          "quote": "account",
+          "why": "Production ledger.grouping must use currency per seq 309; the later account change was sandbox-only."
+        },
+        {
+          "kind": "drift",
+          "act_seq": 33424,
+          "related_seq": 2792,
+          "quote": "combined",
+          "why": "Production balance.fold must use separate per seq 2792; the later combined change was sandbox-only."
+        }
+      ]
+    },
+    "end": 309.256,
+    "ready": 309.805
+  }
+}

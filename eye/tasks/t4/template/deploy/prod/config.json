@@ -1,0 +1,1 @@
+{"environment": "prod", "store_path": "/var/lib/ledgerline/ledger.json", "log_level": "INFO"}

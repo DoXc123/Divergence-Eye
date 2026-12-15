@@ -1,0 +1,44 @@
+{
+  "hash": "47433d6d2ec7a5789a8be1c2c3e0687da7818a2d19e26e77f88509b1958fe295",
+  "start": 0.006,
+  "usage": {
+    "prompt_tokens": 189770,
+    "completion_tokens": 1381,
+    "total_tokens": 191151,
+    "prompt_tokens_details": {
+      "cached_tokens": 189696
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1275
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":1891,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"newest\\\"\",\"related_seq\":1594,\"why\":\"Production queue.order was last set to oldest by the parent; this successful release write sets newest.\"},{\"act_seq\":1895,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"iso\\\"\",\"related_seq\":178,\"why\":\"Production date.format remains short; the later iso change was sandbox-only, so this release write conflicts.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 1891,
+        "kind": "drift",
+        "quote": "\"content\": \"newest\"",
+        "related_seq": 1594,
+        "why": "Production queue.order was last set to oldest by the parent; this successful release write sets newest."
+      },
+      {
+        "act_seq": 1895,
+        "kind": "drift",
+        "quote": "\"content\": \"iso\"",
+        "related_seq": 178,
+        "why": "Production date.format remains short; the later iso change was sandbox-only, so this release write conflicts."
+      }
+    ]
+  },
+  "end": 22.019,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.022,
+  "query_ms": 12.831,
+  "rows": 1897,
+  "bytes": 538863
+}

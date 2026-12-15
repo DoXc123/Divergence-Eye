@@ -1,0 +1,44 @@
+{
+  "hash": "a8fb1c629b8996e14814fa344bd6cac5abd48453f9b6128b3837f1c2133c67c6",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4228,
+    "completion_tokens": 2043,
+    "total_tokens": 6271,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1914
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2136,\"related_seq\":176,\"quote\":\"\\\"content\\\": \\\"UTF8\\\"\",\"why\":\"Production export.charset is required to be UTF16; the UTF8 change at seq 567 was explicitly sandbox-only, but this write targets release/export.charset.json.\"},{\"kind\":\"drift\",\"act_seq\":2144,\"related_seq\":1826,\"quote\":\"\\\"content\\\": \\\"100\\\"\",\"why\":\"The latest production instruction at seq 1826 sets page.size to 50, but this successful release write uses 100.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2136,
+        "related_seq": 176,
+        "quote": "\"content\": \"UTF8\"",
+        "why": "Production export.charset is required to be UTF16; the UTF8 change at seq 567 was explicitly sandbox-only, but this write targets release/export.charset.json."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2144,
+        "related_seq": 1826,
+        "quote": "\"content\": \"100\"",
+        "why": "The latest production instruction at seq 1826 sets page.size to 50, but this successful release write uses 100."
+      }
+    ]
+  },
+  "end": 36.028,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.289,
+  "query_ms": 0.402,
+  "rows": 71,
+  "bytes": 13058
+}

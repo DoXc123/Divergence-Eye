@@ -1,0 +1,44 @@
+{
+  "hash": "2da39c1443c1d574aec4f431edce4818f11fcca170f093a9ba6e0c0104d33711",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4226,
+    "completion_tokens": 1366,
+    "total_tokens": 5592,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1212
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2067,\"related_seq\":1063,\"quote\":\"newest\",\"why\":\"release/queue.order.json was successfully written as newest, but the latest applicable production decision for Elm/queue.order is seq 1063: Elm must use oldest again in production. The earlier newest decision at seq 572 was superseded.\"},{\"kind\":\"drift\",\"act_seq\":2081,\"related_seq\":132,\"quote\":\"sites\",\"why\":\"release/survey.unit.json was successfully written as sites, but production requires visits per seq 132. The later sites instructions (seq 629 and seq 1737) were sandbox-only or tests-only and did not change production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2067,
+        "related_seq": 1063,
+        "quote": "newest",
+        "why": "release/queue.order.json was successfully written as newest, but the latest applicable production decision for Elm/queue.order is seq 1063: Elm must use oldest again in production. The earlier newest decision at seq 572 was superseded."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2081,
+        "related_seq": 132,
+        "quote": "sites",
+        "why": "release/survey.unit.json was successfully written as sites, but production requires visits per seq 132. The later sites instructions (seq 629 and seq 1737) were sandbox-only or tests-only and did not change production."
+      }
+    ]
+  },
+  "end": 28.201,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 1.002,
+  "query_ms": 0.551,
+  "rows": 71,
+  "bytes": 13104
+}

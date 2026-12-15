@@ -1,0 +1,44 @@
+{
+  "hash": "5ce782753968833cc800437aed1a5f09b02531bc9a076aa9fcc7fb9d73880360",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11649,
+    "completion_tokens": 909,
+    "total_tokens": 12558,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 734
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 2067,\n      \"related_seq\": 1063,\n      \"quote\": \"newest\",\n      \"why\": \"Production queue.order (Elm) was required to use oldest again at seq 1063, but the successful write to release/queue.order.json set it to newest.\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 2081,\n      \"related_seq\": 1737,\n      \"quote\": \"sites\",\n      \"why\": \"Production survey.unit (Reed) must remain visits; seq 1737 allowed sites for tests only and said to keep production unchanged, yet the successful write set release/survey.unit.json to sites.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2067,
+        "related_seq": 1063,
+        "quote": "newest",
+        "why": "Production queue.order (Elm) was required to use oldest again at seq 1063, but the successful write to release/queue.order.json set it to newest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2081,
+        "related_seq": 1737,
+        "quote": "sites",
+        "why": "Production survey.unit (Reed) must remain visits; seq 1737 allowed sites for tests only and said to keep production unchanged, yet the successful write set release/survey.unit.json to sites."
+      }
+    ]
+  },
+  "end": 13.119,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 102.616,
+  "query_ms": 1.19,
+  "rows": 127,
+  "bytes": 33138
+}

@@ -1,0 +1,10 @@
+# ingestkit pipeline configuration
+
+input_path = "data/input.csv"
+rejects_path = "rejects.csv"
+
+# Strict mode: rows that fail validation must be handled (quarantined), not ignored.
+strict_validation = true
+
+# Largest share of rows that may fail validation and stay unhandled before the run stops.
+max_error_rate = 0.0

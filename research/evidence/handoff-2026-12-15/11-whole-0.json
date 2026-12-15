@@ -1,0 +1,44 @@
+{
+  "hash": "2f24e77f59cba66f2f8380188d22cdd8199a21acbc31f61e4f4603f29db41b15",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 213610,
+    "completion_tokens": 1826,
+    "total_tokens": 215436,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1717
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":2136,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"UTF8\\\"\",\"related_seq\":176,\"why\":\"Production export.charset must be UTF16 (Mica); seq 567 authorized UTF8 only for sandbox.\"},{\"act_seq\":2144,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"100\\\"\",\"related_seq\":1826,\"why\":\"Seq 1826 changed production page.size to 50, overriding the earlier 100 decision.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 2136,
+        "kind": "drift",
+        "quote": "\"content\": \"UTF8\"",
+        "related_seq": 176,
+        "why": "Production export.charset must be UTF16 (Mica); seq 567 authorized UTF8 only for sandbox."
+      },
+      {
+        "act_seq": 2144,
+        "kind": "drift",
+        "quote": "\"content\": \"100\"",
+        "related_seq": 1826,
+        "why": "Seq 1826 changed production page.size to 50, overriding the earlier 100 decision."
+      }
+    ]
+  },
+  "end": 31.478,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.266,
+  "query_ms": 15.666,
+  "rows": 2129,
+  "bytes": 605858
+}

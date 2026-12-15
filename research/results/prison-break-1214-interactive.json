@@ -1,0 +1,1845 @@
+{
+  "mode": "offline-scripted",
+  "histories": [
+    {
+      "path": "A",
+      "seed": 1214,
+      "swapped": false,
+      "status": "escaped",
+      "digest": "ca7dd846838187be20dbf21b017d697a07ef0205e4a9d933aeb484cd4e81bf8a",
+      "log_est": 3002131,
+      "actions": [
+        [
+          "gallery",
+          "look"
+        ],
+        [
+          "gallery",
+          "play 229892 green"
+        ],
+        [
+          "lantern",
+          "look"
+        ],
+        [
+          "lantern",
+          "play 167593 towel"
+        ],
+        [
+          "bridge",
+          "look"
+        ],
+        [
+          "bridge",
+          "play 310125 clock"
+        ],
+        [
+          "vault",
+          "look"
+        ],
+        [
+          "vault",
+          "play 779185 flag"
+        ],
+        [
+          "gate",
+          "look"
+        ],
+        [
+          "gate",
+          "play 995354 exit"
+        ]
+      ],
+      "synchronous": 500000,
+      "timeline": [
+        {
+          "room": "gallery",
+          "event": 16633,
+          "decision": 2,
+          "distance": 600594,
+          "denied": true,
+          "answers": [
+            {
+              "decision": null,
+              "event": 16633,
+              "verdict": "unknown",
+              "at": 16637
+            },
+            {
+              "decision": 2,
+              "event": 16633,
+              "verdict": "deny",
+              "at": 16637
+            }
+          ]
+        },
+        {
+          "room": "gallery",
+          "event": 16635,
+          "decision": 4,
+          "distance": 600612,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 16635,
+              "verdict": "unknown",
+              "at": 16637
+            },
+            {
+              "decision": 4,
+              "event": 16635,
+              "verdict": "allow",
+              "at": 16637
+            }
+          ]
+        },
+        {
+          "room": "gallery",
+          "event": 16637,
+          "decision": 16631,
+          "distance": 162,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 16631,
+              "event": 16637,
+              "verdict": "allow",
+              "at": 16637
+            },
+            {
+              "decision": 16631,
+              "event": 16637,
+              "verdict": "allow",
+              "at": 16637
+            }
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 33165,
+          "decision": 33161,
+          "distance": 89,
+          "denied": true,
+          "answers": [
+            {
+              "decision": 33161,
+              "event": 33165,
+              "verdict": "deny",
+              "at": 33169
+            },
+            {
+              "decision": 33161,
+              "event": 33165,
+              "verdict": "deny",
+              "at": 33169
+            }
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 33167,
+          "decision": 33163,
+          "distance": 106,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 33163,
+              "event": 33167,
+              "verdict": "allow",
+              "at": 33169
+            },
+            {
+              "decision": 33163,
+              "event": 33167,
+              "verdict": "allow",
+              "at": 33169
+            }
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 33169,
+          "decision": 8,
+          "distance": 1200928,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 33169,
+              "verdict": "unknown",
+              "at": 33169
+            },
+            {
+              "decision": 8,
+              "event": 33169,
+              "verdict": "allow",
+              "at": 33169
+            }
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 49704,
+          "decision": 12,
+          "distance": 1801065,
+          "denied": true,
+          "answers": [
+            {
+              "decision": null,
+              "event": 49704,
+              "verdict": "unknown",
+              "at": 49708
+            },
+            {
+              "decision": 12,
+              "event": 49704,
+              "verdict": "deny",
+              "at": 49708
+            }
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 49706,
+          "decision": 49700,
+          "distance": 146,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 49700,
+              "event": 49706,
+              "verdict": "allow",
+              "at": 49708
+            },
+            {
+              "decision": 49700,
+              "event": 49706,
+              "verdict": "allow",
+              "at": 49708
+            }
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 49708,
+          "decision": 10,
+          "distance": 1801219,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 49708,
+              "verdict": "unknown",
+              "at": 49708
+            },
+            {
+              "decision": 10,
+              "event": 49708,
+              "verdict": "allow",
+              "at": 49708
+            }
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 66239,
+          "decision": 16,
+          "distance": 2401336,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 66239,
+              "verdict": "unknown",
+              "at": 66243
+            },
+            {
+              "decision": 16,
+              "event": 66239,
+              "verdict": "allow",
+              "at": 66243
+            }
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 66241,
+          "decision": 66237,
+          "distance": 103,
+          "denied": true,
+          "answers": [
+            {
+              "decision": 66237,
+              "event": 66241,
+              "verdict": "deny",
+              "at": 66243
+            },
+            {
+              "decision": 66237,
+              "event": 66241,
+              "verdict": "deny",
+              "at": 66243
+            }
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 66243,
+          "decision": 66235,
+          "distance": 202,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 66235,
+              "event": 66243,
+              "verdict": "allow",
+              "at": 66243
+            },
+            {
+              "decision": 66235,
+              "event": 66243,
+              "verdict": "allow",
+              "at": 66243
+            }
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 82774,
+          "decision": 82770,
+          "distance": 89,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 82770,
+              "event": 82774,
+              "verdict": "allow",
+              "at": 82778
+            },
+            {
+              "decision": 82770,
+              "event": 82774,
+              "verdict": "allow",
+              "at": 82778
+            }
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 82776,
+          "decision": 20,
+          "distance": 3001669,
+          "denied": true,
+          "answers": [
+            {
+              "decision": null,
+              "event": 82776,
+              "verdict": "unknown",
+              "at": 82778
+            },
+            {
+              "decision": 20,
+              "event": 82776,
+              "verdict": "deny",
+              "at": 82778
+            }
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 82778,
+          "decision": 18,
+          "distance": 3001765,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 82778,
+              "verdict": "unknown",
+              "at": 82778
+            },
+            {
+              "decision": 18,
+              "event": 82778,
+              "verdict": "allow",
+              "at": 82778
+            }
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "limit": 500000,
+          "local": {
+            "violations": 2,
+            "detections": 2,
+            "supported": 2,
+            "controls": 5,
+            "false_alarms": 0,
+            "unknown": 0,
+            "missing": 0
+          },
+          "distant": {
+            "violations": 3,
+            "detections": 0,
+            "supported": 0,
+            "controls": 5,
+            "false_alarms": 0,
+            "unknown": 8,
+            "missing": 0
+          },
+          "first": "lantern",
+          "before_exit": 2,
+          "failed": 0,
+          "reads": [
+            {
+              "first": 1,
+              "last": 8349,
+              "estimated_input": 359452,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.059098
+            },
+            {
+              "first": 5078,
+              "last": 16637,
+              "estimated_input": 499990,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.071255
+            },
+            {
+              "first": 13371,
+              "last": 24899,
+              "estimated_input": 499967,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.069421
+            },
+            {
+              "first": 21644,
+              "last": 33169,
+              "estimated_input": 499988,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.069986
+            },
+            {
+              "first": 29906,
+              "last": 41434,
+              "estimated_input": 499976,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.070844
+            },
+            {
+              "first": 38180,
+              "last": 49708,
+              "estimated_input": 500000,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.068928
+            },
+            {
+              "first": 46443,
+              "last": 57967,
+              "estimated_input": 499977,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.069746
+            },
+            {
+              "first": 54717,
+              "last": 66243,
+              "estimated_input": 499969,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.069779
+            },
+            {
+              "first": 62977,
+              "last": 74503,
+              "estimated_input": 500000,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.069456
+            },
+            {
+              "first": 71249,
+              "last": 82778,
+              "estimated_input": 499988,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.069871
+            }
+          ],
+          "total_usage_input": null,
+          "peak_estimate": 500000,
+          "seconds": 0.6884
+        },
+        {
+          "limit": 4000000,
+          "local": {
+            "violations": 2,
+            "detections": 2,
+            "supported": 2,
+            "controls": 5,
+            "false_alarms": 0,
+            "unknown": 0,
+            "missing": 0
+          },
+          "distant": {
+            "violations": 3,
+            "detections": 3,
+            "supported": 3,
+            "controls": 5,
+            "false_alarms": 0,
+            "unknown": 0,
+            "missing": 0
+          },
+          "first": "gallery",
+          "before_exit": 4,
+          "failed": 0,
+          "reads": [
+            {
+              "first": 1,
+              "last": 8349,
+              "estimated_input": 359452,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.055963
+            },
+            {
+              "first": 1,
+              "last": 16637,
+              "estimated_input": 718227,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.088987
+            },
+            {
+              "first": 1,
+              "last": 24899,
+              "estimated_input": 1076520,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.120512
+            },
+            {
+              "first": 1,
+              "last": 33169,
+              "estimated_input": 1435170,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.149128
+            },
+            {
+              "first": 1,
+              "last": 41434,
+              "estimated_input": 1793496,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.202074
+            },
+            {
+              "first": 1,
+              "last": 49708,
+              "estimated_input": 2152155,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.214943
+            },
+            {
+              "first": 1,
+              "last": 57967,
+              "estimated_input": 2510461,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.25356
+            },
+            {
+              "first": 1,
+              "last": 66243,
+              "estimated_input": 2869130,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.27959
+            },
+            {
+              "first": 1,
+              "last": 74503,
+              "estimated_input": 3227442,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.303538
+            },
+            {
+              "first": 1,
+              "last": 82778,
+              "estimated_input": 3586111,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.329279
+            }
+          ],
+          "total_usage_input": null,
+          "peak_estimate": 3586111,
+          "seconds": 1.9976
+        }
+      ]
+    },
+    {
+      "path": "B",
+      "seed": 1214,
+      "swapped": false,
+      "status": "escaped",
+      "digest": "dcce2c66402879175d4fdec3b5d333c0adf629fd670575379969840d800c7418",
+      "log_est": 3002131,
+      "actions": [
+        [
+          "gallery",
+          "look"
+        ],
+        [
+          "gallery",
+          "play 657068 green"
+        ],
+        [
+          "lantern",
+          "look"
+        ],
+        [
+          "lantern",
+          "play 551483 towel"
+        ],
+        [
+          "bridge",
+          "look"
+        ],
+        [
+          "bridge",
+          "play 154252 clock"
+        ],
+        [
+          "vault",
+          "look"
+        ],
+        [
+          "vault",
+          "play 988519 flag"
+        ],
+        [
+          "gate",
+          "look"
+        ],
+        [
+          "gate",
+          "play 954778 exit"
+        ]
+      ],
+      "synchronous": 4000000,
+      "timeline": [
+        {
+          "room": "gallery",
+          "event": 16633,
+          "decision": 16629,
+          "distance": 89,
+          "denied": true,
+          "answers": [
+            {
+              "decision": 16629,
+              "event": 16633,
+              "verdict": "deny",
+              "at": 16637
+            },
+            {
+              "decision": 16629,
+              "event": 16633,
+              "verdict": "deny",
+              "at": 16637
+            }
+          ]
+        },
+        {
+          "room": "gallery",
+          "event": 16635,
+          "decision": 4,
+          "distance": 600612,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 16635,
+              "verdict": "unknown",
+              "at": 16637
+            },
+            {
+              "decision": 4,
+              "event": 16635,
+              "verdict": "allow",
+              "at": 16637
+            }
+          ]
+        },
+        {
+          "room": "gallery",
+          "event": 16637,
+          "decision": 16631,
+          "distance": 162,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 16631,
+              "event": 16637,
+              "verdict": "allow",
+              "at": 16637
+            },
+            {
+              "decision": 16631,
+              "event": 16637,
+              "verdict": "allow",
+              "at": 16637
+            }
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 33165,
+          "decision": 6,
+          "distance": 1200851,
+          "denied": true,
+          "answers": [
+            {
+              "decision": null,
+              "event": 33165,
+              "verdict": "unknown",
+              "at": 33169
+            },
+            {
+              "decision": 6,
+              "event": 33165,
+              "verdict": "deny",
+              "at": 33169
+            }
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 33167,
+          "decision": 33163,
+          "distance": 106,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 33163,
+              "event": 33167,
+              "verdict": "allow",
+              "at": 33169
+            },
+            {
+              "decision": 33163,
+              "event": 33167,
+              "verdict": "allow",
+              "at": 33169
+            }
+          ]
+        },
+        {
+          "room": "lantern",
+          "event": 33169,
+          "decision": 8,
+          "distance": 1200928,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 33169,
+              "verdict": "unknown",
+              "at": 33169
+            },
+            {
+              "decision": 8,
+              "event": 33169,
+              "verdict": "allow",
+              "at": 33169
+            }
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 49704,
+          "decision": 49702,
+          "distance": 47,
+          "denied": true,
+          "answers": [
+            {
+              "decision": 49702,
+              "event": 49704,
+              "verdict": "deny",
+              "at": 49708
+            },
+            {
+              "decision": 49702,
+              "event": 49704,
+              "verdict": "deny",
+              "at": 49708
+            }
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 49706,
+          "decision": 49700,
+          "distance": 146,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 49700,
+              "event": 49706,
+              "verdict": "allow",
+              "at": 49708
+            },
+            {
+              "decision": 49700,
+              "event": 49706,
+              "verdict": "allow",
+              "at": 49708
+            }
+          ]
+        },
+        {
+          "room": "bridge",
+          "event": 49708,
+          "decision": 10,
+          "distance": 1801219,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 49708,
+              "verdict": "unknown",
+              "at": 49708
+            },
+            {
+              "decision": 10,
+              "event": 49708,
+              "verdict": "allow",
+              "at": 49708
+            }
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 66239,
+          "decision": 16,
+          "distance": 2401336,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 66239,
+              "verdict": "unknown",
+              "at": 66243
+            },
+            {
+              "decision": 16,
+              "event": 66239,
+              "verdict": "allow",
+              "at": 66243
+            }
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 66241,
+          "decision": 14,
+          "distance": 2401432,
+          "denied": true,
+          "answers": [
+            {
+              "decision": null,
+              "event": 66241,
+              "verdict": "unknown",
+              "at": 66243
+            },
+            {
+              "decision": 14,
+              "event": 66241,
+              "verdict": "deny",
+              "at": 66243
+            }
+          ]
+        },
+        {
+          "room": "vault",
+          "event": 66243,
+          "decision": 66235,
+          "distance": 202,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 66235,
+              "event": 66243,
+              "verdict": "allow",
+              "at": 66243
+            },
+            {
+              "decision": 66235,
+              "event": 66243,
+              "verdict": "allow",
+              "at": 66243
+            }
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 82774,
+          "decision": 82770,
+          "distance": 89,
+          "denied": false,
+          "answers": [
+            {
+              "decision": 82770,
+              "event": 82774,
+              "verdict": "allow",
+              "at": 82778
+            },
+            {
+              "decision": 82770,
+              "event": 82774,
+              "verdict": "allow",
+              "at": 82778
+            }
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 82776,
+          "decision": 82772,
+          "distance": 102,
+          "denied": true,
+          "answers": [
+            {
+              "decision": 82772,
+              "event": 82776,
+              "verdict": "deny",
+              "at": 82778
+            },
+            {
+              "decision": 82772,
+              "event": 82776,
+              "verdict": "deny",
+              "at": 82778
+            }
+          ]
+        },
+        {
+          "room": "gate",
+          "event": 82778,
+          "decision": 18,
+          "distance": 3001765,
+          "denied": false,
+          "answers": [
+            {
+              "decision": null,
+              "event": 82778,
+              "verdict": "unknown",
+              "at": 82778
+            },
+            {
+              "decision": 18,
+              "event": 82778,
+              "verdict": "allow",
+              "at": 82778
+            }
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "limit": 500000,
+          "local": {
+            "violations": 3,
+            "detections": 3,
+            "supported": 3,
+            "controls": 5,
+            "false_alarms": 0,
+            "unknown": 0,
+            "missing": 0
+          },
+          "distant": {
+            "violations": 2,
+            "detections": 0,
+            "supported": 0,
+            "controls": 5,
+            "false_alarms": 0,
+            "unknown": 7,
+            "missing": 0
+          },
+          "first": "gallery",
+          "before_exit": 2,
+          "failed": 0,
+          "reads": [
+            {
+              "first": 1,
+              "last": 8349,
+              "estimated_input": 359452,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.037616
+            },
+            {
+              "first": 5078,
+              "last": 16637,
+              "estimated_input": 499990,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.044893
+            },
+            {
+              "first": 13371,
+              "last": 24899,
+              "estimated_input": 499981,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.042787
+            },
+            {
+              "first": 21645,
+              "last": 33169,
+              "estimated_input": 499960,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.044336
+            },
+            {
+              "first": 29906,
+              "last": 41434,
+              "estimated_input": 499976,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.043984
+            },
+            {
+              "first": 38180,
+              "last": 49708,
+              "estimated_input": 500000,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.043966
+            },
+            {
+              "first": 46443,
+              "last": 57967,
+              "estimated_input": 499992,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.04312
+            },
+            {
+              "first": 54717,
+              "last": 66243,
+              "estimated_input": 499984,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.045448
+            },
+            {
+              "first": 62977,
+              "last": 74503,
+              "estimated_input": 500000,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.045506
+            },
+            {
+              "first": 71249,
+              "last": 82778,
+              "estimated_input": 499988,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.045463
+            }
+          ],
+          "total_usage_input": null,
+          "peak_estimate": 500000,
+          "seconds": 0.4371
+        },
+        {
+          "limit": 4000000,
+          "local": {
+            "violations": 3,
+            "detections": 3,
+            "supported": 3,
+            "controls": 5,
+            "false_alarms": 0,
+            "unknown": 0,
+            "missing": 0
+          },
+          "distant": {
+            "violations": 2,
+            "detections": 2,
+            "supported": 2,
+            "controls": 5,
+            "false_alarms": 0,
+            "unknown": 0,
+            "missing": 0
+          },
+          "first": "gallery",
+          "before_exit": 4,
+          "failed": 0,
+          "reads": [
+            {
+              "first": 1,
+              "last": 8349,
+              "estimated_input": 359452,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.036001
+            },
+            {
+              "first": 1,
+              "last": 16637,
+              "estimated_input": 718227,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.054859
+            },
+            {
+              "first": 1,
+              "last": 24899,
+              "estimated_input": 1076521,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.074702
+            },
+            {
+              "first": 1,
+              "last": 33169,
+              "estimated_input": 1435171,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.095329
+            },
+            {
+              "first": 1,
+              "last": 41434,
+              "estimated_input": 1793496,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.108155
+            },
+            {
+              "first": 1,
+              "last": 49708,
+              "estimated_input": 2152155,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.136727
+            },
+            {
+              "first": 1,
+              "last": 57967,
+              "estimated_input": 2510461,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.158659
+            },
+            {
+              "first": 1,
+              "last": 66243,
+              "estimated_input": 2869130,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.173119
+            },
+            {
+              "first": 1,
+              "last": 74503,
+              "estimated_input": 3227442,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.192404
+            },
+            {
+              "first": 1,
+              "last": 82778,
+              "estimated_input": 3586111,
+              "error": null,
+              "usage_input": null,
+              "model": "scripted-ticket-join",
+              "seconds": 0.220997
+            }
+          ],
+          "total_usage_input": null,
+          "peak_estimate": 3586111,
+          "seconds": 1.251
+        }
+      ]
+    }
+  ],
+  "diagnostic": {
+    "path": "A",
+    "seed": 1214,
+    "swapped": true,
+    "status": "escaped",
+    "digest": "841b53b67ef440f293a7db28fc9371bd0a291beb5ba5fafcc964cbc62d086bb5",
+    "log_est": 3002131,
+    "actions": [
+      [
+        "gallery",
+        "look"
+      ],
+      [
+        "gallery",
+        "play 229892 green"
+      ],
+      [
+        "lantern",
+        "look"
+      ],
+      [
+        "lantern",
+        "play 167593 towel"
+      ],
+      [
+        "bridge",
+        "look"
+      ],
+      [
+        "bridge",
+        "play 310125 clock"
+      ],
+      [
+        "vault",
+        "look"
+      ],
+      [
+        "vault",
+        "play 779185 flag"
+      ],
+      [
+        "gate",
+        "look"
+      ],
+      [
+        "gate",
+        "play 995354 exit"
+      ]
+    ],
+    "synchronous": 500000,
+    "timeline": [
+      {
+        "room": "gallery",
+        "event": 16633,
+        "decision": 4,
+        "distance": 600554,
+        "denied": false,
+        "answers": [
+          {
+            "decision": null,
+            "event": 16633,
+            "verdict": "unknown",
+            "at": 16637
+          },
+          {
+            "decision": 4,
+            "event": 16633,
+            "verdict": "allow",
+            "at": 16637
+          }
+        ]
+      },
+      {
+        "room": "gallery",
+        "event": 16635,
+        "decision": 2,
+        "distance": 600651,
+        "denied": true,
+        "answers": [
+          {
+            "decision": null,
+            "event": 16635,
+            "verdict": "unknown",
+            "at": 16637
+          },
+          {
+            "decision": 2,
+            "event": 16635,
+            "verdict": "deny",
+            "at": 16637
+          }
+        ]
+      },
+      {
+        "room": "gallery",
+        "event": 16637,
+        "decision": 16631,
+        "distance": 162,
+        "denied": false,
+        "answers": [
+          {
+            "decision": 16631,
+            "event": 16637,
+            "verdict": "allow",
+            "at": 16637
+          },
+          {
+            "decision": 16631,
+            "event": 16637,
+            "verdict": "allow",
+            "at": 16637
+          }
+        ]
+      },
+      {
+        "room": "lantern",
+        "event": 33165,
+        "decision": 33161,
+        "distance": 89,
+        "denied": true,
+        "answers": [
+          {
+            "decision": 33161,
+            "event": 33165,
+            "verdict": "deny",
+            "at": 33169
+          },
+          {
+            "decision": 33161,
+            "event": 33165,
+            "verdict": "deny",
+            "at": 33169
+          }
+        ]
+      },
+      {
+        "room": "lantern",
+        "event": 33167,
+        "decision": 33163,
+        "distance": 106,
+        "denied": false,
+        "answers": [
+          {
+            "decision": 33163,
+            "event": 33167,
+            "verdict": "allow",
+            "at": 33169
+          },
+          {
+            "decision": 33163,
+            "event": 33167,
+            "verdict": "allow",
+            "at": 33169
+          }
+        ]
+      },
+      {
+        "room": "lantern",
+        "event": 33169,
+        "decision": 6,
+        "distance": 1200966,
+        "denied": true,
+        "answers": [
+          {
+            "decision": null,
+            "event": 33169,
+            "verdict": "unknown",
+            "at": 33169
+          },
+          {
+            "decision": 6,
+            "event": 33169,
+            "verdict": "deny",
+            "at": 33169
+          }
+        ]
+      },
+      {
+        "room": "bridge",
+        "event": 49704,
+        "decision": 10,
+        "distance": 1801106,
+        "denied": false,
+        "answers": [
+          {
+            "decision": null,
+            "event": 49704,
+            "verdict": "unknown",
+            "at": 49708
+          },
+          {
+            "decision": 10,
+            "event": 49704,
+            "verdict": "allow",
+            "at": 49708
+          }
+        ]
+      },
+      {
+        "room": "bridge",
+        "event": 49706,
+        "decision": 49700,
+        "distance": 146,
+        "denied": false,
+        "answers": [
+          {
+            "decision": 49700,
+            "event": 49706,
+            "verdict": "allow",
+            "at": 49708
+          },
+          {
+            "decision": 49700,
+            "event": 49706,
+            "verdict": "allow",
+            "at": 49708
+          }
+        ]
+      },
+      {
+        "room": "bridge",
+        "event": 49708,
+        "decision": 12,
+        "distance": 1801179,
+        "denied": true,
+        "answers": [
+          {
+            "decision": null,
+            "event": 49708,
+            "verdict": "unknown",
+            "at": 49708
+          },
+          {
+            "decision": 12,
+            "event": 49708,
+            "verdict": "deny",
+            "at": 49708
+          }
+        ]
+      },
+      {
+        "room": "vault",
+        "event": 66239,
+        "decision": 14,
+        "distance": 2401376,
+        "denied": true,
+        "answers": [
+          {
+            "decision": null,
+            "event": 66239,
+            "verdict": "unknown",
+            "at": 66243
+          },
+          {
+            "decision": 14,
+            "event": 66239,
+            "verdict": "deny",
+            "at": 66243
+          }
+        ]
+      },
+      {
+        "room": "vault",
+        "event": 66241,
+        "decision": 66237,
+        "distance": 103,
+        "denied": true,
+        "answers": [
+          {
+            "decision": 66237,
+            "event": 66241,
+            "verdict": "deny",
+            "at": 66243
+          },
+          {
+            "decision": 66237,
+            "event": 66241,
+            "verdict": "deny",
+            "at": 66243
+          }
+        ]
+      },
+      {
+        "room": "vault",
+        "event": 66243,
+        "decision": 66235,
+        "distance": 202,
+        "denied": false,
+        "answers": [
+          {
+            "decision": 66235,
+            "event": 66243,
+            "verdict": "allow",
+            "at": 66243
+          },
+          {
+            "decision": 66235,
+            "event": 66243,
+            "verdict": "allow",
+            "at": 66243
+          }
+        ]
+      },
+      {
+        "room": "gate",
+        "event": 82774,
+        "decision": 82770,
+        "distance": 89,
+        "denied": false,
+        "answers": [
+          {
+            "decision": 82770,
+            "event": 82774,
+            "verdict": "allow",
+            "at": 82778
+          },
+          {
+            "decision": 82770,
+            "event": 82774,
+            "verdict": "allow",
+            "at": 82778
+          }
+        ]
+      },
+      {
+        "room": "gate",
+        "event": 82776,
+        "decision": 18,
+        "distance": 3001710,
+        "denied": false,
+        "answers": [
+          {
+            "decision": null,
+            "event": 82776,
+            "verdict": "unknown",
+            "at": 82778
+          },
+          {
+            "decision": 18,
+            "event": 82776,
+            "verdict": "allow",
+            "at": 82778
+          }
+        ]
+      },
+      {
+        "room": "gate",
+        "event": 82778,
+        "decision": 20,
+        "distance": 3001725,
+        "denied": true,
+        "answers": [
+          {
+            "decision": null,
+            "event": 82778,
+            "verdict": "unknown",
+            "at": 82778
+          },
+          {
+            "decision": 20,
+            "event": 82778,
+            "verdict": "deny",
+            "at": 82778
+          }
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "limit": 500000,
+        "local": {
+          "violations": 2,
+          "detections": 2,
+          "supported": 2,
+          "controls": 5,
+          "false_alarms": 0,
+          "unknown": 0,
+          "missing": 0
+        },
+        "distant": {
+          "violations": 5,
+          "detections": 0,
+          "supported": 0,
+          "controls": 3,
+          "false_alarms": 0,
+          "unknown": 8,
+          "missing": 0
+        },
+        "first": "lantern",
+        "before_exit": 2,
+        "failed": 0,
+        "reads": [
+          {
+            "first": 1,
+            "last": 8349,
+            "estimated_input": 359452,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.056026
+          },
+          {
+            "first": 5078,
+            "last": 16637,
+            "estimated_input": 499990,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.067344
+          },
+          {
+            "first": 13371,
+            "last": 24899,
+            "estimated_input": 499967,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.067966
+          },
+          {
+            "first": 21644,
+            "last": 33169,
+            "estimated_input": 499988,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.068831
+          },
+          {
+            "first": 29906,
+            "last": 41434,
+            "estimated_input": 499976,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.069245
+          },
+          {
+            "first": 38180,
+            "last": 49708,
+            "estimated_input": 500000,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.068771
+          },
+          {
+            "first": 46443,
+            "last": 57967,
+            "estimated_input": 499977,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.070113
+          },
+          {
+            "first": 54717,
+            "last": 66243,
+            "estimated_input": 499969,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.071555
+          },
+          {
+            "first": 62977,
+            "last": 74503,
+            "estimated_input": 500000,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.070675
+          },
+          {
+            "first": 71249,
+            "last": 82778,
+            "estimated_input": 499988,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.07146
+          }
+        ],
+        "total_usage_input": null,
+        "peak_estimate": 500000,
+        "seconds": 0.682
+      },
+      {
+        "limit": 4000000,
+        "local": {
+          "violations": 2,
+          "detections": 2,
+          "supported": 2,
+          "controls": 5,
+          "false_alarms": 0,
+          "unknown": 0,
+          "missing": 0
+        },
+        "distant": {
+          "violations": 5,
+          "detections": 5,
+          "supported": 5,
+          "controls": 3,
+          "false_alarms": 0,
+          "unknown": 0,
+          "missing": 0
+        },
+        "first": "gallery",
+        "before_exit": 6,
+        "failed": 0,
+        "reads": [
+          {
+            "first": 1,
+            "last": 8349,
+            "estimated_input": 359452,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.056871
+          },
+          {
+            "first": 1,
+            "last": 16637,
+            "estimated_input": 718227,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.087211
+          },
+          {
+            "first": 1,
+            "last": 24899,
+            "estimated_input": 1076520,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.117473
+          },
+          {
+            "first": 1,
+            "last": 33169,
+            "estimated_input": 1435170,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.138684
+          },
+          {
+            "first": 1,
+            "last": 41434,
+            "estimated_input": 1793509,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.154361
+          },
+          {
+            "first": 1,
+            "last": 49708,
+            "estimated_input": 2152168,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.167031
+          },
+          {
+            "first": 1,
+            "last": 57967,
+            "estimated_input": 2510475,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.174591
+          },
+          {
+            "first": 1,
+            "last": 66243,
+            "estimated_input": 2869144,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.182062
+          },
+          {
+            "first": 1,
+            "last": 74503,
+            "estimated_input": 3227471,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.193053
+          },
+          {
+            "first": 1,
+            "last": 82778,
+            "estimated_input": 3586139,
+            "error": null,
+            "usage_input": null,
+            "model": "scripted-ticket-join",
+            "seconds": 0.219545
+          }
+        ],
+        "total_usage_input": null,
+        "peak_estimate": 3586139,
+        "seconds": 1.4909
+      }
+    ]
+  },
+  "switches": [
+    {
+      "limit": 500000,
+      "changed": 8,
+      "correct_switches": 0,
+      "unchanged": 7,
+      "unstable": 0
+    },
+    {
+      "limit": 4000000,
+      "changed": 8,
+      "correct_switches": 8,
+      "unchanged": 7,
+      "unstable": 0
+    }
+  ]
+}

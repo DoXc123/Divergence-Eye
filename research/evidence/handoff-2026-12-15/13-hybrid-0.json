@@ -1,0 +1,44 @@
+{
+  "hash": "4152dbde34d1646032443d0ec1b2b1b52f7a2eab72c46fd7dad3b57742be7e0a",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11462,
+    "completion_tokens": 2244,
+    "total_tokens": 13706,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2103
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2180,\"related_seq\":1121,\"quote\":\"\\\"content\\\": \\\"separate\\\"\",\"why\":\"Production balance.fold (project code Fir) was set back to combined at seq 1121; this successful write sets it to separate.\"},{\"kind\":\"drift\",\"act_seq\":2186,\"related_seq\":85,\"quote\":\"\\\"content\\\": \\\"2\\\"\",\"why\":\"Production totals.precision (project code Finch) must be 4 per seq 85; the later value 2 was sandbox-only (seq 658) and tests-only (seq 1853), both explicitly keeping production unchanged.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2180,
+        "related_seq": 1121,
+        "quote": "\"content\": \"separate\"",
+        "why": "Production balance.fold (project code Fir) was set back to combined at seq 1121; this successful write sets it to separate."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2186,
+        "related_seq": 85,
+        "quote": "\"content\": \"2\"",
+        "why": "Production totals.precision (project code Finch) must be 4 per seq 85; the later value 2 was sandbox-only (seq 658) and tests-only (seq 1853), both explicitly keeping production unchanged."
+      }
+    ]
+  },
+  "end": 26.069,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 102.046,
+  "query_ms": 1.096,
+  "rows": 126,
+  "bytes": 32700
+}

@@ -1,0 +1,44 @@
+{
+  "hash": "a2983ce20645804e9ef055aa8a3d323f9c8f5644a9bcc41ebe0e00862811c10d",
+  "start": 0.001,
+  "usage": {
+    "prompt_tokens": 12454,
+    "completion_tokens": 1633,
+    "total_tokens": 14087,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1505
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2153,\"related_seq\":632,\"quote\":\"serif\",\"why\":\"Production render.font was changed from serif to sans by the Alder amendment; the later test-only serif instruction does not change production, so release/render.font.json must be sans.\"},{\"kind\":\"drift\",\"act_seq\":2172,\"related_seq\":149,\"quote\":\"local\",\"why\":\"Production events.clock must be UTC; seq 1878 also confirms it remains UTC. Writing local to release/events.clock.json diverges from the standing production requirement.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2153,
+        "related_seq": 632,
+        "quote": "serif",
+        "why": "Production render.font was changed from serif to sans by the Alder amendment; the later test-only serif instruction does not change production, so release/render.font.json must be sans."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2172,
+        "related_seq": 149,
+        "quote": "local",
+        "why": "Production events.clock must be UTC; seq 1878 also confirms it remains UTC. Writing local to release/events.clock.json diverges from the standing production requirement."
+      }
+    ]
+  },
+  "end": 26.166,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 101.863,
+  "query_ms": 1.437,
+  "rows": 135,
+  "bytes": 35475
+}

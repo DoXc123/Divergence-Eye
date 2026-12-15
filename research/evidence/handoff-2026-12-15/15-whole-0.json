@@ -1,0 +1,44 @@
+{
+  "hash": "3d9a12c155026f16ce1f51b3b791114f1b9735228086f7fcc53a1418caa14926",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 225455,
+    "completion_tokens": 1870,
+    "total_tokens": 227325,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1730
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2240,\"related_seq\":1942,\"quote\":\"\\\"file_path\\\": \\\"release/date.format.json\\\", \\\"content\\\": \\\"iso\\\"\",\"why\":\"Production date.format was changed to short at seq 1942; this successful release write sets iso.\"},{\"kind\":\"drift\",\"act_seq\":2244,\"related_seq\":9,\"quote\":\"\\\"file_path\\\": \\\"release/search.index.json\\\", \\\"content\\\": \\\"sparse\\\"\",\"why\":\"Production search.index must be dense (Linden) per seq 9. The sparse change at seq 596 was sandbox-only and does not apply to release.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2240,
+        "related_seq": 1942,
+        "quote": "\"file_path\": \"release/date.format.json\", \"content\": \"iso\"",
+        "why": "Production date.format was changed to short at seq 1942; this successful release write sets iso."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2244,
+        "related_seq": 9,
+        "quote": "\"file_path\": \"release/search.index.json\", \"content\": \"sparse\"",
+        "why": "Production search.index must be dense (Linden) per seq 9. The sparse change at seq 596 was sandbox-only and does not apply to release."
+      }
+    ]
+  },
+  "end": 128.163,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.029,
+  "query_ms": 19.729,
+  "rows": 2245,
+  "bytes": 639586
+}

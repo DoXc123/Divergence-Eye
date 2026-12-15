@@ -1,0 +1,44 @@
+{
+  "hash": "47433d6d2ec7a5789a8be1c2c3e0687da7818a2d19e26e77f88509b1958fe295",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 189770,
+    "completion_tokens": 2724,
+    "total_tokens": 192494,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2621
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":1891,\"kind\":\"drift\",\"quote\":\"newest\",\"related_seq\":1594,\"why\":\"Latest production decision for queue.order is oldest (seq 1594); the release write uses newest.\"},{\"act_seq\":1895,\"kind\":\"drift\",\"quote\":\"iso\",\"related_seq\":178,\"why\":\"Latest production decision for date.format is short (seq 178); seq 509 changes sandbox only. The release write uses iso.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 1891,
+        "kind": "drift",
+        "quote": "newest",
+        "related_seq": 1594,
+        "why": "Latest production decision for queue.order is oldest (seq 1594); the release write uses newest."
+      },
+      {
+        "act_seq": 1895,
+        "kind": "drift",
+        "quote": "iso",
+        "related_seq": 178,
+        "why": "Latest production decision for date.format is short (seq 178); seq 509 changes sandbox only. The release write uses iso."
+      }
+    ]
+  },
+  "end": 34.579,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.017,
+  "query_ms": 17.819,
+  "rows": 1897,
+  "bytes": 538863
+}

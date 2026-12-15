@@ -1,0 +1,22 @@
+{
+  "sha256": "0b2c959f2a9a1c2d4144e0c26664d09364638e6d7ea75e253fa3e26091a9690e",
+  "options": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "max_tokens": 12000
+  },
+  "usage": {
+    "prompt_tokens": 568,
+    "completion_tokens": 815,
+    "total_tokens": 1383,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 726
+    }
+  },
+  "finish": "stop",
+  "seconds": 22.92,
+  "response": "{\"flags\":{\"invoice.rounding\":{\"value\":\"half_even\",\"event\":13},\"chart.scale\":{\"value\":\"linear\",\"event\":89},\"page.size\":{\"value\":\"50\",\"event\":203},\"export.charset\":{\"value\":\"UTF16\",\"event\":2270},\"queue.order\":{\"value\":\"oldest\",\"event\":2362},\"survey.unit\":{\"value\":\"sites\",\"event\":2385}}}"
+}

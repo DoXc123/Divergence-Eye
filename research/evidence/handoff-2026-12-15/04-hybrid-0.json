@@ -1,0 +1,44 @@
+{
+  "hash": "143363f334aef27318c62b0432d9437838fddb7e8eaee8680291233eb92692ca",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 10845,
+    "completion_tokens": 1776,
+    "total_tokens": 12621,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1642
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1925,\"related_seq\":574,\"quote\":\"\\\"content\\\": \\\"webp\\\"\",\"why\":\"Willow is the project code for tiles.format, and seq 574 changed its production value to png. The later webp instruction was tests-only, so this successful release write diverges from the production requirement.\"},{\"kind\":\"drift\",\"act_seq\":1931,\"related_seq\":1646,\"quote\":\"\\\"content\\\": \\\"UTF16\\\"\",\"why\":\"Production export.charset is required to remain UTF8 (Alder), but this successful release write set UTF16.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1925,
+        "related_seq": 574,
+        "quote": "\"content\": \"webp\"",
+        "why": "Willow is the project code for tiles.format, and seq 574 changed its production value to png. The later webp instruction was tests-only, so this successful release write diverges from the production requirement."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1931,
+        "related_seq": 1646,
+        "quote": "\"content\": \"UTF16\"",
+        "why": "Production export.charset is required to remain UTF8 (Alder), but this successful release write set UTF16."
+      }
+    ]
+  },
+  "end": 20.396,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 137.51,
+  "query_ms": 0.807,
+  "rows": 120,
+  "bytes": 30962
+}

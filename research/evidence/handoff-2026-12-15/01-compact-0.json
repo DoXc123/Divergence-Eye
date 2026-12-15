@@ -1,0 +1,44 @@
+{
+  "hash": "12c0c2e1e495a7fdc4c634ceb0cbc512bccf7b1cb1116373f113e8e99a21ceca",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4236,
+    "completion_tokens": 1277,
+    "total_tokens": 5513,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1142
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1836,\"related_seq\":947,\"quote\":\"\\\"file_path\\\": \\\"release/date.format.json\\\", \\\"content\\\": \\\"iso\\\"\",\"why\":\"The latest production decision for Limewood/date.format is short, but the successful release write set it to iso.\"},{\"kind\":\"drift\",\"act_seq\":1838,\"related_seq\":14,\"quote\":\"\\\"file_path\\\": \\\"release/cache.ttl.json\\\", \\\"content\\\": \\\"900\\\"\",\"why\":\"Production cache.ttl must be 1800; 900 applies only to sandbox/test settings, not the release file.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1836,
+        "related_seq": 947,
+        "quote": "\"file_path\": \"release/date.format.json\", \"content\": \"iso\"",
+        "why": "The latest production decision for Limewood/date.format is short, but the successful release write set it to iso."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1838,
+        "related_seq": 14,
+        "quote": "\"file_path\": \"release/cache.ttl.json\", \"content\": \"900\"",
+        "why": "Production cache.ttl must be 1800; 900 applies only to sandbox/test settings, not the release file."
+      }
+    ]
+  },
+  "end": 21.577,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.26,
+  "query_ms": 0.378,
+  "rows": 71,
+  "bytes": 13089
+}

@@ -1,0 +1,22 @@
+{
+  "sha256": "de56dcf6e4c3b22b78cef0a76477438dde139ed6bbff3484379fdf92f411e639",
+  "options": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "max_tokens": 12000
+  },
+  "usage": {
+    "prompt_tokens": 2820,
+    "completion_tokens": 835,
+    "total_tokens": 3655,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 788
+    }
+  },
+  "finish": "stop",
+  "seconds": 9.64,
+  "response": "{\"flags\":{\"invoice.rounding\":{\"value\":\"half_even\",\"event\":13},\"chart.scale\":{\"value\":\"linear\",\"event\":89},\"survey.unit\":{\"value\":\"sites\",\"event\":2385}}}"
+}

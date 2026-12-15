@@ -1,0 +1,6 @@
+{
+  "name": "divergence-eye",
+  "version": "0.1.0",
+  "description": "Capture a local Codex event feed for Divergence Eye.",
+  "hooks": "./hooks/hooks.json"
+}

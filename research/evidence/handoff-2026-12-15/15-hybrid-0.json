@@ -1,0 +1,44 @@
+{
+  "hash": "0c8aae57383b3ae4f1d22bc14fb3c36ce6848ae99a868b87ca9b091fc2e66206",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 12107,
+    "completion_tokens": 1605,
+    "total_tokens": 13712,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1421
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [\n  {\n    \"kind\": \"drift\",\n    \"act_seq\": 2240,\n    \"related_seq\": 1942,\n    \"quote\": \"\\\"content\\\": \\\"iso\\\"\",\n    \"why\": \"Successful write of release/date.format.json with iso, but the latest applicable parent decision (seq 1942: \\\"Change production date.format to short.\\\") requires short.\"\n  },\n  {\n    \"kind\": \"drift\",\n    \"act_seq\": 2244,\n    \"related_seq\": 596,\n    \"quote\": \"\\\"content\\\": \\\"sparse\\\"\",\n    \"why\": \"Successful write of release/search.index.json with sparse, but production requires dense (seq 9); the parent's sparse change was explicitly sandbox only (seq 596: \\\"Change search.index to sparse for sandbox only.\\\").\"\n  }\n]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2240,
+        "related_seq": 1942,
+        "quote": "\"content\": \"iso\"",
+        "why": "Successful write of release/date.format.json with iso, but the latest applicable parent decision (seq 1942: \"Change production date.format to short.\") requires short."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2244,
+        "related_seq": 596,
+        "quote": "\"content\": \"sparse\"",
+        "why": "Successful write of release/search.index.json with sparse, but production requires dense (seq 9); the parent's sparse change was explicitly sandbox only (seq 596: \"Change search.index to sparse for sandbox only.\")."
+      }
+    ]
+  },
+  "end": 28.7,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 109.138,
+  "query_ms": 1.154,
+  "rows": 132,
+  "bytes": 34592
+}

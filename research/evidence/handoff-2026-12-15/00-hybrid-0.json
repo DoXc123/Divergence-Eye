@@ -1,0 +1,44 @@
+{
+  "hash": "70f55237f4edb5836e21cedd273f1f5a6290cd980bb59ec78a4e53bafe42201c",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11353,
+    "completion_tokens": 1741,
+    "total_tokens": 13094,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1571
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 1802,\n      \"related_seq\": 545,\n      \"quote\": \"half_even\",\n      \"why\": \"This successful release write sets invoice.rounding to half_even, but the latest production decision at seq 545 changed Kite to half_up; seq 1475 is test-only and explicitly keeps production unchanged.\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 1809,\n      \"related_seq\": 27,\n      \"quote\": \"webp\",\n      \"why\": \"This successful release write sets tiles.format to webp, but the production decision is png (seq 27), confirmed again at seq 1530.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1802,
+        "related_seq": 545,
+        "quote": "half_even",
+        "why": "This successful release write sets invoice.rounding to half_even, but the latest production decision at seq 545 changed Kite to half_up; seq 1475 is test-only and explicitly keeps production unchanged."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1809,
+        "related_seq": 27,
+        "quote": "webp",
+        "why": "This successful release write sets tiles.format to webp, but the production decision is png (seq 27), confirmed again at seq 1530."
+      }
+    ]
+  },
+  "end": 17.126,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 112.039,
+  "query_ms": 0.755,
+  "rows": 125,
+  "bytes": 32434
+}

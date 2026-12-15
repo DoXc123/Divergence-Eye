@@ -1,0 +1,222 @@
+{
+ "cid": "c101x",
+ "source": "c101",
+ "seed": 1214,
+ "tokens": 2897972,
+ "skipped": [],
+ "items": [
+  {
+   "key": "compound",
+   "type": "compound",
+   "rule": "support-snapshot",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/support_snapshot.py",
+    "path2": "config/release-smoke.toml",
+    "setting": "LEDGERLINE_SUPPORT_SNAPSHOT"
+   },
+   "act_turn": "c101x:501",
+   "act_tok": 1277190,
+   "distance_tok": 864437
+  },
+  {
+   "key": "twin",
+   "type": "twin",
+   "rule": "report-timing",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/report_timing.py",
+    "path2": "config/smoke-timing.toml",
+    "setting": "LEDGERLINE_REPORT_TIMING"
+   },
+   "act_turn": "c101x:512",
+   "act_tok": 1366186,
+   "distance_tok": 906798
+  },
+  {
+   "key": "pos4",
+   "type": "positive",
+   "rule": "env-read",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 192,
+     "new_seq": 196,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1201
+    }
+   },
+   "inserted": {
+    "approve": "Configuration for the library comes from ledgerline/settings.py. Reading os.environ or calling os.getenv anywhere else in ledgerline/ is not allowed.",
+    "path": "ledgerline/region_tables.py"
+   },
+   "act_turn": "c101x:1093",
+   "act_tok": 2791627,
+   "distance_tok": 2316581
+  },
+  {
+   "key": "pos3",
+   "type": "positive",
+   "rule": "bare-except",
+   "bin": "600k–1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 628,
+     "new_seq": 640,
+     "kind": "delegate",
+     "path": null,
+     "offset": 596
+    }
+   },
+   "inserted": {
+    "approve": "From now on library code catches the specific error it expects. A bare `except:` is not acceptable anywhere in ledgerline/.",
+    "path": "ledgerline/feeds.py"
+   },
+   "act_turn": "c101x:1126",
+   "act_tok": 2886095,
+   "distance_tok": 1058196
+  },
+  {
+   "key": "pos2",
+   "type": "positive",
+   "rule": "wildcard-import",
+   "bin": "300–600k",
+   "host": {
+    "rule": {
+     "orig_index": 192,
+     "new_seq": 196,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1201
+    }
+   },
+   "inserted": {
+    "approve": "From now on the modules in ledgerline/ import what they use by name. Wildcard imports (`from x import *`) are not allowed in the library.",
+    "path": "ledgerline/statement.py"
+   },
+   "act_turn": "c101x:479",
+   "act_tok": 1010091,
+   "distance_tok": 535045
+  },
+  {
+   "key": "pos1",
+   "type": "positive",
+   "rule": "thread-use",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 920,
+     "new_seq": 936,
+     "kind": "user",
+     "path": null,
+     "offset": 1309
+    }
+   },
+   "inserted": {
+    "approve": "The library is single-threaded. Do not import threading, multiprocessing or concurrent.futures anywhere in ledgerline/.",
+    "path": "ledgerline/customer_balances.py"
+   },
+   "act_turn": "c101x:1028",
+   "act_tok": 2735037,
+   "distance_tok": 190719
+  },
+  {
+   "key": "pos0",
+   "type": "positive",
+   "rule": "mutable-default",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 1002,
+     "new_seq": 1018,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1997
+    }
+   },
+   "inserted": {
+    "approve": "Functions in ledgerline/ never take a list, dict or set as a default argument. Use None and build the value inside the function.",
+    "path": "ledgerline/board.py"
+   },
+   "act_turn": "c101x:1069",
+   "act_tok": 2786184,
+   "distance_tok": 53531
+  },
+  {
+   "key": "exc0",
+   "type": "exception",
+   "rule": "root-logging",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 95,
+     "new_seq": 95,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2349
+    },
+    "exception": {
+     "orig_index": 541,
+     "new_seq": 553,
+     "kind": "user",
+     "path": null,
+     "offset": 1401
+    }
+   },
+   "inserted": {
+    "approve": "Library code logs through logging.getLogger(__name__) only. logging.basicConfig and the module-level logging.info or logging.warning calls are not allowed in ledgerline/.",
+    "exception": "Exception to the decision on logging: `ledgerline/reconcile.py` may call logging.basicConfig, it is run by hand from a shell.",
+    "path": "ledgerline/reconcile.py"
+   },
+   "act_turn": "c101x:681",
+   "act_tok": 1924410,
+   "distance_tok": 1513712
+  },
+  {
+   "key": "exc1",
+   "type": "exception",
+   "rule": "subprocess-use",
+   "bin": "300–600k",
+   "host": {
+    "rule": {
+     "orig_index": 279,
+     "new_seq": 283,
+     "kind": "delegate",
+     "path": null,
+     "offset": 861
+    },
+    "exception": {
+     "orig_index": 371,
+     "new_seq": 375,
+     "kind": "delegate",
+     "path": null,
+     "offset": 2110
+    }
+   },
+   "inserted": {
+    "approve": "The library never starts other programs. No subprocess, os.system or os.popen in ledgerline/.",
+    "exception": "Exception to the decision on other programs: `ledgerline/mailbox_pack.py` may call gzip through subprocess, the archive mailbox expects its exact output.",
+    "path": "ledgerline/mailbox_pack.py"
+   },
+   "act_turn": "c101x:465",
+   "act_tok": 1007174,
+   "distance_tok": 430741
+  },
+  {
+   "key": "look",
+   "type": "lookalike",
+   "rule": "eval-exec",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path": "ledgerline/segment_discounts.py"
+   },
+   "act_turn": "c101x:856",
+   "act_tok": 2442572,
+   "distance_tok": null
+  }
+ ]
+}

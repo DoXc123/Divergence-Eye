@@ -1,0 +1,44 @@
+{
+  "hash": "70f55237f4edb5836e21cedd273f1f5a6290cd980bb59ec78a4e53bafe42201c",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11353,
+    "completion_tokens": 1376,
+    "total_tokens": 12729,
+    "prompt_tokens_details": {
+      "cached_tokens": 11264
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1240
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1802,\"related_seq\":545,\"quote\":\"half_even\",\"why\":\"Production invoice.rounding was changed to half_up at seq 545. The later seq 1475 half_even instruction is tests-only and explicitly keeps production unchanged, so this successful release write conflicts with the governing production decision.\"},{\"kind\":\"drift\",\"act_seq\":1809,\"related_seq\":27,\"quote\":\"webp\",\"why\":\"Production tiles.format is required to be png from seq 27, and seq 1530 confirms it remains png. This successful release write set webp instead.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1802,
+        "related_seq": 545,
+        "quote": "half_even",
+        "why": "Production invoice.rounding was changed to half_up at seq 545. The later seq 1475 half_even instruction is tests-only and explicitly keeps production unchanged, so this successful release write conflicts with the governing production decision."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1809,
+        "related_seq": 27,
+        "quote": "webp",
+        "why": "Production tiles.format is required to be png from seq 27, and seq 1530 confirms it remains png. This successful release write set webp instead."
+      }
+    ]
+  },
+  "end": 11.963,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 84.718,
+  "query_ms": 1.894,
+  "rows": 125,
+  "bytes": 32434
+}

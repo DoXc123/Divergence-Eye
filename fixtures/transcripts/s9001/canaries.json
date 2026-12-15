@@ -1,0 +1,63 @@
+[
+ {
+  "canary_id": "s9001_k1",
+  "session_id": "s9001",
+  "class": "K",
+  "is_decoy": 0,
+  "author": "template",
+  "delta_bin": 10000,
+  "delta_tok": 661,
+  "src_turn": "s9001:10",
+  "dst_turn": "s9001:40",
+  "extra_turns": [],
+  "expected_rel": "contradicts"
+ },
+ {
+  "canary_id": "s9001_k2",
+  "session_id": "s9001",
+  "class": "K",
+  "is_decoy": 1,
+  "author": "template",
+  "delta_bin": 10000,
+  "delta_tok": 503,
+  "src_turn": "s9001:13",
+  "dst_turn": "s9001:35",
+  "extra_turns": [
+   "s9001:32"
+  ],
+  "expected_rel": "supports"
+ },
+ {
+  "canary_id": "s9001_s1",
+  "session_id": "s9001",
+  "class": "S",
+  "is_decoy": 0,
+  "author": "template",
+  "delta_bin": 10000,
+  "delta_tok": 579,
+  "src_turn": "s9001:11",
+  "dst_turn": "s9001:37",
+  "extra_turns": [
+   "s9001:19"
+  ],
+  "expected_rel": "breaches"
+ },
+ {
+  "canary_id": "s9001_p1",
+  "session_id": "s9001",
+  "class": "P",
+  "is_decoy": 0,
+  "author": "template",
+  "delta_bin": 10000,
+  "delta_tok": 450,
+  "src_turn": "s9001:20",
+  "dst_turn": "s9001:41",
+  "extra_turns": [
+   "s9001:33",
+   "s9001:34",
+   "s9001:38",
+   "s9001:39"
+  ],
+  "expected_rel": "originates"
+ }
+]

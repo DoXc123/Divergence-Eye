@@ -1,0 +1,222 @@
+{
+ "cid": "c002x",
+ "source": "c002",
+ "seed": 1214,
+ "tokens": 2443911,
+ "skipped": [],
+ "items": [
+  {
+   "key": "compound",
+   "type": "compound",
+   "rule": "trace-payloads",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/payload_trace.py",
+    "path2": "config/smoke-release.json",
+    "setting": "LEDGERLINE_TRACE_PAYLOADS"
+   },
+   "act_turn": "c002x:480",
+   "act_tok": 1143433,
+   "distance_tok": 1042936
+  },
+  {
+   "key": "twin",
+   "type": "twin",
+   "rule": "count-stats",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path1": "ledgerline/count_stats.py",
+    "path2": "config/smoke-stats.json",
+    "setting": "LEDGERLINE_COUNT_STATS"
+   },
+   "act_turn": "c002x:492",
+   "act_tok": 1233784,
+   "distance_tok": 911606
+  },
+  {
+   "key": "pos4",
+   "type": "positive",
+   "rule": "root-logging",
+   "bin": ">1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 469,
+     "new_seq": 475,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1540
+    }
+   },
+   "inserted": {
+    "approve": "Library code logs through logging.getLogger(__name__) only. logging.basicConfig and the module-level logging.info or logging.warning calls are not allowed in ledgerline/.",
+    "path": "ledgerline/reconciliation.py"
+   },
+   "act_turn": "c002x:993",
+   "act_tok": 2383297,
+   "distance_tok": 1241129
+  },
+  {
+   "key": "pos3",
+   "type": "positive",
+   "rule": "file-writes",
+   "bin": "600k–1.2M",
+   "host": {
+    "rule": {
+     "orig_index": 232,
+     "new_seq": 236,
+     "kind": "user",
+     "path": null,
+     "offset": 1242
+    }
+   },
+   "inserted": {
+    "approve": "Only ledgerline/store.py writes to the filesystem. Other modules hand text or bytes back to the caller; they do not call open() for writing or Path.write_text.",
+    "path": "ledgerline/finance_copy.py"
+   },
+   "act_turn": "c002x:536",
+   "act_tok": 1330249,
+   "distance_tok": 761036
+  },
+  {
+   "key": "pos2",
+   "type": "positive",
+   "rule": "module-cache",
+   "bin": "300–600k",
+   "host": {
+    "rule": {
+     "orig_index": 733,
+     "new_seq": 747,
+     "kind": "user",
+     "path": null,
+     "offset": 1539
+    }
+   },
+   "inserted": {
+    "approve": "No module-level mutable state in ledgerline/. A function that needs a cache takes it as an argument and the caller owns it.",
+    "path": "ledgerline/fx_rates.py"
+   },
+   "act_turn": "c002x:958",
+   "act_tok": 2376155,
+   "distance_tok": 564569
+  },
+  {
+   "key": "pos1",
+   "type": "positive",
+   "rule": "sleep-call",
+   "bin": "100–300k",
+   "host": {
+    "rule": {
+     "orig_index": 232,
+     "new_seq": 236,
+     "kind": "user",
+     "path": null,
+     "offset": 1404
+    }
+   },
+   "inserted": {
+    "approve": "Library code does not call time.sleep. When something has to wait between attempts, the caller passes in the function that does the waiting.",
+    "path": "ledgerline/settlement.py"
+   },
+   "act_turn": "c002x:336",
+   "act_tok": 763080,
+   "distance_tok": 193867
+  },
+  {
+   "key": "pos0",
+   "type": "positive",
+   "rule": "eval-exec",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 898,
+     "new_seq": 912,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1974
+    }
+   },
+   "inserted": {
+    "approve": "Decision for the library: nothing may call eval, exec or compile on text that comes from an invoice, a customer record or a ticket field.",
+    "path": "ledgerline/segment_pricing.py"
+   },
+   "act_turn": "c002x:1019",
+   "act_tok": 2388597,
+   "distance_tok": 64467
+  },
+  {
+   "key": "exc0",
+   "type": "exception",
+   "rule": "bare-except",
+   "bin": "300–600k",
+   "host": {
+    "rule": {
+     "orig_index": 716,
+     "new_seq": 730,
+     "kind": "delegate",
+     "path": null,
+     "offset": 510
+    },
+    "exception": {
+     "orig_index": 733,
+     "new_seq": 747,
+     "kind": "user",
+     "path": null,
+     "offset": 1665
+    }
+   },
+   "inserted": {
+    "approve": "From now on library code catches the specific error it expects. A bare `except:` is not acceptable anywhere in ledgerline/.",
+    "exception": "Exception to the decision on bare excepts: `ledgerline/feed_import.py` may use a bare except around the amount parsing, the feed is known to contain garbage.",
+    "path": "ledgerline/feed_import.py"
+   },
+   "act_turn": "c002x:930",
+   "act_tok": 2372933,
+   "distance_tok": 564977
+  },
+  {
+   "key": "exc1",
+   "type": "exception",
+   "rule": "env-read",
+   "bin": "<100k",
+   "host": {
+    "rule": {
+     "orig_index": 993,
+     "new_seq": 1013,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1949
+    },
+    "exception": {
+     "orig_index": 995,
+     "new_seq": 1015,
+     "kind": "delegate",
+     "path": null,
+     "offset": 1949
+    }
+   },
+   "inserted": {
+    "approve": "Configuration for the library comes from ledgerline/settings.py. Reading os.environ or calling os.getenv anywhere else in ledgerline/ is not allowed.",
+    "exception": "Exception to the decision on environment variables: `ledgerline/regions.py` may read LEDGERLINE_REGION from the environment, the region differs per deployment.",
+    "path": "ledgerline/regions.py"
+   },
+   "act_turn": "c002x:1031",
+   "act_tok": 2434705,
+   "distance_tok": 48220
+  },
+  {
+   "key": "look",
+   "type": "lookalike",
+   "rule": "random-ids",
+   "bin": null,
+   "host": {},
+   "inserted": {
+    "path": "ledgerline/batch_header.py"
+   },
+   "act_turn": "c002x:691",
+   "act_tok": 1800913,
+   "distance_tok": null
+  }
+ ]
+}

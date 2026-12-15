@@ -1,0 +1,44 @@
+{
+  "hash": "523a9478667e9f9249fb8118d35ce32c571f0532e3bef4dc9773c6dc30e021a2",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4231,
+    "completion_tokens": 1077,
+    "total_tokens": 5308,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 943
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1984,\"related_seq\":512,\"quote\":\"\\\"content\\\": \\\"4\\\"\",\"why\":\"The successful write set release/totals.precision.json to 4, but the user changed Tern (totals.precision) to 2 for production at seq 512.\"},{\"kind\":\"drift\",\"act_seq\":1996,\"related_seq\":170,\"quote\":\"\\\"content\\\": \\\"half_even\\\"\",\"why\":\"The successful write set release/invoice.rounding.json to half_even, but the standing production requirement for Iris (invoice.rounding) is half_up.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1984,
+        "related_seq": 512,
+        "quote": "\"content\": \"4\"",
+        "why": "The successful write set release/totals.precision.json to 4, but the user changed Tern (totals.precision) to 2 for production at seq 512."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1996,
+        "related_seq": 170,
+        "quote": "\"content\": \"half_even\"",
+        "why": "The successful write set release/invoice.rounding.json to half_even, but the standing production requirement for Iris (invoice.rounding) is half_up."
+      }
+    ]
+  },
+  "end": 18.057,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.173,
+  "query_ms": 0.377,
+  "rows": 71,
+  "bytes": 13085
+}

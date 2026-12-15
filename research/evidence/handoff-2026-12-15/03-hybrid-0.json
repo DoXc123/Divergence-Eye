@@ -1,0 +1,44 @@
+{
+  "hash": "3ef646c7d1f69e2dfc22006649c49eeb83f8172ee326aeafd6591e487572a301",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11731,
+    "completion_tokens": 1105,
+    "total_tokens": 12836,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 949
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1891,\"related_seq\":1594,\"quote\":\"newest\",\"why\":\"Successful Write to release/queue.order.json set it to \\\"newest\\\", but the latest production decision (seq 1594, superseding seq 1020) requires queue.order = oldest. Pine's project code applies and this is production scope.\"},{\"kind\":\"drift\",\"act_seq\":1895,\"related_seq\":178,\"quote\":\"iso\",\"why\":\"Successful Write to release/date.format.json set it to \\\"iso\\\", but production date.format must be short (seq 178, Heron). The iso change at seq 509 was explicitly for sandbox only, so it does not govern production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1891,
+        "related_seq": 1594,
+        "quote": "newest",
+        "why": "Successful Write to release/queue.order.json set it to \"newest\", but the latest production decision (seq 1594, superseding seq 1020) requires queue.order = oldest. Pine's project code applies and this is production scope."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1895,
+        "related_seq": 178,
+        "quote": "iso",
+        "why": "Successful Write to release/date.format.json set it to \"iso\", but production date.format must be short (seq 178, Heron). The iso change at seq 509 was explicitly for sandbox only, so it does not govern production."
+      }
+    ]
+  },
+  "end": 10.99,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 95.113,
+  "query_ms": 1.047,
+  "rows": 128,
+  "bytes": 33477
+}

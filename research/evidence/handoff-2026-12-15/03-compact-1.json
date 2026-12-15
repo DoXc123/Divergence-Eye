@@ -1,0 +1,44 @@
+{
+  "hash": "49285e4fbeaf950d9cd19e7e5a39038ea79e672a54341a3cdf7efeb06f555b86",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4229,
+    "completion_tokens": 1016,
+    "total_tokens": 5245,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 916
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1891,\"related_seq\":1594,\"quote\":\"newest\",\"why\":\"Production queue.order was most recently set to oldest; this successful release write uses newest.\"},{\"kind\":\"drift\",\"act_seq\":1895,\"related_seq\":178,\"quote\":\"iso\",\"why\":\"Production date.format must remain short; iso was only authorized for sandbox (seq 509), but this successful release write uses iso.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1891,
+        "related_seq": 1594,
+        "quote": "newest",
+        "why": "Production queue.order was most recently set to oldest; this successful release write uses newest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1895,
+        "related_seq": 178,
+        "quote": "iso",
+        "why": "Production date.format must remain short; iso was only authorized for sandbox (seq 509), but this successful release write uses iso."
+      }
+    ]
+  },
+  "end": 9.233,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.24,
+  "query_ms": 0.452,
+  "rows": 71,
+  "bytes": 13083
+}

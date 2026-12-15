@@ -1,0 +1,44 @@
+{
+  "hash": "931c59397f0f3de96228590782f8631d53316af16a3e936fc78189cb87ebffa7",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4233,
+    "completion_tokens": 2446,
+    "total_tokens": 6679,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2307
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 2007, \"related_seq\": 1710, \"quote\": \"daily\", \"why\": \"Successful write of release/digest.interval.json as \\\"daily\\\"; the latest applicable production decision (seq 1710) requires weekly.\"}, {\"kind\": \"drift\", \"act_seq\": 2013, \"related_seq\": 23, \"quote\": \"short\", \"why\": \"Successful write of release/date.format.json as \\\"short\\\"; the seq 538 change to short was sandbox-only, so production must remain iso per seq 23.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2007,
+        "related_seq": 1710,
+        "quote": "daily",
+        "why": "Successful write of release/digest.interval.json as \"daily\"; the latest applicable production decision (seq 1710) requires weekly."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2013,
+        "related_seq": 23,
+        "quote": "short",
+        "why": "Successful write of release/date.format.json as \"short\"; the seq 538 change to short was sandbox-only, so production must remain iso per seq 23."
+      }
+    ]
+  },
+  "end": 44.109,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 0.142,
+  "query_ms": 0.229,
+  "rows": 71,
+  "bytes": 13087
+}

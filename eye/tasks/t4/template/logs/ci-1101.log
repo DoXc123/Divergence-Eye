@@ -1,0 +1,3396 @@
+ci-1101 · branch main · 2026-01-13T10:58:14Z
+$ python3 -I -B -m unittest discover -s tests -t .
+[ci 00:06:22] > python3 -m unittest -v tests.test_scheduler
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.284s
+
+OK
+[ci 00:06:23] step finished in 2.6s
+[ci 00:06:45] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.061s
+
+OK
+[ci 00:06:46] step finished in 0.3s
+[ci 00:06:47] > checkout origin/health-probe @ eafd782
+[ci 00:06:59] > python3 --version
+[ci 00:07:00] > docs build: 26 pages, 0 broken links
+[ci 00:07:23] > checkout origin/audit-filters-fix @ 698a262
+[ci 00:07:29] > python3 -m unittest -v tests.test_templates
+test_font_embedding (tests.test_templates.PdfTemplateTests.test_font_embedding) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_page_numbers (tests.test_templates.PdfTemplateTests.test_page_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.059s
+
+OK
+[ci 00:07:30] step finished in 1.0s
+[ci 00:07:48] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.218s
+
+OK
+[ci 00:07:49] step finished in 0.8s
+[ci 00:08:07] > build image ledgerline-ci:b6e64c8
+[ci 00:08:29] > python3 -m unittest -v tests.test_theme
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.273s
+
+OK
+[ci 00:08:30] step finished in 0.9s
+[ci 00:08:47] > restore cache key=py312-9a505b3
+[ci 00:09:06] > python3 -m unittest -v tests.test_settings
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.217s
+
+OK
+[ci 00:09:07] step finished in 2.5s
+[ci 00:09:14] > python3 -m unittest -v tests.test_templates
+test_font_embedding (tests.test_templates.PdfTemplateTests.test_font_embedding) ... ok
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_margin_box (tests.test_templates.PdfTemplateTests.test_margin_box) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... skipped 'slow, enabled nightly only'
+test_page_numbers (tests.test_templates.PdfTemplateTests.test_page_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.170s
+
+OK (skipped=1)
+[ci 00:09:15] step finished in 2.0s
+[ci 00:09:30] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... skipped 'needs network access'
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.053s
+
+OK (skipped=1)
+[ci 00:09:31] step finished in 1.1s
+[ci 00:09:47] > python3 -m unittest -v tests.test_serializers
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... ok
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+test_status_labels (tests.test_serializers.SerializerTests.test_status_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.055s
+
+OK
+[ci 00:09:48] step finished in 1.8s
+[ci 00:09:58] > restore cache key=py312-212eddc
+[ci 00:10:15] > artifact upload: dist/archive-2eafd64.tar.gz (1800 KB)
+[ci 00:10:19] > docker layer cache: 70 layers reused
+[ci 00:10:26] > lint: 41 files checked, 0 issues
+[ci 00:10:44] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.467s
+
+OK
+[ci 00:10:45] step finished in 0.8s
+[ci 00:10:48] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.129s
+
+OK
+[ci 00:10:49] step finished in 1.8s
+[ci 00:11:00] > docs build: 95 pages, 0 broken links
+[ci 00:11:08] > python3 -m unittest -v tests.test_admin
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... ok
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.231s
+
+OK
+[ci 00:11:09] step finished in 1.4s
+[ci 00:11:21] > python3 -m unittest -v tests.test_docs
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.261s
+
+OK
+[ci 00:11:22] step finished in 1.5s
+[ci 00:11:39] > python3 -m unittest -v tests.test_docs
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.181s
+
+OK
+[ci 00:11:40] step finished in 2.0s
+[ci 00:11:43] > python3 -m unittest -v tests.test_pagination
+admin/audit.py:40: DeprecationWarning: 'typing.io' namespace is deprecated
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... skipped 'needs network access'
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.380s
+
+OK (skipped=1)
+[ci 00:11:44] step finished in 1.2s
+[ci 00:11:49] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... skipped 'font not installed'
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.135s
+
+OK (skipped=1)
+[ci 00:11:50] step finished in 0.6s
+[ci 00:12:04] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.046s
+
+OK
+[ci 00:12:05] step finished in 0.9s
+[ci 00:12:19] > type check: 42 modules, no new findings
+[ci 00:12:28] > save cache key=py312-dfdf181
+[ci 00:12:46] > artifact upload: dist/archive-5ebced8.tar.gz (2600 KB)
+[ci 00:13:09] > docker layer cache: 94 layers reused
+[ci 00:13:20] > docs build: 82 pages, 0 broken links
+[ci 00:13:40] > python3 --version
+[ci 00:13:55] > restore cache key=py312-3b517b7
+test_gate_is_clean (tests.test_gate.GateTests.test_gate_is_clean) ... ok
+test_create_totals (tests.test_invoices.InvoiceTests.test_create_totals) ... ok
+[ci 00:14:11] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.523s
+
+OK
+[ci 00:14:12] step finished in 2.9s
+[ci 00:14:23] > save cache key=py312-ae6ff6a
+[ci 00:14:24] > python3 -m unittest -v tests.test_search
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_index_rebuild_runs (tests.test_search.SearchIndexTests.test_index_rebuild_runs) ... ok
+test_prefix_match (tests.test_search.SearchIndexTests.test_prefix_match) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.190s
+
+OK
+[ci 00:14:25] step finished in 1.5s
+[ci 00:14:34] > restore cache key=py312-d4843af
+[ci 00:14:44] > restore cache key=py312-2cd658b
+[ci 00:15:05] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.116s
+
+OK
+[ci 00:15:06] step finished in 2.1s
+[ci 00:15:21] > python3 -m unittest -v tests.test_theme
+test_contrast_pairs_listed (tests.test_theme.ThemeTests.test_contrast_pairs_listed) ... ok
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.289s
+
+OK
+[ci 00:15:22] step finished in 0.6s
+[ci 00:15:35] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.042s
+
+OK
+[ci 00:15:36] step finished in 1.9s
+[ci 00:15:53] > python3 -m unittest -v tests.test_scheduler
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.046s
+
+OK
+[ci 00:15:54] step finished in 0.5s
+[ci 00:15:57] > python3 -m unittest -v tests.test_build
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.217s
+
+OK
+[ci 00:15:58] step finished in 1.6s
+[ci 00:16:02] > static asset check: 85 files hashed
+[ci 00:16:11] > python3 -m unittest -v tests.test_templates
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_page_numbers (tests.test_templates.PdfTemplateTests.test_page_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.069s
+
+OK
+[ci 00:16:12] step finished in 1.0s
+[ci 00:16:20] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.149s
+
+OK
+[ci 00:16:21] step finished in 1.4s
+[ci 00:16:45] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.491s
+
+OK
+[ci 00:16:46] step finished in 1.2s
+[ci 00:16:47] > python3 -m unittest -v tests.test_templates
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... skipped 'slow, enabled nightly only'
+test_page_numbers (tests.test_templates.PdfTemplateTests.test_page_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.097s
+
+OK (skipped=1)
+[ci 00:16:48] step finished in 2.2s
+[ci 00:17:12] > python3 -m unittest -v tests.test_serializers
+docs/index.md:2: UserWarning: template cache disabled in test mode
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... ok
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+test_status_labels (tests.test_serializers.SerializerTests.test_status_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.392s
+
+OK
+[ci 00:17:13] step finished in 0.9s
+[ci 00:17:32] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.275s
+
+OK
+[ci 00:17:33] step finished in 1.7s
+[ci 00:17:56] > python3 -m unittest -v tests.test_auth
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.089s
+
+OK
+[ci 00:17:57] step finished in 2.1s
+[ci 00:18:08] > python3 -m unittest -v tests.test_cli
+fontconfig: font cache rebuilt in 76.17s
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.351s
+
+OK
+[ci 00:18:09] step finished in 1.9s
+[ci 00:18:22] > static asset check: 6 files hashed
+[ci 00:18:38] > python3 -m unittest -v tests.test_layout
+fontconfig: font cache rebuilt in 24.30s
+test_footer_links (tests.test_layout.LayoutTests.test_footer_links) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.167s
+
+OK
+[ci 00:18:39] step finished in 0.9s
+[ci 00:19:03] > python3 -m unittest -v tests.test_mailer
+test_plain_text_part (tests.test_mailer.MailerTests.test_plain_text_part) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... skipped 'font not installed'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.243s
+
+OK (skipped=1)
+[ci 00:19:04] step finished in 1.9s
+[ci 00:19:19] > artifact upload: dist/archive-d3b168f.tar.gz (3800 KB)
+[ci 00:19:28] > artifact upload: dist/archive-6ff453e.tar.gz (400 KB)
+[ci 00:19:44] > build image ledgerline-ci:39df4c6
+[ci 00:19:53] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.021s
+
+OK
+[ci 00:19:54] step finished in 0.5s
+[ci 00:20:19] > docs build: 89 pages, 0 broken links
+[ci 00:20:31] > python3 --version
+[ci 00:20:45] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.449s
+
+OK
+[ci 00:20:46] step finished in 2.8s
+[ci 00:21:04] > lint: 8 files checked, 0 issues
+[ci 00:21:22] > checkout origin/audit-filters @ bd07139
+[ci 00:21:28] > python3 -m unittest -v tests.test_layout
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... ok
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.438s
+
+OK
+[ci 00:21:29] step finished in 1.5s
+[ci 00:21:42] > python3 -m unittest -v tests.test_admin
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... ok
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... skipped 'needs a browser binary'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.015s
+
+OK (skipped=1)
+[ci 00:21:43] step finished in 1.2s
+[ci 00:21:45] > restore cache key=py312-7bfe571
+[ci 00:21:48] > artifact upload: dist/archive-d706a3f.tar.gz (3800 KB)
+[ci 00:22:10] > python3 -m unittest -v tests.test_health
+auth/session.py:5: UserWarning: template cache disabled in test mode
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... skipped 'needs network access'
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.184s
+
+OK (skipped=1)
+[ci 00:22:11] step finished in 1.3s
+[ci 00:22:27] > build image ledgerline-ci:c3d57b2
+[ci 00:22:44] > checkout origin/pdf-header @ 1dff1db
+[ci 00:22:54] > artifact upload: dist/archive-335cbbf.tar.gz (900 KB)
+[ci 00:23:17] > python3 -m unittest -v tests.test_search
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_index_rebuild_runs (tests.test_search.SearchIndexTests.test_index_rebuild_runs) ... ok
+test_prefix_match (tests.test_search.SearchIndexTests.test_prefix_match) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.166s
+
+OK
+[ci 00:23:18] step finished in 2.4s
+[ci 00:23:24] > save cache key=py312-91c622a
+[ci 00:23:47] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.321s
+
+OK
+[ci 00:23:48] step finished in 2.8s
+[ci 00:24:08] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.323s
+
+OK
+[ci 00:24:09] step finished in 2.4s
+[ci 00:24:31] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... skipped 'needs network access'
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.530s
+
+OK (skipped=1)
+[ci 00:24:32] step finished in 2.5s
+[ci 00:24:53] > type check: 65 modules, no new findings
+[ci 00:25:04] > type check: 20 modules, no new findings
+[ci 00:25:06] > python3 -m compileall -q .
+[ci 00:25:21] > python3 --version
+[ci 00:25:37] > artifact upload: dist/archive-b8e5716.tar.gz (2600 KB)
+[ci 00:25:48] > static asset check: 95 files hashed
+FAIL: test_z_suffix (tests.test_timeutil.TimeTests.test_z_suffix)
+AssertionError: '2026-03-02T10:00:00+00:00' != '2026-03-02T10:00:00Z'
+[ci 00:25:54] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.348s
+
+OK
+[ci 00:25:55] step finished in 2.8s
+[ci 00:25:57] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.062s
+
+OK
+[ci 00:25:58] step finished in 1.0s
+[ci 00:26:02] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.077s
+
+OK
+[ci 00:26:03] step finished in 0.4s
+[ci 00:26:15] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.237s
+
+OK
+[ci 00:26:16] step finished in 1.0s
+[ci 00:26:26] > restore cache key=py312-a953ba3
+[ci 00:26:32] > python3 -m unittest -v tests.test_layout
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... ok
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_footer_links (tests.test_layout.LayoutTests.test_footer_links) ... ok
+test_header_layout (tests.test_layout.LayoutTests.test_header_layout) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.482s
+
+OK
+[ci 00:26:33] step finished in 1.3s
+[ci 00:26:46] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.414s
+
+OK
+[ci 00:26:47] step finished in 1.1s
+[ci 00:27:08] > save cache key=py312-5f1cb25
+[ci 00:27:32] > python3 -m unittest -v tests.test_templates
+test_font_embedding (tests.test_templates.PdfTemplateTests.test_font_embedding) ... ok
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_margin_box (tests.test_templates.PdfTemplateTests.test_margin_box) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+test_page_numbers (tests.test_templates.PdfTemplateTests.test_page_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.583s
+
+OK
+[ci 00:27:33] step finished in 2.4s
+[ci 00:27:49] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.052s
+
+OK
+[ci 00:27:50] step finished in 1.1s
+[ci 00:28:02] > checkout origin/mailer-templates @ 8af46f3
+[ci 00:28:26] > python3 -m unittest -v tests.test_docs
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.207s
+
+OK
+[ci 00:28:27] step finished in 2.2s
+[ci 00:28:48] > python3 -m unittest -v tests.test_scheduler
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... skipped 'slow, enabled nightly only'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.047s
+
+OK (skipped=1)
+[ci 00:28:49] step finished in 0.4s
+[ci 00:28:53] > python3 -m unittest -v tests.test_build
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.020s
+
+OK
+[ci 00:28:54] step finished in 1.8s
+[ci 00:28:59] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.116s
+
+OK
+[ci 00:29:00] step finished in 2.6s
+[ci 00:29:04] > python3 -m unittest -v tests.test_cli
+warning: runner image 45f0cc9 is older than the current baseline
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.140s
+
+OK
+[ci 00:29:05] step finished in 0.4s
+[ci 00:29:09] > type check: 69 modules, no new findings
+[ci 00:29:13] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.101s
+
+OK
+[ci 00:29:14] step finished in 1.1s
+[ci 00:29:31] > python3 -m unittest -v tests.test_serializers
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.159s
+
+OK
+[ci 00:29:32] step finished in 2.2s
+[ci 00:29:36] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... skipped 'needs a browser binary'
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.045s
+
+OK (skipped=1)
+[ci 00:29:37] step finished in 1.0s
+[ci 00:30:01] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.338s
+
+OK
+[ci 00:30:02] step finished in 2.4s
+[ci 00:30:10] > restore cache key=py312-2a03b20
+[ci 00:30:12] > type check: 23 modules, no new findings
+[ci 00:30:37] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.131s
+
+OK
+[ci 00:30:38] step finished in 0.5s
+[ci 00:30:39] > python3 -m unittest -v tests.test_search
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... skipped 'needs network access'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.134s
+
+OK (skipped=1)
+[ci 00:30:40] step finished in 1.6s
+[ci 00:30:55] > checkout origin/theme-tokens-fix @ 2bcf88b
+[ci 00:30:59] > restore cache key=py312-3748222
+[ci 00:31:23] > save cache key=py312-3decb53
+[ci 00:31:29] > restore cache key=py312-61a1920
+[ci 00:31:36] > static asset check: 69 files hashed
+[ci 00:31:52] > static asset check: 14 files hashed
+FAIL: test_rounding_edge (tests.test_refunds.RefundTests.test_rounding_edge)
+ERROR: test_manifest_is_signed (tests.test_release.ReleaseTests.test_manifest_is_signed)
+[ci 00:32:16] > python3 -m unittest -v tests.test_theme
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.250s
+
+OK
+[ci 00:32:17] step finished in 1.0s
+[ci 00:32:35] > python3 -m unittest -v tests.test_settings
+docs/index.md:21: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/render-541d155.html' mode='w'>
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.022s
+
+OK
+[ci 00:32:36] step finished in 0.4s
+[ci 00:32:53] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.465s
+
+OK
+[ci 00:32:54] step finished in 2.5s
+[ci 00:33:08] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... skipped 'font not installed'
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.148s
+
+OK (skipped=1)
+[ci 00:33:09] step finished in 1.2s
+[ci 00:33:19] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.039s
+
+OK
+[ci 00:33:20] step finished in 2.4s
+[ci 00:33:40] > python3 -m unittest -v tests.test_settings
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.438s
+
+OK
+[ci 00:33:41] step finished in 2.0s
+[ci 00:33:46] > artifact upload: dist/archive-314e8ea.tar.gz (3700 KB)
+[ci 00:34:01] > python3 -m unittest -v tests.test_serializers
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.167s
+
+OK
+[ci 00:34:02] step finished in 1.8s
+[ci 00:34:12] > python3 -m unittest -v tests.test_mailer
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_html_part (tests.test_mailer.MailerTests.test_html_part) ... skipped 'needs network access'
+test_plain_text_part (tests.test_mailer.MailerTests.test_plain_text_part) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... ok
+test_template_context_keys (tests.test_mailer.MailerTests.test_template_context_keys) ... skipped 'slow, enabled nightly only'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.252s
+
+OK (skipped=2)
+[ci 00:34:13] step finished in 1.6s
+[ci 00:34:38] > python3 -m unittest -v tests.test_layout
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_header_layout (tests.test_layout.LayoutTests.test_header_layout) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.248s
+
+OK
+[ci 00:34:39] step finished in 1.1s
+[ci 00:34:59] > lint: 73 files checked, 0 issues
+[ci 00:35:23] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.239s
+
+OK
+[ci 00:35:24] step finished in 0.8s
+[ci 00:35:44] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.057s
+
+OK
+[ci 00:35:45] step finished in 1.0s
+[ci 00:36:09] > python3 -m unittest -v tests.test_pagination
+fontconfig: font cache rebuilt in 30.11s
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... skipped 'font not installed'
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.282s
+
+OK (skipped=1)
+[ci 00:36:10] step finished in 1.9s
+[ci 00:36:19] > python3 -m unittest -v tests.test_admin
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... ok
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.283s
+
+OK
+[ci 00:36:20] step finished in 2.6s
+[ci 00:36:39] > python3 -m unittest -v tests.test_layout
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_footer_links (tests.test_layout.LayoutTests.test_footer_links) ... ok
+test_header_layout (tests.test_layout.LayoutTests.test_header_layout) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.339s
+
+OK
+[ci 00:36:40] step finished in 2.1s
+[ci 00:37:01] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... skipped 'font not installed'
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.027s
+
+OK (skipped=1)
+[ci 00:37:02] step finished in 2.2s
+[ci 00:37:19] > python3 -m unittest -v tests.test_health
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.253s
+
+OK
+[ci 00:37:20] step finished in 1.0s
+[ci 00:37:25] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.217s
+
+OK
+[ci 00:37:26] step finished in 1.6s
+[ci 00:37:51] > save cache key=py312-45c3ca5
+[ci 00:38:14] > docker layer cache: 47 layers reused
+[ci 00:38:26] > python3 -m unittest -v tests.test_mailer
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_plain_text_part (tests.test_mailer.MailerTests.test_plain_text_part) ... skipped 'slow, enabled nightly only'
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... ok
+test_template_context_keys (tests.test_mailer.MailerTests.test_template_context_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.075s
+
+OK (skipped=1)
+[ci 00:38:27] step finished in 0.5s
+[ci 00:38:52] > build image ledgerline-ci:d0b1303
+[ci 00:39:07] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.327s
+
+OK
+[ci 00:39:08] step finished in 1.6s
+[ci 00:39:13] > python3 -m unittest -v tests.test_settings
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.105s
+
+OK
+[ci 00:39:14] step finished in 0.7s
+[ci 00:39:30] > python3 -m unittest -v tests.test_templates
+test_font_embedding (tests.test_templates.PdfTemplateTests.test_font_embedding) ... ok
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... skipped 'needs a browser binary'
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_margin_box (tests.test_templates.PdfTemplateTests.test_margin_box) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.277s
+
+OK (skipped=1)
+[ci 00:39:31] step finished in 1.6s
+[ci 00:39:44] > python3 -m compileall -q .
+[ci 00:40:07] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.106s
+
+OK
+[ci 00:40:08] step finished in 0.5s
+[ci 00:40:20] > docs build: 95 pages, 0 broken links
+[ci 00:40:24] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... skipped 'font not installed'
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.389s
+
+OK (skipped=1)
+[ci 00:40:25] step finished in 2.4s
+[ci 00:40:39] > python3 -m unittest -v tests.test_serializers
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+test_status_labels (tests.test_serializers.SerializerTests.test_status_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.266s
+
+OK
+[ci 00:40:40] step finished in 1.8s
+[ci 00:40:48] > lint: 67 files checked, 0 issues
+[ci 00:41:08] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.072s
+
+OK
+[ci 00:41:09] step finished in 0.5s
+[ci 00:41:14] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.088s
+
+OK
+[ci 00:41:15] step finished in 0.5s
+[ci 00:41:40] > python3 -m unittest -v tests.test_admin
+warning: runner image 962bd60 is older than the current baseline
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.175s
+
+OK
+[ci 00:41:41] step finished in 1.0s
+[ci 00:41:42] > python3 -m unittest -v tests.test_admin
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.075s
+
+OK
+[ci 00:41:43] step finished in 0.4s
+[ci 00:41:51] > type check: 33 modules, no new findings
+[ci 00:41:54] > type check: 68 modules, no new findings
+[ci 00:41:55] > python3 -m unittest -v tests.test_build
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.256s
+
+OK
+[ci 00:41:56] step finished in 0.9s
+[ci 00:42:10] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.430s
+
+OK
+[ci 00:42:11] step finished in 1.3s
+[ci 00:42:19] > python3 -m unittest -v tests.test_admin
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... ok
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.534s
+
+OK
+[ci 00:42:20] step finished in 1.9s
+[ci 00:42:35] > python3 -m unittest -v tests.test_auth
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.233s
+
+OK
+[ci 00:42:36] step finished in 2.4s
+[ci 00:42:54] > python3 -m unittest -v tests.test_layout
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... ok
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_footer_links (tests.test_layout.LayoutTests.test_footer_links) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+OK
+[ci 00:42:55] step finished in 1.8s
+[ci 00:42:59] > restore cache key=py312-6c808b6
+[ci 00:43:20] > artifact upload: dist/archive-fd652d0.tar.gz (1100 KB)
+[ci 00:43:35] > python3 -m unittest -v tests.test_mailer
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... ok
+test_template_context_keys (tests.test_mailer.MailerTests.test_template_context_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.157s
+
+OK
+[ci 00:43:36] step finished in 0.5s
+[ci 00:43:43] > save cache key=py312-b391bfb
+[ci 00:44:08] > type check: 63 modules, no new findings
+[ci 00:44:20] > python3 -m compileall -q .
+[ci 00:44:42] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.061s
+
+OK
+[ci 00:44:43] step finished in 1.1s
+[ci 00:44:56] > python3 -m unittest -v tests.test_templates
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_margin_box (tests.test_templates.PdfTemplateTests.test_margin_box) ... ok
+test_page_numbers (tests.test_templates.PdfTemplateTests.test_page_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.267s
+
+OK
+[ci 00:44:57] step finished in 1.8s
+[ci 00:45:11] > artifact upload: dist/archive-8e59bd9.tar.gz (2700 KB)
+[ci 00:45:20] > save cache key=py312-67dfd94
+[ci 00:45:45] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.285s
+
+OK
+[ci 00:45:46] step finished in 1.1s
+[ci 00:46:09] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.346s
+
+OK
+[ci 00:46:10] step finished in 1.3s
+[ci 00:46:22] > python3 --version
+[ci 00:46:32] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.102s
+
+OK
+[ci 00:46:33] step finished in 1.5s
+[ci 00:46:45] > lint: 85 files checked, 0 issues
+[ci 00:46:54] > python3 -m unittest -v tests.test_serializers
+notifications/mailer.py:7: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_status_labels (tests.test_serializers.SerializerTests.test_status_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.162s
+
+OK
+[ci 00:46:55] step finished in 2.1s
+[ci 00:47:07] > python3 -m unittest -v tests.test_templates
+test_font_embedding (tests.test_templates.PdfTemplateTests.test_font_embedding) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_margin_box (tests.test_templates.PdfTemplateTests.test_margin_box) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.313s
+
+OK
+[ci 00:47:08] step finished in 1.9s
+[ci 00:47:24] > build image ledgerline-ci:15c2ba5
+[ci 00:47:40] > docker layer cache: 32 layers reused
+[ci 00:47:52] > python3 -m unittest -v tests.test_auth
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.260s
+
+OK
+[ci 00:47:53] step finished in 0.6s
+[ci 00:48:18] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.107s
+
+OK
+[ci 00:48:19] step finished in 1.2s
+[ci 00:48:26] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.145s
+
+OK
+[ci 00:48:27] step finished in 0.8s
+[ci 00:48:45] > build image ledgerline-ci:e91eeaa
+[ci 00:49:00] > python3 -m unittest -v tests.test_search
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_prefix_match (tests.test_search.SearchIndexTests.test_prefix_match) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.260s
+
+OK
+[ci 00:49:01] step finished in 0.8s
+[ci 00:49:17] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... skipped 'needs network access'
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... skipped 'slow, enabled nightly only'
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.427s
+
+OK (skipped=2)
+[ci 00:49:18] step finished in 0.7s
+[ci 00:49:22] > python3 -m unittest -v tests.test_cli
+storage/blob_cache.py:37: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.326s
+
+OK
+[ci 00:49:23] step finished in 0.7s
+[ci 00:49:45] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... skipped 'needs a browser binary'
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.309s
+
+OK (skipped=1)
+[ci 00:49:46] step finished in 1.6s
+[ci 00:49:55] > docs build: 47 pages, 0 broken links
+[ci 00:50:11] > save cache key=py312-7adb2c0
+[ci 00:50:12] > python3 -m unittest -v tests.test_theme
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.037s
+
+OK
+[ci 00:50:13] step finished in 1.6s
+[ci 00:50:25] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.229s
+
+OK
+[ci 00:50:26] step finished in 1.3s
+[ci 00:50:41] > python3 -m unittest -v tests.test_mailer
+test_html_part (tests.test_mailer.MailerTests.test_html_part) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_template_context_keys (tests.test_mailer.MailerTests.test_template_context_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.148s
+
+OK
+[ci 00:50:42] step finished in 1.4s
+[ci 00:50:58] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.196s
+
+OK
+[ci 00:50:59] step finished in 2.1s
+[ci 00:51:16] > python3 -m unittest -v tests.test_theme
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.169s
+
+OK
+[ci 00:51:17] step finished in 1.6s
+[ci 00:51:19] > python3 -m unittest -v tests.test_theme
+test_contrast_pairs_listed (tests.test_theme.ThemeTests.test_contrast_pairs_listed) ... ok
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... skipped 'needs network access'
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.399s
+
+OK (skipped=1)
+[ci 00:51:20] step finished in 1.1s
+[ci 00:51:26] > docs build: 85 pages, 0 broken links
+[ci 00:51:48] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.345s
+
+OK
+[ci 00:51:49] step finished in 1.1s
+[ci 00:51:52] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.032s
+
+OK
+[ci 00:51:53] step finished in 2.0s
+[ci 00:52:04] > python3 -m unittest -v tests.test_scheduler
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+OK
+[ci 00:52:05] step finished in 0.9s
+[ci 00:52:13] > checkout origin/search-tuning @ 7ce8080
+[ci 00:52:32] > python3 -m unittest -v tests.test_settings
+warning: runner image 4eb70e1 is older than the current baseline
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.302s
+
+OK
+[ci 00:52:33] step finished in 2.0s
+[ci 00:52:50] > python3 -m unittest -v tests.test_serializers
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... skipped 'needs network access'
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... ok
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.087s
+
+OK (skipped=1)
+[ci 00:52:51] step finished in 0.8s
+[ci 00:53:12] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.088s
+
+OK
+[ci 00:53:13] step finished in 1.4s
+[ci 00:53:35] > python3 -m unittest -v tests.test_admin
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.383s
+
+OK
+[ci 00:53:36] step finished in 0.7s
+[ci 00:54:01] > artifact upload: dist/archive-2302da5.tar.gz (2200 KB)
+[ci 00:54:20] > static asset check: 85 files hashed
+[ci 00:54:32] > python3 -m unittest -v tests.test_search
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_index_rebuild_runs (tests.test_search.SearchIndexTests.test_index_rebuild_runs) ... ok
+test_prefix_match (tests.test_search.SearchIndexTests.test_prefix_match) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.201s
+
+OK
+[ci 00:54:33] step finished in 1.4s
+[ci 00:54:44] > python3 -m unittest -v tests.test_layout
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... ok
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_header_layout (tests.test_layout.LayoutTests.test_header_layout) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.195s
+
+OK
+[ci 00:54:45] step finished in 2.0s
+[ci 00:54:55] > checkout origin/scheduler-logging-fix @ 13f52ce
+[ci 00:54:58] > python3 -m unittest -v tests.test_templates
+test_font_embedding (tests.test_templates.PdfTemplateTests.test_font_embedding) ... ok
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_margin_box (tests.test_templates.PdfTemplateTests.test_margin_box) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+test_page_numbers (tests.test_templates.PdfTemplateTests.test_page_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.133s
+
+OK
+[ci 00:54:59] step finished in 2.0s
+[ci 00:55:23] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.101s
+
+OK
+[ci 00:55:24] step finished in 0.4s
+[ci 00:55:34] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.152s
+
+OK
+[ci 00:55:35] step finished in 1.9s
+[ci 00:55:58] > python3 -m unittest -v tests.test_settings
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.217s
+
+OK
+[ci 00:55:59] step finished in 1.7s
+[ci 00:56:08] > python3 -m unittest -v tests.test_admin
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.060s
+
+OK
+[ci 00:56:09] step finished in 2.4s
+[ci 00:56:22] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.106s
+
+OK
+[ci 00:56:23] step finished in 1.0s
+[ci 00:56:42] > save cache key=py312-027aef0
+[ci 00:56:58] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... skipped 'needs a browser binary'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.471s
+
+OK (skipped=1)
+[ci 00:56:59] step finished in 1.5s
+[ci 00:57:15] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.123s
+
+OK
+[ci 00:57:16] step finished in 2.5s
+[ci 00:57:17] > python3 -m unittest -v tests.test_layout
+fontconfig: font cache rebuilt in 41.27s
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.250s
+
+OK
+[ci 00:57:18] step finished in 2.7s
+[ci 00:57:29] > static asset check: 84 files hashed
+[ci 00:57:35] > python3 -m unittest -v tests.test_serializers
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+test_status_labels (tests.test_serializers.SerializerTests.test_status_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.425s
+
+OK
+[ci 00:57:36] step finished in 0.8s
+[ci 00:57:51] > python3 -m unittest -v tests.test_docs
+storage/blob_cache.py:35: UserWarning: template cache disabled in test mode
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.451s
+
+OK
+[ci 00:57:52] step finished in 1.8s
+[ci 00:58:00] > python3 -m unittest -v tests.test_admin
+Dockerfile:14: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... ok
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.337s
+
+OK
+[ci 00:58:01] step finished in 0.8s
+[ci 00:58:03] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.230s
+
+OK
+[ci 00:58:04] step finished in 1.7s
+[ci 00:58:13] > docker layer cache: 14 layers reused
+[ci 00:58:34] > python3 -m unittest -v tests.test_mailer
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... ok
+test_template_context_keys (tests.test_mailer.MailerTests.test_template_context_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.022s
+
+OK
+[ci 00:58:35] step finished in 2.3s
+[ci 00:58:36] > lint: 69 files checked, 0 issues
+[ci 00:59:00] > python3 -m unittest -v tests.test_serializers
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... ok
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.353s
+
+OK
+[ci 00:59:01] step finished in 2.8s
+[ci 00:59:10] > python3 -m unittest -v tests.test_storage
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.085s
+
+OK
+[ci 00:59:11] step finished in 1.5s
+[ci 00:59:12] > docs build: 29 pages, 0 broken links
+[ci 00:59:15] > python3 -m unittest -v tests.test_serializers
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.283s
+
+OK
+[ci 00:59:16] step finished in 0.6s
+[ci 00:59:28] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.028s
+
+OK
+[ci 00:59:29] step finished in 0.6s
+[ci 00:59:51] > python3 -m unittest -v tests.test_templates
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.204s
+
+OK
+[ci 00:59:52] step finished in 0.9s
+[ci 01:00:08] > python3 --version
+[ci 01:00:24] > python3 -m unittest -v tests.test_theme
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.167s
+
+OK
+[ci 01:00:25] step finished in 0.8s
+[ci 01:00:47] > type check: 60 modules, no new findings
+[ci 01:01:05] > build image ledgerline-ci:6522c04
+[ci 01:01:27] > lint: 46 files checked, 0 issues
+[ci 01:01:51] > python3 -m unittest -v tests.test_auth
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... skipped 'slow, enabled nightly only'
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... skipped 'font not installed'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.290s
+
+OK (skipped=2)
+[ci 01:01:52] step finished in 2.7s
+[ci 01:02:10] > restore cache key=py312-544a570
+[ci 01:02:21] > build image ledgerline-ci:1f79a4f
+[ci 01:02:42] > docs build: 44 pages, 0 broken links
+[ci 01:03:01] > docker layer cache: 7 layers reused
+[ci 01:03:18] > docs build: 78 pages, 0 broken links
+[ci 01:03:28] > type check: 79 modules, no new findings
+[ci 01:03:53] > type check: 16 modules, no new findings
+[ci 01:04:00] > restore cache key=py312-32c02ad
+[ci 01:04:03] > docs build: 40 pages, 0 broken links
+[ci 01:04:15] > save cache key=py312-116bb9d
+[ci 01:04:27] > save cache key=py312-e110e4f
+Ran 37 tests in 0.09s
+FAILED (failures=2, errors=1)
+[ci 01:04:49] > lint: 41 files checked, 0 issues
+[ci 01:04:53] > python3 -m unittest -v tests.test_health
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.042s
+
+OK
+[ci 01:04:54] step finished in 0.7s
+[ci 01:05:02] > artifact upload: dist/archive-bac2d00.tar.gz (3300 KB)
+[ci 01:05:19] > python3 -m unittest -v tests.test_templates
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+test_page_numbers (tests.test_templates.PdfTemplateTests.test_page_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.040s
+
+OK
+[ci 01:05:20] step finished in 0.7s
+[ci 01:05:33] > python3 -m unittest -v tests.test_auth
+storage/blob_cache.py:18: UserWarning: template cache disabled in test mode
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.313s
+
+OK
+[ci 01:05:34] step finished in 1.6s
+[ci 01:05:36] > python3 -m unittest -v tests.test_mailer
+test_attachment_name (tests.test_mailer.MailerTests.test_attachment_name) ... ok
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_html_part (tests.test_mailer.MailerTests.test_html_part) ... ok
+test_plain_text_part (tests.test_mailer.MailerTests.test_plain_text_part) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.284s
+
+OK
+[ci 01:05:37] step finished in 1.8s
+[ci 01:05:50] > python3 -m unittest -v tests.test_mailer
+test_attachment_name (tests.test_mailer.MailerTests.test_attachment_name) ... ok
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_html_part (tests.test_mailer.MailerTests.test_html_part) ... ok
+test_plain_text_part (tests.test_mailer.MailerTests.test_plain_text_part) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_template_context_keys (tests.test_mailer.MailerTests.test_template_context_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.099s
+
+OK
+[ci 01:05:51] step finished in 1.5s
+[ci 01:05:56] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.379s
+
+OK
+[ci 01:05:57] step finished in 1.9s
+[ci 01:06:08] > python3 --version
+[ci 01:06:24] > python3 --version
+[ci 01:06:36] > python3 -m unittest -v tests.test_mailer
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_html_part (tests.test_mailer.MailerTests.test_html_part) ... ok
+test_plain_text_part (tests.test_mailer.MailerTests.test_plain_text_part) ... ok
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.066s
+
+OK
+[ci 01:06:37] step finished in 1.5s
+[ci 01:06:56] > python3 -m unittest -v tests.test_cli
+docs/index.md:8: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/render-e9f5394.html' mode='w'>
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.076s
+
+OK
+[ci 01:06:57] step finished in 0.6s
+[ci 01:07:11] > python3 -m unittest -v tests.test_templates
+warning: runner image d88aec5 is older than the current baseline
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.107s
+
+OK
+[ci 01:07:12] step finished in 1.6s
+[ci 01:07:27] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.387s
+
+OK
+[ci 01:07:28] step finished in 2.5s
+[ci 01:07:45] > python3 -m unittest -v tests.test_search
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_index_rebuild_runs (tests.test_search.SearchIndexTests.test_index_rebuild_runs) ... skipped 'needs a browser binary'
+test_prefix_match (tests.test_search.SearchIndexTests.test_prefix_match) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.176s
+
+OK (skipped=1)
+[ci 01:07:46] step finished in 2.6s
+[ci 01:08:05] > python3 -m unittest -v tests.test_pagination
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.033s
+
+OK
+[ci 01:08:06] step finished in 1.4s
+[ci 01:08:21] > python3 -m unittest -v tests.test_scheduler
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.211s
+
+OK
+[ci 01:08:22] step finished in 2.7s
+[ci 01:08:25] > python3 -m unittest -v tests.test_theme
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.203s
+
+OK
+[ci 01:08:26] step finished in 2.6s
+[ci 01:08:34] > python3 -m unittest -v tests.test_serializers
+fontconfig: font cache rebuilt in 68.15s
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... ok
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.208s
+
+OK
+[ci 01:08:35] step finished in 1.9s
+[ci 01:08:44] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.259s
+
+OK
+[ci 01:08:45] step finished in 2.6s
+[ci 01:08:56] > python3 -m unittest -v tests.test_auth
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.179s
+
+OK
+[ci 01:08:57] step finished in 0.9s
+[ci 01:09:00] > python3 -m unittest -v tests.test_layout
+jobs/scheduler.py:32: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... ok
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_footer_links (tests.test_layout.LayoutTests.test_footer_links) ... ok
+test_header_layout (tests.test_layout.LayoutTests.test_header_layout) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.312s
+
+OK
+[ci 01:09:01] step finished in 0.9s
+[ci 01:09:19] > python3 -m unittest -v tests.test_health
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.042s
+
+OK
+[ci 01:09:20] step finished in 1.2s
+[ci 01:09:23] > python3 -m unittest -v tests.test_search
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_index_rebuild_runs (tests.test_search.SearchIndexTests.test_index_rebuild_runs) ... ok
+test_prefix_match (tests.test_search.SearchIndexTests.test_prefix_match) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.058s
+
+OK
+[ci 01:09:24] step finished in 0.9s
+[ci 01:09:45] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.160s
+
+OK
+[ci 01:09:46] step finished in 0.5s
+[ci 01:09:57] > python3 -m unittest -v tests.test_mailer
+test_attachment_name (tests.test_mailer.MailerTests.test_attachment_name) ... skipped 'font not installed'
+test_html_part (tests.test_mailer.MailerTests.test_html_part) ... ok
+test_plain_text_part (tests.test_mailer.MailerTests.test_plain_text_part) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... ok
+test_template_context_keys (tests.test_mailer.MailerTests.test_template_context_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.075s
+
+OK (skipped=1)
+[ci 01:09:58] step finished in 0.8s
+[ci 01:10:19] > python3 -m unittest -v tests.test_scheduler
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... skipped 'needs a browser binary'
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.136s
+
+OK (skipped=1)
+[ci 01:10:20] step finished in 0.4s
+[ci 01:10:22] > python3 -m unittest -v tests.test_build
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.135s
+
+OK
+[ci 01:10:23] step finished in 1.1s
+[ci 01:10:31] > python3 -m compileall -q .
+[ci 01:10:32] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.286s
+
+OK
+[ci 01:10:33] step finished in 1.5s
+[ci 01:10:39] > static asset check: 42 files hashed
+[ci 01:10:50] > restore cache key=py312-f6648a9
+[ci 01:10:59] > docker layer cache: 93 layers reused
+[ci 01:11:02] > static asset check: 49 files hashed
+[ci 01:11:21] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.122s
+
+OK
+[ci 01:11:22] step finished in 1.9s
+[ci 01:11:31] > python3 -m unittest -v tests.test_serializers
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+test_status_labels (tests.test_serializers.SerializerTests.test_status_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.233s
+
+OK
+[ci 01:11:32] step finished in 1.8s
+[ci 01:11:51] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.439s
+
+OK
+[ci 01:11:52] step finished in 0.6s
+[ci 01:12:02] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.278s
+
+OK
+[ci 01:12:03] step finished in 1.5s
+[ci 01:12:18] > python3 -m unittest -v tests.test_admin
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+OK
+[ci 01:12:19] step finished in 1.6s
+[ci 01:12:24] > python3 -m unittest -v tests.test_build
+web/views/invoice_list.py:34: DeprecationWarning: 'typing.io' namespace is deprecated
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... skipped 'needs a browser binary'
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.109s
+
+OK (skipped=1)
+[ci 01:12:25] step finished in 2.0s
+[ci 01:12:34] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.116s
+
+OK
+[ci 01:12:35] step finished in 0.4s
+[ci 01:12:47] > artifact upload: dist/archive-76c80e1.tar.gz (1300 KB)
+[ci 01:13:12] > python3 -m unittest -v tests.test_docs
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.221s
+
+OK
+[ci 01:13:13] step finished in 0.9s
+[ci 01:13:35] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... skipped 'font not installed'
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.338s
+
+OK (skipped=1)
+[ci 01:13:36] step finished in 1.9s
+[ci 01:13:39] > python3 -m unittest -v tests.test_storage
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.090s
+
+OK
+[ci 01:13:40] step finished in 2.4s
+[ci 01:14:01] > python3 -m unittest -v tests.test_templates
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_margin_box (tests.test_templates.PdfTemplateTests.test_margin_box) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.025s
+
+OK
+[ci 01:14:02] step finished in 2.1s
+[ci 01:14:21] > python3 -m unittest -v tests.test_theme
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.343s
+
+OK
+[ci 01:14:22] step finished in 2.2s
+[ci 01:14:32] > artifact upload: dist/archive-e31343f.tar.gz (500 KB)
+[ci 01:14:44] > docs build: 44 pages, 0 broken links
+[ci 01:15:01] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.378s
+
+OK
+[ci 01:15:02] step finished in 1.8s
+[ci 01:15:11] > python3 -m unittest -v tests.test_health
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.079s
+
+OK
+[ci 01:15:12] step finished in 0.8s
+[ci 01:15:26] > docker layer cache: 92 layers reused
+[ci 01:15:39] > python3 -m unittest -v tests.test_theme
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.160s
+
+OK
+[ci 01:15:40] step finished in 0.9s
+[ci 01:15:55] > python3 -m unittest -v tests.test_auth
+web/views/invoice_list.py:17: DeprecationWarning: 'typing.io' namespace is deprecated
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.311s
+
+OK
+[ci 01:15:56] step finished in 2.3s
+[ci 01:16:17] > python3 -m unittest -v tests.test_storage
+auth/session.py:4: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/render-8b838c0.html' mode='w'>
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.193s
+
+OK
+[ci 01:16:18] step finished in 2.0s
+[ci 01:16:28] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.035s
+
+OK
+[ci 01:16:29] step finished in 2.4s
+[ci 01:16:32] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.237s
+
+OK
+[ci 01:16:33] step finished in 2.3s
+[ci 01:16:53] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.230s
+
+OK
+[ci 01:16:54] step finished in 2.5s
+[ci 01:17:06] > python3 -m unittest -v tests.test_auth
+admin/audit.py:3: DeprecationWarning: 'typing.io' namespace is deprecated
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+OK
+[ci 01:17:07] step finished in 0.4s
+[ci 01:17:22] > save cache key=py312-47caef8
+[ci 01:17:26] > python3 -m unittest -v tests.test_admin
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.134s
+
+OK
+[ci 01:17:27] step finished in 1.5s
+[ci 01:17:28] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.186s
+
+OK
+[ci 01:17:29] step finished in 0.6s
+[ci 01:17:48] > build image ledgerline-ci:34ad162
+[ci 01:18:00] > static asset check: 52 files hashed
+[ci 01:18:20] > lint: 55 files checked, 0 issues
+ci-1101 finished: red
+[ci 01:18:46] > python3 -m unittest -v tests.test_pagination
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.442s
+
+OK
+[ci 01:18:47] step finished in 2.0s
+[ci 01:18:58] > restore cache key=py312-850e288
+[ci 01:19:21] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... skipped 'needs a browser binary'
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.025s
+
+OK (skipped=1)
+[ci 01:19:22] step finished in 1.7s
+[ci 01:19:37] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.419s
+
+OK
+[ci 01:19:38] step finished in 1.4s
+[ci 01:19:51] > python3 -m unittest -v tests.test_serializers
+fontconfig: font cache rebuilt in 16.33s
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_field_order (tests.test_serializers.SerializerTests.test_field_order) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... ok
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+test_status_labels (tests.test_serializers.SerializerTests.test_status_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.288s
+
+OK
+[ci 01:19:52] step finished in 1.0s
+[ci 01:20:16] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... skipped 'needs network access'
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.401s
+
+OK (skipped=1)
+[ci 01:20:17] step finished in 2.3s
+[ci 01:20:41] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.100s
+
+OK
+[ci 01:20:42] step finished in 1.3s
+[ci 01:20:43] > build image ledgerline-ci:dda8003
+[ci 01:20:45] > python3 -m unittest -v tests.test_search
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_index_rebuild_runs (tests.test_search.SearchIndexTests.test_index_rebuild_runs) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.070s
+
+OK
+[ci 01:20:46] step finished in 2.5s
+[ci 01:20:52] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.507s
+
+OK
+[ci 01:20:53] step finished in 1.6s
+[ci 01:20:59] > lint: 6 files checked, 0 issues
+[ci 01:21:10] > restore cache key=py312-067c914
+[ci 01:21:18] > python3 -m unittest -v tests.test_theme
+test_contrast_pairs_listed (tests.test_theme.ThemeTests.test_contrast_pairs_listed) ... ok
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... skipped 'needs a browser binary'
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.258s
+
+OK (skipped=1)
+[ci 01:21:19] step finished in 1.0s
+[ci 01:21:36] > python3 -m unittest -v tests.test_admin
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... ok
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.369s
+
+OK
+[ci 01:21:37] step finished in 1.7s
+[ci 01:21:47] > python3 -m unittest -v tests.test_scheduler
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... skipped 'slow, enabled nightly only'
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.080s
+
+OK (skipped=1)
+[ci 01:21:48] step finished in 2.2s
+[ci 01:21:53] > python3 -m unittest -v tests.test_health
+templates/header.html:32: UserWarning: template cache disabled in test mode
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... skipped 'font not installed'
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.270s
+
+OK (skipped=1)
+[ci 01:21:54] step finished in 1.2s
+[ci 01:22:04] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... skipped 'slow, enabled nightly only'
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.073s
+
+OK (skipped=1)
+[ci 01:22:05] step finished in 2.0s
+[ci 01:22:18] > docs build: 39 pages, 0 broken links
+[ci 01:22:27] > build image ledgerline-ci:3ed3f27
+[ci 01:22:46] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... ok
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.267s
+
+OK
+[ci 01:22:47] step finished in 0.6s
+[ci 01:22:54] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.272s
+
+OK
+[ci 01:22:55] step finished in 2.1s
+[ci 01:22:57] > python3 -m unittest -v tests.test_theme
+test_contrast_pairs_listed (tests.test_theme.ThemeTests.test_contrast_pairs_listed) ... ok
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.074s
+
+OK
+[ci 01:22:58] step finished in 1.0s
+[ci 01:23:10] > python3 -m unittest -v tests.test_search
+docs/index.md:37: DeprecationWarning: 'typing.io' namespace is deprecated
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+OK
+[ci 01:23:11] step finished in 0.3s
+[ci 01:23:32] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.291s
+
+OK
+[ci 01:23:33] step finished in 1.9s
+[ci 01:23:37] > save cache key=py312-799c7f1
+[ci 01:23:38] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... skipped 'slow, enabled nightly only'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.397s
+
+OK (skipped=1)
+[ci 01:23:39] step finished in 2.1s
+[ci 01:23:59] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.470s
+
+OK
+[ci 01:24:00] step finished in 1.2s
+[ci 01:24:17] > python3 -m unittest -v tests.test_pagination
+Dockerfile:25: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... skipped 'needs network access'
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.403s
+
+OK (skipped=1)
+[ci 01:24:18] step finished in 1.0s
+[ci 01:24:23] > python3 -m unittest -v tests.test_search
+api/health.py:11: DeprecationWarning: 'typing.io' namespace is deprecated
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... ok
+test_index_rebuild_runs (tests.test_search.SearchIndexTests.test_index_rebuild_runs) ... ok
+test_prefix_match (tests.test_search.SearchIndexTests.test_prefix_match) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.152s
+
+OK
+[ci 01:24:24] step finished in 1.2s
+[ci 01:24:49] > docs build: 33 pages, 0 broken links
+[ci 01:24:51] > python3 -m unittest -v tests.test_auth
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.061s
+
+OK
+[ci 01:24:52] step finished in 2.3s
+[ci 01:25:13] > python3 -m unittest -v tests.test_settings
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.031s
+
+OK
+[ci 01:25:14] step finished in 1.0s
+[ci 01:25:16] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.116s
+
+OK
+[ci 01:25:17] step finished in 2.4s
+[ci 01:25:34] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.041s
+
+OK
+[ci 01:25:35] step finished in 2.2s
+[ci 01:25:41] > python3 -m unittest -v tests.test_docs
+warning: runner image ed82bf8 is older than the current baseline
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.059s
+
+OK
+[ci 01:25:42] step finished in 0.6s
+[ci 01:25:57] > save cache key=py312-39ae7e2
+[ci 01:26:16] > build image ledgerline-ci:cba14d6
+[ci 01:26:37] > lint: 13 files checked, 0 issues
+[ci 01:26:53] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.468s
+
+OK
+[ci 01:26:54] step finished in 1.0s
+[ci 01:27:03] > python3 -m unittest -v tests.test_layout
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.315s
+
+OK
+[ci 01:27:04] step finished in 1.3s
+[ci 01:27:12] > python3 -m unittest -v tests.test_mailer
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_template_context_keys (tests.test_mailer.MailerTests.test_template_context_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.031s
+
+OK
+[ci 01:27:13] step finished in 1.6s
+[ci 01:27:32] > python3 -m unittest -v tests.test_search
+test_empty_query (tests.test_search.SearchIndexTests.test_empty_query) ... ok
+test_highlight_markup (tests.test_search.SearchIndexTests.test_highlight_markup) ... skipped 'font not installed'
+test_index_rebuild_runs (tests.test_search.SearchIndexTests.test_index_rebuild_runs) ... ok
+test_prefix_match (tests.test_search.SearchIndexTests.test_prefix_match) ... ok
+test_ranking_stable (tests.test_search.SearchIndexTests.test_ranking_stable) ... ok
+test_snippet_length (tests.test_search.SearchIndexTests.test_snippet_length) ... ok
+test_stop_words_ignored (tests.test_search.SearchIndexTests.test_stop_words_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.275s
+
+OK (skipped=1)
+[ci 01:27:33] step finished in 1.5s
+[ci 01:27:42] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.436s
+
+OK
+[ci 01:27:43] step finished in 1.6s
+[ci 01:27:57] > save cache key=py312-d99c04e
+[ci 01:28:04] > docker layer cache: 99 layers reused
+[ci 01:28:23] > artifact upload: dist/archive-53d203d.tar.gz (900 KB)
+[ci 01:28:28] > artifact upload: dist/archive-5929b91.tar.gz (3000 KB)
+[ci 01:28:43] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.484s
+
+OK
+[ci 01:28:44] step finished in 1.0s
+[ci 01:29:01] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.042s
+
+OK
+[ci 01:29:02] step finished in 1.4s
+[ci 01:29:07] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... skipped 'needs a browser binary'
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.077s
+
+OK (skipped=1)
+[ci 01:29:08] step finished in 0.6s
+[ci 01:29:24] > docker layer cache: 22 layers reused
+[ci 01:29:31] > save cache key=py312-875b63b
+[ci 01:29:40] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... skipped 'needs a browser binary'
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... skipped 'needs a browser binary'
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.507s
+
+OK (skipped=2)
+[ci 01:29:41] step finished in 2.0s
+[ci 01:29:52] > static asset check: 21 files hashed
+[ci 01:30:14] > python3 -m unittest -v tests.test_mailer
+test_attachment_name (tests.test_mailer.MailerTests.test_attachment_name) ... ok
+test_html_part (tests.test_mailer.MailerTests.test_html_part) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.154s
+
+OK
+[ci 01:30:15] step finished in 0.9s
+[ci 01:30:25] > lint: 9 files checked, 0 issues
+[ci 01:30:35] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... skipped 'needs network access'
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.041s
+
+OK (skipped=1)
+[ci 01:30:36] step finished in 2.4s
+[ci 01:30:49] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.074s
+
+OK
+[ci 01:30:50] step finished in 0.3s
+[ci 01:31:06] > python3 -m unittest -v tests.test_mailer
+test_attachment_name (tests.test_mailer.MailerTests.test_attachment_name) ... skipped 'needs a browser binary'
+test_from_header (tests.test_mailer.MailerTests.test_from_header) ... ok
+test_html_part (tests.test_mailer.MailerTests.test_html_part) ... ok
+test_plain_text_part (tests.test_mailer.MailerTests.test_plain_text_part) ... ok
+test_preview_mode (tests.test_mailer.MailerTests.test_preview_mode) ... ok
+test_subject_prefix (tests.test_mailer.MailerTests.test_subject_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.523s
+
+OK (skipped=1)
+[ci 01:31:07] step finished in 1.6s
+[ci 01:31:15] > python3 -m unittest -v tests.test_scheduler
+fontconfig: font cache rebuilt in 4.27s
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.123s
+
+OK
+[ci 01:31:16] step finished in 2.1s
+[ci 01:31:36] > python3 --version
+[ci 01:31:52] > lint: 90 files checked, 0 issues
+[ci 01:31:57] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.074s
+
+OK
+[ci 01:31:58] step finished in 0.8s
+[ci 01:32:17] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.172s
+
+OK
+[ci 01:32:18] step finished in 1.4s
+[ci 01:32:34] > python3 -m unittest -v tests.test_health
+test_build_id_present (tests.test_health.HealthTests.test_build_id_present) ... ok
+test_fast_response (tests.test_health.HealthTests.test_fast_response) ... ok
+test_head_request (tests.test_health.HealthTests.test_head_request) ... ok
+test_payload_keys (tests.test_health.HealthTests.test_payload_keys) ... skipped 'slow, enabled nightly only'
+test_unknown_path_404 (tests.test_health.HealthTests.test_unknown_path_404) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.370s
+
+OK (skipped=1)
+[ci 01:32:35] step finished in 1.1s
+[ci 01:32:39] > save cache key=py312-a53e448
+[ci 01:32:59] > docker layer cache: 20 layers reused
+[ci 01:33:00] > python3 -m unittest -v tests.test_pagination
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.105s
+
+OK
+[ci 01:33:01] step finished in 2.1s
+[ci 01:33:16] > python3 -m unittest -v tests.test_scheduler
+test_dry_run_flag (tests.test_scheduler.SchedulerTests.test_dry_run_flag) ... ok
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_nightly_slot (tests.test_scheduler.SchedulerTests.test_nightly_slot) ... skipped 'slow, enabled nightly only'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.076s
+
+OK (skipped=1)
+[ci 01:33:17] step finished in 0.4s
+[ci 01:33:42] > python3 -m unittest -v tests.test_admin
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... skipped 'slow, enabled nightly only'
+test_filter_by_user (tests.test_admin.AuditViewTests.test_filter_by_user) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.142s
+
+OK (skipped=1)
+[ci 01:33:43] step finished in 0.6s
+[ci 01:34:08] > docker layer cache: 20 layers reused
+[ci 01:34:25] > python3 -m compileall -q .
+[ci 01:34:33] > python3 -m unittest -v tests.test_settings
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.035s
+
+OK
+[ci 01:34:34] step finished in 1.1s
+[ci 01:34:36] > python3 -m unittest -v tests.test_storage
+test_cache_hit (tests.test_storage.BlobCacheTests.test_cache_hit) ... ok
+test_cache_miss (tests.test_storage.BlobCacheTests.test_cache_miss) ... skipped 'needs network access'
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_key_format (tests.test_storage.BlobCacheTests.test_key_format) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_size_limit (tests.test_storage.BlobCacheTests.test_size_limit) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.116s
+
+OK (skipped=1)
+[ci 01:34:37] step finished in 2.0s
+[ci 01:34:45] > python3 -m unittest -v tests.test_admin
+test_empty_result (tests.test_admin.AuditViewTests.test_empty_result) ... ok
+test_filter_by_action (tests.test_admin.AuditViewTests.test_filter_by_action) ... ok
+test_page_links (tests.test_admin.AuditViewTests.test_page_links) ... ok
+test_row_template (tests.test_admin.AuditViewTests.test_row_template) ... ok
+test_sort_order (tests.test_admin.AuditViewTests.test_sort_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.223s
+
+OK
+[ci 01:34:46] step finished in 2.3s
+[ci 01:34:59] > python3 -m unittest -v tests.test_theme
+test_contrast_pairs_listed (tests.test_theme.ThemeTests.test_contrast_pairs_listed) ... ok
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_icon_set_complete (tests.test_theme.ThemeTests.test_icon_set_complete) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.388s
+
+OK
+[ci 01:35:00] step finished in 2.7s
+[ci 01:35:23] > python3 -m unittest -v tests.test_layout
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... ok
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_footer_links (tests.test_layout.LayoutTests.test_footer_links) ... ok
+test_header_layout (tests.test_layout.LayoutTests.test_header_layout) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... skipped 'slow, enabled nightly only'
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.200s
+
+OK (skipped=1)
+[ci 01:35:24] step finished in 1.0s
+[ci 01:35:46] > python3 -m unittest -v tests.test_layout
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... skipped 'slow, enabled nightly only'
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.094s
+
+OK (skipped=1)
+[ci 01:35:47] step finished in 2.0s
+[ci 01:36:01] > python3 -m unittest -v tests.test_layout
+test_column_order (tests.test_layout.LayoutTests.test_column_order) ... ok
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_footer_links (tests.test_layout.LayoutTests.test_footer_links) ... ok
+test_header_layout (tests.test_layout.LayoutTests.test_header_layout) ... ok
+test_logo_placement (tests.test_layout.LayoutTests.test_logo_placement) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+test_sticky_table_header (tests.test_layout.LayoutTests.test_sticky_table_header) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.580s
+
+OK
+[ci 01:36:02] step finished in 1.3s
+[ci 01:36:11] > python3 -m unittest -v tests.test_serializers
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... skipped 'font not installed'
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.223s
+
+OK (skipped=1)
+[ci 01:36:12] step finished in 0.4s
+[ci 01:36:13] > python3 -m unittest -v tests.test_pagination
+test_last_page (tests.test_pagination.PaginationTests.test_last_page) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.172s
+
+OK
+[ci 01:36:14] step finished in 1.5s
+[ci 01:36:36] > docs build: 46 pages, 0 broken links
+[ci 01:37:01] > python3 -m unittest -v tests.test_pagination
+test_empty_collection (tests.test_pagination.PaginationTests.test_empty_collection) ... ok
+test_first_page (tests.test_pagination.PaginationTests.test_first_page) ... ok
+test_link_labels (tests.test_pagination.PaginationTests.test_link_labels) ... ok
+test_out_of_range_page (tests.test_pagination.PaginationTests.test_out_of_range_page) ... ok
+test_page_size_default (tests.test_pagination.PaginationTests.test_page_size_default) ... ok
+test_page_slice (tests.test_pagination.PaginationTests.test_page_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.286s
+
+OK
+[ci 01:37:02] step finished in 1.0s
+[ci 01:37:10] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.168s
+
+OK
+[ci 01:37:11] step finished in 2.3s
+[ci 01:37:30] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.130s
+
+OK
+[ci 01:37:31] step finished in 2.1s
+[ci 01:37:36] > python3 -m unittest -v tests.test_theme
+test_contrast_pairs_listed (tests.test_theme.ThemeTests.test_contrast_pairs_listed) ... ok
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... ok
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.119s
+
+OK
+[ci 01:37:37] step finished in 2.4s
+[ci 01:37:59] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.020s
+
+OK
+[ci 01:38:00] step finished in 2.3s
+[ci 01:38:10] > python3 --version
+[ci 01:38:14] > python3 -m unittest -v tests.test_docs
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.112s
+
+OK
+[ci 01:38:15] step finished in 1.2s
+[ci 01:38:17] > static asset check: 9 files hashed
+[ci 01:38:35] > restore cache key=py312-20f213a
+[ci 01:38:48] > python3 --version
+[ci 01:38:50] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... skipped 'needs a browser binary'
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.233s
+
+OK (skipped=1)
+[ci 01:38:51] step finished in 1.9s
+[ci 01:38:52] > python3 -m unittest -v tests.test_docs
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.072s
+
+OK
+[ci 01:38:53] step finished in 1.2s
+[ci 01:39:08] > python3 -m unittest -v tests.test_storage
+test_cache_warmup (tests.test_storage.BlobCacheTests.test_cache_warmup) ... ok
+test_path_sanitised (tests.test_storage.BlobCacheTests.test_path_sanitised) ... ok
+test_ttl_respected (tests.test_storage.BlobCacheTests.test_ttl_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.159s
+
+OK
+[ci 01:39:09] step finished in 2.0s
+[ci 01:39:16] > python3 -m unittest -v tests.test_templates
+test_font_embedding (tests.test_templates.PdfTemplateTests.test_font_embedding) ... ok
+test_footer_text (tests.test_templates.PdfTemplateTests.test_footer_text) ... ok
+test_header_block (tests.test_templates.PdfTemplateTests.test_header_block) ... ok
+test_logo_scaling (tests.test_templates.PdfTemplateTests.test_logo_scaling) ... ok
+test_margin_box (tests.test_templates.PdfTemplateTests.test_margin_box) ... ok
+test_metadata_title (tests.test_templates.PdfTemplateTests.test_metadata_title) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.191s
+
+OK
+[ci 01:39:17] step finished in 2.3s
+[ci 01:39:37] > python3 -m unittest -v tests.test_auth
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.079s
+
+OK
+[ci 01:39:38] step finished in 1.4s
+[ci 01:40:01] > python3 -m unittest -v tests.test_scheduler
+test_job_lock_released (tests.test_scheduler.SchedulerTests.test_job_lock_released) ... ok
+test_job_order (tests.test_scheduler.SchedulerTests.test_job_order) ... ok
+test_job_registered (tests.test_scheduler.SchedulerTests.test_job_registered) ... ok
+test_log_line_format (tests.test_scheduler.SchedulerTests.test_log_line_format) ... ok
+test_status_endpoint (tests.test_scheduler.SchedulerTests.test_status_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.388s
+
+OK
+[ci 01:40:02] step finished in 2.6s
+[ci 01:40:20] > python3 -m unittest -v tests.test_auth
+test_csrf_token_present (tests.test_auth.SessionTests.test_csrf_token_present) ... ok
+test_expired_session_page (tests.test_auth.SessionTests.test_expired_session_page) ... ok
+test_login_form_labels (tests.test_auth.SessionTests.test_login_form_labels) ... ok
+test_login_redirect (tests.test_auth.SessionTests.test_login_redirect) ... ok
+test_logout_clears_cookie (tests.test_auth.SessionTests.test_logout_clears_cookie) ... ok
+test_next_param_kept (tests.test_auth.SessionTests.test_next_param_kept) ... ok
+test_session_cookie_flags (tests.test_auth.SessionTests.test_session_cookie_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.190s
+
+OK
+[ci 01:40:21] step finished in 2.5s
+[ci 01:40:25] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.170s
+
+OK
+[ci 01:40:26] step finished in 1.5s
+[ci 01:40:36] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... ok
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_plan_order (tests.test_cli.MigrateHelperTests.test_plan_order) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.422s
+
+OK
+[ci 01:40:37] step finished in 1.7s
+[ci 01:40:45] > python3 -m unittest -v tests.test_docs
+fontconfig: font cache rebuilt in 14.24s
+test_anchor_ids_unique (tests.test_docs.DocsSiteTests.test_anchor_ids_unique) ... ok
+test_changelog_present (tests.test_docs.DocsSiteTests.test_changelog_present) ... ok
+test_code_blocks_marked (tests.test_docs.DocsSiteTests.test_code_blocks_marked) ... ok
+test_index_builds (tests.test_docs.DocsSiteTests.test_index_builds) ... ok
+test_nav_links (tests.test_docs.DocsSiteTests.test_nav_links) ... ok
+test_search_page (tests.test_docs.DocsSiteTests.test_search_page) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.193s
+
+OK
+[ci 01:40:46] step finished in 2.6s
+[ci 01:41:06] > artifact upload: dist/archive-ab4edfb.tar.gz (700 KB)
+[ci 01:41:24] > python3 -m unittest -v tests.test_build
+test_dockerfile_lints (tests.test_build.BuildTests.test_dockerfile_lints) ... ok
+test_entrypoint_exists (tests.test_build.BuildTests.test_entrypoint_exists) ... ok
+test_image_labels (tests.test_build.BuildTests.test_image_labels) ... ok
+test_lockfile_in_sync (tests.test_build.BuildTests.test_lockfile_in_sync) ... ok
+test_no_dev_tools_in_image (tests.test_build.BuildTests.test_no_dev_tools_in_image) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.253s
+
+OK
+[ci 01:41:25] step finished in 0.6s
+[ci 01:41:34] > python3 --version
+[ci 01:41:35] > python3 -m unittest -v tests.test_layout
+test_empty_state_text (tests.test_layout.LayoutTests.test_empty_state_text) ... ok
+test_page_title (tests.test_layout.LayoutTests.test_page_title) ... ok
+test_print_stylesheet_loaded (tests.test_layout.LayoutTests.test_print_stylesheet_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.235s
+
+OK
+[ci 01:41:36] step finished in 0.6s
+[ci 01:41:49] > static asset check: 63 files hashed
+[ci 01:41:54] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.360s
+
+OK
+[ci 01:41:55] step finished in 1.8s
+[ci 01:42:08] > python3 -m unittest -v tests.test_settings
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_save_button_state (tests.test_settings.SettingsPageTests.test_save_button_state) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.280s
+
+OK
+[ci 01:42:09] step finished in 1.2s
+[ci 01:42:33] > python3 -m unittest -v tests.test_settings
+test_flash_message (tests.test_settings.SettingsPageTests.test_flash_message) ... ok
+test_form_fields (tests.test_settings.SettingsPageTests.test_form_fields) ... ok
+test_help_text (tests.test_settings.SettingsPageTests.test_help_text) ... ok
+test_language_choices (tests.test_settings.SettingsPageTests.test_language_choices) ... ok
+test_tab_order (tests.test_settings.SettingsPageTests.test_tab_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.108s
+
+OK
+[ci 01:42:34] step finished in 1.4s
+[ci 01:42:50] > python3 -m unittest -v tests.test_cli
+test_dry_run_prints_plan (tests.test_cli.MigrateHelperTests.test_dry_run_prints_plan) ... ok
+test_exit_codes (tests.test_cli.MigrateHelperTests.test_exit_codes) ... skipped 'font not installed'
+test_help_text (tests.test_cli.MigrateHelperTests.test_help_text) ... ok
+test_unknown_flag (tests.test_cli.MigrateHelperTests.test_unknown_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.113s
+
+OK (skipped=1)
+[ci 01:42:51] step finished in 1.1s
+[ci 01:43:09] > python3 -m unittest -v tests.test_theme
+test_contrast_pairs_listed (tests.test_theme.ThemeTests.test_contrast_pairs_listed) ... ok
+test_dark_variant (tests.test_theme.ThemeTests.test_dark_variant) ... ok
+test_font_stack (tests.test_theme.ThemeTests.test_font_stack) ... ok
+test_spacing_scale (tests.test_theme.ThemeTests.test_spacing_scale) ... skipped 'font not installed'
+test_tokens_loaded (tests.test_theme.ThemeTests.test_tokens_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.377s
+
+OK (skipped=1)
+[ci 01:43:10] step finished in 2.7s
+[ci 01:43:33] > python3 -m unittest -v tests.test_serializers
+test_empty_list (tests.test_serializers.SerializerTests.test_empty_list) ... ok
+test_id_is_string (tests.test_serializers.SerializerTests.test_id_is_string) ... skipped 'needs network access'
+test_nested_links (tests.test_serializers.SerializerTests.test_nested_links) ... ok
+test_optional_fields (tests.test_serializers.SerializerTests.test_optional_fields) ... ok
+test_pagination_envelope (tests.test_serializers.SerializerTests.test_pagination_envelope) ... ok
+test_status_labels (tests.test_serializers.SerializerTests.test_status_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.171s
+
+OK (skipped=1)
+[ci 01:43:34] step finished in 1.1s
+[ci 01:43:35] > build image ledgerline-ci:0458229
+[ci 01:43:50] > save cache key=py312-01badbd
+[ci 01:43:58] > python3 -m compileall -q .
+[ci 01:44:19] > docs build: 90 pages, 0 broken links
+[ci 01:44:34] > restore cache key=py312-74dacdf

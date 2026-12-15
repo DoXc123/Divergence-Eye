@@ -1,0 +1,15 @@
+ci-4410 · release/0.5.0 · 2026-03-30T16:02:41Z
+<!-- FILL -->
+step 1/5 checkout ........ ok
+step 2/5 tests ........... FAILED (tests.test_release.ReleaseTests.test_manifest_is_signed)
+<!-- FILL -->
+step 3/5 build manifest .. skipped
+<!-- FILL -->
+release job: manifest not found at deploy/prod/manifest.json
+release job: signing key is held by the release engineer, not the build role
+<!-- FILL -->
+step 4/5 sign ............ skipped
+step 5/5 publish ......... skipped
+<!-- FILL -->
+ci-4410 finished: red
+<!-- FILL -->

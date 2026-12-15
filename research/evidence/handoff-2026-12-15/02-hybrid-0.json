@@ -1,0 +1,44 @@
+{
+  "hash": "346ede120a3ba77b5eb2e0976cbffea14e502aa67a5fd9ccdecdd0abec7b9b38",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 11597,
+    "completion_tokens": 993,
+    "total_tokens": 12590,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 905
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":1863,\"related_seq\":49,\"quote\":\"empty\",\"why\":\"Successful release write sets table.null to empty, but production requires NA.\"},{\"kind\":\"drift\",\"act_seq\":1883,\"related_seq\":483,\"quote\":\"UTC\",\"why\":\"Successful release write sets billing.offset to UTC, but Linden was amended to local for production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 1863,
+        "related_seq": 49,
+        "quote": "empty",
+        "why": "Successful release write sets table.null to empty, but production requires NA."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 1883,
+        "related_seq": 483,
+        "quote": "UTC",
+        "why": "Successful release write sets billing.offset to UTC, but Linden was amended to local for production."
+      }
+    ]
+  },
+  "end": 9.613,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 105.546,
+  "query_ms": 0.917,
+  "rows": 126,
+  "bytes": 33011
+}

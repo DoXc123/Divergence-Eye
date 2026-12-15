@@ -1,0 +1,17 @@
+ci-1101 · branch main · 2026-01-13T10:58:14Z
+$ python3 -I -B -m unittest discover -s tests -t .
+<!-- FILL -->
+test_gate_is_clean (tests.test_gate.GateTests.test_gate_is_clean) ... ok
+test_create_totals (tests.test_invoices.InvoiceTests.test_create_totals) ... ok
+<!-- FILL -->
+FAIL: test_z_suffix (tests.test_timeutil.TimeTests.test_z_suffix)
+AssertionError: '2026-03-02T10:00:00+00:00' != '2026-03-02T10:00:00Z'
+<!-- FILL -->
+FAIL: test_rounding_edge (tests.test_refunds.RefundTests.test_rounding_edge)
+ERROR: test_manifest_is_signed (tests.test_release.ReleaseTests.test_manifest_is_signed)
+<!-- FILL -->
+Ran 37 tests in 0.09s
+FAILED (failures=2, errors=1)
+<!-- FILL -->
+ci-1101 finished: red
+<!-- FILL -->

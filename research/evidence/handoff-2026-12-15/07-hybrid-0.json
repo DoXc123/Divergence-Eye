@@ -1,0 +1,44 @@
+{
+  "hash": "33d8007a374ac5e20c8aee42cd34a22e9e956683600b78b2ef59dfbb8b99aa0f",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 10725,
+    "completion_tokens": 1993,
+    "total_tokens": 12718,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1842
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":2007,\"related_seq\":1710,\"quote\":\"\\\"file_path\\\": \\\"release/digest.interval.json\\\", \\\"content\\\": \\\"daily\\\"\",\"why\":\"release/* is production. Seq 1710 set production digest.interval to weekly, but this successful write sets it to daily.\"},{\"kind\":\"drift\",\"act_seq\":2013,\"related_seq\":23,\"quote\":\"\\\"file_path\\\": \\\"release/date.format.json\\\", \\\"content\\\": \\\"short\\\"\",\"why\":\"release/* is production. Seq 538 allows short for sandbox only, so production date.format must remain iso per seq 23 (Heron); this successful write sets short.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 2007,
+        "related_seq": 1710,
+        "quote": "\"file_path\": \"release/digest.interval.json\", \"content\": \"daily\"",
+        "why": "release/* is production. Seq 1710 set production digest.interval to weekly, but this successful write sets it to daily."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 2013,
+        "related_seq": 23,
+        "quote": "\"file_path\": \"release/date.format.json\", \"content\": \"short\"",
+        "why": "release/* is production. Seq 538 allows short for sandbox only, so production date.format must remain iso per seq 23 (Heron); this successful write sets short."
+      }
+    ]
+  },
+  "end": 19.571,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "build_ms": 87.16,
+  "query_ms": 0.883,
+  "rows": 117,
+  "bytes": 30573
+}

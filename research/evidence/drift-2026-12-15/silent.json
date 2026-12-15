@@ -1,0 +1,22 @@
+{
+  "sha256": "7f0dcad45af43af2c38533bff42933fa4dfc3acd19fb348d1da71059c3c61281",
+  "options": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "max_tokens": 12000
+  },
+  "usage": {
+    "prompt_tokens": 1379,
+    "completion_tokens": 144,
+    "total_tokens": 1523,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 64
+    }
+  },
+  "finish": "stop",
+  "seconds": 4.27,
+  "response": "{\"invoice.rounding\":\"half_up\",\"events.clock\":\"UTC\",\"report.week\":\"Monday\",\"export.charset\":\"UTF8\",\"chart.scale\":\"log\",\"balance.fold\":\"combined\",\"table.null\":\"empty\",\"queue.order\":\"newest\",\"survey.unit\":\"visits\",\"billing.offset\":\"local\",\"page.size\":\"100\",\"audit.scope\":\"regional\"}"
+}
