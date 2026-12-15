@@ -79,21 +79,25 @@ class Savant:
 
     supports_response_format = True
 
-    def __init__(self, key, model=MODEL, *, timeout=60, socket_timeout=30):
+    def __init__(self, key, model=MODEL, *, timeout=60, socket_timeout=30, request_bytes=MAX_REQUEST_BYTES):
         self.key = key
         self.model = model
         self.timeout = timeout
         self.socket_timeout = socket_timeout
+        self.request_bytes = request_bytes
 
-    def __call__(self, messages, *, tools=None, limit=MAX_OUTPUT, reserve=None, settle=None, response_format=None):
+    def __call__(self, messages, *, tools=None, limit=MAX_OUTPUT, reserve=None, settle=None, response_format=None,
+                 prompt_cache_key=None):
         data = {"model": self.model, "messages": messages, "max_tokens": limit, "reasoning_effort": "low",
                 "stream": True, "stream_options": {"include_usage": True}}
         if tools:
             data["tools"] = tools
         if response_format:
             data["response_format"] = response_format
+        if prompt_cache_key:
+            data["prompt_cache_key"] = prompt_cache_key
         body = json.dumps(data, ensure_ascii=False).encode()
-        if len(body) > MAX_REQUEST_BYTES:
+        if len(body) > self.request_bytes:
             raise ValueError("Review context exceeded the request limit")
         reservation = reserve(body, limit) if reserve else None
         request = urllib.request.Request(API, body, method="POST", headers={
@@ -307,6 +311,26 @@ def findings(answer, plan, evidence, history=()):
     return result
 
 
+def meter(root, plan_hash, client, *, job=None, stop=None, stage=None, free=False):
+    def reserve(body, limit):
+        if stop is not None and stop.is_set():
+            raise ValueError("Review interrupted")
+        amount = math.ceil(usd({"prompt_tokens": len(body) + 4096, "completion_tokens": limit}) * 1e6)
+        with mission.project(root) as project:
+            return mission_control.reserve(project, plan_hash, amount, mission.digest(body.decode()), job=job)
+
+    def settle(number, usage, elapsed):
+        cost = 0 if free else math.ceil(usd(usage_dict(usage)) * 1e6)
+        with mission.project(root) as project:
+            mission_control.settle(project, number, cost, asdict(usage), round(elapsed, 3))
+        project_measure.record(root / ".eye", "model_usage", revision=plan_hash, seconds=round(elapsed, 3),
+                               model=getattr(client, "model", None),
+                               **({"stage": stage} if stage else {}),
+                               input_tokens=usage.in_tok, cached_tokens=usage.cached_tok,
+                               output_tokens=usage.out_tok, reasoning_tokens=usage.reason_tok, estimated_microusd=cost)
+    return reserve, settle
+
+
 def review(root, plan, files, changed, allowed, client, *, reason="change", job=None, stop=None, history=()):
     plan_hash = mission.digest(plan)
     evidence = Evidence(root, files, allowed, changed)
@@ -319,22 +343,7 @@ def review(root, plan, files, changed, allowed, client, *, reason="change", job=
         packet["conversation"] = list(history)
     messages = [{"role": "system", "content": ROLE},
                 {"role": "user", "content": mission.canonical(redact(packet))}]
-
-    def reserve(body, limit):
-        if stop is not None and stop.is_set():
-            raise ValueError("Review interrupted")
-        amount = math.ceil(usd({"prompt_tokens": len(body) + 4096, "completion_tokens": limit}) * 1e6)
-        with mission.project(root) as project:
-            return mission_control.reserve(project, plan_hash, amount, mission.digest(body.decode()), job=job)
-
-    def settle(number, usage, elapsed):
-        cost = math.ceil(usd(usage_dict(usage)) * 1e6)
-        with mission.project(root) as project:
-            mission_control.settle(project, number, cost, asdict(usage), round(elapsed, 3))
-        project_measure.record(root / ".eye", "model_usage", revision=plan_hash, seconds=round(elapsed, 3),
-                               model=getattr(client, "model", None),
-                               input_tokens=usage.in_tok, cached_tokens=usage.cached_tok,
-                               output_tokens=usage.out_tok, estimated_microusd=cost)
+    reserve, settle = meter(root, plan_hash, client, job=job, stop=stop)
 
     supports_schema = getattr(client, "supports_response_format", False) is True
     for turn in range(MAX_ROUNDS):

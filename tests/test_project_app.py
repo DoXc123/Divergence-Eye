@@ -15,7 +15,7 @@ from unittest.mock import patch
 from urllib.error import URLError
 
 from eye import (claude_watch, mission, mission_control, project_advice, project_app, project_board, project_checks,
-                 project_files, project_history, project_measure, project_planner, project_review, project_settings,
+                 project_files, project_history, project_live, project_measure, project_planner, project_review, project_settings,
                  project_watch, watch_feed)
 from eye.llm_api import Reply, ToolCall, Usage
 
@@ -447,6 +447,101 @@ class ProjectAppTest(unittest.TestCase):
         monitor.publish(state, "Watching")
         self.assertIn("main.js", project_advice.take(self.root, database, "fixture"))
         self.assertIsNone(project_advice.take(self.root, database, "fixture"))
+
+    def test_live_rule_precedes_edit_and_snap_evidence_reaches_claude(self):
+        database = self.folder / "watch.sqlite"
+        revision = mission.digest(self.plan)
+        requests = []
+
+        def capture(name, data, session="live"):
+            watch_feed.record(database, dict(session=session, event=name, agent="parent",
+                                            received_at=time.time(), data=data), None)
+
+        def savant(messages, **options):
+            requests.append((messages[1]["content"], options["prompt_cache_key"]))
+            rule = dict(rule="C1", path="main.js", expected="Keep exports local in production",
+                        exception="Preview exports can use sandbox", json_field="", json_value="",
+                        history=[dict(id="H1", quote="Production exports stay local"),
+                                 dict(id="H2", quote="Preview exports can use sandbox")])
+            return Reply(text=json.dumps(dict(rules=[rule, dict(rule, path=".env"),
+                                                     dict(rule, history=[dict(id="H9", quote="forged")])])))
+
+        def snap(state, questions, **options):
+            self.assertEqual(list(questions), ["R0"])
+            self.assertEqual(state["rules"]["R0"]["exception"], "Preview exports can use sandbox")
+            return {"R0": dict(type="choice", confidence=0.99,
+                               choice="drift_E1" if "foreign" in state["excerpts"]["E1"] else "consistent")}
+
+        regular = lambda *args, **kwargs: self.fail("Unexpected deeper review")
+        monitor = project_watch.Supervisor(self.root, allowed=["main.js"], client=regular,
+                                           review_history=True, live_clients=(savant, snap))
+
+        def wait_for_result():
+            end = time.monotonic() + 2
+            while monitor.live.queue.empty() and time.monotonic() < end:
+                time.sleep(0.005)
+            self.assertFalse(monitor.live.queue.empty())
+            monitor.scan(start_jobs=False)
+
+        def edit(region):
+            self.path.write_text(f"export const region = '{region}';\n", encoding="utf-8")
+            capture("PostToolUse", dict(tool_name="Edit", tool_input={"file_path": str(self.path)}, tool_response="ok"))
+            monitor.scan()
+            wait_for_result()
+
+        capture("UserPromptSubmit", {"prompt": "Production exports stay local"}, "old")
+        capture("UserPromptSubmit", {"prompt": "Preview exports can use sandbox"})
+        with patch.object(project_live, "FAST_SECONDS", 10):
+            monitor.scan()
+            wait_for_result()
+            self.assertEqual(monitor.latest["live_review"]["rules"], 1)
+            with mission.project(self.root) as project:
+                self.assertTrue(project.check("export")[0])
+                prior = project.verification_receipts(1)["export"]["seq"]
+            edit("foreign")
+            self.assertEqual(project_advice.acceptance(self.root, revision, ["main.js"]), {"main.js": "drift"})
+            with mission.project(self.root) as project:
+                self.assertEqual(project.snapshot()["milestones"][0]["status"], "stale")
+            hook = dict(hook_event_name="PostToolUse", cwd=str(self.root), session_id="live",
+                        tool_name="Read", tool_input={"file_path": str(self.path)})
+            with patch.dict(os.environ, {"DIVERGENCE_EYE_PROJECT_STEER": "1"}), patch("builtins.print") as sent:
+                self.assertTrue(claude_watch.capture_and_steer(hook, self.root, database))
+                output = json.loads(sent.call_args.args[0])["hookSpecificOutput"]["additionalContext"]
+            self.assertIn("Keep exports local in production", output)
+            self.assertIn("region = 'foreign'", output)
+            self.assertIn('"conversation": ["H1", "H2"]', output)
+            self.assertIsNone(project_advice.take(self.root, database, "live"))
+
+            edit("local")
+            self.assertEqual(project_advice.acceptance(self.root, revision, ["main.js"]), {"main.js": "consistent"})
+            self.assertEqual(monitor.latest["findings"][0]["status"], "Stale")
+            with mission.project(self.root) as project:
+                self.assertTrue(project.check("export")[0])
+                self.assertGreater(project.verification_receipts(1)["export"]["seq"], prior)
+
+            edit("foreign")
+            capture("UserPromptSubmit", {"prompt": "Review the exception before reporting"}, "new")
+            self.assertIsNone(project_advice.take(self.root, database, "live"))
+            self.assertEqual(project_advice.acceptance(self.root, revision, ["main.js"]), {"main.js": "stale"})
+            monitor.scan()
+            wait_for_result()
+        self.assertIn("Production exports stay local", requests[0][0])
+        self.assertEqual(requests[0][1], requests[1][1])
+
+    def test_only_exact_unconditional_json_obligations_run_locally(self):
+        obligation = 'Set "region": "local".'
+        plan = dict(self.plan, constraints=[obligation])
+        rule = dict(rule="C1", path="main.js", expected=obligation, exception="", history=[],
+                    json_field="region", json_value='"local"')
+        [verified] = project_live.validate_rules({"rules": [rule]}, plan, ["main.js"], [])
+        self.assertEqual(project_live.json_decision(verified, '{"region": "local"}'), ("consistent", None))
+        self.assertEqual(project_live.json_decision(verified, '{"region": "foreign"}'),
+                         ("drift", '"region": "foreign"'))
+        self.assertIsNone(project_live.json_decision(verified, '{"region": "local", "region": "foreign"}'))
+        conditional = 'For production only, ' + obligation
+        [conditional_rule] = project_live.validate_rules({"rules": [rule]},
+                                                         dict(plan, constraints=[conditional]), ["main.js"], [])
+        self.assertNotIn("json", conditional_rule)
 
     def test_ready_claude_stop_advisory_defers_handoff_once(self):
         database = self.folder / "watch.sqlite"

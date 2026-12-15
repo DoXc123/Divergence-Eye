@@ -14,7 +14,8 @@ import threading
 import time
 from uuid import uuid4
 
-from . import mission, project_files, project_measure, project_planner, project_review, project_settings, project_watch, watch_feed
+from . import mission, project_files, project_live, project_measure, project_planner, project_review, project_settings
+from . import project_watch, watch_feed
 from .mission_plan import read_plan, with_review_allowance
 
 CLIENTS = {"claude-code": "claude", "codex": "codex"}
@@ -42,6 +43,8 @@ def arguments(commands):
     start.add_argument("--remote-review", action="store_true", help="allow Savant to review the plan and project evidence")
     start.add_argument("--review-history", action="store_true",
                        help="also share bounded prompt and handback excerpts from sessions linked to reviewed edits")
+    start.add_argument("--live-review", action="store_true",
+                       help="precompute rules from captured project conversations and check completed edits with Snap")
     start.add_argument("--share", type=project_files.scope, action="append", default=[],
                        help="file or directory prefix ending in / allowed in remote reviews. Repeat as needed")
     start.add_argument("--protect", type=project_files.scope, action="append", default=[],
@@ -269,6 +272,8 @@ def start(args):
         raise ValueError("--steer requires a Claude Code launch with remote review enabled")
     if args.review_history and not args.remote_review:
         raise ValueError("--review-history requires --remote-review")
+    if args.live_review and not args.review_history:
+        raise ValueError("--live-review requires --review-history and --remote-review")
     executable = None if args.monitor_only else shutil.which(CLIENTS[args.client])
     if not args.monitor_only and not executable:
         raise ValueError(f"Install {CLIENTS[args.client]} or run with --monitor-only")
@@ -280,14 +285,20 @@ def start(args):
         plan = approve_plan(root, args)
         if plan is None:
             return 0
-        client = None
+        client = live_clients = None
         if args.remote_review:
             if not plan.get("policy", {}).get("review_microusd"):
                 raise ValueError("Approve a plan with a positive review allowance to enable Savant")
-            client = project_review.Savant(project_review.model_key())
+            key = project_review.model_key()
+            client = project_review.Savant(key)
+            if args.live_review:
+                context = project_review.Savant(key, timeout=300, socket_timeout=90,
+                                                request_bytes=project_live.REQUEST_BYTES)
+                live_clients = (context, project_live.Snap(key))
         supervisor = project_watch.Supervisor(root, protected=args.protect, allowed=args.share,
                                               client=client, auto_check=args.auto_check, run=run,
-                                              engine=args.client, review_history=args.review_history)
+                                              engine=args.client, review_history=args.review_history,
+                                              live_clients=live_clients)
         try:
             return run_client(root, args, supervisor, executable)
         finally:
