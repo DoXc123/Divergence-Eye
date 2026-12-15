@@ -184,6 +184,9 @@ function entries(monitor) {
       parts.push(`latest batch used ${review.conversation.supplied.length} ${source}`);
     }
     if (check) parts.push(`checks ${check.state}`);
+    for (const [path, status] of Object.entries(item.live_review || {})) {
+      parts.push(`live review ${path} · ${status}`);
+    }
     const deliveries = item.warnings_delivered || [];
     parts.push(deliveries.length
       ? deliveries.map(delivery => `warning delivered ${delivery.seconds_before_handoff}s before handoff`).join(" · ")

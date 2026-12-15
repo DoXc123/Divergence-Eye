@@ -12,7 +12,7 @@ import time
 from uuid import uuid4
 
 from . import mission, mission_control, project_checks, project_files, project_history, project_measure, project_review
-from . import project_settings
+from . import project_live, project_settings
 from . import registry, watch_feed
 from .watch_evidence import edit_state, project_path, target
 
@@ -98,6 +98,14 @@ def render(status):
     coverage = [f'{path} · {row["outcome"]}' + (f' · {row["reason"]}' if row.get("reason") else "")
                 for path, row in status["coverage"].items()]
     jobs = [f'{job["kind"]} · {job["reason"]} · {job["state"]}' for job in status["jobs"]]
+    live = status.get("live_review")
+    live_review = ""
+    if live:
+        summary = f'History {live["state"]} · {live["rules"]} cited rules'
+        if live["incomplete"]:
+            summary += " · incomplete history"
+        outcomes = [f'{path} · {row["state"]}' for path, row in live["paths"].items()]
+        live_review = f'<h2>Live drift review</h2><p>{item(summary)}</p>' + (rows(outcomes) if outcomes else "")
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="3">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -126,6 +134,7 @@ setInterval(refreshHealth, 1000);
 <p>{item(status["capture"])}. {item(status["review"])}.
 Measurements {"on" if status["measurements"] else "off"}.</p>
 <h2>Findings</h2>{rows(alerts) if alerts else "<p>No findings recorded.</p>"}
+{live_review}
 <h2>Milestones</h2>{rows(milestones)}
 <h2>Review coverage</h2>{rows(coverage) if coverage else "<p>No changed paths recorded.</p>"}
 <h2>Recent jobs</h2>{rows(jobs) if jobs else "<p>No jobs recorded.</p>"}
@@ -171,7 +180,7 @@ def edited_paths(event, root):
 
 class Supervisor:
     def __init__(self, root, *, protected=(), allowed=(), client=None, auto_check=False, run=None, engine=None,
-                 review_history=False):
+                 review_history=False, live_clients=None):
         self.root, self.folder = root, root / ".eye"
         self.path = self.folder / "supervision.json"
         self.request_path = self.folder / "review-request.json"
@@ -195,6 +204,7 @@ class Supervisor:
         self.reviewed = saved.get("reviewed", {}) if "coverage" in saved else {}
         self.jobs = saved.get("jobs", [])
         self.handoffs = saved.get("handoffs", [])
+        self.live = project_live.LiveReview(root, *live_clients, saved.get("live", {})) if live_clients else None
         self.messages = Queue()
         self.flight = None
         self.review_stop = threading.Event()
@@ -227,6 +237,7 @@ class Supervisor:
         save_json(self.path, dict(files=self.files, pending=self.pending, changes=self.history,
                                  findings=self.findings, cursor=self.cursor, revision=self.revision,
                                  request=self.request, dirty=sorted(self.dirty), coverage=self.coverage,
+                                 live=self.live.save() if self.live else {},
                                  reviewed=self.reviewed, jobs=self.jobs, handoffs=self.handoffs))
 
     def enqueue(self, kind, revision, reason, *, paths=(), handoff=None):
@@ -245,9 +256,9 @@ class Supervisor:
                      job["state"] in ("pending", "interrupted") and job["id"] not in exclude), None)
 
     def add_finding(self, finding, guard, plan_hash):
-        key = (finding["rule"], finding["path"], finding.get("message"), finding.get("quote"))
+        key = (finding["rule"], finding["path"], finding.get("message"), finding.get("quote"), bool(finding.get("live")))
         self.findings = [row for row in self.findings if
-                         (row["rule"], row["path"], row.get("message"), row.get("quote")) != key]
+                         (row["rule"], row["path"], row.get("message"), row.get("quote"), bool(row.get("live"))) != key]
         self.findings.append(dict(finding, guard=guard, revision=plan_hash, at=mission.now()))
 
     def review_candidates(self, plan_hash, job=None):
@@ -257,6 +268,8 @@ class Supervisor:
         for path in paths:
             change = self.pending.get(path)
             if change is None or not project_files.shareable(path, self.allowed):
+                continue
+            if self.live and self.live.defer(path) and not (job and job["reason"].startswith("project review requested ")):
                 continue
             if not change.get("events") and path in awaiting:
                 continue
@@ -380,6 +393,8 @@ class Supervisor:
         relevant = job["paths"] if job["handoff"] is not None else self.pending
         if not selected and any(path in awaiting and path in self.pending
                                 and project_files.shareable(path, self.allowed) for path in relevant):
+            return
+        if not selected and self.live and any(self.live.defer(path) for path in relevant):
             return
         if not selected and (job["handoff"] is not None or job["reason"] == "workspace changes"):
             self.transition(job, "completed", detail="No remaining changed paths with eligible review scope")
@@ -510,10 +525,20 @@ class Supervisor:
                                            edit_to_delivery_s=round(when - edited, 3) if edited else None))
         review = self.enqueue("review", plan_hash, reason, paths=sorted(paths), handoff=marker)
         check = self.enqueue("verification", plan_hash, reason, handoff=marker) if self.auto_check else None
+        live = self.live.status(self.files) if self.live else None
+        live_paths = {}
+        if live:
+            for path in sorted(paths):
+                row = live["paths"].get(path)
+                if row and row["edit"]["id"] < marker:
+                    live_paths[path] = "pending" if row.get("ready", at) > at else row["state"]
+                else:
+                    live_paths[path] = "no completed edit review"
         self.handoffs.append(dict(hook=marker, event=event["event"], session=session, at=at,
                                   revision=plan_hash, paths={path: self.coverage_for(path, plan_hash, at=at)
                                                             for path in sorted(paths)},
                                   review=review["id"], verification=check["id"] if check else None,
+                                  **({"live_review": live_paths} if live_paths else {}),
                                   warnings_delivered=deliveries))
         project_measure.record(self.folder, "handoff", revision=plan_hash, hook=marker,
                                changes=len(paths), warnings_delivered=len(deliveries),
@@ -587,7 +612,6 @@ class Supervisor:
         for path in new.keys() & attributions.keys():
             edits.setdefault(attributions[path][-1]["id"], []).append(path)
         self.dirty.update(new.keys() - attributions.keys())
-        self.finish_review(plan_hash)
         for job in self.jobs:
             if job["revision"] != plan_hash and job["state"] in ("pending", "interrupted"):
                 self.transition(job, "superseded", detail="Approved plan changed")
@@ -595,6 +619,13 @@ class Supervisor:
             self.enqueue("review", plan_hash, "approved plan changed")
             self.retry_after = 0
         self.revision = plan_hash
+        if events:
+            self.cursor = events[-1]["seq"]
+        if self.live:
+            self.live.update(self, plan, plan_hash, files, events, attributions,
+                             enabled=bool(self.client and self.review_history and self.allowed),
+                             start_jobs=start_jobs and not draining)
+        self.finish_review(plan_hash)
         for event in events:
             self.dirty.update(edits.get(event["seq"], ()))
             if (self.dirty and not event["data"].get("handoff_deferred")
@@ -606,8 +637,6 @@ class Supervisor:
             self.request = request["id"]
             self.enqueue("review", plan_hash, f"project review requested {self.request}")
             self.retry_after = 0
-        if events:
-            self.cursor = events[-1]["seq"]
         self.capture_count += len(events)
         gaps = sum(event["event"] == "CaptureGap" for event in events)
         self.capture_gaps += gaps
@@ -640,6 +669,8 @@ class Supervisor:
             guard = row["guard"]
             stale = (row["revision"] != state["plan_hash"] or any(
                 expected != project_files.identity(self.files.get(path)) for path, expected in guard.items()))
+            if row.get("live"):
+                stale |= not self.live or not self.live.current(row)
             visible.append(dict({k: v for k, v in row.items() if k != "guard"},
                                 status="Stale" if stale else "Active"))
         capture = (f"{self.capture_count} hook events this run" if self.capture_count
@@ -661,6 +692,7 @@ class Supervisor:
         self.latest = dict(project=self.root.name, vision=state["vision"], revision=self.revision,
                            health=health, updated=mission.now(), heartbeat=time.time(), run=self.run, capture=capture,
                            review=review, remote=bool(self.client), measurements=project_measure.enabled(self.folder),
+                           live_review=self.live.status(self.files) if self.live else None,
                            client=self.engine, settings=dict(auto_check=self.auto_check, remote=bool(self.client),
                                share=self.allowed, protect=self.protected, review_history=self.review_history,
                                applied=self.settings_key[0] if self.settings_key else None,
@@ -678,8 +710,18 @@ class Supervisor:
         mission.atomic(self.folder / "monitor.html", render(self.latest))
 
     def loop(self, stop):
-        while not stop.wait(POLL_SECONDS):
+        deadline = 0
+        stamp = None
+        while not stop.wait(0.05 if self.live else POLL_SECONDS):
             try:
+                if self.live:
+                    paths = [self.folder / name for name in ("watch.sqlite", "watch.sqlite-wal")]
+                    current = tuple(path.stat().st_mtime_ns if path.is_file() else None for path in paths)
+                    ready = not self.live.queue.empty()
+                    if current == stamp and not ready and time.monotonic() < deadline:
+                        continue
+                    stamp = current
+                    deadline = time.monotonic() + POLL_SECONDS
                 self.scan()
             except (OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as error:
                 if self.latest:
@@ -697,6 +739,8 @@ class Supervisor:
                 self.scan(draining=True, start_jobs=False)
         finally:
             self.review_stop.set()
+            if self.live:
+                self.live.stop.set()
             interrupted = self.flight is not None
             if self.flight:
                 job, _, batch, started = self.flight

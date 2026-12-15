@@ -546,10 +546,19 @@ def execute(session, args):
     elif args.action == "resume":
         print(json.dumps(session.resume(), indent=2, ensure_ascii=False))
     elif args.action == "check":
+        from . import project_advice
+        from .mission_plan import evidence_paths
+
         def display(result):
             print(result["milestone"], "PASS" if result["passed"] else "OPEN", result["reason"], flush=True)
 
-        passed, reason = verify(session, args.task, digest(session.plan()), display)
+        plan = session.plan()
+        revision = digest(plan)
+        passed, reason = verify(session, args.task, revision, display)
+        paths = {path for step in plan["milestones"] if args.task in ("*", step["id"])
+                 for path in evidence_paths(step)}
+        for path, state in project_advice.acceptance(session.root, revision, paths).items():
+            print(f"Live review {path} · {state}", flush=True)
         if reason:
             print(reason)
         if not passed:

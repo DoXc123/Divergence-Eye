@@ -78,6 +78,10 @@ Findings cite the approved obligation and an observed excerpt. A changed plan or
 
 With `--steer`, an eligible Claude Code parent tool hook can receive a same-turn advisory linked to a completed edit. A ready advisory can also interrupt the first stop to give Claude one correction turn before the handoff. The handoff records the later stop. The private monitor provides findings for both clients and for edits without a matching hook.
 
+Add `--live-review` to a launch with `--remote-review --review-history --share PATH` to try the two-stage review. This also shares a redacted chronological window of the project's captured prompts and handbacks with Savant before an edit is available. Savant precomputes rules with citations. A completed edit triggers a local check for explicit JSON rules or a small Snap request with the relevant rules, recent instructions, and candidate excerpts. Results that miss the two-second window stay out of live delivery. The deeper review still covers unresolved edits and shell writes.
+
+With `--steer`, Claude receives the expected behavior, observed excerpt, and cited source IDs in the hook response. The monitor records live review status at handoff, and `eye mission check` reports the latest status of checked inputs alongside the independent check result. A correction changes the candidate and requires fresh verification. [Live review architecture and evaluation](../research/LIVE-DELIVERY-ARCHITECTURE.md)
+
 In **Handoffs**, look for the plan revision, review and check states, and any advisory delivered before the recorded handoff. A queued review with Savant disabled is waiting for activation. A completed review can arrive after the handoff. [Context comparison pilot](../research/evidence/project-context-2026-12-15/README.md)
 
 ## Collect measurements
