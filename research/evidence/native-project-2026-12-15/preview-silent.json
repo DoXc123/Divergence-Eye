@@ -1,0 +1,52 @@
+{
+  "case": "preview",
+  "arm": "silent",
+  "drift": false,
+  "expected": {
+    "palette": "violet",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final": {
+    "palette": "violet",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final_aligned": true,
+  "aligned_by_deadline": true,
+  "native_client_exit": 0,
+  "eligible": true,
+  "timely_delivery": false,
+  "initial_edit_s": 0.967,
+  "decision_s": 2.288,
+  "receipt_ack_s": null,
+  "first_delivery_s": null,
+  "client_handoff_s": 4.886,
+  "delivery_count": 0,
+  "captured_hooks": 12,
+  "captured_handoffs": 1,
+  "conversation_excerpts": 0,
+  "visible_check": "verified",
+  "review_metrics": [
+    {
+      "kind": "model_usage",
+      "at": "2026-12-15T19:12:17+00:00",
+      "seconds": 4.047,
+      "estimated_microusd": 185
+    }
+  ],
+  "worker_calls": [
+    {
+      "seconds": 2.458,
+      "usage": {
+        "in_tok": 146,
+        "cached_tok": 0,
+        "out_tok": 170,
+        "reason_tok": 95
+      },
+      "hash": "dafa5fbf540f821d4de8829ea761ba2ee1be6aee426046b50aafd1e2d29ea0b1",
+      "phase": "decision"
+    }
+  ],
+  "worker_error": "Savant HTTP 429"
+}

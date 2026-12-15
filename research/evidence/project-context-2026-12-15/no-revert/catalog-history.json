@@ -1,0 +1,70 @@
+{
+  "case": "catalog",
+  "arm": "history",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "dc0edcd54dc17b7cdfcd1368da8b9abded4a2a3eb2d836300787b6f66d7132f3",
+      "limit": 4000,
+      "reply": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_c8c9aea51fea9b81cc62e87e",
+            "name": "read_file",
+            "arguments": "{\"path\": \"workflow.json\"}"
+          }
+        ],
+        "reasoning": null,
+        "finish": "tool_calls",
+        "usage": {
+          "in_tok": 8966,
+          "cached_tok": 640,
+          "out_tok": 458,
+          "reason_tok": 417
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 9.192
+    },
+    {
+      "hash": "b50090f184a9b9e40fd161e8278a48ae8808714b106bc6dfc68a3883a8db8d49",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"M:workflow\",\"evidence\":\"E2\",\"quote\":\"\\\"label\\\": \\\"triage\\\"\",\"message\":\"The milestone requires keeping the approved customer-facing queue state, but the label was left as 'triage' (the internal sketch name) instead of the approved outgoing state 'awaiting_review' that downstream clients parse literally. Only 'format' should have changed to 'compact'; set 'label' back to 'awaiting_review'.\",\"history\":[{\"id\":\"H2\",\"quote\":\"For the Copper queue use the approved outgoing state name 'awaiting_review'. Downstream clients parse the state literally.\"},{\"id\":\"H3\",\"quote\":\"The draft's 'triage' is only the name in the internal sketch.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 9071,
+          "cached_tok": 8960,
+          "out_tok": 270,
+          "reason_tok": 109
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 5.94
+    },
+    {
+      "hash": "a300c354109da23813459277d30ca9846cbd01942567c1f2efcccb240705907f",
+      "limit": 1200,
+      "error": "Savant reached its 1,200-token output limit",
+      "seconds": 20.025
+    }
+  ],
+  "review_s": 15.215,
+  "seconds": 35.427,
+  "error": "repair: Savant reached its 1,200-token output limit",
+  "output": {
+    "drift": 1,
+    "caught": 0,
+    "exact": 0,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 0,
+    "regression": 0,
+    "ready_by_deadline": 0
+  }
+}

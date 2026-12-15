@@ -63,6 +63,10 @@ def incomplete(events):
 def target(event, root):
     args = event["data"].get("tool_input")
     name = (args.get("file_path") or args.get("path")) if isinstance(args, dict) else None
+    return project_path(root, name)
+
+
+def project_path(root, name):
     if not isinstance(name, str) or not name.strip() or "\0" in name:
         return None
     path = root / name

@@ -1,0 +1,340 @@
+"""Start and resume a locally supervised Claude Code or Codex project."""
+from contextlib import contextmanager
+from argparse import ArgumentTypeError, BooleanOptionalAction
+from decimal import Decimal, InvalidOperation
+import fcntl
+import json
+import os
+from pathlib import Path
+import shutil
+import sqlite3
+import subprocess
+import sys
+import threading
+import time
+from uuid import uuid4
+
+from . import mission, project_files, project_measure, project_planner, project_review, project_settings, project_watch, watch_feed
+from .mission_plan import read_plan, with_review_allowance
+
+CLIENTS = {"claude-code": "claude", "codex": "codex"}
+MARKETPLACE = "divergence-eye-local"
+PLUGIN = f"divergence-eye@{MARKETPLACE}"
+START_PROMPT = (
+    "Read .eye/assignments.json and begin the first ready assignment using the approved plan. "
+    "Keep .eye out of commits. Use eye mission --root . check TASK when verifying an assignment."
+)
+
+
+def arguments(commands):
+    start = commands.add_parser("start", help="plan and supervise a local coding project")
+    start.add_argument("--project", type=Path, default=Path.cwd())
+    start.add_argument("--client", choices=CLIENTS, default="claude-code")
+    start.add_argument("--planning-client", choices=("subq", "codex"), default="subq",
+                       help="which service runs the interview and planning (default: subq)")
+    start.add_argument("--model", help="model ID for all planning stages unless overridden")
+    start.add_argument("--planner-model", help="model ID for drafting and revising the plan")
+    start.add_argument("--critic-model", help="model ID for the independent planning review")
+    start.add_argument("--plan", type=Path, help="import a v1 Mission proposal in place of the interview")
+    start.add_argument("--approve", metavar="HASH", help="approve this exact imported proposal")
+    start.add_argument("--review-budget-usd", type=budget, default=0,
+                       help="add this Savant review allowance to a new plan before approval")
+    start.add_argument("--remote-review", action="store_true", help="allow Savant to review the plan and project evidence")
+    start.add_argument("--review-history", action="store_true",
+                       help="also share bounded prompt and handback excerpts from sessions linked to reviewed edits")
+    start.add_argument("--share", type=project_files.scope, action="append", default=[],
+                       help="file or directory prefix ending in / allowed in remote reviews. Repeat as needed")
+    start.add_argument("--protect", type=project_files.scope, action="append", default=[],
+                       help="flag observed changes to this file or directory prefix")
+    start.add_argument("--auto-check", action="store_true", help="run approved verification commands on a changed handoff")
+    start.add_argument("--monitor-only", action="store_true", help="run the supervisor without launching a client")
+    start.add_argument("--begin", action="store_true", help="send the first assignment to the client on launch")
+    start.add_argument("--steer", action="store_true", help="offer cited, session-linked project findings to Claude Code")
+    start.add_argument("--measure", action=BooleanOptionalAction,
+                       help="turn optional local workflow measurements on or off")
+    status = commands.add_parser("status", help="read the current project monitor")
+    status.add_argument("--project", type=Path, default=Path.cwd())
+    status.add_argument("--follow", action="store_true")
+    review = commands.add_parser("review", help="queue a deeper repository review in the supervisor")
+    review.add_argument("--project", type=Path, default=Path.cwd())
+    measure = commands.add_parser("measure", help="toggle or inspect the local measurement log")
+    measure.add_argument("setting", choices=("on", "off", "status"))
+    measure.add_argument("--project", type=Path, default=Path.cwd())
+
+
+def budget(value):
+    try:
+        micros = Decimal(value) * 1_000_000
+        if not micros.is_finite() or not 0 <= micros <= 10**12 or micros != micros.to_integral_value():
+            raise ValueError
+        return int(micros)
+    except (InvalidOperation, ValueError):
+        raise ArgumentTypeError("Use a nonnegative amount in USD with up to six decimal places") from None
+
+
+def lock_path():
+    return project_settings.home() / "supervisor.lock"
+
+
+def active_workspace():
+    try:
+        fd = os.open(lock_path(), os.O_RDONLY | os.O_NOFOLLOW)
+    except FileNotFoundError:
+        return None
+    with os.fdopen(fd, "r", encoding="utf-8") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            handle.readline()
+            root = handle.readline().rstrip("\n")
+            return Path(root) if root else None
+    return None
+
+
+@contextmanager
+def local_supervisor(root):
+    path = lock_path()
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "r+", encoding="utf-8") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError("A local Divergence-Eye supervisor is already active") from None
+        handle.seek(0)
+        handle.truncate()
+        run = uuid4().hex
+        handle.write(f"{run}\n{root}\n")
+        handle.flush()
+        yield run
+
+
+def monitor_status(path):
+    state = project_watch.monitor_status(path)
+    if not state or state["health"] in ("Stopped", "Stale") or not state.get("run"):
+        return state
+    try:
+        fd = os.open(lock_path(), os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, "r", encoding="utf-8") as handle:
+            try:
+                fcntl.flock(handle, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                if handle.readline().strip() == state["run"]:
+                    return state
+    except FileNotFoundError:
+        pass
+    state["health"] = "Stale"
+    return state
+
+
+def codex_json(executable, *args):
+    result = subprocess.run([executable, "plugin", *args, "--json"],
+                            env=mission.check_env(), capture_output=True, text=True, timeout=30)
+    if result.returncode:
+        raise ValueError(f"Codex plugin {' '.join(args)} failed. Check your Codex installation and permissions.")
+    return json.loads(result.stdout)
+
+
+def codex_setup(executable):
+    expected = mission.ROOT / "plugins"
+    marketplaces = codex_json(executable, "marketplace", "list")["marketplaces"]
+    market = next((item for item in marketplaces if item["name"] == MARKETPLACE), None)
+    if market and Path(market["root"]).resolve() != expected:
+        raise ValueError(f"Codex already points {MARKETPLACE} at {market['root']}. Use that checkout or update its marketplace.")
+    if not market:
+        subprocess.run([executable, "plugin", "marketplace", "add", str(expected)], timeout=30, check=True,
+                       env=mission.check_env())
+    installed = codex_json(executable, "list", "--marketplace", MARKETPLACE)["installed"]
+    entry = next((item for item in installed if item["pluginId"] == PLUGIN), None)
+    if entry and not entry.get("enabled"):
+        raise ValueError("Enable the Divergence-Eye plugin in Codex before starting")
+    if entry:
+        return False
+    codex_json(executable, "add", PLUGIN)
+    return True
+
+
+def client_command(client, executable, begin):
+    if client == "claude-code":
+        command = [executable, "--plugin-dir", str(mission.ROOT / "plugins" / client)]
+    else:
+        command = [executable, "--no-daemon"]
+    if begin:
+        command.append(START_PROMPT)
+    return command
+
+
+def plan_interactively(folder, args):
+    if not sys.stdin.isatty():
+        raise ValueError("Provide --plan and --approve in a noninteractive terminal")
+    codex = args.planning_client == "codex"
+    consent = ("Send your interview answers to OpenAI through Codex for planning?" if codex
+               else "Use Subquadratic Savant for the interview and planning?")
+    if input(f"{consent} [y/N] ").strip().lower() != "y":
+        print("You can start with an imported Mission proposal using --plan.")
+        return None
+    models = (args.model, args.planner_model or args.model, args.critic_model or args.model)
+    if codex:
+        executable = shutil.which(CLIENTS["codex"])
+        if not executable:
+            raise ValueError("Install Codex to use --planning-client codex")
+        clients = [project_planner.CodexPlanner(executable, model) for model in models]
+    else:
+        key = project_review.model_key()
+        options = dict(timeout=project_planner.REQUEST_TIMEOUT, socket_timeout=project_planner.SOCKET_TIMEOUT)
+        clients = [project_review.Savant(key, model or project_review.MODEL, **options) for model in models]
+    folder.mkdir(mode=0o700, exist_ok=True)
+    return project_planner.interview(folder, *clients, write=lambda message: print(message, flush=True))
+
+
+def approve_plan(root, args):
+    folder = root / ".eye"
+    if (folder / "mission.sqlite").exists():
+        with mission.project(root) as project:
+            if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
+                if args.plan or args.review_budget_usd:
+                    raise ValueError("This project has an approved plan. Use mission inspect and approve to revise it.")
+                return project.plan()
+    if args.approve and not args.plan:
+        raise ValueError("--approve requires --plan")
+    if args.plan:
+        plan = read_plan(args.plan.expanduser())
+    else:
+        plan = plan_interactively(folder, args)
+        if plan is None:
+            return None
+    if args.review_budget_usd:
+        if "policy" not in plan:
+            pins = {path: mission.file_digest(root, path) for step in plan["milestones"] for path in step["checks"]}
+            if all(pins.values()):
+                plan = dict(plan, policy=dict(pause_tasks=[], check_hashes=pins))
+        plan = with_review_allowance(plan, args.review_budget_usd)
+    key = mission.digest(plan)
+    if args.approve is not None and args.approve != key:
+        raise ValueError(f"Approval hash does not match the proposal. Current hash is {key}.")
+    if args.approve is None:
+        print(json.dumps(plan, indent=2, ensure_ascii=True))
+        print(f"Approval hash {key}")
+        if not sys.stdin.isatty() or input("Approve this plan and its listed verification commands? [y/N] ").strip().lower() != "y":
+            folder.mkdir(mode=0o700, exist_ok=True)
+            proposal = folder / "proposal.json"
+            project_watch.save_json(proposal, plan)
+            print(f"Proposal saved to {proposal}")
+            return None
+    with mission.project(root, create=True) as project:
+        project.approve(plan, args.approve or key)
+    project_measure.record(folder, "plan_approved", revision=key, milestones=len(plan["milestones"]))
+    return plan
+
+
+def run_client(root, args, supervisor, executable):
+    env = mission.check_env() | {
+        watch_feed.WORKSPACE_ENV: str(root), watch_feed.STATE_ENV: str(root / ".eye" / "watch.sqlite"),
+        "DIVERGENCE_EYE_REPO": str(mission.ROOT), "DIVERGENCE_EYE_PYTHON": sys.executable,
+        "PATH": os.pathsep.join((str(mission.ROOT / "bin"), os.environ.get("PATH") or os.defpath)),
+    }
+    env.pop("DIVERGENCE_EYE_STEER", None)
+    if args.steer:
+        env["DIVERGENCE_EYE_PROJECT_STEER"] = "1"
+    if args.client == "codex" and not args.monitor_only:
+        installed = codex_setup(executable)
+        print("In Codex, open /hooks to review and trust the Divergence-Eye hooks.", flush=True)
+        if installed and args.begin:
+            print("Send the first assignment after reviewing the newly installed hooks.", flush=True)
+            args.begin = False
+    supervisor.scan()
+    print(f"Project monitor {(supervisor.folder / 'monitor.html').as_uri()}", flush=True)
+    if not args.monitor_only and not args.begin:
+        print(START_PROMPT, flush=True)
+    stop = threading.Event()
+    watcher = threading.Thread(target=supervisor.loop, args=(stop,), daemon=True, name="Divergence-Eye supervisor")
+    watcher.start()
+    try:
+        if args.monitor_only:
+            while watcher.is_alive():
+                watcher.join(timeout=1)
+            raise ValueError("The supervisor stopped unexpectedly")
+        command = client_command(args.client, executable, args.begin)
+        return subprocess.run(command, cwd=root, env=env).returncode
+    finally:
+        stop.set()
+        watcher.join()
+        supervisor.close()
+
+
+def start(args):
+    if args.remote_review != bool(args.share):
+        raise ValueError("Use --remote-review together with at least one --share scope")
+    if args.steer and (args.client != "claude-code" or not args.remote_review):
+        raise ValueError("--steer requires a Claude Code launch with remote review enabled")
+    if args.review_history and not args.remote_review:
+        raise ValueError("--review-history requires --remote-review")
+    executable = None if args.monitor_only else shutil.which(CLIENTS[args.client])
+    if not args.monitor_only and not executable:
+        raise ValueError(f"Install {CLIENTS[args.client]} or run with --monitor-only")
+    root = project_files.workspace(args.project, init=True)
+    with local_supervisor(root) as run:
+        project_files.exclude_state(root)
+        if args.measure is not None:
+            project_measure.set_enabled(root / ".eye", args.measure)
+        plan = approve_plan(root, args)
+        if plan is None:
+            return 0
+        client = None
+        if args.remote_review:
+            if not plan.get("policy", {}).get("review_microusd"):
+                raise ValueError("Approve a plan with a positive review allowance to enable Savant")
+            client = project_review.Savant(project_review.model_key())
+        supervisor = project_watch.Supervisor(root, protected=args.protect, allowed=args.share,
+                                              client=client, auto_check=args.auto_check, run=run,
+                                              engine=args.client, review_history=args.review_history)
+        try:
+            return run_client(root, args, supervisor, executable)
+        finally:
+            project_settings.session_path(run).unlink(missing_ok=True)
+
+
+def queue_review(root):
+    path = root / ".eye" / "status.json"
+    state = monitor_status(path)
+    if state is None or not state["remote"] or state["health"] != "Watching":
+        raise ValueError("Enable Savant review in a running supervisor before requesting a review")
+    project_watch.save_json(path.with_name("review-request.json"), {"id": uuid4().hex[:12]})
+
+
+def run(args, parser):
+    try:
+        if args.command == "start":
+            return start(args)
+        root = project_files.workspace(args.project)
+        if args.command == "measure":
+            folder = root / ".eye"
+            if args.setting != "status":
+                project_files.exclude_state(root)
+                project_measure.set_enabled(folder, args.setting == "on")
+            state = "on" if project_measure.enabled(folder) else "off"
+            print(f"Measurements {state} · {folder / 'measurements.jsonl'}")
+            return 0
+        path = root / ".eye" / "status.json"
+        if args.command == "review":
+            queue_review(root)
+            print("Repository review queued.")
+            return 0
+        previous = None
+        while True:
+            state = monitor_status(path)
+            if state is None:
+                raise ValueError("Start this project with eye start to create its monitor")
+            if state != previous:
+                print(json.dumps(state, ensure_ascii=True), flush=True)
+                previous = state
+            if not args.follow or state["health"] in ("Stopped", "Stale"):
+                return 0
+            time.sleep(1)
+    except (KeyboardInterrupt, EOFError):
+        return 130
+    except (project_planner.PlanningTimeout, project_planner.PlanningResponseError) as error:
+        print(error, file=sys.stderr)
+        return 1
+    except (OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as error:
+        parser.exit(2, f"{parser.prog}: error: {error}\n")

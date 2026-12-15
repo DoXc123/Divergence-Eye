@@ -9,8 +9,10 @@ from contextlib import contextmanager, closing
 from datetime import datetime, timezone
 from hashlib import file_digest as hash_file, sha256
 import json
+import os
 from pathlib import Path
 import re
+import shlex
 import sqlite3
 import subprocess
 import sys
@@ -18,7 +20,7 @@ import tempfile
 import time
 
 from . import mission_control as control
-from .mission_plan import interview, read_plan, validate
+from .mission_plan import evidence_paths, interview, read_plan, validate
 
 
 SCHEMA = """
@@ -99,6 +101,15 @@ def project(root, create=False):
 class Mission:
     def __init__(self, root, db):
         self.root, self.db = root, db
+        self.observed_files = {}
+
+    def command_workspace(self):
+        from . import project_files
+
+        if not (self.root / ".git").exists():
+            return None
+        self.observed_files = project_files.snapshot(self.root, self.observed_files)
+        return digest({path: project_files.identity(entry) for path, entry in self.observed_files.items()})
 
     def plan(self):
         row = self.db.execute("SELECT * FROM plans ORDER BY version DESC LIMIT 1").fetchone()
@@ -125,8 +136,10 @@ class Mission:
                 raise ValueError(f"Next plan version must be {last + 1}")
             if last and not accept_removals:
                 delta = control.diff(self, plan)
-                if delta["removed_checks"] or delta["unfinished"] or (
-                        delta["previous_policy"] and not delta["proposed_policy"]):
+                old_policy, new_policy = delta["previous_policy"], delta["proposed_policy"]
+                removed_pins = old_policy.get("check_hashes", {}).keys() - new_policy.get("check_hashes", {}).keys()
+                if delta["removed_checks"] or delta.get("removed_commands") or delta["unfinished"] or (
+                        old_policy and not new_policy) or removed_pins:
                     raise ValueError("Inspect removed obligations and explicitly --accept-removals")
             pins = plan.get("policy", {}).get("check_hashes", {})
             if any(file_digest(self.root, path) != pin for path, pin in pins.items()):
@@ -158,14 +171,18 @@ class Mission:
         paused = {item["task"] for item in objections
                   if item["level"] == 4 and item["state"] in ("paused", "disputed")}
         pins = plan.get("policy", {}).get("check_hashes", {})
+        workspace = (self.command_workspace()
+                     if any(item.get("commands") for item in plan["milestones"]) else None)
         for item in ordered(plan["milestones"]):
             name = item["id"]
             inputs = {}
-            for path in item["files"] + item["checks"]:
+            for path in evidence_paths(item):
                 if path not in hashes:
                     hashes[path] = file_digest(self.root, path)
                 inputs[path] = hashes[path]
             evidence = dict(plan=key, inputs=inputs, dependencies={d: proof[d]["fingerprint"] for d in item["requires"]})
+            if workspace is not None and item.get("commands"):
+                evidence["git_workspace"] = workspace
             fingerprint = digest(evidence)
             proof[name] = dict(fingerprint=fingerprint, evidence=evidence)
             prior = self.db.execute(
@@ -190,8 +207,10 @@ class Mission:
             elif waiting:
                 status, reason = "blocked", "Verify first: " + ", ".join(waiting)
             elif prior and prior["fingerprint"] != fingerprint:
-                previous = json.loads(prior["evidence"])["inputs"]
-                changed = [p for p in inputs if inputs[p] != previous.get(p)]
+                previous = json.loads(prior["evidence"])
+                changed = [p for p in inputs if inputs[p] != previous["inputs"].get(p)]
+                if not changed and evidence.get("git_workspace") != previous.get("git_workspace"):
+                    changed = ["Git-visible project files or index"]
                 status, reason = "stale", "Recheck after changes to " + (", ".join(changed) or "dependencies")
             elif prior:
                 status = {1:"verified", 0:"failed", -1:"stale"}[prior["passed"]]
@@ -217,6 +236,21 @@ class Mission:
                     self._receipt(state["version"], name, proof[name], -1, item["reason"])
             state["events"] = self.history()
             return state
+
+    def verification_receipts(self, version):
+        rows = self.db.execute("""
+            SELECT r.*, e.at FROM receipts r JOIN events e ON e.seq = r.seq
+            WHERE r.version = ? AND r.passed IN (0,1) AND r.seq = (
+                SELECT MAX(seq) FROM receipts WHERE version=r.version AND task=r.task AND passed IN (0,1)
+            ) ORDER BY r.seq
+        """, (version,))
+        results = {}
+        for row in rows:
+            evidence = json.loads(row["evidence"])
+            results[row["task"]] = dict(seq=row["seq"], at=row["at"], passed=bool(row["passed"]),
+                                       inputs=sorted(evidence["inputs"]), dependencies=sorted(evidence["dependencies"]),
+                                       git_workspace=evidence.get("git_workspace"))
+        return results
 
     def _receipt(self, version, name, proof, passed, reason):
         kind = {1:"verified", 0:"failed", -1:"stale"}[passed]
@@ -248,7 +282,7 @@ class Mission:
             message = canonical(dict(plan=plan_hash, owner=owner, evidence=evidence))
             self.event(state["version"], "submission", message, name, "Worker evidence · unverified")
 
-    def check(self, name, plan_hash=None):
+    def check(self, name, plan_hash=None, *, executed=None):
         """Release SQLite during test runs. Refuse an obsolete result at commit time."""
         before, proof = self._evaluate()
         if plan_hash is not None and before["plan_hash"] != plan_hash:
@@ -260,7 +294,13 @@ class Mission:
         if missing:
             success, reason = False, "Missing or unsafe file: " + ", ".join(missing)
         else:
-            success, reason = run_tests(self.root, item["checks"])
+            commands = item.get("commands", [])
+            checks = implicit_checks(item["checks"], commands)
+            options = {} if executed is None else {"executed": executed}
+            success, reason = run_tests(self.root, checks, **options) if checks else (True, "")
+            if success and commands:
+                success, result = run_commands(self.root, commands, executed=executed)
+                reason = " · ".join(filter(None, (reason, result)))
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             after, current = self._evaluate()
@@ -342,13 +382,28 @@ def write_assignments(root, state):
     atomic(path, json.dumps(dispatch(state), indent=2, ensure_ascii=False) + "\n")
 
 
-def run_tests(root, checks):
+def implicit_checks(checks, commands):
+    """Use the approved pytest invocation for check files it explicitly selects."""
+    covered = set()
+    for command in commands:
+        runner, *args = command["argv"]
+        if re.fullmatch(r"python(?:3(?:\.\d+)?)?", Path(runner).name) and args[:2] == ["-m", "pytest"]:
+            runner, args = "pytest", args[2:]
+        if Path(runner).name == "pytest" and all(arg in checks or arg in {"-q", "--quiet", "-v", "--verbose"}
+                                                  for arg in args):
+            covered.update(args)
+    return [path for path in checks if path not in covered]
+
+
+def run_tests(root, checks, *, executed=None):
     """Execute only explicitly requested unittest files in a trusted checkout."""
     count = 0
     for path in checks:
+        if executed is not None:
+            executed.append(dict(check=path))
         try:
             result = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests",
-                                     "-p", Path(path).name], cwd=root, capture_output=True,
+                                     "-p", Path(path).name], cwd=root, capture_output=True, env=check_env(),
                                     text=True, errors="replace", timeout=180)
         except subprocess.TimeoutExpired:
             return False, f"{path} timed out"
@@ -358,6 +413,53 @@ def run_tests(root, checks):
             return False, f"{path} failed, skipped or ran no tests. Run it directly for details"
         count += int(matches[0])
     return True, f"{count} tests passed across {len(checks)} check file(s)"
+
+
+def run_commands(root, commands, *, executed=None):
+    for command in commands:
+        argv = command["argv"]
+        label = shlex.join(argv)
+        try:
+            result = subprocess.run(argv, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                    stderr=subprocess.DEVNULL, timeout=180, env=check_env())
+        except (OSError, subprocess.TimeoutExpired) as error:
+            if executed is not None:
+                executed.append(dict(command, outcome=type(error).__name__))
+            return False, f"{label} could not complete ({type(error).__name__})"
+        if executed is not None:
+            executed.append(dict(command, exit_code=result.returncode))
+        if result.returncode:
+            return False, f"{label} exited with status {result.returncode}"
+    return True, f"{len(commands)} verification command(s) passed"
+
+
+def check_env():
+    return {name: value for name, value in os.environ.items() if not name.startswith("SUBQ_")}
+
+
+def verify(session, name, revision, report):
+    plan = session.plan()
+    if digest(plan) != revision:
+        raise ValueError("Plan changed before checking. Regenerate the assignment")
+    names = [m["id"] for m in ordered(plan["milestones"])] if name == "*" else [name]
+    failed = False
+    for name in names:
+        state = session.snapshot()
+        if state["plan_hash"] != revision:
+            raise ValueError("Plan changed. Inspect new assignments before continuing")
+        current = task(state, name)
+        executed = []
+        if current["status"] == "blocked":
+            ok, reason = False, current["reason"]
+        else:
+            ok, reason = session.check(name, plan_hash=revision, executed=executed)
+        report(dict(milestone=name, passed=ok, reason=reason, executed=executed))
+        failed |= not ok
+    final = session.snapshot()
+    current = final["plan_hash"] == revision and all(task(final, n)["status"] == "verified" for n in names)
+    if not current and not failed:
+        return False, "Evidence changed during checks. Inspect mission status before handoff."
+    return not failed and current, None
 
 
 def publish(state, path=LIVE):
@@ -421,7 +523,7 @@ def run(args, parser):
     except KeyboardInterrupt:
         if args.action != "watch":
             raise SystemExit(130)
-    except (ValueError, sqlite3.Error, OSError) as exc:
+    except (ValueError, sqlite3.Error, OSError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
 
 
@@ -444,26 +546,13 @@ def execute(session, args):
     elif args.action == "resume":
         print(json.dumps(session.resume(), indent=2, ensure_ascii=False))
     elif args.action == "check":
-        plan = session.plan()
-        names = [m["id"] for m in ordered(plan["milestones"])] if args.task == "*" else [args.task]
-        failed = False
-        for name in names:
-            state = session.snapshot()
-            if state["plan_hash"] != digest(plan):
-                raise ValueError("Plan changed. Inspect new assignments before continuing")
-            current = task(state, name)
-            if current["status"] == "blocked":
-                ok, reason = False, current["reason"]
-            else:
-                ok, reason = session.check(name, plan_hash=digest(plan))
-            print(name, "PASS" if ok else "OPEN", reason, flush=True)
-            failed |= not ok
-        final = session.snapshot()
-        if final["plan_hash"] != digest(plan) or any(task(final, n)["status"] != "verified" for n in names):
-            if not failed:
-                print("Evidence changed during checks. Inspect mission status before handoff.")
-            raise SystemExit(1)
-        if failed:
+        def display(result):
+            print(result["milestone"], "PASS" if result["passed"] else "OPEN", result["reason"], flush=True)
+
+        passed, reason = verify(session, args.task, digest(session.plan()), display)
+        if reason:
+            print(reason)
+        if not passed:
             raise SystemExit(1)
     else:
         previous = None

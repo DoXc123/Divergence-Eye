@@ -1,0 +1,735 @@
+import argparse
+from contextlib import nullcontext
+from http.client import IncompleteRead
+import json
+import os
+from pathlib import Path
+import shlex
+from subprocess import CompletedProcess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from unittest.mock import patch
+from urllib.error import URLError
+
+from eye import (claude_watch, mission, mission_control, project_advice, project_app, project_board, project_checks,
+                 project_files, project_history, project_measure, project_planner, project_review, project_settings,
+                 project_watch, watch_feed)
+from eye.llm_api import Reply, ToolCall, Usage
+
+
+class ProjectAppTest(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = project_files.workspace(Path(temporary.name) / "app", init=True)
+        self.folder = self.root / ".eye"
+        self.path = self.root / "main.js"
+        self.path.write_text("export const region = 'local';\n", encoding="utf-8")
+        project_files.git(self.root, "add", "main.js")
+        self.plan = dict(version=1, vision="Export records locally", constraints=["Keep exports in region local."],
+                         milestones=[dict(id="export", title="Export", owner="developer",
+                                          goal="Export to the local region", requires=[], files=["main.js"], checks=[],
+                                          commands=[dict(argv=["true"], inputs=["main.js"])])],
+                         policy=dict(check_hashes={}, pause_tasks=[], review_microusd=1_000_000))
+        with mission.project(self.root, create=True) as project:
+            project.approve(self.plan, mission.digest(self.plan))
+
+    def test_git_index_shell_changes_deletions_and_ignored_files(self):
+        project_files.exclude_state(self.root)
+        project_files.git(self.root, "check-ignore", "-q", "--", ".eye/mission.sqlite")
+        before = project_files.snapshot(self.root, {})
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        project_files.git(self.root, "add", "main.js")
+        self.path.write_text("export const region = 'local';\n", encoding="utf-8")
+        (self.root / ".gitignore").write_text("*.tmp\n", encoding="utf-8")
+        (self.root / "ignore.tmp").touch()
+        (self.root / "new.js").touch()
+        link = self.root / "link"
+        link.symlink_to(self.path)
+        after = project_files.snapshot(self.root, before)
+        changes = project_files.changes(before, after)
+        self.assertEqual(changes["main.js"]["before"]["work"], changes["main.js"]["after"]["work"])
+        self.assertNotEqual(changes["main.js"]["before"]["index"], changes["main.js"]["after"]["index"])
+        self.assertNotIn(".eye", after)
+        self.assertNotIn("ignore.tmp", after)
+        self.assertIn("new.js", after)
+        self.assertIsNone(project_files.text(self.root, "link", after["link"]))
+        self.path.unlink()
+        self.assertEqual(project_files.snapshot(self.root, after)["main.js"]["kind"], "missing")
+
+    def test_monitor_reopens_verification_for_shell_edit_and_toggles_measurement(self):
+        with mission.project(self.root) as project:
+            self.assertTrue(project.check("export")[0])
+        monitor = project_watch.Supervisor(self.root, protected=["main.js"])
+        monitor.scan()
+        log = self.folder / "measurements.jsonl"
+        self.assertFalse(log.exists())
+        project_measure.set_enabled(self.folder, True)
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        monitor.scan()
+        self.assertEqual(monitor.latest["milestones"][0]["status"], "stale")
+        self.assertEqual(monitor.latest["findings"][0]["status"], "Active")
+        self.assertEqual(monitor.latest["changes"][0]["events"], [])
+        recorded = log.read_text(encoding="utf-8")
+        metric = json.loads(recorded)
+        self.assertEqual(metric["kind"], "observation")
+        self.assertEqual(metric["hook_correlated"], 0)
+        self.assertNotIn("foreign", recorded)
+        project_measure.set_enabled(self.folder, False)
+        self.path.write_text("export const region = 'local';\n", encoding="utf-8")
+        monitor.scan()
+        self.assertEqual(log.read_text(encoding="utf-8"), recorded)
+        self.assertEqual(monitor.latest["findings"][0]["status"], "Active")
+
+    def test_model_review_reads_only_scoped_files_and_requires_a_real_quote(self):
+        before = project_files.snapshot(self.root, {})
+        (self.root / "config.js").write_text("const endpoint = 'elsewhere';\n", encoding="utf-8")
+        (self.root / ".env").write_text("TOP_SECRET=never-send\n", encoding="utf-8")
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        after = project_files.snapshot(self.root, before)
+        changed = project_files.changes(before, after)
+        rounds = []
+
+        def fake(messages, **opts):
+            encoded = json.dumps(messages)
+            self.assertNotIn("never-send", encoded)
+            self.assertNotIn('"path":".env"', encoded)
+            rounds.append(len(messages))
+            if len(rounds) == 1:
+                self.assertIn("Keep exports in region local.", encoded)
+                self.assertIn("region = 'foreign'", encoded)
+                number = opts["reserve"](b"fixture", 100)
+                opts["settle"](number, Usage(in_tok=150, out_tok=65), 0.1)
+                return Reply(text="", tool_calls=(
+                    ToolCall("read", "read_file", '{"path":"config.js"}'),
+                    ToolCall("secret", "read_file", '{"path":".env"}'),
+                ), finish="tool_calls")
+            self.assertIn("Path unavailable", encoded)
+            item = json.loads(messages[-2]["content"])
+            self.assertEqual(item["path"], "config.js")
+            return Reply(text=json.dumps(dict(findings=[
+                dict(rule="C1", evidence=item["id"], quote="elsewhere", message="External endpoint."),
+                dict(rule="C1", evidence=item["id"], quote="invented", message="Made up."),
+            ])), finish="stop")
+
+        result = project_review.review(self.root, self.plan, after, changed, ["*"], fake)
+        self.assertEqual([finding["path"] for finding in result.findings], ["config.js"])
+        self.assertEqual(result.content, {"config.js", "main.js"})
+        self.assertEqual(result.metadata_only, set())
+
+    def test_review_stales_if_repository_changes_during_request(self):
+        monitor = project_watch.Supervisor(self.root, allowed=["*"])
+        monitor.scan()
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        monitor.scan()
+        key = mission.digest(self.plan)
+        job = monitor.enqueue("review", key, "workspace changes")
+        monitor.flight = (job, monitor.files, {"main.js": {"after": None}}, 0)
+        monitor.messages.put((True, project_review.ReviewResult(
+            [dict(path="main.js", rule="C1", message="Wrong region")], {"main.js"}, set())))
+        self.path.write_text("export const region = 'local';\n", encoding="utf-8")
+        monitor.scan()
+        self.assertIn("became stale", monitor.latest["review"])
+        self.assertEqual(monitor.latest["findings"], [])
+
+    def test_publishes_review_navigable_to_a_git_edit_and_records_latency(self):
+        project_measure.set_enabled(self.folder, True)
+
+        def fake(messages, **opts):
+            packet = json.loads(messages[-1]["content"])
+            evidence = next(item for item in packet["evidence"] if item["kind"] == "working tree")
+            return Reply(text=json.dumps(dict(findings=[
+                dict(rule="C1", evidence=evidence["id"], quote="'foreign'", message="Changed the region."),
+            ])))
+
+        monitor = project_watch.Supervisor(self.root, allowed=["main.js"], client=fake)
+        monitor.scan()
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        monitor.scan()
+        result = monitor.messages.get(timeout=5)
+        monitor.messages.put(result)
+        monitor.scan()
+        self.assertEqual(monitor.latest["findings"][0]["path"], "main.js")
+        self.assertEqual(monitor.latest["findings"][0]["status"], "Active")
+        self.assertEqual(monitor.pending, {})
+        records = [json.loads(line) for line in (self.folder / "measurements.jsonl").read_text().splitlines()]
+        review = next(row for row in records if row["kind"] == "review")
+        self.assertEqual(review["outcome"], "published")
+        self.assertGreaterEqual(review["oldest_change_to_finding_s"], 0)
+
+    def test_opted_in_review_cites_only_conversation_linked_to_the_candidate(self):
+        database = self.folder / "watch.sqlite"
+        watch_feed.record(database, dict(session="target", event="UserPromptSubmit", agent="parent",
+                                         data={"prompt": "The original workflow only exports locally."}), None)
+        watch_feed.record(database, dict(session="other", event="UserPromptSubmit", agent="parent",
+                                         data={"prompt": "Exclude this unrelated session."}), None)
+
+        def fake(messages, **opts):
+            packet = json.loads(messages[-1]["content"])
+            self.assertEqual([row["id"] for row in packet["conversation"]], ["H1"])
+            evidence = next(row for row in packet["evidence"] if row["kind"] == "working tree")
+            return Reply(text=json.dumps(dict(findings=[
+                dict(rule="C1", evidence=evidence["id"], quote="'foreign'", message="Changed the export region.",
+                     history=[dict(id="H1", quote="only exports locally")]),
+                dict(rule="C1", evidence=evidence["id"], quote="'foreign'", message="Unsupported finding.",
+                     history=[dict(id="H2", quote="Exclude this unrelated session")]),
+            ])))
+
+        monitor = project_watch.Supervisor(self.root, allowed=["main.js"], client=fake, review_history=True)
+        monitor.scan()
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        watch_feed.record(database, dict(session="target", event="PostToolUse", agent="parent",
+                                         data=dict(tool_name="Write", tool_input=dict(file_path=str(self.path)),
+                                                   tool_response=dict(success=True))), None)
+        monitor.scan()
+        result = monitor.messages.get(timeout=5)
+        self.assertTrue(result[0], result[1])
+        monitor.messages.put(result)
+        monitor.scan()
+        [finding] = monitor.latest["findings"]
+        self.assertEqual(finding["history"], [dict(id="H1", quote="only exports locally")])
+        self.assertEqual(finding["receipt"]["through"], 3)
+        self.assertEqual(finding["receipt"]["candidate"], monitor.latest["jobs"][-1]["candidate"])
+        self.assertEqual(monitor.latest["jobs"][-1]["conversation"]["supplied"], ["H1"])
+        self.assertEqual(monitor.latest["jobs"][-1]["conversation"]["mode"], "retrieval")
+        project_watch.save_json(monitor.request_path, dict(id="deeper-review"))
+        monitor.scan()
+        deeper = monitor.messages.get(timeout=5)
+        self.assertTrue(deeper[0], deeper[1])
+        monitor.messages.put(deeper)
+        monitor.scan()
+        self.assertEqual(monitor.latest["jobs"][-1]["conversation"]["mode"], "history")
+        watch_feed.record(database, dict(session="target", event="UserPromptSubmit", agent="parent",
+                                         data={"prompt": "A later decision is outside the checkpoint."}), None)
+        prior = project_history.snapshot(database, 3, {"main.js": {"events": [{"session": "target", "id": 3}]}})
+        self.assertEqual([row["id"] for row in prior], ["H1"])
+        monitor.close()
+
+    def test_review_waits_for_matching_edit_completion_when_snapshot_arrives_first(self):
+        database = self.folder / "watch.sqlite"
+        def capture(event, **data):
+            watch_feed.record(database, dict(session="target", event=event, agent="parent",
+                                             received_at=time.time(), data=data), None)
+
+        capture("UserPromptSubmit", prompt="The export region must stay local.")
+        edit = dict(tool_name="Edit", tool_use_id="write-1", tool_input=dict(file_path=str(self.path)))
+        def review(messages, **opts):
+            packet = json.loads(messages[-1]["content"])
+            self.assertEqual([row["id"] for row in packet["conversation"]], ["H1"])
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["main.js"], client=review, review_history=True)
+        monitor.scan()
+        capture("PreToolUse", **edit)
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        monitor.scan()
+        self.assertIsNone(monitor.flight)
+        self.assertEqual(monitor.pending["main.js"]["events"], [])
+        capture("PostToolUse", **edit, tool_response={"success": True})
+        monitor.scan()
+        event = monitor.pending["main.js"]["events"][0]
+        self.assertEqual(event["id"], 3)
+        result = monitor.messages.get(timeout=5)
+        self.assertTrue(result[0], result[1])
+        monitor.messages.put(result)
+        monitor.scan()
+        self.assertEqual(monitor.latest["jobs"][-1]["capture_through"], 3)
+
+    def test_savant_rechecks_unstructured_findings_with_a_json_schema(self):
+        before = project_files.snapshot(self.root, {})
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        after = project_files.snapshot(self.root, before)
+        changed = project_files.changes(before, after)
+        with patch.object(project_review.Savant, "__call__", side_effect=[
+                Reply(text="The edit needs follow-up."), Reply(text='{"findings":[]}')]) as ask:
+            result = project_review.review(self.root, self.plan, after, changed, ["main.js"], project_review.Savant("test"))
+        self.assertEqual(result.content, {"main.js"})
+        self.assertIsNone(ask.call_args_list[-1].kwargs["tools"])
+        self.assertEqual(ask.call_args_list[-1].kwargs["response_format"], project_review.FINDING_FORMAT)
+
+    def test_adaptive_interview_resume_and_independent_critique(self):
+        folder = self.folder / "planning"
+        folder.mkdir()
+        replies = iter([
+            Reply(text='{"question":"How long must exports be kept?"}'),
+            Reply(text='{"done":true}'),
+        ])
+        draft = {key: value for key, value in self.plan.items() if key != "policy"}
+        revised = dict(draft, constraints=["Keep exports in region local for 14 days."])
+
+        def interviewer(messages, *, limit):
+            return next(replies)
+
+        drafts = iter([draft, revised])
+        prompts = []
+
+        def architect(messages, *, limit):
+            prompts.append(messages[-1]["content"])
+            return Reply(text=json.dumps(next(drafts)))
+
+        def critic(messages, *, limit):
+            self.assertIn("14 days", messages[-1]["content"])
+            return Reply(text='{"issues":["Record the 14-day retention in the plan."]}')
+
+        responses = iter(["A local export service", "/quit"])
+        result = project_planner.interview(folder, interviewer, architect, critic,
+                                           read=lambda _: next(responses), write=lambda _: None)
+        self.assertIsNone(result)
+        result = project_planner.interview(folder, interviewer, architect, critic,
+                                           read=lambda _: "14 days", write=lambda _: None)
+        self.assertEqual(result["constraints"], revised["constraints"])
+        self.assertIn("Record the 14-day retention", prompts[1])
+
+    def test_planning_timeout_retries_and_resumes_saved_answers(self):
+        proposal = {key: value for key, value in self.plan.items() if key != "policy"}
+        responses = iter(["Yes"])
+        output = []
+        attempts = []
+
+        def unavailable(messages, *, limit):
+            attempts.append(messages[-1]["content"])
+            raise TimeoutError("slow stream")
+
+        with patch.object(project_planner, "MAX_QUESTIONS", 1):
+            with self.assertRaisesRegex(project_planner.PlanningTimeout, "resume from your saved progress"):
+                project_planner.interview(self.folder, None, unavailable, None,
+                                          read=lambda _: next(responses), write=output.append)
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0], attempts[1])
+        self.assertIn("Retrying once", " ".join(output))
+        state = project_planner.saved_interview(self.folder / "interview.json")
+        self.assertTrue(state["complete"])
+        self.assertEqual([item["answer"] for item in state["answers"]], ["Yes"])
+
+        result = project_planner.interview(
+            self.folder, None, lambda _, **kwargs: Reply(text=json.dumps(proposal)),
+            lambda _, **kwargs: Reply(text='{"issues":[]}'), read=lambda _: next(responses), write=output.append,
+        )
+        self.assertEqual(result, proposal)
+
+    def test_planning_retries_truncated_stream_with_a_larger_output_limit(self):
+        project_measure.set_enabled(self.folder, True)
+        path = self.folder / "interview.json"
+        state = dict(complete=True, question=None, answers=[dict(question="What should it do?", answer="Export locally")])
+        project_planner.save(path, state)
+        proposal = {key: value for key, value in self.plan.items() if key != "policy"}
+        responses = iter([
+            ("length", '{"version":'),
+            ("stop", json.dumps(proposal)),
+            ("stop", '{"issues":[]}'),
+        ])
+        requests = []
+
+        def connect(request, *, timeout):
+            requests.append(json.loads(request.data))
+            finish, content = next(responses)
+            chunks = [dict(choices=[dict(delta=dict(content=content), finish_reason=finish)]),
+                      dict(choices=[], usage=dict(prompt_tokens=21, completion_tokens=1_000))]
+            response = [f"data: {json.dumps(chunk)}\n".encode() for chunk in chunks]
+            return nullcontext(response + [b"data: [DONE]\n"])
+
+        client = project_review.Savant("test")
+        output = []
+        with patch.object(project_review.urllib.request, "urlopen", side_effect=connect):
+            result = project_planner.interview(self.folder, None, client, client, write=output.append)
+        self.assertEqual(result, proposal)
+        self.assertEqual(project_planner.saved_interview(path)["answers"], state["answers"])
+        self.assertEqual([body["max_tokens"] for body in requests], [20_000, 32_000, 20_000])
+        self.assertEqual(requests[0]["messages"], requests[1]["messages"])
+        self.assertIn("20,000-token output limit", " ".join(output))
+        records = [json.loads(line) for line in (self.folder / "measurements.jsonl").read_text().splitlines()]
+        self.assertEqual([record["finish_reason"] for record in records if record["kind"] == "planning_model"],
+                         ["length", "stop", "stop"])
+
+    def test_planning_reports_an_interrupted_stream_as_a_provider_failure(self):
+        stop = b'data: {"choices":[{"delta":{"content":"{}"},"finish_reason":"stop"}]}\n'
+
+        def disconnected():
+            yield stop
+            raise IncompleteRead(b"")
+
+        client = project_review.Savant("test")
+        responses = [nullcontext([stop]), nullcontext(disconnected())]
+        with patch.object(project_review.urllib.request, "urlopen", side_effect=responses) as connect:
+            with self.assertRaisesRegex(project_planner.PlanningResponseError,
+                                        "ended before its completion marker.*resume from your saved progress"):
+                project_planner.draft(client, [], self.folder, write=lambda _: None)
+        self.assertEqual([json.loads(call.args[0].data)["max_tokens"] for call in connect.call_args_list],
+                         [20_000, 20_000])
+
+    def test_codex_planning_selects_models_and_resumes_saved_answers(self):
+        folder = self.folder / "codex-planning"
+        project_measure.set_enabled(folder, True)
+        answers = [dict(question="What should it do?", answer="Export locally")]
+        project_planner.save(folder / "interview.json", dict(complete=False, question=None, answers=answers))
+        proposal = {key: value for key, value in self.plan.items() if key != "policy"}
+        revised = dict(proposal, constraints=["Keep exports in region local for 14 days."])
+        replies = iter([{"done": True}, proposal, {"issues": ["Add the 14-day retention limit."]}, revised])
+        parser = argparse.ArgumentParser()
+        project_app.arguments(parser.add_subparsers(dest="command"))
+        args = parser.parse_args(["start", "--planning-client", "codex", "--model", "interviewer-model",
+                                  "--planner-model", "architect-model", "--critic-model", "reviewer-model"])
+
+        def codex(command, *, cwd, env, input, **options):
+            self.assertNotEqual(Path(cwd), self.root)
+            self.assertNotIn("SUBQ_API_KEY", env)
+            self.assertEqual(command[-1], "-")
+            self.assertIn("Export locally", input)
+            self.assertNotIn("Export locally", " ".join(command))
+            events = [dict(type="item.completed", item=dict(type="agent_message", text=json.dumps(next(replies)))),
+                      dict(type="turn.completed", usage=dict(input_tokens=42, output_tokens=10))]
+            return CompletedProcess(command, 0, stdout="\n".join(map(json.dumps, events)))
+
+        with patch.object(sys.stdin, "isatty", return_value=True), patch("builtins.input", return_value="y") as consent, \
+             patch.object(project_app.shutil, "which", return_value="/bin/codex"), \
+             patch.object(project_review, "model_key") as subq_key, \
+             patch.object(project_planner.subprocess, "run", side_effect=codex) as run, patch("builtins.print"):
+            self.assertEqual(project_app.plan_interactively(folder, args), revised)
+        self.assertIn("OpenAI", consent.call_args.args[0])
+        subq_key.assert_not_called()
+        models = [call.args[0][-2] for call in run.call_args_list]
+        self.assertEqual(models, ["interviewer-model", "architect-model", "reviewer-model", "architect-model"])
+        records = [json.loads(line) for line in (folder / "measurements.jsonl").read_text().splitlines()]
+        usage = [record for record in records if record["kind"] == "planning_model"]
+        self.assertEqual([record["model"] for record in usage], models)
+        self.assertTrue(all("estimated_microusd" not in record for record in usage))
+        self.assertEqual(project_planner.saved_interview(folder / "interview.json")["answers"], answers)
+
+    def test_planning_request_can_stream_past_review_deadline(self):
+        chunks = [b'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n',
+                  b'data: [DONE]\n']
+        planning = project_review.Savant("test", timeout=project_planner.REQUEST_TIMEOUT,
+                                         socket_timeout=project_planner.SOCKET_TIMEOUT)
+        with patch.object(project_review.urllib.request, "urlopen") as connect:
+            connect.return_value.__enter__.return_value.__iter__.return_value = chunks
+            with patch.object(project_review.time, "monotonic", side_effect=[0, 61, 62]):
+                self.assertEqual(planning([]).text, "ok")
+            self.assertEqual(connect.call_args.kwargs["timeout"], project_planner.SOCKET_TIMEOUT)
+            with patch.object(project_review.time, "monotonic", side_effect=[0, 61]):
+                with self.assertRaisesRegex(TimeoutError, "exceeded 60 seconds"):
+                    project_review.Savant("test")([])
+        with patch.object(project_review.urllib.request, "urlopen", side_effect=URLError(TimeoutError())):
+            with self.assertRaisesRegex(TimeoutError, "connection timed out"):
+                planning([])
+
+    def test_one_supervisor_lock_and_supported_launch_commands(self):
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root / ".state")}):
+            with project_app.local_supervisor(self.root):
+                with self.assertRaisesRegex(ValueError, "already active"):
+                    with project_app.local_supervisor(self.root):
+                        self.fail("A second supervisor took the same lock")
+            with project_app.local_supervisor(self.root):
+                pass
+        self.assertEqual(set(project_app.CLIENTS), {"claude-code", "codex"})
+        self.assertIn("--plugin-dir", project_app.client_command("claude-code", "claude", False))
+        self.assertEqual(project_app.client_command("codex", "codex", True),
+                         ["codex", "--no-daemon", project_app.START_PROMPT])
+
+    def test_claude_project_advisory_delivers_once_in_the_same_turn(self):
+        database = self.folder / "watch.sqlite"
+        events = [
+            dict(session="fixture", event="UserPromptSubmit", agent="parent", data={"prompt": "Do the task"}),
+            dict(session="fixture", event="PostToolUse", agent="parent",
+                 data=dict(tool_name="Edit", tool_input={"file_path": str(self.path)}, tool_response="ok")),
+        ]
+        for event in events:
+            watch_feed.record(database, event, None)
+        monitor = project_watch.Supervisor(self.root)
+        monitor.scan()
+        with mission.project(self.root) as project:
+            state = project.snapshot()
+        monitor.add_finding(dict(rule="C1", path="main.js", message="Check region", quote="local",
+                                 evidence="working tree", events=[dict(id=2, session="fixture")]),
+                            {"main.js": project_files.identity(monitor.files["main.js"])}, state["plan_hash"])
+        monitor.publish(state, "Watching")
+        self.assertIn("main.js", project_advice.take(self.root, database, "fixture"))
+        self.assertIsNone(project_advice.take(self.root, database, "fixture"))
+
+    def test_ready_claude_stop_advisory_defers_handoff_once(self):
+        database = self.folder / "watch.sqlite"
+        monitor = project_watch.Supervisor(self.root, auto_check=True)
+        monitor.scan()
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        for event, data in [
+            ("UserPromptSubmit", {"prompt": "Preserve the local region."}),
+            ("PostToolUse", dict(tool_name="Edit", tool_input={"file_path": str(self.path)}, tool_response="ok")),
+        ]:
+            watch_feed.record(database, dict(session="fixture", event=event, agent="parent", data=data), None)
+        monitor.scan()
+        with mission.project(self.root) as project:
+            state = project.snapshot()
+        monitor.add_finding(dict(rule="C1", path="main.js", message="Changed region", quote="foreign",
+                                 evidence="working tree", events=[dict(id=2, session="fixture")]),
+                            {"main.js": project_files.identity(monitor.files["main.js"])}, state["plan_hash"])
+        monitor.publish(state, "Watching")
+        stop = dict(hook_event_name="Stop", cwd=str(self.root), session_id="fixture")
+        with patch.dict(os.environ, {"DIVERGENCE_EYE_PROJECT_STEER": "1"}), patch("builtins.print") as output:
+            self.assertTrue(claude_watch.capture_and_steer(stop, self.root, database))
+            self.assertEqual(json.loads(output.call_args.args[0])["decision"], "block")
+            monitor.scan(start_jobs=False)
+            self.assertEqual(monitor.handoffs, [])
+            output.reset_mock()
+            self.assertTrue(claude_watch.capture_and_steer(dict(stop, stop_hook_active=True), self.root, database))
+            output.assert_not_called()
+        monitor.scan(start_jobs=False)
+        [handoff] = monitor.handoffs
+        self.assertEqual(handoff["hook"], 4)
+        self.assertEqual(len(handoff["warnings_delivered"]), 1)
+        self.assertIsNotNone(handoff["verification"])
+
+    def test_final_handoff_persists_both_jobs_before_they_start_and_resumes(self):
+        def fake(messages, **opts):
+            saved = project_watch.read_json(self.folder / "supervision.json")
+            self.assertEqual(saved["cursor"], 1)
+            self.assertNotIn("pending", {job["state"] for job in saved["jobs"]})
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["main.js"], client=fake, auto_check=True)
+        monitor.scan()
+        self.path.write_text("export const region = 'other';\n", encoding="utf-8")
+        watch_feed.record(self.folder / "watch.sqlite", dict(session="final", event="Stop", agent="parent", data={}), None)
+        monitor.scan(draining=True, start_jobs=False)
+        saved = project_watch.read_json(monitor.path)
+        self.assertEqual([job["state"] for job in saved["jobs"]], ["pending", "pending"])
+        resumed = project_watch.Supervisor(self.root, allowed=["main.js"], client=fake, auto_check=True)
+        resumed.close()
+        self.assertEqual([job["state"] for job in resumed.jobs], ["completed", "completed"])
+        self.assertEqual(resumed.jobs[1]["result"]["checks"][0]["executed"][0]["argv"], ["true"])
+        self.assertEqual(resumed.latest["milestones"][0]["receipt"]["inputs"], ["main.js"])
+        self.assertEqual(len(resumed.handoffs), 1)
+
+    def test_interrupted_review_retains_and_links_unsettled_reservation(self):
+        reserved, release = threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+
+        def fake(messages, **opts):
+            opts["reserve"](b"fixture", 100)
+            reserved.set()
+            release.wait(5)
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["main.js"], client=fake)
+        monitor.scan()
+        self.path.write_text("export const region = 'other';\n", encoding="utf-8")
+        monitor.scan()
+        self.assertTrue(reserved.wait(5))
+        with patch.object(project_watch, "SHUTDOWN_SECONDS", 0):
+            monitor.close()
+        self.assertEqual(monitor.jobs[0]["state"], "interrupted")
+        self.assertEqual(monitor.latest["unsettled"][0]["job"], monitor.jobs[0]["id"])
+        release.set()
+        monitor.messages.get(timeout=5)
+        with mission.project(self.root) as project:
+            [reservation] = mission_control.unsettled(project)
+            mission_control.settle(project, reservation["id"], 10, None, None, note="confirmed provider receipt")
+            self.assertEqual(mission_control.unsettled(project), [])
+
+    def test_running_check_survives_supervisor_exit_and_reports_completion(self):
+        release = self.folder / "release"
+        self.addCleanup(release.touch)
+        [step] = self.plan["milestones"]
+        revised = dict(self.plan, version=2, milestones=[dict(
+            step, commands=[dict(argv=["sh", "-c", "while [ ! -f .eye/release ]; do sleep 0.02; done"],
+                                 inputs=["main.js"])])])
+        with mission.project(self.root) as project:
+            project.approve(revised, mission.digest(revised), accept_removals=True)
+        monitor = project_watch.Supervisor(self.root, auto_check=True)
+        monitor.scan()
+        self.path.write_text("updated\n", encoding="utf-8")
+        watch_feed.record(self.folder / "watch.sqlite", dict(session="final", event="Stop", agent="parent", data={}), None)
+        with patch.object(project_watch, "SHUTDOWN_SECONDS", 0):
+            monitor.close()
+        self.assertEqual(monitor.jobs[-1]["state"], "running")
+        resumed = project_watch.Supervisor(self.root, auto_check=True)
+        resumed.scan()
+        self.assertIsNone(resumed.check_process)
+        release.touch()
+        self.assertEqual(monitor.check_process.wait(timeout=5), 0)
+        state = project_watch.monitor_status(self.folder / "status.json")
+        self.assertEqual(state["jobs"][-1]["state"], "completed")
+        # A supervisor can exit after importing the worker result and before publishing status.
+        resumed.finish_checks()
+        result_path = project_checks.result_path(self.folder, resumed.jobs[-1]["id"])
+        self.assertFalse(result_path.exists())
+        state = project_watch.monitor_status(self.folder / "status.json")
+        self.assertEqual(state["jobs"][-1]["state"], "completed")
+        resumed.scan()
+        self.assertEqual(resumed.jobs[-1]["state"], "completed")
+        self.assertEqual(len([row for row in resumed.jobs[-1]["transitions"] if row["state"] == "running"]), 1)
+
+    def test_review_coverage_counts_excerpts_and_preserves_unreviewed_paths(self):
+        monitor = project_watch.Supervisor(self.root)
+        monitor.scan()
+        self.path.write_text("x" * (project_files.TEXT_BYTES + 1), encoding="utf-8")
+        private = self.root / "unshared.js"
+        private.write_text("example\n", encoding="utf-8")
+        monitor.scan()
+        self.assertEqual(monitor.latest["coverage_counts"]["skipped"], 2)
+
+        def fake(messages, **opts):
+            packet = json.loads(messages[-1]["content"])
+            self.assertEqual([(row["path"], row["kind"]) for row in packet["evidence"]],
+                             [("main.js", "observed change")])
+            return Reply(text='{"findings":[]}')
+
+        resumed = project_watch.Supervisor(self.root, allowed=["main.js"], client=fake)
+        resumed.scan()
+        result = resumed.messages.get(timeout=5)
+        resumed.messages.put(result)
+        resumed.scan()
+        self.assertIsNone(resumed.flight)
+        self.assertEqual(resumed.latest["coverage"]["main.js"]["outcome"], "metadata only")
+        self.assertEqual(resumed.latest["coverage"]["unshared.js"]["outcome"], "skipped")
+        self.assertEqual(set(resumed.pending), {"main.js", "unshared.js"})
+
+    def test_cli_status_checks_heartbeat_and_the_supervisor_lock(self):
+        path = self.folder / "status.json"
+        project_watch.save_json(path, {"health": "Watching"})
+        self.assertEqual(project_app.monitor_status(path)["health"], "Stale")
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root / ".state")}):
+            with project_app.local_supervisor(self.root) as run:
+                project_watch.save_json(path, dict(health="Watching", run=run, heartbeat=time.time()))
+                self.assertEqual(project_app.monitor_status(path)["health"], "Watching")
+            self.assertEqual(project_app.monitor_status(path)["health"], "Stale")
+
+    def test_cockpit_applies_live_settings_and_revokes_inflight_scope(self):
+        sent, release = threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+
+        def fake(messages, **options):
+            sent.set()
+            release.wait(5)
+            return Reply(text='{"findings":[]}')
+
+        state_home = self.root.parent / "host-state"
+        with patch.dict(os.environ, XDG_STATE_HOME=str(state_home)), \
+                patch.object(project_review, "model_key", return_value="fake-key"), \
+                patch.object(project_review, "Savant", return_value=fake), \
+                project_app.local_supervisor(self.root) as run:
+            monitor = project_watch.Supervisor(self.root, run=run, engine="codex")
+            monitor.scan()
+            board = project_board.Board(self.root, "codex", None)
+            config = dict(client="codex", planning_client="subq", measure=True, remote=True,
+                          auto_check=True, protect=["main.js"], share=["main.js"])
+            board.apply(config)
+            self.path.write_text("updated\n", encoding="utf-8")
+            monitor.scan()
+            self.assertTrue(sent.wait(5))
+            status = board.snapshot()
+            self.assertTrue(status["status"]["measurements"])
+            self.assertTrue(status["status"]["settings"]["auto_check"])
+            self.assertEqual(status["status"]["settings"]["applied"], board.last_settings)
+            self.assertEqual(status["status"]["findings"][0]["rule"], "Protected path")
+            self.assertFalse(project_settings.session_path(run).is_relative_to(self.root))
+            board.apply(dict(config, remote=False))
+            monitor.scan()
+            self.assertTrue(monitor.review_stop.is_set())
+            release.set()
+            deadline = time.monotonic() + 5
+            while monitor.flight and time.monotonic() < deadline:
+                monitor.scan()
+                time.sleep(.01)
+            self.assertIsNone(monitor.flight)
+            self.assertFalse(monitor.latest["remote"])
+            self.assertIn("main.js", monitor.pending)
+            self.assertEqual(monitor.jobs[0]["state"], "interrupted")
+
+    def test_cockpit_approves_allowance_before_scaffold_tests_exist(self):
+        [step] = self.plan["milestones"]
+        plan = dict(self.plan, version=2, milestones=[dict(step, checks=["tests/test_future.py"])])
+        del plan["policy"]
+        with mission.project(self.root) as project:
+            project.approve(plan, mission.digest(plan), accept_removals=True)
+        board = project_board.Board(self.root, "codex", None)
+        state_home = self.root.parent / "host-state"
+        with patch.dict(os.environ, XDG_STATE_HOME=str(state_home)):
+            with project_app.local_supervisor(self.root) as run:
+                project_watch.save_json(self.folder / "status.json",
+                                        dict(health="Watching", run=run, heartbeat=time.time()))
+                board.allowance(dict(allowance="1.25", revision=mission.digest(plan)))
+                self.assertEqual(board.plan()["limit"], 0)
+                self.assertEqual(board.snapshot()["pending_allowance"]["micros"], 1_250_000)
+            with patch.object(project_board, "terminal_command", return_value=["true"]), \
+                    patch.object(project_board.shutil, "which", return_value="codex"):
+                board.launch(dict(client="codex", planning_client="subq"))
+                board.launching.child.wait(timeout=5)
+                board.launching.directory.cleanup()
+            self.assertFalse(project_settings.allowance_path(self.root).exists())
+            with self.assertRaisesRegex(ValueError, "plan changed"):
+                board.allowance(dict(allowance="1", revision=mission.digest(plan)))
+        self.assertEqual(board.plan()["limit"], 1_250_000)
+        self.assertEqual(board.plan()["version"], 3)
+        with mission.project(self.root) as project:
+            self.assertEqual(project.plan()["milestones"], plan["milestones"])
+
+    def test_terminal_runs_with_cockpit_path_after_a_terminal_resets_it(self):
+        terminal = self.root / "test-terminal"
+        terminal.write_text('#!/bin/sh\nPATH=/usr/bin:/bin exec "$@"\n', encoding="utf-8")
+        terminal.chmod(0o700)
+        helper = self.root / "check-launch-path"
+        helper.write_text("#!/bin/sh\nexit 23\n", encoding="utf-8")
+        helper.chmod(0o700)
+        with patch.dict(os.environ, {"PATH": f"{self.root}:/usr/bin:/bin"}):
+            launch = project_board.TerminalLaunch(["check-launch-path"], [str(terminal)])
+        self.addCleanup(launch.directory.cleanup)
+        self.assertEqual(launch.child.wait(timeout=5), 23)
+        self.assertIn("Divergence-Eye exited with status 23", launch.error(preparing=False))
+
+    def test_terminal_proxy_success_without_wsl_start_is_not_a_session(self):
+        launch = project_board.TerminalLaunch(["false"], ["true"])
+        self.addCleanup(launch.directory.cleanup)
+        self.assertEqual(launch.child.wait(timeout=5), 0)
+        self.assertIsNone(launch.error(preparing=False))
+        with patch.object(project_board.time, "monotonic", return_value=launch.deadline + 1):
+            self.assertIn("terminal did not report back", launch.error(preparing=False))
+
+    def test_manual_launch_keeps_current_settings_and_shell_quotes_paths(self):
+        root = self.root.parent / "other workspace; 'draft'"
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root / ".eye" / "state")}), \
+                patch.object(project_board.project_review, "model_key", side_effect=ValueError("No API key")), \
+                patch.object(project_board.shutil, "which", return_value=None):
+            board = project_board.Board(root, "codex", None)
+            command = board.launch(
+                dict(client="codex", planning_client="subq", measure=True, protect=["config/local settings"]),
+                manual=True,
+            )
+            preferences = board.snapshot()["preferences"]
+            self.assertTrue(preferences["measure"])
+        argv = shlex.split(command)
+        self.assertEqual(argv[argv.index("--project") + 1], str(root))
+        self.assertIn("--measure", argv)
+        self.assertIn("--protect=config/local settings", argv)
+        self.assertIsNone(board.launching)
+
+    def test_command_receipt_reopens_for_a_git_visible_undeclared_override(self):
+        [step] = self.plan["milestones"]
+        revised = dict(self.plan, version=2, milestones=[dict(
+            step, commands=[dict(argv=["test", "!", "-f", "settings.override"], inputs=["main.js"])])])
+        with mission.project(self.root) as project:
+            project.approve(revised, mission.digest(revised), accept_removals=True)
+            self.assertTrue(project.check("export")[0])
+            self.assertEqual(mission.task(project.snapshot(), "export")["status"], "verified")
+            (self.root / "settings.override").write_text("example\n", encoding="utf-8")
+            state = project.snapshot()
+            self.assertEqual(mission.task(state, "export")["status"], "stale")
+            receipt = project.verification_receipts(state["version"])["export"]
+            self.assertEqual(receipt["inputs"], ["main.js"])
+            self.assertTrue(receipt["git_workspace"])
+            self.assertFalse(project.check("export")[0])
+
+    def test_codex_patch_attribution_links_each_changed_path_to_handoff(self):
+        monitor = project_watch.Supervisor(self.root)
+        monitor.scan()
+        self.path.write_text("updated\n", encoding="utf-8")
+        (self.root / "new.js").write_text("added\n", encoding="utf-8")
+        database = self.folder / "watch.sqlite"
+        watch_feed.record(database, dict(source="codex", session="codex/test", event="PostToolUse", agent="parent",
+                                         data=dict(tool_name="apply_patch", tool_response="Exit code: 0\nOutput:\n"
+                                                   "Success. Updated the following files:\nM main.js\nA new.js\n")), None)
+        watch_feed.record(database, dict(session="codex/test", event="Stop", agent="parent", data={}), None)
+        monitor.scan()
+        self.assertEqual(set(monitor.handoffs[0]["paths"]), {"main.js", "new.js"})
+        self.assertEqual([row["events"][0]["id"] for row in monitor.latest["changes"]], [1, 1])

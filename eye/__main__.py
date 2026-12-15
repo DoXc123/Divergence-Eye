@@ -1,4 +1,4 @@
-"""Offline entry points for the Divergent Eye cockpit and evidence."""
+"""Plan, supervise and audit a local coding project."""
 import argparse
 import webbrowser
 
@@ -10,7 +10,7 @@ def main():
     demo.add_argument("view", nargs="?", default="audit",
                       choices=("audit", "tour", "study", "mission", "v2", "independent", "warning", "shuttle", "costs", "monitor"))
     demo.add_argument("--no-open", action="store_true", help="print the file URL only")
-    from . import audit, mission
+    from . import audit, mission, project_app, project_board
     from tools import build_replay, cockpit, demo_data, economics, mission_replay
 
     audit.arguments(commands.add_parser("audit", help="inspect a before-merge handoff"))
@@ -18,7 +18,13 @@ def main():
     cockpit.arguments(commands.add_parser("watch", help="publish a local watcher snapshot"))
     commands.add_parser("costs", help="show recorded usage and estimated list-price costs")
     commands.add_parser("verify", help="check the saved evidence against the cockpit data")
+    project_app.arguments(commands)
+    project_board.arguments(commands)
     args = parser.parse_args()
+    if args.command in {"start", "status", "review", "measure"}:
+        raise SystemExit(project_app.run(args, parser))
+    if args.command == "cockpit":
+        raise SystemExit(project_board.run(args, parser))
     if args.command == "demo":
         route = {"v2": "?v=2#mission", "tour": "#tour-audit"}.get(args.view, "#" + args.view)
         url = (demo_data.ROOT / "viewer/cockpit.html").as_uri() + route

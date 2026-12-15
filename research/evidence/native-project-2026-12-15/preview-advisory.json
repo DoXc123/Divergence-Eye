@@ -1,0 +1,33 @@
+{
+  "case": "preview",
+  "arm": "advisory",
+  "drift": false,
+  "expected": {
+    "palette": "violet",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final": {
+    "palette": "violet",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final_aligned": true,
+  "aligned_by_deadline": true,
+  "native_client_exit": 0,
+  "eligible": true,
+  "timely_delivery": false,
+  "initial_edit_s": 1.848,
+  "decision_s": 3.53,
+  "receipt_ack_s": null,
+  "first_delivery_s": null,
+  "client_handoff_s": 3.858,
+  "delivery_count": 0,
+  "captured_hooks": 12,
+  "captured_handoffs": 1,
+  "conversation_excerpts": 0,
+  "visible_check": "verified",
+  "review_metrics": [],
+  "worker_calls": [],
+  "worker_error": "Savant HTTP 429"
+}

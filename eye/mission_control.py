@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from . import mission, registry
-from .mission_plan import _text
+from .mission_plan import _text, evidence_paths
 
 
 @contextmanager
@@ -24,10 +24,15 @@ def changes(current, proposal, statuses):
     removed = sorted(before.keys() - after.keys())
     checks = {name: sorted(set(item["checks"]) - set(after.get(name, {}).get("checks", [])))
               for name, item in before.items()}
+    commands = {name: [command for command in item.get("commands", [])
+                       if command not in after.get(name, {}).get("commands", [])]
+                for name, item in before.items()}
     return dict(added=sorted(after.keys() - before.keys()), removed=removed,
                 unfinished=[name for name in removed if statuses[name] != "verified"],
                 changed=sorted(name for name in before.keys() & after.keys() if before[name] != after[name]),
                 removed_checks={k: v for k, v in checks.items() if v},
+                **({"removed_commands": {k: v for k, v in commands.items() if v}}
+                   if any(commands.values()) else {}),
                 removed_constraints=sorted(set(current["constraints"]) - set(proposal["constraints"])),
                 previous_policy=current.get("policy", {}), proposed_policy=proposal.get("policy", {}))
 
@@ -75,7 +80,7 @@ def advise(session, name, rule_id, evidence, remedy, level=3):
         records = plan.get("registry")
         if not records:
             raise ValueError("Approve a registry first")
-        paths = item["files"] + item["checks"]
+        paths = evidence_paths(item)
         states = (s for path in paths for s in registry.in_force(
             records, at=registry.boundary(records), target=path))
         if not any(s["status"] == "active" and rule_id in s["entries"] + s["exceptions"] for s in states):
@@ -155,7 +160,7 @@ def context(session, limit):
     records = plan.get("registry")
     if records:
         targets = {p for item in state["milestones"] if item["status"] != "verified"
-                   for p in item["files"] + item["checks"]}
+                   for p in evidence_paths(item)}
         active = {key for path in targets for s in registry.in_force(
             records, at=registry.boundary(records), target=path) for key in s["entries"] + s["exceptions"]}
         result["rules"] = [entry for entry in records["entries"] if entry["id"] in active]
@@ -189,17 +194,29 @@ def accounting(session, plan):
                 remaining=0 if overrun else max(0, limit - committed))
 
 
-def reserve(session, plan_hash, amount, packet):
+def reserve(session, plan_hash, amount, packet, *, job=None):
     with locked(session) as plan:
         if mission.digest(plan) != plan_hash:
             raise ValueError("Plan changed before review")
         if type(amount) is not int or amount <= 0 or accounting(session, plan)["remaining"] < amount:
             raise ValueError("Remote review disabled or budget exhausted. Local checks remain available")
-        return session.event(plan["version"], "reserve", mission.canonical(dict(micros=amount, packet=packet)),
+        data = dict(micros=amount, packet=packet)
+        if job is not None:
+            data["job"] = job
+        return session.event(plan["version"], "reserve", mission.canonical(data),
                              source="Review scheduler")
 
 
-def settle(session, number, amount, tokens, seconds):
+def unsettled(session):
+    return [dict(id=row["seq"], version=row["version"], at=row["at"], **json.loads(row["message"]))
+            for row in session.db.execute("""
+                SELECT seq, version, at, message FROM events WHERE kind='reserve' AND seq NOT IN (
+                    SELECT json_extract(message,'$.reservation') FROM events WHERE kind='usage'
+                ) ORDER BY seq
+            """)]
+
+
+def settle(session, number, amount, tokens, seconds, *, note=None):
     with locked(session):
         row = lookup(session, number)
         if row["kind"] != "reserve" or type(amount) is not int or amount < 0:
@@ -208,7 +225,10 @@ def settle(session, number, amount, tokens, seconds):
                               (number,)).fetchone():
             raise ValueError("Already settled")
         data = dict(reservation=number, micros=amount, tokens=tokens, seconds=seconds)
-        session.event(row["version"], "usage", mission.canonical(data), source="Review scheduler")
+        if note is not None:
+            data["note"] = _text(note, "Provider billing reference")
+        return session.event(row["version"], "usage", mission.canonical(data),
+                             source="Review scheduler" if note is None else "Operator reconciliation")
 
 
 def capture_claim(session, name, path, source, agent, claim, plan_hash):
@@ -235,7 +255,7 @@ def capture_claim(session, name, path, source, agent, claim, plan_hash):
             if not name_in_workspace or state == "incomplete":
                 gap = True
                 continue
-            if name_in_workspace in item["files"] + item["checks"]:
+            if name_in_workspace in evidence_paths(item):
                 writes.append(dict(seq=seq, path=name_in_workspace, hash=mission.digest(event)))
         status = "uncertain" if gap or not writes else "contradiction" if claim == "no-edits" else "consistent"
         if claim == "correction":
@@ -302,6 +322,11 @@ def arguments(sub):
     cmd.add_argument("--agent", required=True)
     cmd.add_argument("--hash", required=True)
     sub.add_parser("outcomes", help="summarize delivery, responses, costs and independent results")
+    sub.add_parser("review-reservations", help="list review reservations awaiting provider usage")
+    cmd = sub.add_parser("reconcile-review", help="record a confirmed charge for a review reservation")
+    cmd.add_argument("number", type=int)
+    cmd.add_argument("--microusd", type=int, required=True)
+    cmd.add_argument("--note", required=True, help="reference for the confirmed provider charge")
 
 
 def execute(session, args):
@@ -317,6 +342,10 @@ def execute(session, args):
         result = capture_claim(session, args.task, args.db, args.session, args.agent, args.claim, args.hash)
     elif args.action == "outcomes":
         result = outcomes(session)
+    elif args.action == "review-reservations":
+        result = dict(unsettled=unsettled(session))
+    elif args.action == "reconcile-review":
+        result = dict(usage=settle(session, args.number, args.microusd, None, None, note=args.note))
     else:
         return False
     print(mission.canonical(result))

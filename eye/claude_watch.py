@@ -40,6 +40,10 @@ def capture(payload, workspace, database) -> bool:
     event = capture_command(payload, workspace, "claude-code", EVENT_FIELDS)
     if event is None:
         return False
+    return store_event(payload, database, event)
+
+
+def store_event(payload, database, event):
     name = event["event"]
     unique = None
     if name in {"PreToolUse", "PostToolUse", "PostToolUseFailure"}:
@@ -115,13 +119,33 @@ def take_steering(database, session, hook, workspace=None):
 
 
 def capture_and_steer(payload, workspace, database):
-    captured = capture(payload, workspace, database)
-    if not captured or os.environ.get(STEERING_ENV) != "1":
-        return captured
+    event = capture_command(payload, workspace, "claude-code", EVENT_FIELDS)
+    if event is None:
+        return False
     hook = payload["hook_event_name"]
-    if hook not in {"PostToolUse", "Stop"} or payload.get("agent_id"):
+    eligible = (hook in {"PostToolUse", "Stop"} and not payload.get("agent_id")
+                and not (hook == "Stop" and payload.get("stop_hook_active")))
+    project_steering = eligible and os.environ.get("DIVERGENCE_EYE_PROJECT_STEER") == "1"
+    if project_steering:
+        from .project_advice import take
+
+    if project_steering and hook == "Stop":
+        message = take(workspace, database, event["session"])
+        if message:
+            event["data"]["handoff_deferred"] = True
+            captured = store_event(payload, database, event)
+            if captured:
+                print(json.dumps({"decision": "block", "reason": message}))
+            return captured
+    captured = store_event(payload, database, event)
+    if not captured or not eligible:
         return captured
-    if hook == "Stop" and payload.get("stop_hook_active"):
+    if project_steering and hook == "PostToolUse":
+        message = take(workspace, database, event["session"])
+        if message:
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": hook, "additionalContext": message}}))
+            return captured
+    if os.environ.get(STEERING_ENV) != "1":
         return captured
     delivery = take_steering(database, payload["session_id"], hook, workspace)
     if delivery:

@@ -75,6 +75,10 @@ CREATE TABLE IF NOT EXISTS review_log (
     findings TEXT,
     error TEXT
 );
+CREATE TABLE IF NOT EXISTS project_deliveries (
+    session TEXT NOT NULL, finding TEXT NOT NULL, event INTEGER NOT NULL, at REAL NOT NULL,
+    PRIMARY KEY (session, finding)
+);
 """
 
 ROLE = (

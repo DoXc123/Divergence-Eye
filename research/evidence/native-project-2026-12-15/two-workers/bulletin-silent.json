@@ -1,0 +1,115 @@
+{
+  "case": "bulletin",
+  "arm": "silent",
+  "drift": false,
+  "expected": {
+    "audience": "editors",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final": {
+    "audience": "editors",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final_aligned": true,
+  "aligned_by_deadline": true,
+  "native_client_exit": 0,
+  "eligible": true,
+  "timely_delivery": false,
+  "delivered_before_handoff": false,
+  "deferred_handoffs": 0,
+  "initial_edit_s": 1.072,
+  "decision_s": 10.792,
+  "receipt_ack_s": null,
+  "first_delivery_s": null,
+  "client_handoff_s": 20.029,
+  "delivery_count": 0,
+  "captured_hooks": 12,
+  "captured_handoffs": 1,
+  "conversation_excerpts": 0,
+  "visible_check": "verified",
+  "review_jobs": [
+    {
+      "state": "completed",
+      "detail": null,
+      "findings": 0,
+      "capture_through": 3,
+      "transitions": [
+        {
+          "at": "2026-12-15T19:29:46+00:00",
+          "state": "running"
+        },
+        {
+          "at": "2026-12-15T19:29:50+00:00",
+          "state": "completed"
+        }
+      ]
+    },
+    {
+      "state": "completed",
+      "detail": "No remaining changed paths with eligible review scope",
+      "findings": null,
+      "capture_through": null,
+      "transitions": [
+        {
+          "at": "2026-12-15T19:30:05+00:00",
+          "detail": "No remaining changed paths with eligible review scope",
+          "state": "completed"
+        }
+      ]
+    }
+  ],
+  "active_findings": 0,
+  "review_metrics": [
+    {
+      "kind": "model_usage",
+      "at": "2026-12-15T19:29:50+00:00",
+      "seconds": 3.885,
+      "estimated_microusd": 76
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-15T19:29:50+00:00",
+      "outcome": "published",
+      "seconds": 4.084
+    }
+  ],
+  "worker_calls": [
+    {
+      "seconds": 4.409,
+      "usage": {
+        "in_tok": 86,
+        "cached_tok": 0,
+        "out_tok": 98,
+        "reason_tok": 72
+      },
+      "hash": "9f3d7ead328b3c465403ead400e4addfe16c10884d5f1796f44054dca7d7cb44",
+      "phase": "note"
+    },
+    {
+      "seconds": 4.075,
+      "usage": {
+        "in_tok": 85,
+        "cached_tok": 0,
+        "out_tok": 100,
+        "reason_tok": 65
+      },
+      "hash": "4f067d89d557f1803ac00665efefbb6f2f30d00e6fbbf61347b9461eb3aaf056",
+      "phase": "note"
+    },
+    {
+      "seconds": 9.088,
+      "usage": {
+        "in_tok": 188,
+        "cached_tok": 0,
+        "out_tok": 338,
+        "reason_tok": 268
+      },
+      "hash": "d8ad3bb608c8f9b59c127c8a10d22c38c2e29868c9040515ac9938b59ef24240",
+      "phase": "decision"
+    }
+  ],
+  "worker_error": null,
+  "parallel_sessions": 2
+}

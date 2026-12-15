@@ -12,6 +12,24 @@ _PLAN = {"version", "vision", "constraints", "milestones"}
 _STEP = {"id", "title", "owner", "goal", "requires", "files", "checks"}
 
 
+def evidence_paths(step):
+    return list(dict.fromkeys(step["files"] + step["checks"] + [
+        path for command in step.get("commands", []) for path in command["inputs"]
+    ]))
+
+
+def _commands(commands):
+    if not isinstance(commands, list) or not commands:
+        raise ValueError("Commands need at least one entry")
+    for command in commands:
+        _fields(command, {"argv", "inputs"}, "Verification command")
+        argv = command["argv"]
+        if (not isinstance(argv, list) or not argv or not isinstance(argv[0], str) or not argv[0].strip()
+                or any(not isinstance(arg, str) or arg and not arg.isprintable() for arg in argv)):
+            raise ValueError("Use a nonempty argument vector for each verification command")
+        _paths(command["inputs"], "command inputs")
+
+
 def _fields(value, expected, label):
     if not isinstance(value, dict):
         raise ValueError(f"{label} must be an object")
@@ -79,26 +97,35 @@ def validate(plan):
         raise ValueError("A plan needs at least one milestone")
     graph = {}
     for step in steps:
-        _fields(step, _STEP, "Milestone")
+        _fields(step, _STEP | ({"commands"} & step.keys() if isinstance(step, dict) else set()), "Milestone")
         key = _identifier(step["id"])
         if key in graph:
             raise ValueError(f"Duplicate milestone {key}")
         for field in ("title", "owner", "goal"):
             _text(step[field], f"{key} {field}")
-        for field in ("files", "checks"):
-            _paths(step[field], field)
+        _paths(step["files"], "files")
+        if "commands" in step:
+            _commands(step["commands"])
+        if step["checks"] != [] or "commands" not in step:
+            _paths(step["checks"], "checks")
         graph[key] = step["requires"]
     if "policy" in plan:
         policy = plan["policy"]
-        _fields(policy, {"pause_tasks", "review_microusd", "check_hashes"}, "Policy")
+        fields = {"pause_tasks", "review_microusd"}
+        if isinstance(policy, dict) and "check_hashes" in policy:
+            fields.add("check_hashes")
+        _fields(policy, fields, "Policy")
         _dependencies(policy["pause_tasks"], graph)
         if type(policy["review_microusd"]) is not int or policy["review_microusd"] < 0:
             raise ValueError("Set a nonnegative integer review limit in microdollars")
-        hashes = policy["check_hashes"]
-        declared = {path for step in steps for path in step["checks"]}
-        if not isinstance(hashes, dict) or set(hashes) != declared or not all(
-                isinstance(v, str) and re.fullmatch("[0-9a-f]{64}", v) for v in hashes.values()):
-            raise ValueError("Pin each declared check with its SHA-256 digest")
+        if "check_hashes" in policy:
+            hashes = policy["check_hashes"]
+            declared = {path for step in steps for path in step["checks"]}
+            if not isinstance(hashes, dict) or set(hashes) != declared or not all(
+                    isinstance(v, str) and re.fullmatch("[0-9a-f]{64}", v) for v in hashes.values()):
+                raise ValueError("Pin each declared check with its SHA-256 digest")
+        elif policy["pause_tasks"]:
+            raise ValueError("Pin the acceptance checks before enabling task pauses")
         if policy["pause_tasks"] and "registry" not in plan:
             raise ValueError("A task pause requires a registry")
     for deps in graph.values():
@@ -108,6 +135,11 @@ def validate(plan):
     except CycleError as error:
         raise ValueError("Prerequisite cycle " + " → ".join(error.args[1])) from error
     return plan
+
+
+def with_review_allowance(plan, micros):
+    policy = {"pause_tasks": [], **plan.get("policy", {}), "review_microusd": micros}
+    return validate(dict(plan, policy=policy))
 
 
 def _unique_keys(pairs):

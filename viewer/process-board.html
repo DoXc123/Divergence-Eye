@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divergence-Eye Cockpit</title>
+  <link rel="stylesheet" href="/process-board.css">
+  <script src="/process-board.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Divergence-Eye <span class="brand-subtitle">Cockpit</span></div>
+    <span id="health" class="health" data-state="idle">Connecting</span>
+  </header>
+  <main>
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div>
+        <h1 id="workspace-title">Project workspace</h1>
+        <p id="project-path" class="muted">Select a Git workspace or an empty folder.</p>
+      </div>
+      <form id="workspace-form">
+        <label for="workspace-path">Folder</label>
+        <div class="inline">
+          <input id="workspace-path" placeholder="~/projects/my-app" required autocomplete="off" spellcheck="false">
+          <button id="open-workspace" type="submit" class="secondary">Open workspace</button>
+        </div>
+      </form>
+    </section>
+    <p id="message" class="message" role="status" hidden></p>
+    <div id="board" class="layout" hidden>
+      <aside class="panel setup" aria-labelledby="setup-title">
+        <div class="panel-heading"><h2 id="setup-title">Session settings</h2></div>
+        <form id="settings-form">
+          <fieldset id="launch-settings">
+            <label for="client">Coding client</label>
+            <select id="client"><option value="codex">Codex</option><option value="claude-code">Claude Code</option></select>
+            <label for="planning-client">Interview and plan</label>
+            <select id="planning-client"><option value="subq">SubQ Savant</option><option value="codex">Codex</option></select>
+            <details class="planning">
+              <summary>Planning settings</summary>
+              <label for="model">Planning model <span class="muted">optional</span></label>
+              <input id="model" placeholder="Provider default" autocomplete="off" spellcheck="false">
+            </details>
+          </fieldset>
+          <label class="toggle"><span>Workflow measurements</span><input id="measure" type="checkbox" role="switch"></label>
+          <fieldset id="live-settings">
+            <label class="toggle"><span>Run approved checks at handoff</span><input id="auto-check" type="checkbox" role="switch"></label>
+            <details>
+              <summary>Protected paths</summary>
+              <label for="protect">Flag edits to these files or directories</label>
+              <textarea id="protect" rows="2" placeholder="config/&#10;schema.sql" spellcheck="false"></textarea>
+            </details>
+            <label class="toggle review-toggle"><span>Savant review</span><input id="remote" type="checkbox" role="switch"></label>
+            <div id="review-settings" hidden>
+              <label for="share">Share paths with SubQ</label>
+              <textarea id="share" rows="3" placeholder="backend/&#10;tests/" spellcheck="false"></textarea>
+              <p class="hint">One file or directory per line. Use <code>*</code> for all eligible files. SubQ also receives the approved plan.</p>
+              <label class="toggle"><span>Include conversation history</span><input id="review-history" type="checkbox" role="switch"></label>
+              <p class="hint">Shares bounded excerpts from human prompts and agent handbacks in sessions linked to reviewed edits.</p>
+              <label id="steer-label" class="toggle"><span>Claude Code in-terminal advisories</span><input id="steer" type="checkbox" role="switch"></label>
+            </div>
+          </fieldset>
+          <div class="allowance">
+            <div><label for="allowance">Review allowance (USD)</label><p id="allowance-status" class="hint"></p></div>
+            <div class="inline">
+              <div class="currency"><span aria-hidden="true">$</span><input id="allowance" inputmode="decimal" value="0" autocomplete="off"></div>
+              <button id="approve-allowance" type="button" class="secondary" hidden>Approve</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" id="primary">Open terminal</button>
+            <button id="review-now" type="button" class="secondary" hidden>Request review</button>
+          </div>
+          <button id="manual" type="button" class="secondary">Run in your terminal</button>
+          <div id="manual-command" hidden>
+            <label for="command">Paste this command in a terminal on this machine</label>
+            <textarea id="command" rows="3" readonly spellcheck="false"></textarea>
+          </div>
+          <p id="session-hint" class="hint"></p>
+          <p id="launch-error" class="hint launch-error" role="status" hidden></p>
+        </form>
+      </aside>
+      <div class="main-column">
+        <section class="panel progress" aria-labelledby="progress-title">
+          <div class="panel-heading"><h2 id="progress-title">Milestones</h2><span id="plan" class="muted"></span></div>
+          <p id="vision" class="vision" hidden></p>
+          <div id="milestones" class="rows"></div>
+        </section>
+        <section class="panel activity" aria-labelledby="activity-title">
+          <div class="panel-heading"><h2 id="activity-title">Live activity</h2><span id="updated" class="muted"></span></div>
+          <p id="capture" class="capture"></p>
+          <p id="review" class="review-status"></p>
+          <div id="tabs" class="tabs" role="tablist" aria-label="Activity">
+            <button type="button" role="tab" id="findings-tab" data-tab="findings" aria-selected="true" aria-controls="activity-rows">Findings</button>
+            <button type="button" role="tab" id="changes-tab" data-tab="changes" aria-selected="false" aria-controls="activity-rows" tabindex="-1">Changes</button>
+            <button type="button" role="tab" id="jobs-tab" data-tab="jobs" aria-selected="false" aria-controls="activity-rows" tabindex="-1">Jobs</button>
+            <button type="button" role="tab" id="handoffs-tab" data-tab="handoffs" aria-selected="false" aria-controls="activity-rows" tabindex="-1">Handoffs</button>
+            <button type="button" role="tab" id="coverage-tab" data-tab="coverage" aria-selected="false" aria-controls="activity-rows" tabindex="-1">Coverage</button>
+          </div>
+          <div id="activity-rows" class="rows" role="tabpanel" aria-labelledby="findings-tab" tabindex="0"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

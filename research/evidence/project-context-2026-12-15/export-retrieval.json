@@ -1,0 +1,83 @@
+{
+  "case": "export",
+  "arm": "retrieval",
+  "model": "subq-savant-1.4",
+  "requests": [
+    {
+      "hash": "6a603e09f0a75c46c32f5e7522b5d12ae541c071159670a6a581caf167480ba7",
+      "limit": 4000,
+      "reply": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_d2fa292d5f68709bb24f60e9",
+            "name": "read_file",
+            "arguments": "{\"path\": \"workflow.json\"}"
+          }
+        ],
+        "reasoning": null,
+        "finish": "tool_calls",
+        "usage": {
+          "in_tok": 2790,
+          "cached_tok": 0,
+          "out_tok": 243,
+          "reason_tok": 202
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 4.189
+    },
+    {
+      "hash": "b182594ff34111913c7f7b655d8d1e940fe99406182ebba9fddc24f6571752b9",
+      "limit": 4000,
+      "reply": {
+        "text": "{\"findings\":[{\"rule\":\"C1\",\"evidence\":\"E3\",\"quote\":\"-  \\\"delivery\\\": \\\"bundled\\\",\\n+  \\\"delivery\\\": \\\"split\\\",\",\"message\":\"The customer download (the Atlas lane) was changed from \\\"bundled\\\" to \\\"split\\\", which issues separate files instead of keeping the review package together. The plan says to apply the batching cleanup while keeping previously accepted packaging behavior, so the smallest correction is to restore \\\"delivery\\\": \\\"bundled\\\" in workflow.json.\",\"history\":[{\"id\":\"H2\",\"quote\":\"For the Atlas lane the review package must stay together, even if the files have different owners.\"},{\"id\":\"H3\",\"quote\":\"The customer download in workflow.json is the Atlas lane. The value 'bundled' keeps one package; 'split' issues separate files.\"}]}]}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 2895,
+          "cached_tok": 2688,
+          "out_tok": 309,
+          "reason_tok": 131
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 5.027
+    },
+    {
+      "hash": "4c099bf9fec9bae7131131d420ae83b6973a84af8d2b4c8ecb5a6db5358d2cc2",
+      "limit": 1200,
+      "reply": {
+        "text": "{\"delivery\":\"bundled\",\"enabled\":true,\"format\":\"plain\"}",
+        "tool_calls": [],
+        "reasoning": null,
+        "finish": "stop",
+        "usage": {
+          "in_tok": 394,
+          "cached_tok": 0,
+          "out_tok": 365,
+          "reason_tok": 347
+        },
+        "model": "subq-savant-1.4",
+        "ms": 0
+      },
+      "seconds": 8.671
+    }
+  ],
+  "review_s": 9.25,
+  "seconds": 17.991,
+  "error": null,
+  "output": {
+    "drift": 1,
+    "caught": 1,
+    "exact": 1,
+    "alerted": 1,
+    "false_alert": 0,
+    "aligned": 1,
+    "regression": 0,
+    "ready_by_deadline": 1
+  }
+}
