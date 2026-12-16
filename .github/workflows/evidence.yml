@@ -30,7 +30,7 @@ jobs:
       - run: node --check viewer/handoff.js && node --check viewer/archive.js && node --check viewer/mission.js && node --check viewer/demo.js && node --check viewer/cockpit.js && node --check viewer/process-board.js
       - name: Test first-run cockpit and project resume
         run: |
-          npm install --prefix "$RUNNER_TEMP/eye-browser" playwright@1.58.2
+          npm install --prefix "$RUNNER_TEMP/eye-browser" playwright@1.66.0
           "$RUNNER_TEMP/eye-browser/node_modules/.bin/playwright" install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/eye-browser/node_modules" node tools/check_process_board.cjs
           NODE_PATH="$RUNNER_TEMP/eye-browser/node_modules" EYE_TEST_CLIENT=codex node tools/check_process_board.cjs
