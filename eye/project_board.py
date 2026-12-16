@@ -20,7 +20,7 @@ from uuid import uuid4
 from urllib.parse import unquote, urlsplit, urlunsplit
 import webbrowser
 
-from . import mission, mission_control, project_acceptance, project_amendment, project_app, project_clients, project_files, project_measure, project_repair, project_review, project_settings
+from . import mission, mission_control, project_acceptance, project_amendment, project_app, project_archive, project_clients, project_files, project_measure, project_repair, project_review, project_settings
 from . import project_watch, register, registry
 from .mission_plan import with_review_allowance
 
@@ -367,6 +367,26 @@ class Board:
         self.finding_view = view
         return view
 
+    def finding(self, data):
+        operation = data.get("operation", "reopen")
+        if operation == "reopen":
+            return self.reopen_finding(data)
+        if operation not in ("defer", "dispute"):
+            raise ValueError("Unknown finding action")
+        with mission.project(self.root) as project:
+            if operation == "defer":
+                return project_repair.defer(project, data.get("id"), actor=data.get("actor", "owner"),
+                                            note=data.get("note", ""))
+            return project_repair.dispute(project, data.get("id"), actor=data.get("actor", "owner"),
+                                          note=data.get("note", ""),
+                                          counterevidence=data.get("counterevidence", ""))
+
+    def archive(self):
+        if not (self.root / ".eye/mission.sqlite").is_file():
+            return []
+        with mission.project(self.root) as project:
+            return project_archive.rows(project)
+
     def proposal(self, data):
         operation, key = data.get("operation"), data.get("id")
         if not key:
@@ -379,6 +399,11 @@ class Board:
                             duplicate=bool(receipt and receipt.get("duplicate")))
             if operation == "decline":
                 return project_amendment.decline(project, key, note=data.get("note", ""))
+            if operation == "defer":
+                return project_amendment.defer(project, key, note=data.get("note", ""))
+            if operation == "dispute":
+                return project_amendment.dispute(project, key, note=data.get("note", ""),
+                                                 counterevidence=data.get("counterevidence", ""))
             if operation == "show":
                 return next(row for row in project_amendment.proposals(project) if row["proposal"] == key)
             raise ValueError("Unknown proposal action")
@@ -413,7 +438,7 @@ class Board:
                     live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
                     capabilities=project_clients.table(), repairs=self.repairs(), proposals=self.proposals(),
                     plan_history=self.plan_history(), register_archive=self.register_archive(),
-                    finding_archive=self.finding_view,
+                    finding_archive=self.finding_view, archive=self.archive(),
                     acceptance=project_acceptance.read(self.root, monitor),
                     can_set_up=can_set_up, suggested_check=suggested_check(self.root) if can_set_up else "",
                     pending_allowance=pending, can_focus=bool(live and windows_focus_command()))
@@ -704,7 +729,7 @@ class Handler(BaseHTTPRequestHandler):
         actions = {"/api/launch": board.launch, "/api/stop": board.stop, "/api/settings": board.apply,
                    "/api/allowance": board.allowance, "/api/acceptance": board.acceptance,
                    "/api/repair": board.repair, "/api/proposal": board.proposal,
-                   "/api/register": board.register, "/api/finding": board.reopen_finding}
+                   "/api/register": board.register, "/api/finding": board.finding}
         if self.path == "/api/review":
             return project_app.queue_review(board.root, audit=bool(data.get("audit")))
         if self.path == "/api/focus":

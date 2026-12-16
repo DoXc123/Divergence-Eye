@@ -48,6 +48,10 @@ def finding(root, ident):
     return next((row for row in reversed(_finding_rows(root)) if row.get("id") == ident), None)
 
 
+def findings(root):
+    return _finding_rows(root)
+
+
 def _current(root, row):
     """A finding is current only while its guard still matches the checkout."""
     if not row or not row.get("guard"):
@@ -103,7 +107,8 @@ def replan_seed(session, ident):
                 sources=old["sources"], rule_status=old["rule_status"])
 
 
-def _events(session):    return session.db.execute(
+def _events(session):
+    return session.db.execute(
         "SELECT seq,version,at,task,message FROM events WHERE kind='repair' ORDER BY seq")
 
 
@@ -119,7 +124,7 @@ def records(session):
         if not rid or not action:
             continue
         item = result.setdefault(rid, dict(id=rid, state="requested", deliveries=[],
-                                          acknowledgements=[], checks=[], history=[]))
+                                          acknowledgements=[], checks=[], decisions=[], history=[]))
         item["history"].append(dict(action=action, seq=row["seq"], at=row["at"], version=row["version"]))
         if action == "request":
             item.update(data["request"])
@@ -140,6 +145,11 @@ def records(session):
         elif action == "resolve":
             item["resolution"] = data["resolution"]
             item["state"] = "resolved"
+        elif action in ("defer", "dispute"):
+            item["decisions"].append(dict(action=action, actor=data["actor"], note=data.get("note", ""),
+                                          counterevidence=data.get("counterevidence", ""),
+                                          seq=row["seq"], at=row["at"]))
+            item["state"] = "deferred" if action == "defer" else "disputed"
         elif action == "reopen":
             item.pop("resolution", None)
             item["state"] = "requested"
@@ -251,6 +261,29 @@ def acknowledge(session, rid, *, actor, note=""):
     return status(session, rid)
 
 
+def decide(session, rid, action, *, actor, note, counterevidence=""):
+    """Record an owner deferral or dispute without pretending the finding closed."""
+    if action not in ("defer", "dispute"):
+        raise ValueError("Choose defer or dispute")
+    item = record(session, rid)
+    if item["state"] == "resolved":
+        raise ValueError("Reopen the repair before deciding it again")
+    data = dict(action=action, repair=rid, actor=_text(actor, "Decision actor"),
+                note=_text(note, "Decision reason"))
+    if counterevidence:
+        data["counterevidence"] = _text(counterevidence, "Counterevidence")
+    _emit(session, item["request_version"], data, item["milestones"][0] if item.get("milestones") else "")
+    return status(session, rid)
+
+
+def defer(session, rid, *, actor, note):
+    return decide(session, rid, "defer", actor=actor, note=note)
+
+
+def dispute(session, rid, *, actor, note, counterevidence=""):
+    return decide(session, rid, "dispute", actor=actor, note=note, counterevidence=counterevidence)
+
+
 def check(session, rid, *, executed=None):
     """Run the approved milestones' checks and record the candidate they bound."""
     item = record(session, rid)
@@ -290,8 +323,8 @@ def resolve(session, rid):
 
 def reopen(session, rid, *, note):
     item = record(session, rid)
-    if item["state"] != "resolved":
-        raise ValueError("Only a resolved repair can be reopened")
+    if item["state"] not in ("resolved", "deferred", "disputed"):
+        raise ValueError("Only a resolved, deferred or disputed repair can be reopened")
     _emit(session, item["request_version"], dict(action="reopen", repair=rid,
                                                 note=_text(note, "Reopen note")),
           item["milestones"][0] if item.get("milestones") else "")
@@ -327,4 +360,9 @@ def render(item):
                      f"({'; '.join(row['milestone'] + ': ' + row['reason'] for row in latest['results'])})")
     if item.get("resolution"):
         lines.append("Resolved: " + json.dumps(item["resolution"], sort_keys=True))
+    for decision in item.get("decisions", []):
+        lines.append(f"Owner {decision['action']} by {decision['actor']} at {decision['at']}: "
+                     f"{decision['note']}"
+                     + (f" Counterevidence: {decision['counterevidence']}"
+                        if decision.get("counterevidence") else ""))
     return "\n".join(lines)

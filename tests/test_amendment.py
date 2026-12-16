@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from eye import mission, project_amendment, project_files, register
+from eye import mission, project_amendment, project_archive, project_files, project_repair, register
 from tests.test_mission import milestone
 from tests.test_registry import KEEP, book, entry
 
@@ -93,6 +93,11 @@ class Amendments(unittest.TestCase):
             first = project_amendment.propose(project, "F-test", self.decision)
             second = project_amendment.propose(project, "F-test", self.exception)
         self.assertEqual({row["state"] for row in board.snapshot()["proposals"]}, {"pending"})
+        deferred = board.proposal(dict(operation="defer", id=first["proposal"], note="Later"))
+        self.assertEqual(deferred["state"], "deferred")
+        disputed = board.proposal(dict(operation="dispute", id=first["proposal"], note="No",
+                                       counterevidence="The receipt disagrees"))
+        self.assertEqual(disputed["state"], "disputed")
         declined = board.proposal(dict(operation="decline", id=first["proposal"], note="Later"))
         self.assertEqual(declined["state"], "declined")
         approved = board.proposal(dict(operation="approve", id=second["proposal"]))
@@ -106,6 +111,30 @@ class Amendments(unittest.TestCase):
         self.assertEqual(state["plan"]["version"], 2)
         states = {row["proposal"]: row["state"] for row in state["proposals"]}
         self.assertEqual(states, {first["proposal"]: "superseded", second["proposal"]: "active"})
+
+    def test_owner_can_defer_or_dispute_a_proposal(self):
+        project = self.project()
+        result = project_amendment.propose(project, "F-test", self.decision)
+        deferred = project_amendment.defer(project, result["proposal"], note="Wait for the next review")
+        self.assertEqual(deferred["state"], "deferred")
+        self.assertEqual(deferred["responses"][0]["note"], "Wait for the next review")
+        disputed = project_amendment.dispute(project, result["proposal"], note="Counterevidence",
+                                            counterevidence="The old receipt says otherwise")
+        self.assertEqual(disputed["state"], "disputed")
+        self.assertEqual(disputed["responses"][-1]["counterevidence"], "The old receipt says otherwise")
+
+    def test_archive_addresses_records_by_plan_hash_and_boundary(self):
+        project = self.project()
+        repair = project_repair.request(project, "F-test")
+        proposal = project_amendment.propose(project, "F-test", self.decision)
+        project.approve(project_amendment.load(project, proposal["proposal"]), proposal["proposal"])
+        addresses = [f"repair:{repair['id']}", f"proposal:{proposal['proposal']}", "finding:F-test"]
+        for address in addresses:
+            row = project_archive.find(project, address)
+            self.assertEqual(row["plan_hash"], self.key)
+            self.assertEqual(row["registry_boundary"], 1)
+        with self.assertRaisesRegex(ValueError, "Unknown archived record"):
+            project_archive.find(project, "finding:missing")
 
     def test_a_stale_finding_cannot_originate_an_amendment(self):
         (self.root / "keep.txt").write_text("changed after review")

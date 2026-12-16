@@ -492,6 +492,30 @@ function renderFindingArchive(next) {
   }
 }
 
+function renderArchive(next) {
+  const panel = get("archive-panel");
+  panel.hidden = !next.project;
+  if (!next.project) return;
+  const rows = next.archive || [];
+  const select = get("archive-id");
+  const previous = select.value;
+  select.replaceChildren(...rows.map(item =>
+    option(item.address, `${item.address} · ${item.state} · plan ${(item.plan_hash || "").slice(0, 12)} · entry ${item.registry_boundary ?? "?"}`)));
+  if (rows.some(item => item.address === previous)) select.value = previous;
+  const selected = rows.find(item => item.address === select.value);
+  get("archive-state").textContent = rows.length
+    ? `${rows.length} archived record${rows.length === 1 ? "" : "s"}` : "No archived records";
+  const detail = get("archive-detail");
+  detail.hidden = !selected;
+  if (selected) {
+    detail.textContent = [
+      selected.summary,
+      `Plan ${selected.plan_hash || "unknown"} · registry boundary ${selected.registry_boundary ?? "unknown"}`,
+      `${selected.state} · ${selected.at || "no time recorded"}`,
+    ].join("\n");
+  }
+}
+
 function renderActivity(monitor) {
   const live = monitor?.health === "Watching";
   get("capture").textContent = live ? "Following your session" : "Showing saved project activity";
@@ -569,6 +593,7 @@ function render(next) {
   renderPlan(next.status, next.plan);
   renderRegister(next);
   renderFindingArchive(next);
+  renderArchive(next);
   renderAcceptance(next);
   renderRepairs(next);
   renderProposals(next);
@@ -693,6 +718,9 @@ get("show-register").addEventListener("click", () => act("register", {
 get("reopen-finding").addEventListener("click", () => act("finding", {
   project: state.project,
   id: get("finding-history").value,
+  operation: get("finding-action").value,
+  note: get("finding-note").value.trim(),
+  counterevidence: get("finding-action").value === "dispute" ? get("finding-note").value.trim() : "",
 }));
 get("replan-finding").addEventListener("click", () => {
   if (settingsForm.reportValidity())
@@ -735,7 +763,21 @@ get("decline-proposal").addEventListener("click", () => act("proposal", {
   id: get("proposal-id").value,
   note: get("proposal-note").value.trim(),
 }, "Amendment proposal declined."));
+get("defer-proposal").addEventListener("click", () => act("proposal", {
+  project: state.project,
+  operation: "defer",
+  id: get("proposal-id").value,
+  note: get("proposal-note").value.trim(),
+}, "Amendment proposal deferred."));
+get("dispute-proposal").addEventListener("click", () => act("proposal", {
+  project: state.project,
+  operation: "dispute",
+  id: get("proposal-id").value,
+  note: get("proposal-note").value.trim(),
+  counterevidence: get("proposal-note").value.trim(),
+}, "Amendment proposal disputed."));
 get("proposal-id").addEventListener("change", () => renderProposals(state));
+get("archive-id").addEventListener("change", () => renderArchive(state));
 get("show-session").addEventListener("click", () => {
   if (state.can_focus) {
     act("focus", {project: state.project}, "Windows Terminal brought forward.");

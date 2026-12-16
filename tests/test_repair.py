@@ -112,6 +112,19 @@ class Repairs(unittest.TestCase):
         self.assertIn("An issued invoice may be voided.", seed["current_expected"])
         self.assertNotEqual(seed["original_revision"], seed["current_revision"])
 
+    def test_owner_can_defer_or_dispute_without_closing(self):
+        project = self.project()
+        row = project_repair.request(project, "F-test")
+        deferred = project_repair.defer(project, row["id"], actor="owner", note="Wait for policy")
+        self.assertEqual(deferred["state"], "deferred")
+        self.assertEqual(deferred["decisions"][0]["note"], "Wait for policy")
+        disputed = project_repair.dispute(project, row["id"], actor="owner", note="Owner disagrees",
+                                         counterevidence="The invoice was archived")
+        self.assertEqual(disputed["state"], "disputed")
+        self.assertEqual(disputed["decisions"][-1]["counterevidence"], "The invoice was archived")
+        reopened = project_repair.reopen(project, row["id"], note="Review the new evidence")
+        self.assertEqual(reopened["state"], "requested")
+
     def test_cockpit_lists_and_requests_repairs(self):
         from eye import project_board
 
@@ -123,6 +136,8 @@ class Repairs(unittest.TestCase):
         board.repair(dict(operation="deliver", id=created["id"], channel="manual", actor="owner"))
         shown = board.repair(dict(operation="show", id=created["id"]))
         self.assertEqual(len(shown["deliveries"]), 1)
+        deferred = board.finding(dict(operation="defer", id=created["id"], note="Hold for owner"))
+        self.assertEqual(deferred["state"], "deferred")
 
 
 if __name__ == "__main__":

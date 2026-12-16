@@ -173,6 +173,8 @@
               <input id="proposal-note" maxlength="500" placeholder="Rationale for declining" autocomplete="off">
               <button id="approve-proposal" type="button" class="secondary">Approve exact hash</button>
               <button id="decline-proposal" type="button" class="secondary">Decline</button>
+              <button id="defer-proposal" type="button" class="secondary">Defer</button>
+              <button id="dispute-proposal" type="button" class="secondary">Dispute</button>
             </div>
           </div>
           <div id="finding-panel" class="acceptance" hidden>
@@ -180,8 +182,21 @@
             <p id="finding-archive" class="hint" hidden></p>
             <div class="inline">
               <select id="finding-history" aria-label="Finding to reopen"></select>
-              <button id="reopen-finding" type="button" class="secondary">Reopen finding</button>
+              <select id="finding-action" aria-label="Finding action">
+                <option value="reopen">Reopen</option>
+                <option value="defer">Defer</option>
+                <option value="dispute">Dispute</option>
+              </select>
+              <input id="finding-note" maxlength="500" placeholder="Reason or counterevidence" autocomplete="off">
+              <button id="reopen-finding" type="button" class="secondary">Apply to finding</button>
               <button id="replan-finding" type="button" class="secondary">Replan from finding</button>
+            </div>
+          </div>
+          <div id="archive-panel" class="acceptance" hidden>
+            <div class="panel-heading"><h3>Owner archive</h3><span id="archive-state" class="muted"></span></div>
+            <p id="archive-detail" class="hint" hidden></p>
+            <div class="inline">
+              <select id="archive-id" aria-label="Archived record"></select>
             </div>
           </div>
         </section>

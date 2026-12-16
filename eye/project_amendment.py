@@ -67,23 +67,41 @@ def proposals(session):
         if not item:
             continue
         item["responses"].append(dict(data, seq=row["seq"], at=row["at"]))
-        if item["state"] == "pending" and data.get("action") == "decline":
-            item["state"] = "declined"
+        if item["state"] in ("pending", "deferred", "disputed", "declined"):
+            item["state"] = {"decline": "declined", "defer": "deferred",
+                             "dispute": "disputed"}.get(data.get("action"), item["state"])
     return list(result.values())
 
 
-def decline(session, key, *, note=""):
+def respond(session, key, action, *, note="", counterevidence=""):
+    """Record an owner decline, deferral or dispute on a frozen proposal."""
+    if action not in ("decline", "defer", "dispute"):
+        raise ValueError("Choose decline, defer or dispute")
     item = next((row for row in proposals(session) if row["proposal"] == key), None)
     if not item:
         raise ValueError(f"Unknown proposal {key}")
     if item["state"] == "active":
         raise ValueError("This proposal is already the active plan")
-    data = dict(proposal=key, action="decline", at=mission.now(),
-                note=_text(note, "Decline note") if note else "")
+    data = dict(proposal=key, action=action, at=mission.now(),
+                note=_text(note, "Proposal note") if note else "")
+    if counterevidence:
+        data["counterevidence"] = _text(counterevidence, "Counterevidence")
     with session.db:
         session.event(session.plan()["version"], "proposal-response", mission.canonical(data),
                       "", "Amendment proposal")
     return next(row for row in proposals(session) if row["proposal"] == key)
+
+
+def decline(session, key, *, note=""):
+    return respond(session, key, "decline", note=note)
+
+
+def defer(session, key, *, note=""):
+    return respond(session, key, "defer", note=note)
+
+
+def dispute(session, key, *, note="", counterevidence=""):
+    return respond(session, key, "dispute", note=note, counterevidence=counterevidence)
 
 
 def load(session, key):
