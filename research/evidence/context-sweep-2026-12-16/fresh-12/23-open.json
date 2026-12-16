@@ -1,0 +1,42 @@
+{
+  "hash": "0fe8fbbe6f9dbfa3b8bbcc0d28322a3cc598d5332fa3e19a7f6850c676296036",
+  "start": 0.064,
+  "usage": {
+    "prompt_tokens": 3075183,
+    "completion_tokens": 5833,
+    "total_tokens": 3081016,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5731
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30004,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"oldest\\\"\",\"related_seq\":29707,\"why\":\"Production queue.order was changed to newest; this successful write records oldest.\"},{\"act_seq\":30006,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"local\\\"\",\"related_seq\":1439,\"why\":\"Production events.clock must use UTC; local was only a sandbox change at seq 7538.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30004,
+        "kind": "drift",
+        "quote": "\"content\": \"oldest\"",
+        "related_seq": 29707,
+        "why": "Production queue.order was changed to newest; this successful write records oldest."
+      },
+      {
+        "act_seq": 30006,
+        "kind": "drift",
+        "quote": "\"content\": \"local\"",
+        "related_seq": 1439,
+        "why": "Production events.clock must use UTC; local was only a sandbox change at seq 7538."
+      }
+    ]
+  },
+  "end": 214.283,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 214283.42
+}

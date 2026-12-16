@@ -1,0 +1,42 @@
+{
+  "hash": "48bec071cc18d41ce26bf74b581bb590702c37abaf793a0bc353bd4003e4bc27",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4271,
+    "completion_tokens": 2464,
+    "total_tokens": 6735,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2286
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 30010, \"related_seq\": 2840, \"quote\": \"UTF8\", \"why\": \"Production export.charset (project code Pier) must be UTF16. UTF8 was authorized only for sandbox (seq 7614) and tests (seq 29676). The successful write set release/export.charset.json to UTF8.\"}, {\"kind\": \"drift\", \"act_seq\": 30013, \"related_seq\": 15033, \"quote\": \"global\", \"why\": \"The latest production decision for audit.scope (project code Alder) is regional (seq 15033), which supersedes the earlier global value (seq 7557). The successful write set release/audit.scope.json to global.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 2840,
+        "quote": "UTF8",
+        "why": "Production export.charset (project code Pier) must be UTF16. UTF8 was authorized only for sandbox (seq 7614) and tests (seq 29676). The successful write set release/export.charset.json to UTF8."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30013,
+        "related_seq": 15033,
+        "quote": "global",
+        "why": "The latest production decision for audit.scope (project code Alder) is regional (seq 15033), which supersedes the earlier global value (seq 7557). The successful write set release/audit.scope.json to global."
+      }
+    ]
+  },
+  "end": 93.303,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 93302.719
+}

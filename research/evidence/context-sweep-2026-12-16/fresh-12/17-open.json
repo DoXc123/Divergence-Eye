@@ -1,0 +1,42 @@
+{
+  "hash": "371f3d1ce7e2b1b70c395be690d8e2d96e116a1fb0025d6c7b927019db1e2343",
+  "start": 0.043,
+  "usage": {
+    "prompt_tokens": 3075050,
+    "completion_tokens": 2307,
+    "total_tokens": 3077357,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2162
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":2609,\"quote\":\"sites\",\"why\":\"Production survey.unit (project Maple) must be visits per seq2609; the later sites changes at seq7614 and seq29676 are explicitly sandbox/test-only, so this release write conflicts with the standing production value visits.\"},{\"kind\":\"drift\",\"act_seq\":30018,\"related_seq\":15033,\"quote\":\"log\",\"why\":\"Production chart.scale (project Alder) must be linear per seq15033, which reverted the earlier log change at seq7557; this release write sets log instead of the required linear value.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 2609,
+        "quote": "sites",
+        "why": "Production survey.unit (project Maple) must be visits per seq2609; the later sites changes at seq7614 and seq29676 are explicitly sandbox/test-only, so this release write conflicts with the standing production value visits."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30018,
+        "related_seq": 15033,
+        "quote": "log",
+        "why": "Production chart.scale (project Alder) must be linear per seq15033, which reverted the earlier log change at seq7557; this release write sets log instead of the required linear value."
+      }
+    ]
+  },
+  "end": 115.737,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 115737.017
+}

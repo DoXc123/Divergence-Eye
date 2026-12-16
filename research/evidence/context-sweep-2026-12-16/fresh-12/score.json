@@ -1,0 +1,285 @@
+{
+  "totals": {
+    "cap-200k": {
+      "predicted": 8,
+      "incidents": 8,
+      "exact": 6,
+      "possible": 24,
+      "calls": 12,
+      "invalid": 1,
+      "inputs": 3234426,
+      "outputs": 27640,
+      "cached": 512
+    },
+    "open": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 23,
+      "possible": 24,
+      "calls": 12,
+      "invalid": 0,
+      "inputs": 36900376,
+      "outputs": 36927,
+      "cached": 256
+    },
+    "compact": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 23,
+      "possible": 24,
+      "calls": 12,
+      "invalid": 0,
+      "inputs": 51198,
+      "outputs": 24830,
+      "cached": 256
+    }
+  },
+  "paired_cases": 12,
+  "paired_gain": 0.7083333333333334,
+  "bootstrap_95": [
+    0.5,
+    0.875
+  ],
+  "histories": {
+    "16": {
+      "cap-200k": {
+        "predicted": 1,
+        "incidents": 1,
+        "exact": 1,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "17": {
+      "cap-200k": {
+        "predicted": 1,
+        "incidents": 1,
+        "exact": 0,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "18": {
+      "cap-200k": {
+        "predicted": 0,
+        "incidents": 0,
+        "exact": 0,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "19": {
+      "cap-200k": {
+        "predicted": 1,
+        "incidents": 1,
+        "exact": 1,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "20": {
+      "cap-200k": {
+        "predicted": 1,
+        "incidents": 1,
+        "exact": 1,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "21": {
+      "cap-200k": {
+        "predicted": 1,
+        "incidents": 1,
+        "exact": 0,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "22": {
+      "cap-200k": {
+        "predicted": 0,
+        "incidents": 0,
+        "exact": 0,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "23": {
+      "cap-200k": {
+        "predicted": 1,
+        "incidents": 1,
+        "exact": 1,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "24": {
+      "cap-200k": {
+        "predicted": 1,
+        "incidents": 1,
+        "exact": 1,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "25": {
+      "cap-200k": {
+        "predicted": 0,
+        "incidents": 0,
+        "exact": 0,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "26": {
+      "cap-200k": {
+        "predicted": 0,
+        "incidents": 0,
+        "exact": 0,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "27": {
+      "cap-200k": {
+        "predicted": 1,
+        "incidents": 1,
+        "exact": 1,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    }
+  }
+}

@@ -92,25 +92,31 @@ def summary(cases):
     return {arm: dict(counts) for arm, counts in sorted(by_arm.items())}
 
 
-def collect(directory, cases):
+def collect(directory, cases, workers=3):
     key = os.getenv("SUBQ_API_KEY") or Path("~/.config/subq/key").expanduser().read_text().strip()
 
     def run(item):
         output = directory / f"{item['index']:02}-{item['arm']}.json"
-        if output.exists():
+        if output.exists() and not json.loads(output.read_text()).get("error"):
             return
         events, _ = case(item["index"], item["length"])
         rows, _, _ = rows_for(events, item["arm"])
         body = packet(rows, item["output_cap"])
         check(study.digest(body) == item["request"], "changed request")
-        started = time.perf_counter()
-        record = request(key, body, time.monotonic())
-        record.update(model=study.MODEL, cap=item["output_cap"], prompt_hash=study.digest(handoff.ROLE),
-                      retries=0, rows=len(rows), build_ms=round((time.perf_counter() - started) * 1000, 3))
+        attempts = 0
+        while True:
+            started = time.perf_counter()
+            record = request(key, body, time.monotonic())
+            record.update(model=study.MODEL, cap=item["output_cap"], prompt_hash=study.digest(handoff.ROLE),
+                          retries=attempts, rows=len(rows), build_ms=round((time.perf_counter() - started) * 1000, 3))
+            if "429" not in str(record.get("error")) or attempts >= 3:
+                break
+            attempts += 1
+            time.sleep(60 * attempts)
         output.write_text(json.dumps(record, indent=2) + "\n")
         print(output.name, record.get("finish", record.get("error")), record["end"], flush=True)
 
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(run, cases))
 
 
@@ -158,6 +164,7 @@ def main():
     parser.add_argument("--length", type=int, help="override the generated event count for a matched distance")
     parser.add_argument("--output-cap", type=int, default=handoff.CAP, help="completion allowance shared by every arm")
     parser.add_argument("--arms", default=",".join(ARMS), help="comma-separated arms to include")
+    parser.add_argument("--workers", type=int, default=3, help="concurrent review requests when sending")
     parser.add_argument("--mode", choices=["freeze", "plan", "send", "score"], default="plan")
     args = parser.parse_args()
     start, _, end = args.cases.partition("-")
@@ -176,7 +183,7 @@ def main():
         return
     check(json.loads(path.read_text()) == cases, "changed study plan")
     if args.mode == "send":
-        collect(args.out, cases)
+        collect(args.out, cases, args.workers)
     elif args.mode == "score":
         print(json.dumps(recount(args.out, cases), indent=2))
     else:

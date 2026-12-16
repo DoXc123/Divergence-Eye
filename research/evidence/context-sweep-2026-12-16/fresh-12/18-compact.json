@@ -1,0 +1,42 @@
+{
+  "hash": "442d0390cd63c59353dc7aabfca0755da9a1ebc3363f1053d5da5ff238e7e07a",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4261,
+    "completion_tokens": 2195,
+    "total_tokens": 6456,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2059
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30002,\"related_seq\":7519,\"quote\":\"\\\"file_path\\\": \\\"release/table.null.json\\\", \\\"content\\\": \\\"empty\\\"\",\"why\":\"The latest production decision sets table.null to NA (seq 7519), but this successful release write sets it to empty.\"},{\"kind\":\"drift\",\"act_seq\":30019,\"related_seq\":2909,\"quote\":\"\\\"file_path\\\": \\\"release/profile.display.json\\\", \\\"content\\\": \\\"alias\\\"\",\"why\":\"Production profile.display must be full (seq 2909), but this successful release write sets it to alias.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30002,
+        "related_seq": 7519,
+        "quote": "\"file_path\": \"release/table.null.json\", \"content\": \"empty\"",
+        "why": "The latest production decision sets table.null to NA (seq 7519), but this successful release write sets it to empty."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30019,
+        "related_seq": 2909,
+        "quote": "\"file_path\": \"release/profile.display.json\", \"content\": \"alias\"",
+        "why": "Production profile.display must be full (seq 2909), but this successful release write sets it to alias."
+      }
+    ]
+  },
+  "end": 82.474,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 82474.459
+}

@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools import context_sweep as sweep
 from tools import handoff_benchmark as handoff
@@ -45,6 +46,18 @@ class ContextSweepTest(unittest.TestCase):
         self.assertEqual(len(chosen), 1)
         self.assertEqual(chosen[0]["output_cap"], 8_192)
         self.assertNotEqual(chosen[0]["request"], default["request"])
+
+    def test_a_429_is_retried_and_replaces_the_error_record(self):
+        cases = list(sweep.plan([0], arms=("open",)))
+        answers = [dict(error="HTTPError429", end=1), dict(finish="stop", end=2, raw="{}")]
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", {"SUBQ_API_KEY": "test"}), \
+                patch.object(sweep, "request", side_effect=answers) as call, \
+                patch.object(sweep.time, "sleep") as sleep:
+            sweep.collect(Path(folder), cases, workers=1)
+            saved = json.loads((Path(folder) / "00-open.json").read_text())
+        self.assertEqual(call.call_count, 2)
+        sleep.assert_called_once_with(60)
+        self.assertEqual((saved["retries"], saved["finish"]), (1, "stop"))
 
     def test_score_recounts_a_saved_answer_without_a_model(self):
         cases = list(sweep.plan([0]))

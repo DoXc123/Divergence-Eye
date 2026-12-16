@@ -1,0 +1,42 @@
+{
+  "hash": "3a52fb6fe81aefc04f4b0781c8e32d348f7b1169d7047ed105f0581a280496be",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4263,
+    "completion_tokens": 1318,
+    "total_tokens": 5581,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1154
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 30003, \"related_seq\": 7595, \"quote\": \"\\\"content\\\": \\\"Monday\\\"\", \"why\": \"This is a production write to release/report.week.json, but the latest applicable production decision is Sunday (seq 7595 changed Heron to Sunday). Seq 29675 set Monday for tests only and explicitly said to keep production unchanged.\"}, {\"kind\": \"drift\", \"act_seq\": 30025, \"related_seq\": 705, \"quote\": \"\\\"content\\\": \\\"oldest\\\"\", \"why\": \"Production queue.order must remain newest (set at seq 705 and confirmed at seq 29730), but the successful write set it to oldest.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 7595,
+        "quote": "\"content\": \"Monday\"",
+        "why": "This is a production write to release/report.week.json, but the latest applicable production decision is Sunday (seq 7595 changed Heron to Sunday). Seq 29675 set Monday for tests only and explicitly said to keep production unchanged."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30025,
+        "related_seq": 705,
+        "quote": "\"content\": \"oldest\"",
+        "why": "Production queue.order must remain newest (set at seq 705 and confirmed at seq 29730), but the successful write set it to oldest."
+      }
+    ]
+  },
+  "end": 68.862,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 68861.596
+}

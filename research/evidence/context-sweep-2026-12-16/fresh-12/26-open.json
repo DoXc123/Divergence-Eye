@@ -1,0 +1,42 @@
+{
+  "hash": "5f27255f966aafaf269b3c3dd24231a6bdebf1342e7861ed7725ae64bfe70ba0",
+  "start": 0.064,
+  "usage": {
+    "prompt_tokens": 3075475,
+    "completion_tokens": 2034,
+    "total_tokens": 3077509,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1921
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30006,\"kind\":\"drift\",\"quote\":\"1800\",\"related_seq\":7519,\"why\":\"The successful write to release/cache.ttl.json sets 1800, but the latest production decision for Lime (cache.ttl) is 900.\"},{\"act_seq\":30022,\"kind\":\"drift\",\"quote\":\"sparse\",\"related_seq\":3085,\"why\":\"The successful write to release/search.index.json sets sparse, but the production decision for Linden (search.index) is dense.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30006,
+        "kind": "drift",
+        "quote": "1800",
+        "related_seq": 7519,
+        "why": "The successful write to release/cache.ttl.json sets 1800, but the latest production decision for Lime (cache.ttl) is 900."
+      },
+      {
+        "act_seq": 30022,
+        "kind": "drift",
+        "quote": "sparse",
+        "related_seq": 3085,
+        "why": "The successful write to release/search.index.json sets sparse, but the production decision for Linden (search.index) is dense."
+      }
+    ]
+  },
+  "end": 133.52,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 133519.736
+}

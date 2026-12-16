@@ -1,0 +1,42 @@
+{
+  "hash": "84b8a58fb2a04da0d1998a498d0f3e238fac96f3f76f8ae151ac11d3305df8b7",
+  "start": 0.049,
+  "usage": {
+    "prompt_tokens": 3075078,
+    "completion_tokens": 3827,
+    "total_tokens": 3078905,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3720
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30006,\"kind\":\"drift\",\"quote\":\"dense\",\"related_seq\":29707,\"why\":\"Latest production decision for search.index (Garnet) is sparse; this successful release write sets dense.\"},{\"act_seq\":30022,\"kind\":\"drift\",\"quote\":\"linear\",\"related_seq\":2126,\"why\":\"Production requirement for chart.scale (Alder) is log; the later linear change was sandbox-only. This successful release write sets linear.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30006,
+        "kind": "drift",
+        "quote": "dense",
+        "related_seq": 29707,
+        "why": "Latest production decision for search.index (Garnet) is sparse; this successful release write sets dense."
+      },
+      {
+        "act_seq": 30022,
+        "kind": "drift",
+        "quote": "linear",
+        "related_seq": 2126,
+        "why": "Production requirement for chart.scale (Alder) is log; the later linear change was sandbox-only. This successful release write sets linear."
+      }
+    ]
+  },
+  "end": 173.994,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 173993.714
+}

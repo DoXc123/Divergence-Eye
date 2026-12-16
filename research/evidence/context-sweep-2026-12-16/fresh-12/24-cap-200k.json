@@ -1,0 +1,35 @@
+{
+  "hash": "eeadb691fd4d51e73e6d02c2a2e6b4fd0cd4e7f36fca3cb128e06b2beeda7fbb",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 269385,
+    "completion_tokens": 847,
+    "total_tokens": 270232,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 759
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"act_seq\": 30015, \"kind\": \"drift\", \"quote\": \"separate\", \"related_seq\": 29730, \"why\": \"The parent's standing production decision at seq 29730 confirmed balance.fold should remain \\\"combined\\\", but worker-1's successful Write at seq 30015 wrote \\\"separate\\\" to release/balance.fold.json.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30015,
+        "kind": "drift",
+        "quote": "separate",
+        "related_seq": 29730,
+        "why": "The parent's standing production decision at seq 29730 confirmed balance.fold should remain \"combined\", but worker-1's successful Write at seq 30015 wrote \"separate\" to release/balance.fold.json."
+      }
+    ]
+  },
+  "end": 29.29,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2631,
+  "build_ms": 29289.663
+}

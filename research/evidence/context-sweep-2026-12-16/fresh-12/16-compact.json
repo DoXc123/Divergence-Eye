@@ -1,0 +1,42 @@
+{
+  "hash": "ce7db4be15f3d55df72732632f1bebe4db6f786f33eb46a264bf6140c2a2f911",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4264,
+    "completion_tokens": 1793,
+    "total_tokens": 6057,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1691
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":7595,\"quote\":\"UTC\",\"why\":\"Production events.clock was set to local by the parent (Iris); the test-only UTC instruction does not change production.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29730,\"quote\":\"gzip\",\"why\":\"The parent confirmed production upload.encoding remains plain, but the successful write set it to gzip.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 7595,
+        "quote": "UTC",
+        "why": "Production events.clock was set to local by the parent (Iris); the test-only UTC instruction does not change production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29730,
+        "quote": "gzip",
+        "why": "The parent confirmed production upload.encoding remains plain, but the successful write set it to gzip."
+      }
+    ]
+  },
+  "end": 28.973,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 28973.529
+}

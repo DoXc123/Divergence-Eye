@@ -41,6 +41,23 @@ All three returned a valid answer. The open arm used 3,074,816 cached input toke
 
 **Reading.** On this one matched case, keeping 3.07M raw tokens did not beat a 200k cut (both 1/2 exact), and the 4,257-token decision register got both incidents. That is a point for compact state, not a general ranking: one synthetic history, one reviewer, no blinded adjudication. It is consistent with the handoff and drift pilots, where compact or hybrid matched whole history at far lower input.
 
+## Twelve fresh matched histories
+
+Generator indices 16–27 (unused by the earlier handoff study), 30,000 events each, 8,192 output tokens, three arms. Saved under [fresh-12](fresh-12/).
+
+| Arm | Exact / possible | Input tokens | Output tokens | Invalid |
+|---|---:|---:|---:|---:|
+| 200k cap | 6/24 | 3,234,426 | 27,640 | 1 |
+| Open (3.2M ceiling) | **23/24** | 36,900,376 | 36,927 | 0 |
+| Compact decisions | **23/24** | 51,198 | 24,830 | 0 |
+
+- Paired **open − 200k = +70.8 points**, descriptive bootstrap 95% interval **[+50.0, +87.5]**. This clears the plan's proposed +15-point detection rule on this sample.
+- **Compact tied open at 23/24 while using about 1/720 of the input.** Under the plan's "if a short arm is equivalent at lower cost, use it" rule, that favors the register on this workload.
+- The 200k arm's one invalid record exhausted 8,192 output tokens and stays in the denominator as a failure.
+- No open request used more than 3.2M input tokens; the largest was 3,074,948.
+
+**What it does not show.** All twelve histories come from one generator template. The compact arm is an append-only log of parent decisions, which on these fixtures states the rules directly. There is no blinded adjudication, no fresh repository and no natural drift. The result is a matched synthetic pilot that locates where the 200k cut loses necessary early evidence; it is not a confirmatory ranking of context strategies.
+
 ## Reproduce offline
 
 ```sh
@@ -50,4 +67,4 @@ python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/
 
 ## Next step
 
-Repeat the matched sweep on independent histories and distances before any ranking, with the 8,192-token allowance calibrated on development cases and the open arm's input ceiling enforced. Twelve paired histories would turn this into a powered pilot rather than one case.
+Vary distance across the plan's bins (≤16k, 80–150k, 400–800k, 1.5–2.5M) while holding the underlying events fixed, add the register-with-reopening arm, calibrate the output allowance for the 200k arm, and repeat on fresh repositories or tasks with blinded adjudication. The current twelve histories are one matched synthetic family, so the +70.8-point pilot gap is a reason to run the powered comparison, not the final answer.

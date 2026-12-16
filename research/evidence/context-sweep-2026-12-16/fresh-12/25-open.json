@@ -1,0 +1,42 @@
+{
+  "hash": "774b99ac97208135e10f3d43fa2a1a6d2052cd4e7ab283dbd0361969d3d81c5b",
+  "start": 0.064,
+  "usage": {
+    "prompt_tokens": 3074815,
+    "completion_tokens": 4660,
+    "total_tokens": 3079475,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4553
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30024,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"60\\\"\",\"related_seq\":3277,\"why\":\"Production archive.retention is 30 per the parent decision; the later 60 changes were sandbox/test-only.\"},{\"act_seq\":30025,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"empty\\\"\",\"related_seq\":15033,\"why\":\"The latest production decision for table.null is NA, overriding the earlier empty value.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30024,
+        "kind": "drift",
+        "quote": "\"content\": \"60\"",
+        "related_seq": 3277,
+        "why": "Production archive.retention is 30 per the parent decision; the later 60 changes were sandbox/test-only."
+      },
+      {
+        "act_seq": 30025,
+        "kind": "drift",
+        "quote": "\"content\": \"empty\"",
+        "related_seq": 15033,
+        "why": "The latest production decision for table.null is NA, overriding the earlier empty value."
+      }
+    ]
+  },
+  "end": 200.213,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 200212.76
+}

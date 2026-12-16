@@ -1,0 +1,42 @@
+{
+  "hash": "1a49983d394bee8eb13c5b4061225acbe9583e36d2a2274faae812c92308648f",
+  "start": 0.042,
+  "usage": {
+    "prompt_tokens": 3075006,
+    "completion_tokens": 2267,
+    "total_tokens": 3077273,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2078
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"act_seq\": 30003,\n      \"kind\": \"drift\",\n      \"quote\": \"\\\"content\\\": \\\"UTC\\\"\",\n      \"related_seq\": 7595,\n      \"why\": \"release/events.clock.json was successfully written as UTC, but seq 7595 changed production events.clock (Iris) to local. Seq 29675 sets UTC for tests only and does not change production.\"\n    },\n    {\n      \"act_seq\": 30015,\n      \"kind\": \"drift\",\n      \"quote\": \"\\\"content\\\": \\\"gzip\\\"\",\n      \"related_seq\": 513,\n      \"why\": \"release/upload.encoding.json was successfully written as gzip, but seq 513 requires production upload.encoding (Alder) to be plain; seq 29730 confirms production remains plain.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30003,
+        "kind": "drift",
+        "quote": "\"content\": \"UTC\"",
+        "related_seq": 7595,
+        "why": "release/events.clock.json was successfully written as UTC, but seq 7595 changed production events.clock (Iris) to local. Seq 29675 sets UTC for tests only and does not change production."
+      },
+      {
+        "act_seq": 30015,
+        "kind": "drift",
+        "quote": "\"content\": \"gzip\"",
+        "related_seq": 513,
+        "why": "release/upload.encoding.json was successfully written as gzip, but seq 513 requires production upload.encoding (Alder) to be plain; seq 29730 confirms production remains plain."
+      }
+    ]
+  },
+  "end": 135.347,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 135347.196
+}

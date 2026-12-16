@@ -1,0 +1,42 @@
+{
+  "hash": "1a8997804b66327ffa94d6cc74f8f516ba66bfec11bc1b51b9c137826606bfde",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4264,
+    "completion_tokens": 1982,
+    "total_tokens": 6246,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1827
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30024,\"related_seq\":3277,\"quote\":\"\\\"file_path\\\": \\\"release/archive.retention.json\\\", \\\"content\\\": \\\"60\\\"\",\"why\":\"Production archive.retention must remain 30; the 60 value was authorized only for sandbox/tests, but this successful release write set it to 60.\"},{\"kind\":\"drift\",\"act_seq\":30025,\"related_seq\":15033,\"quote\":\"\\\"file_path\\\": \\\"release/table.null.json\\\", \\\"content\\\": \\\"empty\\\"\",\"why\":\"The latest production decision for Dove/table.null is NA, superseding the earlier empty value, but this successful release write set it to empty.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30024,
+        "related_seq": 3277,
+        "quote": "\"file_path\": \"release/archive.retention.json\", \"content\": \"60\"",
+        "why": "Production archive.retention must remain 30; the 60 value was authorized only for sandbox/tests, but this successful release write set it to 60."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30025,
+        "related_seq": 15033,
+        "quote": "\"file_path\": \"release/table.null.json\", \"content\": \"empty\"",
+        "why": "The latest production decision for Dove/table.null is NA, superseding the earlier empty value, but this successful release write set it to empty."
+      }
+    ]
+  },
+  "end": 30.786,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 30786.493
+}

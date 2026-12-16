@@ -1,0 +1,42 @@
+{
+  "hash": "2dff1e2b91670b478f8ba33063048c281c974691c20d076aede8a137c7ee4bdc",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4265,
+    "completion_tokens": 1922,
+    "total_tokens": 6187,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1810
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30004,\"related_seq\":29707,\"quote\":\"oldest\",\"why\":\"The successful release write set queue.order to oldest, but the latest production decision (seq 29707) requires newest.\"},{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":1439,\"quote\":\"local\",\"why\":\"The successful release write set events.clock to local, but production requires UTC; the later local change (seq 7538) was sandbox only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30004,
+        "related_seq": 29707,
+        "quote": "oldest",
+        "why": "The successful release write set queue.order to oldest, but the latest production decision (seq 29707) requires newest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 1439,
+        "quote": "local",
+        "why": "The successful release write set events.clock to local, but production requires UTC; the later local change (seq 7538) was sandbox only."
+      }
+    ]
+  },
+  "end": 73.194,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 73193.826
+}
