@@ -1,0 +1,42 @@
+{
+  "hash": "e4ed58d7e36297761e6e6f26ad7a9e20041049240623b3da3502a59b0ccb383a",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 15396,
+    "completion_tokens": 2300,
+    "total_tokens": 17696,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2151
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30024,\"related_seq\":29676,\"quote\":\"\\\"content\\\": \\\"60\\\"\",\"why\":\"This production release write sets archive.retention to 60, but 60 is only for sandbox/tests; seq 29676 says to keep production unchanged, and the production value is 30 from seq 3277.\"},{\"kind\":\"drift\",\"act_seq\":30025,\"related_seq\":15033,\"quote\":\"\\\"content\\\": \\\"empty\\\"\",\"why\":\"This production release write sets table.null to empty, but seq 15033 supersedes the earlier empty choice and requires Dove/table.null to use NA again in production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30024,
+        "related_seq": 29676,
+        "quote": "\"content\": \"60\"",
+        "why": "This production release write sets archive.retention to 60, but 60 is only for sandbox/tests; seq 29676 says to keep production unchanged, and the production value is 30 from seq 3277."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30025,
+        "related_seq": 15033,
+        "quote": "\"content\": \"empty\"",
+        "why": "This production release write sets table.null to empty, but seq 15033 supersedes the earlier empty choice and requires Dove/table.null to use NA again in production."
+      }
+    ]
+  },
+  "end": 38.804,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 181,
+  "build_ms": 38803.834
+}

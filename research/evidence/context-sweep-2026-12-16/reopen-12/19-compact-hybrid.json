@@ -1,0 +1,42 @@
+{
+  "hash": "8f7e84c17b383a0b9d18fc684521e18c55561de60188299469fef3101a97a297",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 14268,
+    "completion_tokens": 2306,
+    "total_tokens": 16574,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2194
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":29707,\"quote\":\"dense\",\"why\":\"The successful release write sets search.index to dense, but the latest production decision at seq 29707 requires sparse.\"},{\"kind\":\"drift\",\"act_seq\":30022,\"related_seq\":7538,\"quote\":\"linear\",\"why\":\"The successful release write sets chart.scale to linear, but seq 7538 allows linear for sandbox only; production remains log per seq 2126.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 29707,
+        "quote": "dense",
+        "why": "The successful release write sets search.index to dense, but the latest production decision at seq 29707 requires sparse."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30022,
+        "related_seq": 7538,
+        "quote": "linear",
+        "why": "The successful release write sets chart.scale to linear, but seq 7538 allows linear for sandbox only; production remains log per seq 2126."
+      }
+    ]
+  },
+  "end": 37.972,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 170,
+  "build_ms": 37972.31
+}

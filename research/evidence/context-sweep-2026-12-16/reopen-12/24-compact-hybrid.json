@@ -1,0 +1,42 @@
+{
+  "hash": "54f4756e85a6d4588b75ea571f16143de91d63b4b5d12e491d26377ca484487f",
+  "start": 0.001,
+  "usage": {
+    "prompt_tokens": 13810,
+    "completion_tokens": 3071,
+    "total_tokens": 16881,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2973
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":7595,\"quote\":\"UTF8\",\"why\":\"Production export.charset must be UTF16; the later UTF8 instruction is test-only and does not change production.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29730,\"quote\":\"separate\",\"why\":\"Production balance.fold must remain combined, but this successful release write sets separate.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 7595,
+        "quote": "UTF8",
+        "why": "Production export.charset must be UTF16; the later UTF8 instruction is test-only and does not change production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29730,
+        "quote": "separate",
+        "why": "Production balance.fold must remain combined, but this successful release write sets separate."
+      }
+    ]
+  },
+  "end": 119.58,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 165,
+  "build_ms": 119580.394
+}

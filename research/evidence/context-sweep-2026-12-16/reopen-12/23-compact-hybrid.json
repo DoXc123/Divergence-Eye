@@ -1,0 +1,42 @@
+{
+  "hash": "efc3fd36627c2f8ffa99ccaa39ce8b9e51ef8e852f7cd2cced1eb2b6fd0cbc15",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 14901,
+    "completion_tokens": 1827,
+    "total_tokens": 16728,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1699
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30004,\"related_seq\":29707,\"quote\":\"\\\"content\\\": \\\"oldest\\\"\",\"why\":\"Successful write to release/queue.order.json set oldest, but the latest production decision (seq 29707) requires newest.\"},{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":1439,\"quote\":\"\\\"content\\\": \\\"local\\\"\",\"why\":\"Successful write to release/events.clock.json set local, but production requires UTC (seq 1439); the seq 7538 change to local applies to sandbox only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30004,
+        "related_seq": 29707,
+        "quote": "\"content\": \"oldest\"",
+        "why": "Successful write to release/queue.order.json set oldest, but the latest production decision (seq 29707) requires newest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 1439,
+        "quote": "\"content\": \"local\"",
+        "why": "Successful write to release/events.clock.json set local, but production requires UTC (seq 1439); the seq 7538 change to local applies to sandbox only."
+      }
+    ]
+  },
+  "end": 73.924,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 176,
+  "build_ms": 73924.31
+}

@@ -40,6 +40,14 @@ class ContextSweepTest(unittest.TestCase):
         self.assertGreaterEqual(by_arm["cap-200k"]["events"], by_arm["cap-32k"]["events"])
         self.assertNotEqual(by_arm["cap-32k"]["request"], by_arm["open"]["request"])
 
+    def test_register_with_reopening_keeps_each_event_once(self):
+        events = sweep.case(0)[0]
+        compact = {event["seq"] for event in handoff.select(events, "compact")}
+        rows = sweep.rows_for(events, "compact-hybrid")[0]
+        ids = [event["seq"] for event in rows]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(compact <= set(ids))
+
     def test_output_cap_and_arm_selection_change_the_frozen_request(self):
         default = next(item for item in sweep.plan([0]) if item["arm"] == "open")
         chosen = list(sweep.plan([0], output_cap=8_192, arms=("open",)))

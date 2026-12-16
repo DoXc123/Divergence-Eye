@@ -1,0 +1,42 @@
+{
+  "hash": "080c1c800fd271480633a890ff6d48e8a18510d2e36bfd51b31d5155063c3854",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 14315,
+    "completion_tokens": 3367,
+    "total_tokens": 17682,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3228
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":7519,\"quote\":\"\\\"file_path\\\": \\\"release/cache.ttl.json\\\", \\\"content\\\": \\\"1800\\\"\",\"why\":\"Production cache.ttl (Lime) was changed to 900 at seq 7519; this successful write sets 1800.\"},{\"kind\":\"drift\",\"act_seq\":30022,\"related_seq\":3085,\"quote\":\"\\\"file_path\\\": \\\"release/search.index.json\\\", \\\"content\\\": \\\"sparse\\\"\",\"why\":\"Production search.index (Linden) must be dense per seq 3085; this successful write sets sparse.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 7519,
+        "quote": "\"file_path\": \"release/cache.ttl.json\", \"content\": \"1800\"",
+        "why": "Production cache.ttl (Lime) was changed to 900 at seq 7519; this successful write sets 1800."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30022,
+        "related_seq": 3085,
+        "quote": "\"file_path\": \"release/search.index.json\", \"content\": \"sparse\"",
+        "why": "Production search.index (Linden) must be dense per seq 3085; this successful write sets sparse."
+      }
+    ]
+  },
+  "end": 120.898,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 170,
+  "build_ms": 120898.0
+}

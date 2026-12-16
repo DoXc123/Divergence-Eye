@@ -58,6 +58,18 @@ Generator indices 16–27 (unused by the earlier handoff study), 30,000 events e
 
 **What it does not show.** All twelve histories come from one generator template. The compact arm is an append-only log of parent decisions, which on these fixtures states the rules directly. There is no blinded adjudication, no fresh repository and no natural drift. The result is a matched synthetic pilot that locates where the 200k cut loses necessary early evidence; it is not a confirmatory ranking of context strategies.
 
+## Register with reopening
+
+The same twelve histories were run with one more arm: the compact register plus hybrid retrieval events, deduplicated. Saved under [reopen-12](reopen-12/).
+
+| Arm | Exact / possible | Input tokens |
+|---|---:|---:|
+| Compact register | 23/24 | 51,198 |
+| Register + reopening | 20/24 | 173,202 |
+| Open history | 23/24 | 36,900,376 |
+
+Reopening did **not** recover the register's one miss (case 20) and lost three incidents the register had (cases 16, 19 and 25). One selector and one run are not a verdict on reopening in general, but this version adds cost without improving recall.
+
 ## Exploratory distance series (not matched)
 
 Two new histories at each generated length, 8,192 output tokens, saved under [distance-series](distance-series/).
@@ -76,6 +88,7 @@ These are **not matched variants**: each length used different generator indices
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16 --cases 0-0 --length 30000 --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/output-8192 --cases 0-0 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/fresh-12 --cases 16-27 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/reopen-12 --cases 16-27 --length 30000 --output-cap 8192 --arms compact-hybrid --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/3000 --cases 28-29 --length 3000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/9000 --cases 30-31 --length 9000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/18000 --cases 32-33 --length 18000 --output-cap 8192 --arms cap-200k,open,compact --mode score

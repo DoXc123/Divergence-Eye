@@ -25,6 +25,8 @@ from tools.score_long_watch import check
 DATA = Path(".eye/context-sweep")
 CAPS = (("cap-32k", 32_000), ("cap-200k", 200_000), ("cap-1m", 1_000_000), ("open", 3_200_000))
 ARMS = tuple(name for name, _ in CAPS) + ("compact", "hybrid")
+EXTRA_ARMS = ("compact-hybrid",)
+CHOICES = ARMS + EXTRA_ARMS
 TAIL = 10
 # Archived reference rates from research/evidence/review-2026-12-14.
 INPUT_USD_PER_TOKEN = 0.10 / 1_000_000
@@ -55,6 +57,11 @@ def packet(rows, output_cap):
 
 
 def rows_for(events, arm):
+    if arm == "compact-hybrid":
+        merged = {}
+        for event in handoff.select(events, "compact") + handoff.select(events, "hybrid"):
+            merged[event["seq"]] = event
+        return [merged[key] for key in sorted(merged)], 0, 0
     cap = dict(CAPS).get(arm)
     if cap is None:
         return handoff.select(events, arm), 0, 0
@@ -169,9 +176,9 @@ def main():
     args = parser.parse_args()
     start, _, end = args.cases.partition("-")
     arms = tuple(name.strip() for name in args.arms.split(",") if name.strip())
-    unknown = set(arms) - set(ARMS)
+    unknown = set(arms) - set(CHOICES)
     if unknown or not arms:
-        parser.error("Choose arms from: " + ", ".join(ARMS))
+        parser.error("Choose arms from: " + ", ".join(CHOICES))
     cases = list(plan(range(int(start), int(end or start) + 1), args.length, args.output_cap, arms))
     path = args.out / "plan.json"
     if args.mode == "freeze":
