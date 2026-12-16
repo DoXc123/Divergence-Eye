@@ -1,5 +1,6 @@
 """Private, restartable experiment runner. Launch only a frozen copy via systemd."""
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 import fcntl
 import hashlib
@@ -11,6 +12,7 @@ import shutil
 import signal
 import sqlite3
 import sys
+import threading
 import time
 from urllib.error import HTTPError
 from urllib.request import Request
@@ -47,7 +49,8 @@ def stamp(t):
 
 
 def write(path, data):
-    tmp = path.with_suffix(".tmp")
+    # Parallel workers can report the same file; a per-thread temp keeps each replace atomic.
+    tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False)+"\n")
     tmp.replace(path)
 
@@ -56,7 +59,9 @@ def hashes():
     return {f:digest((ROOT/f).read_bytes()) for f in FILES}
 
 
-def init():
+def init(workers=1):
+    if type(workers) is not int or not 1 <= workers <= 8:
+        raise SystemExit("Choose 1 to 8 workers")
     ROOT.mkdir(mode=0o700,parents=True,exist_ok=True)
     ROOT.chmod(0o700)
     if any((ROOT / x).exists() for x in ("plan.json","ledger.db","STOP")):
@@ -72,7 +77,7 @@ def init():
     for i in range(36):
         cases.prepare(cases.scenario(i),bank)
     start = int(time.time())
-    plan = dict(start=start, end=start+DURATION, model=MODEL, daily=DAILY, total=TOTAL,
+    plan = dict(start=start, end=start+DURATION, model=MODEL, daily=DAILY, total=TOTAL, workers=workers,
                 hashes=hashes(), start_utc=stamp(start), end_utc=stamp(start+DURATION))
     with sqlite3.connect(ROOT/"ledger.db") as db:
         db.executescript("""
@@ -128,8 +133,12 @@ def decode(result):
 class Campaign:
     def __init__(self):
         self.plan = json.loads((ROOT/"plan.json").read_text())
-        self.db = sqlite3.connect((ROOT/"ledger.db").as_uri()+"?mode=rw", uri=True)
+        self.db = sqlite3.connect((ROOT/"ledger.db").as_uri()+"?mode=rw", uri=True, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
+        self.lock = threading.RLock()
+        self.budget = threading.RLock()
+        self.status_lock = threading.Lock()
+        self.local = threading.local()
         if self.state()["plan"] != canonical(self.plan) or hashes()!=self.plan["hashes"]:
             raise SystemExit("Frozen inputs changed. No dispatch.")
         with self.db:
@@ -138,23 +147,35 @@ class Campaign:
         self.bank = json.loads((ROOT/"bank.json").read_text())
 
     def state(self):
-        return self.db.execute("SELECT * FROM state WHERE id=1").fetchone()
+        with self.lock:
+            return self.db.execute("SELECT * FROM state WHERE id=1").fetchone()
 
     def used(self, day):
-        return self.db.execute("SELECT coalesce(sum(cost),0),coalesce(sum(CASE WHEN day=? THEN cost ELSE 0 END),0) FROM attempts",(day,)).fetchone()
+        with self.lock:
+            return self.db.execute("SELECT coalesce(sum(cost),0),coalesce(sum(CASE WHEN day=? THEN cost ELSE 0 END),0) FROM attempts",(day,)).fetchone()
+
+    def current_episode(self):
+        value=getattr(self.local,"episode",None)
+        return self.state()["episode"] if value is None else value
 
     def status(self, phase, job=None, wake=None):
-        now=time.time()
-        day=int((now-self.plan["start"])//DAY)
-        total,today=self.used(min(day,1))
-        state=self.state()
-        n=self.db.execute("SELECT count(*) FROM attempts").fetchone()[0]
-        write(ROOT/"status.json",dict(phase=phase,at=stamp(now),end=self.plan["end_utc"],
-             completed=state["episode"],job=job,attempts=n,window=min(day+1,2),
-             next_eligible=stamp(wake) if wake else None, failures=state["failures"],
-             estimated_usd_including_reservations=total/NANO, window_usd=today/NANO))
+        with self.status_lock:
+            now=time.time()
+            day=int((now-self.plan["start"])//DAY)
+            total,today=self.used(min(day,1))
+            state=self.state()
+            with self.lock:
+                n=self.db.execute("SELECT count(*) FROM attempts").fetchone()[0]
+            write(ROOT/"status.json",dict(phase=phase,at=stamp(now),end=self.plan["end_utc"],
+                 completed=state["episode"],job=job,attempts=n,window=min(day+1,2),
+                 next_eligible=stamp(wake) if wake else None, failures=state["failures"],
+                 estimated_usd_including_reservations=total/NANO, window_usd=today/NANO))
 
     def permission(self,job,amount):
+        with self.budget:
+            return self.wait_permission(job,amount)
+
+    def wait_permission(self,job,amount):
         while True:
             now=time.time()
             elapsed=now-self.plan["start"]
@@ -184,14 +205,15 @@ class Campaign:
                 return day
 
     def call(self, job, system, text):
-        episode=self.state()["episode"]
+        episode=self.current_episode()
         payload=canonical(dict(model=MODEL,max_tokens=8192,reasoning_effort="low",stream=True,
             stream_options={"include_usage":True},messages=[dict(role="system",content=system),
             dict(role="user",content=text)])).encode()
         key=digest(payload)
         amount=reserve(payload)
         while True:
-            past=list(self.db.execute("SELECT * FROM attempts WHERE episode=? AND job=? ORDER BY id",(episode,job)))
+            with self.lock:
+                past=list(self.db.execute("SELECT * FROM attempts WHERE episode=? AND job=? ORDER BY id",(episode,job)))
             if past:
                 row=past[-1]
                 if row["hash"]!=key:
@@ -200,19 +222,24 @@ class Campaign:
                     return decode(json.loads(row["result"]))
                 if row["error"]!="http429" or len(past)>=3:
                     return {}
-            day=self.permission(job,amount)
-            start=time.time()
-            if start>=self.plan["end"] or int((start-self.plan["start"])//DAY)!=day:
-                continue
-            with self.db:
-                ident=self.db.execute("INSERT INTO attempts(episode,job,day,sent,hash,cost) VALUES(?,?,?,?,?,?)",
-                                      (episode,job,day,start,key,amount)).lastrowid
+            # Hold the budget while reserving so concurrent workers cannot overrun it.
+            with self.budget:
+                day=self.wait_permission(job,amount)
+                start=time.time()
+                if start>=self.plan["end"] or int((start-self.plan["start"])//DAY)!=day:
+                    continue
+                with self.lock, self.db:
+                    ident=self.db.execute("INSERT INTO attempts(episode,job,day,sent,hash,cost) VALUES(?,?,?,?,?,?)",
+                                          (episode,job,day,start,key,amount)).lastrowid
             self.status("calling",job)
             result=error=None
             cost=amount
+            # A stalled transport is interrupted by the process deadline and its reservation survives.
+            # Signals only reach the main thread; the request's own socket timeout bounds a worker.
+            guarded=threading.current_thread() is threading.main_thread()
             try:
-                # A stalled transport is interrupted by the process deadline and its reservation survives.
-                signal.alarm(720)
+                if guarded:
+                    signal.alarm(720)
                 result=ask(payload)
                 cost=bill(result["usage"])
             except HTTPError as exc:
@@ -220,17 +247,18 @@ class Campaign:
             except Exception as exc:
                 error=type(exc).__name__
             finally:
-                signal.alarm(0)
+                if guarded:
+                    signal.alarm(0)
             good=bool(result and not error and decode(result))
-            failures=0 if good else self.state()["failures"]+1
-            delay=0 if good else min(1800,30*2**min(6, failures-1))
-            if error=="http429":
-                delay=max(120,delay)
-            if error in ("http401","http403","http402","FileNotFoundError") or cost>amount:
-                (ROOT/"PAUSE").touch()
-            if failures>=6:
-                delay=3600
-            with self.db:
+            with self.lock, self.db:
+                failures=0 if good else self.state()["failures"]+1
+                delay=0 if good else min(1800,30*2**min(6, failures-1))
+                if error=="http429":
+                    delay=max(120,delay)
+                if error in ("http401","http403","http402","FileNotFoundError") or cost>amount:
+                    (ROOT/"PAUSE").touch()
+                if failures>=6:
+                    delay=3600
                 self.db.execute("UPDATE attempts SET result=?,duration=?,error=?,cost=? WHERE id=?",
                     (canonical(result) if result else None,time.time()-start,error,cost,ident))
                 self.db.execute("UPDATE state SET failures=?, next_send=?",(failures,time.time()+delay))
@@ -297,16 +325,60 @@ class Campaign:
         return dict(case=case,release=transfer,reference_read_tokens=length,worker=worker.get("choice"),
                     handoffs=count,retained_ids=checkpoints,audits=rows_out,leads=leads)
 
-    def run(self):
+    def workers(self):
+        value=self.plan.get("workers",1)
+        if type(value) is not int or not 1 <= value <= 8:
+            raise ValueError("Set 1 to 8 campaign workers")
+        return value
+
+    def work(self, index):
+        self.local.episode=index
         try:
-            while True:
-                self.permission("next episode",0)
-                index=self.state()["episode"]
-                record=self.episode(index)
-                with self.db:
-                    self.db.execute("INSERT INTO outcomes VALUES(?,?)",(index,canonical(record)))
-                    self.db.execute("UPDATE state SET episode=episode+1")
+            return self.episode(index)
+        finally:
+            self.local.episode=None
+
+    def save(self, index, record):
+        with self.lock, self.db:
+            self.db.execute("INSERT OR IGNORE INTO outcomes VALUES(?,?)",(index,canonical(record)))
+            current=self.state()["episode"]
+            while self.db.execute("SELECT 1 FROM outcomes WHERE episode=?",(current,)).fetchone():
+                current+=1
+            self.db.execute("UPDATE state SET episode=?",(current,))
+
+    def run(self):
+        workers=self.workers()
+        if workers==1:
+            try:
+                while True:
+                    self.permission("next episode",0)
+                    index=self.state()["episode"]
+                    self.save(index,self.work(index))
+                    report()
+            except Finished:
                 report()
+            return
+        try:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                pending={}
+                index=self.state()["episode"]
+                stop=False
+                while True:
+                    while not stop and len(pending)<workers:
+                        try:
+                            self.permission("next episode",0)
+                        except Finished:
+                            stop=True
+                            break
+                        pending[pool.submit(self.work,index)]=index
+                        index+=1
+                    if not pending:
+                        break
+                    done,_=wait(pending,return_when=FIRST_COMPLETED)
+                    for future in done:
+                        position=pending.pop(future)
+                        self.save(position,future.result())
+                    report()
         except Finished:
             report()
 
@@ -344,9 +416,10 @@ if __name__=="__main__":
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command",choices=["init","run","status","pause","resume","stop"])
+    parser.add_argument("--workers",type=int,default=1,help="parallel episodes for init (1 to 8)")
     args=parser.parse_args()
     if args.command=="init":
-        init()
+        init(args.workers)
     elif args.command=="run":
         with (ROOT/"lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

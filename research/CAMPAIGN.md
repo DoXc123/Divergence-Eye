@@ -10,6 +10,8 @@ The installed WSL user service is `eye-campaign.service`. Collection opened **16
 
 The user approved $25 for each elapsed 24-hour window and $150 total in local estimates. Two windows limit this run to **$50 estimated**, excluding the earlier manual pilot. The [provider page](https://docs.subq.ai/using-the-api/models/) listed the preview model as free when consulted. The ledger conservatively applies the [archived rates](evidence/review-2026-12-14/README.md#cost-of-the-saved-reviewer-calls) of $0.10 per million uncached input tokens, $0.01 cached and $0.50 output. This controls local dispatch. Provider billing may differ.
 
+A new campaign can run up to eight episodes in parallel: `python3.12 -B -m tools.campaign init --workers 4`. The worker count is frozen in that campaign's plan, and the shared budget ledger admits calls one at a time, so parallelism shortens episodes without raising the daily cap. The campaign already running keeps its original setting.
+
 Run from the checkout. The following commands show status, pause new calls, resume after a pause and permanently stop this campaign, respectively.
 
 ```sh
