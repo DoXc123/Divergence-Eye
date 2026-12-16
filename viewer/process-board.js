@@ -439,6 +439,29 @@ function renderProposals(next) {
   get("decline-proposal").disabled = !selected || selected.state !== "pending";
 }
 
+function renderRegister(next) {
+  const history = next.plan_history || [];
+  const select = get("register-history");
+  const previous = select.value;
+  select.replaceChildren(...history.map(item =>
+    option(item.digest, `Plan v${item.version} · ${item.digest.slice(0, 12)}${item.current ? " · active" : ""}`)));
+  if (history.some(item => item.digest === previous)) select.value = previous;
+  else if (history.length) select.value = history[0].digest;
+  select.hidden = !history.length;
+  get("show-register").hidden = !history.length;
+  const archive = next.register_archive;
+  const output = get("register-archive");
+  output.hidden = !archive;
+  if (archive) {
+    output.textContent = [
+      `Archived plan ${archive.plan_hash.slice(0, 12)} · rule in force at entry ${archive.at}`,
+      archive.archived.text.trimEnd(),
+      `Current approved direction ${archive.current_plan_hash.slice(0, 12)}`,
+      archive.current.text.trimEnd(),
+    ].join("\n\n");
+  }
+}
+
 function renderActivity(monitor) {
   const live = monitor?.health === "Watching";
   get("capture").textContent = live ? "Following your session" : "Showing saved project activity";
@@ -514,6 +537,7 @@ function render(next) {
       : next.active ? "Another project active" : "No active session";
   renderControls();
   renderPlan(next.status, next.plan);
+  renderRegister(next);
   renderAcceptance(next);
   renderRepairs(next);
   renderProposals(next);
@@ -631,6 +655,10 @@ get("revise-plan").addEventListener("click", () => {
     act("launch", {...readForm(), revise: true},
       "Planning session opened against the active revision.");
 });
+get("show-register").addEventListener("click", () => act("register", {
+  project: state.project,
+  hash: get("register-history").value,
+}));
 get("review-now").addEventListener("click", () => act("review", {project: state.project}, "Savant review requested."));
 get("stop-session").addEventListener("click", () => {
   if (confirm("Close the supervised session and its coding window?"))

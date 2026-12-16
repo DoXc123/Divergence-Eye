@@ -175,6 +175,21 @@ def summary(view):
                 missing=len(view["missing"]), targets=len(view["targets"]))
 
 
+def compare(archived, current, *, archived_hash, current_hash, at=None, targets=None):
+    """Show the ruling at an old handoff beside the direction approved now."""
+    if targets:
+        targets = _targets(targets)
+    else:
+        targets = _targets(sorted(set(plan_targets(archived)) | set(plan_targets(current))))
+    old = from_plan(archived, plan_hash=archived_hash, targets=targets, at=at)
+    now = from_plan(current, plan_hash=current_hash, targets=targets)
+    return dict(plan_hash=archived_hash, current_plan_hash=current_hash,
+                at=old["registry_boundary"], active=archived_hash == current_hash,
+                targets=targets,
+                archived=dict(summary=summary(old), text=render(old)),
+                current=dict(summary=summary(now), text=render(now)))
+
+
 def _representative(scope):
     return "*" if scope == "*" else scope if not scope.endswith("/") else scope + "sample"
 

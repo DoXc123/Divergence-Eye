@@ -126,6 +126,32 @@ class Starter(unittest.TestCase):
         self.assertFalse(from_registry["legacy"])
 
 
+class CockpitArchive(unittest.TestCase):
+    def test_an_old_handoff_shows_its_rule_beside_the_current_direction(self):
+        from eye import mission, project_board
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            first = plan_with(book(KEEP), milestone("keep", []))
+            with mission.project(root, create=True) as project:
+                project.approve(first, mission.digest(first))
+            second = dict(first, version=2, registry=book(KEEP, VOID))
+            with mission.project(root) as project:
+                project.approve(second, mission.digest(second))
+            board = project_board.Board(root, "codex", None)
+            result = board.register(dict(hash=mission.digest(first)))
+            self.assertEqual(result["at"], 1)
+            self.assertIn("[REQ-1]", result["archived"]["text"])
+            self.assertNotIn("[DEC-1]", result["archived"]["text"])
+            self.assertIn("[DEC-1]", result["current"]["text"])
+            state = board.snapshot()
+            self.assertEqual([row["version"] for row in state["plan_history"]], [2, 1])
+            self.assertTrue(state["plan_history"][0]["current"])
+            self.assertEqual(state["register_archive"]["plan_hash"], mission.digest(first))
+            with self.assertRaisesRegex(ValueError, "Unknown or ambiguous"):
+                board.register(dict(hash="f" * 64))
+
+
 class CockpitSummary(unittest.TestCase):
     def test_board_plan_carries_the_register_summary(self):
         from eye import mission, project_board

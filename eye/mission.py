@@ -120,6 +120,23 @@ class Mission:
             raise ValueError("Stored plan does not match the approval")
         return plan
 
+    def plan_by_hash(self, key):
+        """One archived approved revision, by full hash or an unambiguous prefix."""
+        if not isinstance(key, str) or not key:
+            raise ValueError("Name an approved plan hash")
+        rows = self.db.execute("SELECT * FROM plans WHERE substr(digest,1,?)=? ORDER BY version DESC",
+                               (len(key), key)).fetchall()
+        if len(rows) != 1:
+            raise ValueError("Unknown or ambiguous approved plan revision")
+        plan = validate(json.loads(rows[0]["body"]))
+        if digest(plan) != rows[0]["digest"]:
+            raise ValueError("Stored plan does not match the approval")
+        return plan
+
+    def plan_versions(self):
+        return [dict(version=row["version"], digest=row["digest"])
+                for row in self.db.execute("SELECT version,digest FROM plans ORDER BY version DESC")]
+
     def event(self, version, kind, message, task="", source="Local supervisor"):
         return self.db.execute("INSERT INTO events(version,at,task,kind,message,source) VALUES (?,?,?,?,?,?)",
                                (version, now(), task, kind, message, source)).lastrowid
