@@ -36,6 +36,9 @@ ARCHITECT = (
     '"title":"...","owner":"developer","goal":"observable result","requires":[],"files":["exact/path"],'
     '"checks":[],"commands":[{"argv":["tool","arg"],"inputs":["exact/path"]}]}]}. '
     "Milestones must have project-relative deliverables and a real verification command with declared inputs. "
+    "Use requires only for real dependencies: shared files, an output another milestone produces, or verification "
+    "that must come first. Independent milestones run in parallel, so do not chain them by default. If two "
+    "milestones change the same file, one must require the other. "
     "Commands may refer to future deliverables. Choose test or build invocations that fit the project. "
     "You may include a registry with project and entries. Each entry has id (REQ-1 etc.), seq, "
     "rule, kind (requirement), text, authority (human only for explicit owner answers), "
@@ -44,7 +47,8 @@ ARCHITECT = (
 )
 CRITIC = (
     "Review this proposed implementation plan independently against the project owner's answers. "
-    "Flag missed requirements, ungrounded assumptions, missing dependencies and weak acceptance checks. "
+    "Flag missed requirements, ungrounded assumptions, missing dependencies, needless serial dependencies "
+    "that would prevent parallel work, and weak acceptance checks. "
     'Return JSON {"issues":["one concrete issue", "..."]}. Return an empty issues array for a sound draft.'
 )
 
