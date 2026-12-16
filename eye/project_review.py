@@ -353,6 +353,14 @@ def review(root, plan, files, changed, allowed, client, *, reason="change", job=
         structured = supports_schema and tools is None
         options = {"response_format": FINDING_FORMAT} if structured else {}
         reply = client(messages, tools=tools, reserve=reserve, settle=settle, **options)
+        if reply.tool_calls and (tools is None or len(reply.tool_calls) > 4):
+            final = messages + [{"role": "user", "content":
+                                 "Finish the review using the evidence already supplied. Return the findings JSON now."}]
+            structured = supports_schema
+            options = {"response_format": FINDING_FORMAT} if structured else {}
+            reply = client(final, tools=None, reserve=reserve, settle=settle, **options)
+            if reply.tool_calls:
+                raise ValueError("Repository review could not finish within its tool budget")
         if not reply.tool_calls:
             try:
                 validated = findings(model_json(reply.text), plan, evidence, history)
@@ -365,8 +373,6 @@ def review(root, plan, files, changed, allowed, client, *, reason="change", job=
                 except ValueError:
                     raise ValueError("Savant did not return valid project findings JSON") from None
             return ReviewResult(validated, evidence.content, evidence.metadata - evidence.content)
-        if turn + 1 == MAX_ROUNDS or len(reply.tool_calls) > 4:
-            raise ValueError("Repository review reached its tool limit")
         messages.append(assistant_message(reply, keep_reasoning=False))
         for call in reply.tool_calls:
             try:

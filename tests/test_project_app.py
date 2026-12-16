@@ -120,6 +120,30 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(result.content, {"config.js", "main.js"})
         self.assertEqual(result.metadata_only, set())
 
+    def test_workspace_review_finishes_without_tools_after_an_oversized_tool_round(self):
+        before = project_files.snapshot(self.root, {})
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        after = project_files.snapshot(self.root, before)
+        changed = project_files.changes(before, after)
+        calls = []
+
+        def fake(messages, **options):
+            calls.append(options)
+            if len(calls) == 1:
+                return Reply(text="", tool_calls=tuple(
+                    ToolCall(str(index), "read_file", '{"path":"main.js"}') for index in range(5)))
+            self.assertIsNone(options["tools"])
+            self.assertEqual(options["response_format"], project_review.FINDING_FORMAT)
+            packet = json.loads(messages[1]["content"])
+            source = next(item for item in packet["evidence"] if item["kind"] == "working tree")
+            return Reply(text=json.dumps(dict(findings=[
+                dict(rule="C1", evidence=source["id"], quote="foreign", message="Exports use the foreign region."),
+            ])))
+
+        fake.supports_response_format = True
+        outcome = project_review.review(self.root, self.plan, after, changed, ["main.js"], fake)
+        self.assertEqual([item["path"] for item in outcome.findings], ["main.js"])
+
     def test_review_stales_if_repository_changes_during_request(self):
         monitor = project_watch.Supervisor(self.root, allowed=["*"])
         monitor.scan()
@@ -708,7 +732,7 @@ class ProjectAppTest(unittest.TestCase):
             monitor.scan()
             board = project_board.Board(self.root, "codex", None)
             config = dict(client="codex", planning_client="subq", measure=True, remote=True,
-                          auto_check=True, protect=["main.js"], share=["main.js"])
+                          auto_check=True, protect=["main.js"], review_scope="plan")
             board.apply(config)
             self.path.write_text("updated\n", encoding="utf-8")
             monitor.scan()
@@ -716,6 +740,7 @@ class ProjectAppTest(unittest.TestCase):
             status = board.snapshot()
             self.assertTrue(status["status"]["measurements"])
             self.assertTrue(status["status"]["settings"]["auto_check"])
+            self.assertEqual(status["status"]["settings"]["share"], ["main.js"])
             self.assertEqual(status["status"]["settings"]["applied"], board.last_settings)
             self.assertEqual(status["status"]["findings"][0]["rule"], "Protected path")
             self.assertFalse(project_settings.session_path(run).is_relative_to(self.root))
@@ -760,6 +785,29 @@ class ProjectAppTest(unittest.TestCase):
         with mission.project(self.root) as project:
             self.assertEqual(project.plan()["milestones"], plan["milestones"])
 
+    def test_setup_without_planning_service_saves_an_approved_check(self):
+        root = project_files.workspace(self.root.parent / "new project", init=True)
+        (root / "main.py").write_text("value = 1\n")
+        (root / "secret.env").write_text("secret=test\n")
+        (root / ".local").mkdir()
+        (root / ".local" / "config.yaml").write_text("test-config: private\n")
+        (root / "vendor").mkdir()
+        (root / "vendor" / "package.js").write_text("export const value = 2;\n")
+        board = project_board.Board(root, "codex", None)
+        self.assertTrue(board.snapshot()["can_set_up"])
+        config = dict(client="codex", planning_client="subq", starter=True, goal="Preserve the expected value",
+                      check="python3 -m unittest")
+        with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "state")), \
+                patch.object(project_review, "model_key", side_effect=ValueError("No API key")):
+            command = shlex.split(board.launch(config, manual=True))
+        self.assertIn("--begin", command)
+        with mission.project(root) as project:
+            [step] = project.plan()["milestones"]
+            self.assertEqual(step["files"], ["main.py"])
+            self.assertEqual(step["commands"][0]["argv"], ["python3", "-m", "unittest"])
+            self.assertEqual(project.snapshot()["milestones"][0]["status"], "ready")
+        self.assertFalse(board.snapshot()["can_set_up"])
+
     def test_terminal_runs_with_cockpit_path_after_a_terminal_resets_it(self):
         terminal = self.root / "test-terminal"
         terminal.write_text('#!/bin/sh\nPATH=/usr/bin:/bin exec "$@"\n', encoding="utf-8")
@@ -780,6 +828,18 @@ class ProjectAppTest(unittest.TestCase):
         self.assertIsNone(launch.error(preparing=False))
         with patch.object(project_board.time, "monotonic", return_value=launch.deadline + 1):
             self.assertIn("terminal did not report back", launch.error(preparing=False))
+
+    def test_windows_terminal_launch_names_the_tab_for_its_project(self):
+        project = Path("/tmp/France demo; other")
+        title = project_board.terminal_title(project)
+        with (
+            patch.dict(os.environ, WSL_DISTRO_NAME="Ubuntu"),
+            patch.object(project_board.shutil, "which", return_value="/usr/bin/wt.exe"),
+        ):
+            command = project_board.terminal_command(["/bin/sh", "/tmp/start"], None, title)
+        self.assertIn("--suppressApplicationTitle", command)
+        self.assertEqual(command[command.index("--title") + 1], "France demo_ other · Divergence-Eye")
+        self.assertEqual(command[-3:], ["--exec", "/bin/sh", "/tmp/start"])
 
     def test_manual_launch_keeps_current_settings_and_shell_quotes_paths(self):
         root = self.root.parent / "other workspace; 'draft'"

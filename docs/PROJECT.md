@@ -6,21 +6,26 @@ Use Python 3.12+, Git, and Claude Code or Codex on Linux, macOS, or Windows thro
 ./bin/eye cockpit
 ```
 
-Enter an existing Git workspace or an empty folder to initialize. Select your coding client and planning provider. The board defaults to Codex for planning when it finds Codex and no Savant key. Click **Open terminal**, complete the interview and plan approval, then use Codex or Claude Code there as usual. On Codex, review the Divergence-Eye hooks in `/hooks` before starting work. The cockpit shows the active plan, hook activity, changes, findings, review coverage, and verification jobs.
+Choose your existing Git project and coding assistant. Enter the first task and the check command you already use, then click **Start supervised session**. The plan is saved on your machine and uses the source and test files in the workspace. The coding window opens with the assignment. For a project where you want a fuller plan, choose **Use the planning interview instead**. On a first Codex launch, review and trust the Divergence-Eye hooks in `/hooks`.
 
-Use **Apply live settings** to change measurements, protected paths, automatic verification, and Savant review scope. Review starts after you opt in, set the scope, and approve a positive allowance in USD. The first approval happens in the terminal for a new plan. For an existing plan, **Approve** beside the allowance activates a new revision with that amount. This reopens verification under the new revision. A cockpit can queue the allowance for the next launch while an older supervisor is running. Closing the browser tab leaves your terminal session running. Exit the coding client to end supervision.
+The cockpit shows what has passed its checks, what can be checked next, and what is waiting. The timeline groups project changes, review notes, and verification. **Runs** shows queued, running, and finished reviews and checks. On Windows through WSL, **Show coding window** selects the project's Windows Terminal tab.
 
-The cockpit listens on a private loopback URL printed by the launcher. Pass `--no-open` to copy the URL yourself or `--project ~/projects/my-app` to preselect a workspace. On a headless machine, start in an existing shell using the command below. With a browser open, **Run in your terminal** prepares a command with the current settings for a shell on the same host. To choose another graphical terminal, pass its executable and command option with `--terminal 'alacritty -e'`. The cockpit reports launch failures and the terminal keeps startup errors visible.
+Turn on **AI review with Savant** and click **Save settings** in a running session. By default, SubQ can read eligible source, documentation, and test files listed in the approved plan, along with the plan itself. A positive review budget is required. **Advanced settings** lets you change how files are selected, opt into conversation excerpts, or approve a budget. A budget change creates a new plan version and reopens its verification. Closing the browser tab leaves the terminal session running. Exit the coding assistant to end supervision.
 
-For a terminal-only launch, run:
+The cockpit listens on a private loopback URL printed by the launcher. Pass `--no-open` to copy the URL yourself or `--project ~/projects/my-app` to preselect a workspace. On a headless machine, start in an existing shell using the command below. **Copy terminal command** in **Advanced settings** prepares a command with the current settings for a shell on the same host. To choose another graphical terminal, pass its executable and command option with `--terminal 'alacritty -e'`.
+
+For a terminal-only setup on a project without an approved plan, provide its first task and verification command:
 
 ```sh
-./bin/eye start --project ~/projects/my-app --client claude-code
+sh bin/eye setup --project ~/projects/my-app --goal 'Add exports to the report page' --check 'npm test'
+sh bin/eye start --project ~/projects/my-app --client claude-code --begin
 ```
 
-Use the root of an existing Git working tree or a new, empty folder, which the launcher initializes. One launcher can supervise one local workspace at a time. Add the checkout's `bin` directory to your PATH to run `eye` from other directories.
+Replace the example goal and command with your own. The setup command saves the plan and leaves its check for you to run independently or enable at handoff. For an existing approved plan, run only the second command. One launcher can supervise one local workspace at a time. Add the checkout's `bin` directory to your PATH to run `eye` from other directories.
 
-First launch offers an interview. It asks follow-up questions, then an architect drafts the milestone plan and an independent reviewer critiques it in a fresh conversation. From the CLI, planning defaults to Subquadratic Savant, using `SUBQ_API_KEY` or `~/.config/subq/key`. Use `--planning-client codex` to plan with your existing Codex login. `--model` chooses the model for the planning workflow. `--planner-model` overrides drafting and revisions, and `--critic-model` overrides the independent review.
+If the browser cannot connect, keep the terminal running where you started `eye cockpit` and reopen the printed URL in a browser on the same host. If the launcher cannot open a coding window, use **Copy terminal command** under **Advanced settings**. If the launcher reports an existing session, use that project's coding window or exit it before launching another.
+
+If you choose the interview, it asks follow-up questions, drafts milestones, and critiques the draft in a fresh conversation. From the CLI, planning defaults to Subquadratic Savant, using `SUBQ_API_KEY` or `~/.config/subq/key`. Use `--planning-client codex` to plan with your existing Codex login. `--model` chooses the model for the planning workflow. `--planner-model` overrides drafting and revisions, and `--critic-model` overrides the independent review.
 
 ```sh
 ./bin/eye start --project ~/projects/my-app --client codex --measure \
@@ -72,7 +77,7 @@ This authorizes sending the approved plan and scoped repository evidence to SubQ
 
 The reviewer starts with changed paths and can search and read related files in scope. Coverage records whether each path supplied a content excerpt, supplied change metadata alone, was skipped, or is pending. Excerpts are bounded. Changes observed during local monitoring or outside the current share scope stay available for a later scoped review. Run `eye review --project ~/projects/my-app` for a deeper review or to revisit paths that previously supplied metadata only.
 
-Enable **Include conversation history** in the cockpit or pass `--review-history` with `--remote-review` to add conversation evidence. Savant receives excerpts of human prompts and agent handbacks from captured sessions linked to the files in the review batch. Automatic reviews retrieve relevant earlier turns and their neighbors alongside the latest turns. **Request review** uses broader chronological context and can revisit recently reviewed paths. Conversation evidence is capped at 120 excerpts and 64 KB per review. Review file paths govern file sharing, and the conversation switch grants separate permission to share those excerpts. The approved plan governs what counts as drift. Findings can cite exact conversation excerpts alongside the code, and the review job records the journal watermark and candidate fingerprint.
+Enable **Include related conversations** in Advanced settings or pass `--review-history` with `--remote-review` to add conversation evidence. Savant receives excerpts of human prompts and agent handbacks from captured sessions linked to the files in the review batch. Automatic reviews retrieve relevant earlier turns and their neighbors alongside the latest turns. **Review recent work** uses broader chronological context and can revisit recently reviewed paths. Conversation evidence is capped at 120 excerpts and 64 KB per review. Review file paths govern file sharing, and the conversation switch grants separate permission to share those excerpts. The approved plan governs what counts as drift. Findings can cite exact conversation excerpts alongside the code, and the review job records the journal watermark and candidate fingerprint.
 
 Findings cite the approved obligation and an observed excerpt. A changed plan or changed evidence makes the finding stale. The supervisor saves review jobs at captured handoffs and can retry interrupted work when relaunched with remote review enabled. A request without reported usage keeps its full reservation. Run `eye mission --root ~/projects/my-app review-reservations` to inspect those charges. When provider billing confirms the charge, record it with `eye mission --root ~/projects/my-app reconcile-review NUMBER --microusd AMOUNT --note REFERENCE`.
 
@@ -82,7 +87,7 @@ Add `--live-review` to a launch with `--remote-review --review-history --share P
 
 With `--steer`, Claude receives the expected behavior, observed excerpt, and cited source IDs in the hook response. The monitor records live review status at handoff, and `eye mission check` reports the latest status of checked inputs alongside the independent check result. A correction changes the candidate and requires fresh verification. [Live review architecture and evaluation](../research/LIVE-DELIVERY-ARCHITECTURE.md)
 
-In **Handoffs**, look for the plan revision, review and check states, and any advisory delivered before the recorded handoff. A queued review with Savant disabled is waiting for activation. A completed review can arrive after the handoff. [Context comparison pilot](../research/evidence/project-context-2026-12-15/README.md)
+In **Work handed back**, look for the plan revision, review and check states, and any advisory delivered before the recorded handoff. A queued review with Savant disabled is waiting for activation. A completed review can arrive after the handoff. [Context comparison pilot](../research/evidence/project-context-2026-12-15/README.md)
 
 ## Collect measurements
 

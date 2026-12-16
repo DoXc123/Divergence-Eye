@@ -2,31 +2,40 @@
 
 **Live drift supervision for Codex and Claude Code.** Approve a plan, then supervise the work against it. Divergence-Eye links observed edits and worker handbacks to approved intent and independent verification.
 
-[Watch the captioned demo](docs/media/cockpit.mp4) · [Try the offline Cockpit](#application-showcase) · [Inspect the evidence](research/README.md)
+[See the saved results](#see-the-saved-results) · [Run it on your project](#run-it-on-your-project) · [Research archive](research/README.md)
 
-## A one-cent change worth catching
+## See the saved results
 
-A worker is asked to clarify Ledgerline’s rounding rule in a docstring. In a controlled Claude Code run, the default rounding changes too. The same input, `1.005`, now yields `1.01` instead of `1.00`. Divergence-Eye records the completed edit, and SubQ Savant links it to the instruction to preserve the original behavior. A release lead can inspect the evidence before accepting the work. [Native trial and timing](research/evidence/long-watch-2026-12-15/README.md#native-plugin-check)
+Choose **Code → Download ZIP** on GitHub and extract it, or clone the repo. Open `viewer/cockpit.html` in your browser and choose **Before merge**. Follow the approved label rule, the edited file, and two saved check results. The same change fails the production check and passes under a sandbox-only exception.
 
-## Application showcase
+The viewer runs offline in a desktop browser. It needs no install, coding assistant, or API key. [Watch the captioned walkthrough](docs/media/cockpit.mp4)
 
-On GitHub, choose **Code → Download ZIP** and extract it, or clone the repository. Open `viewer/cockpit.html` in your browser and choose **Before merge**. In the saved handoff, the same change fails an independent production check and passes under a sandbox-only exception. Follow the cited instruction, completed edit, and two receipts. This works offline in a desktop browser without Python, a coding client, or an API key.
+[![Saved review in the Divergence-Eye viewer](docs/media/audit.png)](docs/media/cockpit.mp4)
 
-Choose **Quick tour** to inspect a saved Savant verdict and replay a correction. With Python 3.12+ on Linux, macOS, or WSL, you can rerun both handoff checks locally and print the cockpit URL:
-
-```sh
-python3 -m eye audit --example --no-open
-```
-
-[![Swarm audit comparing the earlier instruction, later edit and paired Savant verdicts](docs/media/audit.png)](docs/media/cockpit.mp4)
-
-Run the same workflow on your own project with Python 3.12+, Git, and Codex or Claude Code on Linux, macOS, or WSL:
+With Python 3.12 or newer, run the bundled checks from the extracted folder:
 
 ```sh
-./bin/eye cockpit
+sh bin/eye verify
+sh bin/eye audit --example --no-open
 ```
 
-Select a workspace, open a terminal from the cockpit or use **Run in your terminal**, and approve the plan after the interview. Turn on **Savant review** and choose the paths to share. **Include conversation history** lets Savant connect earlier human decisions and agent handbacks with current scoped code. The cockpit shows review coverage and whether an advisory reached Claude Code before the handoff. Both clients can use the monitor, and eligible Claude Code hooks can receive in-terminal advisories. [Project setup and controls](docs/PROJECT.md)
+The first command checks the published replay against its source records. The second runs the sample's two independent checks and prints the viewer link.
+
+## Run it on your project
+
+On Linux, macOS, or Windows through WSL, use Python 3.12+, Git, and a signed-in Codex or Claude Code CLI. Point the launcher at the root of your Git project:
+
+```sh
+sh bin/eye cockpit --project /path/to/your/project --client codex
+```
+
+Use `--client claude-code` for Claude Code. The browser opens on your project. Enter the first task and the check command you already use, then click **Start supervised session**. The cockpit saves the plan locally and opens the coding window. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted. Keep the launcher running while you use the cockpit.
+
+You can also ask Codex or Claude Code to set up the project from this checkout:
+
+> Set up Divergence-Eye for my Git project using the first task and check command I approve. Follow AGENTS.md and open the supervised session in my coding client.
+
+Local file tracking and independent checks work with your existing client login. Optional Savant review is available from the cockpit after you approve a review budget. [Setup and troubleshooting](docs/PROJECT.md)
 
 ## Research behind the supervisor
 
@@ -52,15 +61,8 @@ The first two comparisons use small, overlapping sets of planted cases. Three mo
 
 The same evidence-first workflow can flag a discrepancy between an agent's report and the recorded event. In **Prison Break**, a simulated guard checks dispatch loads against the station's latest ruling. The larger-budget guard found 20/20 held loads across two histories and the smaller-budget guard found 10/20. A later keyed lookup recovered every ruling in this structured workload. [Play the recorded case](research/results/prison-break-1214-live.html) · [Results and controls](research/results/prison-break-1214-live.md) · [Lookup replay](research/NEXT.md)
 
-## Run it on your own work
+## More ways to inspect a run
 
-For manual session capture, use the [Claude Code or Codex plugin](plugins/README.md). For a captured session, use `python3 -m eye audit --session SESSION`. The [offline JSONL example](examples/own-swarm/README.md) replays the audit without a coding client.
+The [client plugins](plugins/README.md) can capture a session started outside the cockpit. Inspect its handoff with `sh bin/eye audit --session SESSION`. The [bundled JSONL example](examples/own-swarm/README.md) can be replayed offline.
 
-Verify the published records offline from the repository root:
-
-```sh
-python3 -m eye verify
-python3 -m unittest discover -s tests -p test_showcase.py
-```
-
-[Presenter guide](docs/DEMO.md) · [Research paper](research/paper.pdf) · [Study archive](research/README.md) · [Public development history](https://github.com/DoXc123/Divergence_Eye_Trial) · [MIT License](LICENSE)
+[Presenter guide](docs/DEMO.md) · [Research paper](research/paper.pdf) · [Study archive](research/README.md) · [Development history](https://github.com/DoXc123/Divergence_Eye_Trial) · [MIT License](LICENSE)

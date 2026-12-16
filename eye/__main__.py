@@ -1,6 +1,5 @@
 """Plan, supervise and audit a local coding project."""
 import argparse
-import webbrowser
 
 
 def main():
@@ -21,7 +20,7 @@ def main():
     project_app.arguments(commands)
     project_board.arguments(commands)
     args = parser.parse_args()
-    if args.command in {"start", "status", "review", "measure"}:
+    if args.command in {"setup", "start", "status", "review", "measure"}:
         raise SystemExit(project_app.run(args, parser))
     if args.command == "cockpit":
         raise SystemExit(project_board.run(args, parser))
@@ -30,7 +29,7 @@ def main():
         url = (demo_data.ROOT / "viewer/cockpit.html").as_uri() + route
         print(url)
         if not args.no_open:
-            webbrowser.open(url)
+            project_board.open_browser(url)
     elif args.command == "audit":
         audit.run(args, parser)
     elif args.command == "mission":
