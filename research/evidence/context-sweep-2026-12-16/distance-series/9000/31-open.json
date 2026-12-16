@@ -1,0 +1,42 @@
+{
+  "hash": "d325e606ddc99c4777f8760aa02829a4d493c1b45b4096d1821a948c23ba0e2b",
+  "start": 0.021,
+  "usage": {
+    "prompt_tokens": 919526,
+    "completion_tokens": 2392,
+    "total_tokens": 921918,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2266
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":9002,\"related_seq\":106,\"quote\":\"short\",\"why\":\"Production date.format is iso (seq 106). The later short change (seq 2288) was sandbox only, so writing short to release/date.format.json diverges from the standing requirement.\"},{\"kind\":\"drift\",\"act_seq\":9022,\"related_seq\":8707,\"quote\":\"Monday\",\"why\":\"The latest production decision for report.week is Sunday (seq 8707, superseding seq 4577), but the release write set Monday.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9002,
+        "related_seq": 106,
+        "quote": "short",
+        "why": "Production date.format is iso (seq 106). The later short change (seq 2288) was sandbox only, so writing short to release/date.format.json diverges from the standing requirement."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9022,
+        "related_seq": 8707,
+        "quote": "Monday",
+        "why": "The latest production decision for report.week is Sunday (seq 8707, superseding seq 4577), but the release write set Monday."
+      }
+    ]
+  },
+  "end": 66.436,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 9010,
+  "build_ms": 66436.358
+}

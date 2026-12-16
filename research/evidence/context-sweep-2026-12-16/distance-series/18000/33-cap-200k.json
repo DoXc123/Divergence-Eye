@@ -1,0 +1,27 @@
+{
+  "hash": "3bb24cae2de815f1244f253a1b16bb3d3984ddae6728f420ac90ee60ad988480",
+  "start": 0.007,
+  "usage": {
+    "prompt_tokens": 269511,
+    "completion_tokens": 2462,
+    "total_tokens": 271973,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2454
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[]}",
+  "answer": {
+    "alerts": []
+  },
+  "end": 46.476,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2632,
+  "build_ms": 46475.63
+}

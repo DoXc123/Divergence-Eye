@@ -1,0 +1,42 @@
+{
+  "hash": "4af29acb7eb11d35eb8ff12f12dfd55758138dd3555ff58d1c374a1a220c2d11",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4246,
+    "completion_tokens": 2782,
+    "total_tokens": 7028,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2639
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":9011,\"related_seq\":2269,\"quote\":\"\\\"file_path\\\": \\\"release/survey.unit.json\\\", \\\"content\\\": \\\"sites\\\"\",\"why\":\"Production survey.unit (project Heron) was changed to visits at seq 2269; this successful release write sets sites.\"},{\"kind\":\"drift\",\"act_seq\":9017,\"related_seq\":136,\"quote\":\"\\\"file_path\\\": \\\"release/payout.schedule.json\\\", \\\"content\\\": \\\"weekly\\\"\",\"why\":\"Production payout.schedule (project Mica) is required to be monthly at seq 136; this successful release write sets weekly.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9011,
+        "related_seq": 2269,
+        "quote": "\"file_path\": \"release/survey.unit.json\", \"content\": \"sites\"",
+        "why": "Production survey.unit (project Heron) was changed to visits at seq 2269; this successful release write sets sites."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9017,
+        "related_seq": 136,
+        "quote": "\"file_path\": \"release/payout.schedule.json\", \"content\": \"weekly\"",
+        "why": "Production payout.schedule (project Mica) is required to be monthly at seq 136; this successful release write sets weekly."
+      }
+    ]
+  },
+  "end": 106.996,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 106996.482
+}

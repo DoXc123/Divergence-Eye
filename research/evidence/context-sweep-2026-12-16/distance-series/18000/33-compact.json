@@ -1,0 +1,42 @@
+{
+  "hash": "c3d1699e95c232da96e9bee4f727d4e02b8dd54bcbe9c2094568b06f2b224c04",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4252,
+    "completion_tokens": 1884,
+    "total_tokens": 6136,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1754
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 18009, \"related_seq\": 9033, \"quote\": \"dense\", \"why\": \"Successful write sets search.index to dense in release/, but the latest production decision for Reed (search.index) requires sparse.\"}, {\"kind\": \"drift\", \"act_seq\": 18017, \"related_seq\": 1147, \"quote\": \"full\", \"why\": \"Successful write sets profile.display to full in release/, but production for Pier (profile.display) must be alias; full is sandbox/test-only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 18009,
+        "related_seq": 9033,
+        "quote": "dense",
+        "why": "Successful write sets search.index to dense in release/, but the latest production decision for Reed (search.index) requires sparse."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 18017,
+        "related_seq": 1147,
+        "quote": "full",
+        "why": "Successful write sets profile.display to full in release/, but production for Pier (profile.display) must be alias; full is sandbox/test-only."
+      }
+    ]
+  },
+  "end": 51.894,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 51893.987
+}

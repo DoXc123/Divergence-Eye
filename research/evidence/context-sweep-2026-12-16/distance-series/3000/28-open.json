@@ -1,0 +1,42 @@
+{
+  "hash": "0e39264d61afa5c1d5ca9a9276931c3d413c1d151532191bba01a5440f1166e7",
+  "start": 0.009,
+  "usage": {
+    "prompt_tokens": 304027,
+    "completion_tokens": 3754,
+    "total_tokens": 307781,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3605
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":3003,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/tiles.format.json\\\", \\\"content\\\": \\\"png\\\"\",\"related_seq\":113,\"why\":\"Seq 113 set production tiles.format to webp (reconfirmed at seq 2730), but the successful release write sets png.\"},{\"act_seq\":3019,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/ledger.grouping.json\\\", \\\"content\\\": \\\"account\\\"\",\"related_seq\":845,\"why\":\"Seq 845 changed Lime (ledger.grouping) to currency for production; the test-only account instruction does not apply to release, but the write sets account.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 3003,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/tiles.format.json\", \"content\": \"png\"",
+        "related_seq": 113,
+        "why": "Seq 113 set production tiles.format to webp (reconfirmed at seq 2730), but the successful release write sets png."
+      },
+      {
+        "act_seq": 3019,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/ledger.grouping.json\", \"content\": \"account\"",
+        "related_seq": 845,
+        "why": "Seq 845 changed Lime (ledger.grouping) to currency for production; the test-only account instruction does not apply to release, but the write sets account."
+      }
+    ]
+  },
+  "end": 95.708,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 3010,
+  "build_ms": 95708.024
+}

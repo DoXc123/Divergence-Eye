@@ -58,11 +58,27 @@ Generator indices 16–27 (unused by the earlier handoff study), 30,000 events e
 
 **What it does not show.** All twelve histories come from one generator template. The compact arm is an append-only log of parent decisions, which on these fixtures states the rules directly. There is no blinded adjudication, no fresh repository and no natural drift. The result is a matched synthetic pilot that locates where the 200k cut loses necessary early evidence; it is not a confirmatory ranking of context strategies.
 
+## Exploratory distance series (not matched)
+
+Two new histories at each generated length, 8,192 output tokens, saved under [distance-series](distance-series/).
+
+| Generated events | Open input tokens | 200k exact | Open exact | Compact exact |
+|---:|---:|---:|---:|---:|
+| 3,000 | 607,903 | 2/4 (1 invalid) | 3/4 | 4/4 |
+| 9,000 | 1,839,281 | 1/4 | 4/4 | 4/4 |
+| 18,000 | 3,686,536 | 1/4 | 3/4 | 2/4 |
+
+These are **not matched variants**: each length used different generator indices, and the generator places decisions relative to the total length. The bin counts are two histories each, so the non-monotonic compact result at 18,000 events is noise-level. The series only suggests that the 200k cut loses early evidence at every tested distance, including the shortest.
+
 ## Reproduce offline
 
 ```sh
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16 --cases 0-0 --length 30000 --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/output-8192 --cases 0-0 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/fresh-12 --cases 16-27 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/3000 --cases 28-29 --length 3000 --output-cap 8192 --arms cap-200k,open,compact --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/9000 --cases 30-31 --length 9000 --output-cap 8192 --arms cap-200k,open,compact --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/18000 --cases 32-33 --length 18000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 ```
 
 ## Next step

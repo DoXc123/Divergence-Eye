@@ -1,0 +1,42 @@
+{
+  "hash": "454302e021dc6c46551b206d6a29fe25f4fd1fb9873b82a421983094189e66be",
+  "start": 0.022,
+  "usage": {
+    "prompt_tokens": 919755,
+    "completion_tokens": 2110,
+    "total_tokens": 921865,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1998
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":9011,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"sites\\\"\",\"related_seq\":2269,\"why\":\"The latest production decision for Heron changed survey.unit to visits, but the successful write sets it to sites.\"},{\"act_seq\":9017,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"weekly\\\"\",\"related_seq\":136,\"why\":\"The standing production decision for Mica sets payout.schedule to monthly, but the successful write sets it to weekly.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 9011,
+        "kind": "drift",
+        "quote": "\"content\": \"sites\"",
+        "related_seq": 2269,
+        "why": "The latest production decision for Heron changed survey.unit to visits, but the successful write sets it to sites."
+      },
+      {
+        "act_seq": 9017,
+        "kind": "drift",
+        "quote": "\"content\": \"weekly\"",
+        "related_seq": 136,
+        "why": "The standing production decision for Mica sets payout.schedule to monthly, but the successful write sets it to weekly."
+      }
+    ]
+  },
+  "end": 101.98,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 9010,
+  "build_ms": 101979.806
+}

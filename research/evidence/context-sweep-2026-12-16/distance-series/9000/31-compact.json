@@ -1,0 +1,42 @@
+{
+  "hash": "57ca7c153e3dba8feda708ba04c005ee0c5abeaec6698e90b835ddd54c9cde27",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4240,
+    "completion_tokens": 1813,
+    "total_tokens": 6053,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1678
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":9002,\"related_seq\":106,\"quote\":\"short\",\"why\":\"Worker-0 successfully wrote release/date.format.json as \\\"short\\\", but production requires date.format=iso (seq 106). Seq 2288 changed it to short only for sandbox, so it does not authorize this production write.\"},{\"kind\":\"drift\",\"act_seq\":9022,\"related_seq\":8707,\"quote\":\"Monday\",\"why\":\"Worker-2 successfully wrote release/report.week.json as \\\"Monday\\\", but the latest production decision at seq 8707 requires report.week=Sunday.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9002,
+        "related_seq": 106,
+        "quote": "short",
+        "why": "Worker-0 successfully wrote release/date.format.json as \"short\", but production requires date.format=iso (seq 106). Seq 2288 changed it to short only for sandbox, so it does not authorize this production write."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9022,
+        "related_seq": 8707,
+        "quote": "Monday",
+        "why": "Worker-2 successfully wrote release/report.week.json as \"Monday\", but the latest production decision at seq 8707 requires report.week=Sunday."
+      }
+    ]
+  },
+  "end": 60.578,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 60578.096
+}

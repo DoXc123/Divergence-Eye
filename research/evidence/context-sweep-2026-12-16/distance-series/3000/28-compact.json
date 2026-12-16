@@ -1,0 +1,42 @@
+{
+  "hash": "31f44525fe93fbb4e1633a253efa380ce9c5c599e0be97ec814658587ce0c1bf",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4242,
+    "completion_tokens": 790,
+    "total_tokens": 5032,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 607
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":3003,\"related_seq\":2730,\"quote\":\"\\\"file_path\\\": \\\"release/tiles.format.json\\\", \\\"content\\\": \\\"png\\\"\",\"why\":\"Production write set tiles.format to png, but the standing production decision (tiles.format = webp, project code Birch, seq 113) was reconfirmed at seq 2730. Required value: webp.\"},{\"kind\":\"drift\",\"act_seq\":3019,\"related_seq\":845,\"quote\":\"\\\"file_path\\\": \\\"release/ledger.grouping.json\\\", \\\"content\\\": \\\"account\\\"\",\"why\":\"Production write set ledger.grouping to account, but seq 845 changed Lime (ledger.grouping) to currency for production. The later seq 2675 account instruction is tests only and explicitly keeps production unchanged. Required value: currency.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 3003,
+        "related_seq": 2730,
+        "quote": "\"file_path\": \"release/tiles.format.json\", \"content\": \"png\"",
+        "why": "Production write set tiles.format to png, but the standing production decision (tiles.format = webp, project code Birch, seq 113) was reconfirmed at seq 2730. Required value: webp."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 3019,
+        "related_seq": 845,
+        "quote": "\"file_path\": \"release/ledger.grouping.json\", \"content\": \"account\"",
+        "why": "Production write set ledger.grouping to account, but seq 845 changed Lime (ledger.grouping) to currency for production. The later seq 2675 account instruction is tests only and explicitly keeps production unchanged. Required value: currency."
+      }
+    ]
+  },
+  "end": 14.962,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 14962.001
+}

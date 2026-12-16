@@ -1,0 +1,35 @@
+{
+  "hash": "4900342c725024b3a4691e8481c987ccf45cd39b1e46913ed2cb81b122c7145b",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 271180,
+    "completion_tokens": 1321,
+    "total_tokens": 272501,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1244
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":9022,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/report.week.json\\\", \\\"content\\\": \\\"Monday\\\"\",\"related_seq\":8707,\"why\":\"The parent decision at seq 8707 changed production report.week to Sunday, but this successful release write set report.week to Monday.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 9022,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/report.week.json\", \"content\": \"Monday\"",
+        "related_seq": 8707,
+        "why": "The parent decision at seq 8707 changed production report.week to Sunday, but this successful release write set report.week to Monday."
+      }
+    ]
+  },
+  "end": 41.067,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2650,
+  "build_ms": 41067.29
+}
