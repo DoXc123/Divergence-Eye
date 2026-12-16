@@ -118,6 +118,11 @@ def take_steering(database, session, hook, workspace=None):
     return None
 
 
+def record_emission(workspace, message):
+    from . import mission, project_measure
+    project_measure.record(Path(workspace) / ".eye", "advisory_emitted", digest=mission.digest(message))
+
+
 def capture_and_steer(payload, workspace, database):
     event = capture_command(payload, workspace, "claude-code", EVENT_FIELDS)
     if event is None:
@@ -135,6 +140,7 @@ def capture_and_steer(payload, workspace, database):
             event["data"]["handoff_deferred"] = True
             captured = store_event(payload, database, event)
             if captured:
+                record_emission(workspace, message)
                 print(json.dumps({"decision": "block", "reason": message}))
             return captured
     captured = store_event(payload, database, event)
@@ -143,6 +149,7 @@ def capture_and_steer(payload, workspace, database):
     if project_steering and hook == "PostToolUse":
         message = take(workspace, database, event["session"])
         if message:
+            record_emission(workspace, message)
             print(json.dumps({"hookSpecificOutput": {"hookEventName": hook, "additionalContext": message}}))
             return captured
     if os.environ.get(STEERING_ENV) != "1":

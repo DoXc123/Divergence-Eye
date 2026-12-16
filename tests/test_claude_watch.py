@@ -1,3 +1,4 @@
+import contextlib
 import io
 import json
 import os
@@ -72,6 +73,36 @@ class ClaudeWatchTest(unittest.TestCase):
         self.assertEqual(len({event["agent"] for event in events if event["event"] == "SubagentStart"}), 5)
         self.assertEqual(events[-1]["parent_session"], "session-demo")
         self.assertEqual(events[-1]["agent"], "worker-4")
+
+    def test_advisory_emission_is_measured_only_when_enabled(self):
+        from eye import mission, project_measure
+        from eye.claude_watch import record_emission
+
+        record_emission(self.workspace, "advisory one")
+        self.assertFalse((self.workspace / ".eye/measurements.jsonl").exists())
+        project_measure.set_enabled(self.workspace / ".eye", True)
+        record_emission(self.workspace, "advisory one")
+        rows = [json.loads(line) for line in
+                (self.workspace / ".eye/measurements.jsonl").read_text().splitlines()]
+        self.assertEqual([row["kind"] for row in rows], ["advisory_emitted"])
+        self.assertEqual(rows[0]["digest"], mission.digest("advisory one"))
+
+    def test_project_steering_records_the_payload_it_delivers(self):
+        from eye import mission, project_measure
+        from eye.claude_watch import capture_and_steer
+
+        project_measure.set_enabled(self.workspace / ".eye", True)
+        payload = self.payload("PostToolUse", tool_use_id="tool-1", tool_name="Read",
+                               tool_input={"file_path": "notes.txt"}, tool_response={"content": "ok"})
+        out = io.StringIO()
+        with patch.dict(os.environ, {"DIVERGENCE_EYE_PROJECT_STEER": "1"}), \
+                patch("eye.project_advice.take", return_value="advisory text"), \
+                contextlib.redirect_stdout(out):
+            self.assertTrue(capture_and_steer(payload, self.workspace, self.db))
+        rows = [json.loads(line) for line in
+                (self.workspace / ".eye/measurements.jsonl").read_text().splitlines()]
+        self.assertEqual(rows[-1]["digest"], mission.digest("advisory text"))
+        self.assertIn("advisory text", json.loads(out.getvalue())["hookSpecificOutput"]["additionalContext"])
 
     def test_redacts_private_key_blocks_and_named_credentials(self):
         value = redact({

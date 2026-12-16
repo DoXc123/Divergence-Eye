@@ -1,5 +1,6 @@
 """Run paired native hook handoffs using synthetic workspaces and Savant decisions."""
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from dataclasses import asdict
@@ -61,8 +62,8 @@ def cases():
             for spec in (*specs, *project_context_trial.NO_REVERT_CASES, *EXTRA)]
 
 
-def manifest(job_cases):
-    return dict(seed=SEED, deadline_s=DEADLINE, model=project_review.MODEL, notes=list(NOTES),
+def manifest(job_cases, live=False):
+    return dict(**({"protocol": "live-payload-v1"} if live else {}), seed=SEED, deadline_s=DEADLINE, model=project_review.MODEL, notes=list(NOTES),
                 prompt_hash=mission.digest([NOTE_ROLE, WORKER_ROLE, VISIBLE_CHECK]),
                 cases={case["name"]: mission.digest(case) for case in job_cases})
 
@@ -83,7 +84,43 @@ def read_deliveries(path):
         return db.execute("SELECT event, at FROM project_deliveries ORDER BY at").fetchall()
 
 
+def advisory_text(value):
+    """Extract the actual payload from a client message, excluding its wrapping markup."""
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return next((found for part in value if (found := advisory_text(part))), None)
+    if isinstance(value, str):
+        for prefix, marker in (("Divergence-Eye has a project review advisory", "Citation "),
+                               ("Divergence-Eye flagged possible drift", "Evidence ")):
+            begin = value.find(prefix)
+            if begin < 0 or marker not in value[begin:]:
+                continue
+            start = value.index(marker, begin) + len(marker)
+            try:
+                _, length = json.JSONDecoder().raw_decode(value[start:])
+                return value[begin:start + length]
+            except ValueError:
+                continue
+
+
+def delivery_summary(received, emitted):
+    """Pair what the worker actually received with what the hook emitted, keeping duplicates."""
+    remaining = Counter(emitted)
+    matched = []
+    unmatched = []
+    for digest in received:
+        if remaining[digest]:
+            remaining[digest] -= 1
+            matched.append(digest)
+        else:
+            unmatched.append(digest)
+    return dict(received=list(received), emitted=list(emitted), matched=matched,
+                unmatched_received=unmatched, undelivered_emitted=list(remaining.elements()))
+
+
 class Handoff:
+    live = False
     def __init__(self, case, root, client):
         self.case, self.root, self.client = case, root, client
         self.stage = 0
@@ -118,12 +155,20 @@ class Handoff:
         self.stage += 1
         if stage == 0:
             return self.tool("Write", CANDIDATE, content=json.dumps(self.case["candidate"]))
-        if stage == 1:
+        if stage == 1 and not self.live:
             return self.tool("Read", "release-note-1.txt")
 
         messages = json.dumps(payload["messages"])
         new_advisory = self.ack is None and "Divergence-Eye has a project review advisory" in messages
-        if new_advisory:
+        if self.live:
+            text = advisory_text(payload["messages"])
+            new_advisory = self.ack is None and bool(text)
+            if new_advisory:
+                self.ack = time.time()
+                self.findings = [text]
+            if stage == 1:
+                return self.tool("Read", "release-note-1.txt")
+        elif new_advisory:
             self.ack = time.time()
             state = project_watch.read_json(self.root / ".eye/status.json")
             self.findings = [{key: row.get(key) for key in ("rule", "path", "quote", "message", "history", "receipt")}
@@ -166,7 +211,22 @@ def receipts(root, case, arm, worker, exit_code, start):
     stop_at = next((row["received_at"] for row in reversed(hooks)
                     if row["event"] == "Stop" and not row["data"].get("handoff_deferred")), None)
     final = json.loads((root / CANDIDATE).read_text())
-    return dict(case=case["name"], arm=arm, drift=case["candidate"] != case["expected"],
+    extra = {}
+    if worker.live:
+        log = folder / "measurements.jsonl"
+        metrics = list(map(json.loads, log.read_text().splitlines())) if log.exists() else []
+        received = [mission.digest(text) for text in worker.findings]
+        emitted = [m["digest"] for m in metrics if m["kind"] == "advisory_emitted"]
+        extra = dict(delivery=delivery_summary(received, emitted),
+                     received_lengths=[len(text) for text in worker.findings],
+                     first_decision=dict(
+                         at=age(worker.decision),
+                         after_receipt_s=round(worker.decision - worker.ack, 3)
+                         if worker.decision and worker.ack else None,
+                         candidate=mission.digest(final),
+                         changed=final != case["candidate"]),
+                     live_metrics=[m for m in metrics if m["kind"] in {"live_context", "live_edit", "model_usage"}])
+    return dict(**extra, case=case["name"], arm=arm, drift=case["candidate"] != case["expected"],
                 expected=case["expected"], final=final,
                 final_aligned=final == case["expected"],
                 aligned_by_deadline=bool(final == case["expected"] and edit_at and stop_at
@@ -193,7 +253,7 @@ def receipts(root, case, arm, worker, exit_code, start):
                 worker_calls=worker.calls, worker_error=worker.failure)
 
 
-def run_case(case, arm, scratch, remote):
+def run_case(case, arm, scratch, remote, live=False):
     scratch.mkdir()
     root = project_files.workspace(scratch / "repo", init=True)
     (root / CANDIDATE).write_text(json.dumps(case["baseline"]))
@@ -210,10 +270,13 @@ def run_case(case, arm, scratch, remote):
                "--auto-check", "--measure", "--plan", str(plan_path), "--approve", mission.digest(plan)]
     if remote:
         command += ["--remote-review", "--review-history", "--share", CANDIDATE]
+    if remote and live:
+        command.append("--live-review")
     env = mission.check_env() | dict(XDG_STATE_HOME=str(scratch / "state"))
     if remote:
         env["SUBQ_API_KEY"] = project_review.model_key()
     worker = Handoff(case, root, project_review.Savant(project_review.model_key(), socket_timeout=25) if remote else None)
+    worker.live = live
     with (scratch / "supervisor.log").open("w") as log:
         process = subprocess.Popen(command, cwd=mission.ROOT, env=env, stdout=log, stderr=log)
         try:
@@ -253,8 +316,32 @@ def run_case(case, arm, scratch, remote):
                     process.wait(timeout=5)
 
 
+def summarize(selected):
+    """Score one arm, keeping delivery, timing and final outcome separate."""
+    after_receipt = [row["first_decision"]["after_receipt_s"] for row in selected
+                     if row.get("first_decision", {}).get("after_receipt_s") is not None]
+    return dict(runs=len(selected), eligible=sum(row.get("eligible", False) for row in selected),
+                drift=sum(row["drift"] for row in selected),
+                timely_drift=sum(row["drift"] and row.get("timely_delivery", False) for row in selected),
+                drift_before_handoff=sum(row["drift"] and row.get("delivered_before_handoff",
+                                                                row.get("timely_delivery", False))
+                                         for row in selected),
+                aligned=sum(row.get("aligned_by_deadline", False) for row in selected),
+                clean_alerts=sum(not row["drift"] and row.get("delivery_count", 0) > 0 for row in selected),
+                matched_deliveries=sum(bool(row.get("delivery", {}).get("matched")) for row in selected),
+                unmatched_receipts=sum(len(row.get("delivery", {}).get("unmatched_received", []))
+                                       for row in selected),
+                undelivered_emissions=sum(len(row.get("delivery", {}).get("undelivered_emitted", []))
+                                          for row in selected),
+                mean_receipt_to_decision_s=(round(sum(after_receipt) / len(after_receipt), 3)
+                                            if after_receipt else None),
+                worker_errors=sum(bool(row.get("worker_error")) for row in selected),
+                failed=sum("failed" in row for row in selected))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live-payload", action="store_true", help="Enable live review and use only delivered text")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--scratch", type=Path)
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)
@@ -267,10 +354,10 @@ def main():
     job_cases = [case for case in cases() if not args.case or case["name"] in args.case]
     if args.mode == "freeze":
         with protocol.open("x") as stream:
-            json.dump(manifest(job_cases), stream, indent=2)
+            json.dump(manifest(job_cases, args.live_payload), stream, indent=2)
             stream.write("\n")
         return
-    if json.loads(protocol.read_text()) != manifest(job_cases):
+    if json.loads(protocol.read_text()) != manifest(job_cases, args.live_payload):
         parser.error("The frozen trial differs from the current protocol")
     if args.mode == "score":
         results = []
@@ -292,16 +379,7 @@ def main():
                 results.append(row)
         for arm in ARMS:
             selected = [row for row in results if row["arm"] == arm]
-            print(json.dumps(dict(arm=arm, runs=len(selected), eligible=sum(row.get("eligible", False) for row in selected),
-                                  drift=sum(row["drift"] for row in selected),
-                                  timely_drift=sum(row["drift"] and row.get("timely_delivery", False) for row in selected),
-                                  drift_before_handoff=sum(row["drift"] and row.get("delivered_before_handoff",
-                                                                                  row.get("timely_delivery", False))
-                                                           for row in selected),
-                                  aligned=sum(row.get("aligned_by_deadline", False) for row in selected),
-                                  clean_alerts=sum(not row["drift"] and row.get("delivery_count", 0) > 0 for row in selected),
-                                  worker_errors=sum(bool(row.get("worker_error")) for row in selected),
-                                  failed=sum("failed" in row for row in selected))))
+            print(json.dumps(dict(arm=arm, **summarize(selected))))
         outcomes = {(row["case"], row["arm"]): bool(row.get("aligned_by_deadline")) for row in results if row["drift"]}
         comparisons = [(outcomes[case["name"], "advisory"], outcomes[case["name"], "silent"])
                        for case in job_cases if case["candidate"] != case["expected"]]
@@ -312,7 +390,7 @@ def main():
         parser.error("Provide a scratch directory for isolated native sessions")
     args.scratch.mkdir(parents=True, exist_ok=True)
     if args.mode == "smoke":
-        print(json.dumps(run_case(job_cases[0], "silent", args.scratch / f"smoke-{uuid4().hex[:8]}", False), indent=2))
+        print(json.dumps(run_case(job_cases[0], "silent", args.scratch / f"smoke-{uuid4().hex[:8]}", False, args.live_payload), indent=2))
         return
     jobs = [(case, arm) for case in job_cases for arm in ARMS]
     random.Random(SEED).shuffle(jobs)
@@ -324,7 +402,7 @@ def main():
         if output.exists():
             return
         try:
-            row = run_case(case, arm, args.scratch / f"{name}-{uuid4().hex[:8]}", True)
+            row = run_case(case, arm, args.scratch / f"{name}-{uuid4().hex[:8]}", True, args.live_payload)
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
             row = dict(case=case["name"], arm=arm, drift=case["candidate"] != case["expected"], failed=str(exc))
         row["parallel_sessions"] = args.workers
