@@ -8,6 +8,7 @@ byte budget.  It builds a disposable index and leaves the journals untouched.
 from __future__ import annotations
 
 from contextlib import closing
+from datetime import datetime
 import json
 from pathlib import Path
 import re
@@ -77,7 +78,19 @@ def build(root, database=None, *, through=None, scope=None, include_conversation
 
 
 def _document(row):
-    return tokenize(" ".join([row["event"], row["task"], *row["paths"], row["text"]]))
+    return tokenize(" ".join([row["id"], row["source"], str(row["seq"]), row.get("session", ""),
+                             row["event"], row["task"], *row["paths"], row["text"]]))
+
+
+def _time(value):
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            return None
+    return None
 
 
 _REFERENCE = re.compile(r"\b(mission|watch):(\d+)\b")
@@ -160,8 +173,14 @@ def link(records, plan=None):
     return rows
 
 
-def select(records, query="", *, explicit=(), budget=BUDGET, rows=ROWS, neighbors=1):
+def select(records, query="", *, explicit=(), budget=BUDGET, rows=ROWS, neighbors=1,
+           session=None, paths=None, link_hops=2):
     """Return citable records and honest coverage for one reopening request."""
+    if session is not None:
+        records = [row for row in records if row.get("session") == session]
+    if paths is not None:
+        records = [row for row in records if not row.get("paths")
+                   or any(project_files.shareable(path, paths) for path in row["paths"])]
     by_id = {row["id"]: index for index, row in enumerate(records)}
     ordered, missing = [], []
     for ident in explicit:
@@ -183,6 +202,20 @@ def select(records, query="", *, explicit=(), budget=BUDGET, rows=ROWS, neighbor
                 if (0 <= near < len(records) and near not in ordered
                         and records[near]["source"] == row["source"]):
                     ordered.append(near)
+    timeline = sorted((index for index, row in enumerate(records) if _time(row.get("at")) is not None),
+                      key=lambda index: (_time(records[index]["at"]), records[index]["source"],
+                                         records[index]["seq"]))
+    position = {index: place for place, index in enumerate(timeline)}
+    for index in chosen:
+        place = position.get(index)
+        if place is None:
+            continue
+        for offset in range(1, neighbors + 1):
+            for near in (place - offset, place + offset):
+                if 0 <= near < len(timeline):
+                    candidate = timeline[near]
+                    if candidate not in ordered and records[candidate]["source"] != records[index]["source"]:
+                        ordered.append(candidate)
     paths = {path for index in chosen for path in records[index]["paths"]}
     for index, row in enumerate(records):
         if paths.intersection(row["paths"]) and index not in ordered:
@@ -191,11 +224,18 @@ def select(records, query="", *, explicit=(), budget=BUDGET, rows=ROWS, neighbor
     for index, row in enumerate(records):
         if row["task"] in tasks and row["event"] in RECEIPT_KINDS and index not in ordered:
             ordered.append(index)
-    for index in chosen:
-        for ident in records[index].get("links", []):
-            other = by_id.get(ident)
-            if other is not None and other not in ordered:
-                ordered.append(other)
+    frontier = list(chosen)
+    for _ in range(link_hops):
+        found = []
+        for index in frontier:
+            for ident in records[index].get("links", []):
+                other = by_id.get(ident)
+                if other is not None and other not in ordered:
+                    ordered.append(other)
+                    found.append(other)
+        frontier = found
+        if not frontier:
+            break
     selected, omitted, size = [], [], 0
     for index in ordered:
         row = records[index]

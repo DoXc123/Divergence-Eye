@@ -31,7 +31,8 @@ class Replay(unittest.TestCase):
         self.assertIn("[watch:7]", built["reopened"]["text"])
 
     def test_link_cases_need_reopened_records(self):
-        for ident in ("rename-alias", "cross-journal", "rule-milestone"):
+        for ident in ("rename-alias", "cross-journal", "rule-milestone", "rename-chain",
+                      "cross-journal-reverse"):
             item = next(row for row in register_replay.cases() if row["id"] == ident)
             built = register_replay.contexts(item)
             chain = set(item["label"]["chain"])

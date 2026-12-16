@@ -675,7 +675,12 @@ class Supervisor:
                                                        through=through, scope=self.allowed or None,
                                                        include_conversation=self.review_history)
                         query = " ".join([*project_review.obligations(plan).values(), *batch])
-                        reopened = project_reopen.select(sources, query, budget=REOPEN_BUDGET)
+                        explicit = sorted({f"watch:{event['id']}" for row in self.findings
+                                           if row.get("revision") == plan_hash and row.get("path") in batch
+                                           for event in row.get("events", [])
+                                           if event.get("id") is not None})
+                        reopened = project_reopen.select(sources, query, explicit=explicit,
+                                                         budget=REOPEN_BUDGET)
                         known = {row["id"] for row in history}
                         extra = [row for row in reopened["selected"] if row["id"] not in known]
                         if extra:
@@ -685,6 +690,7 @@ class Supervisor:
                             context.update(
                                 supplied=[row["id"] for row in history], digest=mission.digest(history),
                                 reopened=dict(supplied=[row["id"] for row in extra],
+                                              explicit=explicit,
                                               complete=reopened["complete"],
                                               omitted=reopened["omitted"], spans=[],
                                               capture_gaps=[]))

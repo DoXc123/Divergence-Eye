@@ -118,6 +118,23 @@ class Reopening(unittest.TestCase):
         result = project_reopen.select(linked, explicit=["watch:30"], rows=5)
         self.assertIn("mission:7", [row["id"] for row in result["selected"]])
 
+    def test_filters_and_cross_journal_neighbours(self):
+        rows = [
+            dict(id="mission:1", source="mission", seq=1, at="2026-12-16T00:00:00+00:00",
+                 session="", event="approval", task="", paths=[], text="approval"),
+            dict(id="watch:1", source="watch", seq=1, at="2026-12-16T00:00:01+00:00",
+                 session="s1", event="PostToolUse", task="", paths=["keep.txt"], text="keep edit"),
+            dict(id="watch:2", source="watch", seq=2, at="2026-12-16T00:00:02+00:00",
+                 session="s2", event="PostToolUse", task="", paths=["other.txt"], text="other edit"),
+        ]
+        crossed = project_reopen.select(rows, explicit=["mission:1"], rows=5)
+        self.assertIn("watch:1", [row["id"] for row in crossed["selected"]])
+        one_session = project_reopen.select(rows, explicit=["watch:1", "watch:2"], session="s1", rows=5)
+        self.assertEqual(one_session["explicit_missing"], ["watch:2"])
+        self.assertEqual([row["id"] for row in one_session["selected"]], ["watch:1"])
+        scoped = project_reopen.select(rows, paths=["keep.txt"], rows=5)
+        self.assertNotIn("watch:2", [row["id"] for row in scoped["selected"]])
+
     def test_packet_keeps_register_text_ahead_of_evidence(self):
         records = project_reopen.build(self.root, self.database)
         result = project_reopen.packet(self.plan, records, plan_hash=mission.digest(self.plan),

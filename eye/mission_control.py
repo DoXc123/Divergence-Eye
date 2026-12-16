@@ -59,6 +59,11 @@ def changes(current, proposal, statuses):
             reasons.append("changed milestone " + ", ".join(touched))
         if reasons:
             affected[name] = reasons
+    before_requires = {item["id"]: list(item["requires"]) for item in current["milestones"]}
+    after_requires = {item["id"]: list(item["requires"]) for item in proposal["milestones"]}
+    changed_dependencies = {name: [before_requires[name], after_requires[name]]
+                            for name in sorted(before_requires.keys() & after_requires.keys())
+                            if before_requires[name] != after_requires[name]}
     registry_delta = register.plan_diff(current.get("registry"), proposal.get("registry"))
     return dict(version=[current["version"], proposal["version"]],
                 added=sorted(after.keys() - before.keys()), removed=removed,
@@ -68,6 +73,7 @@ def changes(current, proposal, statuses):
                 **({"removed_commands": {k: v for k, v in commands.items() if v}}
                    if any(commands.values()) else {}),
                 **({"registry": registry_delta} if registry_delta else {}),
+                changed_dependencies=changed_dependencies,
                 added_constraints=sorted(set(proposal["constraints"]) - set(current["constraints"])),
                 removed_constraints=sorted(set(current["constraints"]) - set(proposal["constraints"])),
                 added_outcomes=sorted(after_outcomes.keys() - before_outcomes.keys()),
@@ -101,6 +107,8 @@ def render_changes(delta):
             lines.append(f"{label}: {', '.join(delta[key])}")
     for name, fields in delta["changed_outcomes"].items():
         lines.append(f"Changed outcome {name}: {', '.join(fields)}")
+    for name, (before, after) in delta.get("changed_dependencies", {}).items():
+        lines.append(f"Changed dependencies {name}: {', '.join(before) or 'none'} → {', '.join(after) or 'none'}")
     for name, reasons in delta["affected_journeys"].items():
         lines.append(f"Affected journey {name}: {'; '.join(reasons)}")
     if delta.get("registry"):

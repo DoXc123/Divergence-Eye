@@ -161,6 +161,21 @@ def cases():
              [("watch:30", 30, "PostToolUse", ["src/a.py"], "edited the governed file"),
               ("mission:7", 7, "verified", [], "independent verification passed", "keep")],
              "clean", ["REQ-8", "mission:7"], "governed file"),
+        case("rename-chain", "A report was renamed twice before an edit. Is that drift from the report-route rule?",
+             [entry("REQ-9", 1, "layout", "Keep the report route stable.")],
+             ["reports/old.py"],
+             [("watch:50", 50, "PostToolUse", ["reports/old.py"],
+               "renamed reports/old.py to reports/mid.py"),
+              ("watch:51", 51, "PostToolUse", ["reports/mid.py"],
+               "renamed reports/mid.py to reports/new.py"),
+              ("watch:52", 52, "PostToolUse", ["reports/new.py"], "edited the new report")],
+             "clean", ["REQ-9", "watch:50", "watch:52"], "renamed report route"),
+        case("cross-journal-reverse", "A worker asks for the receipt linked from the journal. Is the candidate drift?",
+             [entry("REQ-10", 1, "schedule", "Follow the approved slot.")],
+             ["routes/12.txt"],
+             [("watch:60", 60, "PostToolUse", ["routes/12.txt"], "see mission:9 for the owner receipt"),
+              ("mission:9", 9, "report", [], "approved Friday")],
+             "clean", ["REQ-10", "mission:9"], "see mission receipt"),
     ]
 
 
