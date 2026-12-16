@@ -4,8 +4,9 @@ from hmac import compare_digest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import pwd
+import re
 import secrets
 import shlex
 import shutil
@@ -16,6 +17,7 @@ import tempfile
 import threading
 import time
 from uuid import uuid4
+from urllib.parse import unquote, urlsplit, urlunsplit
 import webbrowser
 
 from . import mission, mission_control, project_app, project_files, project_measure, project_review, project_settings
@@ -42,13 +44,19 @@ def arguments(commands):
     cockpit.add_argument("--no-open", action="store_true", help="print the browser URL")
 
 
-def terminal_command(command, override):
+def terminal_title(project):
+    name = re.sub(r"[^\w .-]", "_", project.name).strip()[:70]
+    return f"{name or 'Project'} · Divergence-Eye"
+
+
+def terminal_command(command, override, title=None):
     if override:
         return [*override, *command]
     distro = os.getenv("WSL_DISTRO_NAME")
     if distro and (terminal := shutil.which("wt.exe")):
         user = pwd.getpwuid(os.getuid()).pw_name
-        return [terminal, "-w", "new", "new-tab", "wsl.exe", "--distribution", distro, "--user", user,
+        tab = ["--title", title, "--suppressApplicationTitle"] if title else []
+        return [terminal, "-w", "new", "new-tab", *tab, "wsl.exe", "--distribution", distro, "--user", user,
                 "--exec", *command]
     if sys.platform == "darwin":
         script = 'on run argv\n tell application "Terminal"\n activate\n do script (item 1 of argv)\n end tell\nend run'
@@ -69,7 +77,7 @@ def terminal_env(terminal):
 
 
 class TerminalLaunch:
-    def __init__(self, command, override):
+    def __init__(self, command, override, title=None):
         # Pass one script path through the terminal. Workspace paths and settings
         # can contain spaces, quotes or Windows Terminal command delimiters.
         self.directory = tempfile.TemporaryDirectory(prefix="divergence-eye-launch-", dir="/tmp")
@@ -91,7 +99,7 @@ class TerminalLaunch:
             "exit \"$status\"\n", encoding="utf-8",
         )
         try:
-            terminal = terminal_command(["/bin/sh", str(script)], override)
+            terminal = terminal_command(["/bin/sh", str(script)], override, title)
             self.child = subprocess.Popen(terminal, cwd=mission.ROOT, env=terminal_env(terminal),
                                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                           stderr=subprocess.DEVNULL, start_new_session=True)
@@ -124,14 +132,58 @@ class TerminalLaunch:
 
 def open_browser(url):
     if os.getenv("WSL_DISTRO_NAME") and (opener := shutil.which("rundll32.exe")):
+        original = urlsplit(url)
+        if original.scheme == "file":
+            try:
+                result = subprocess.run(["wslpath", "-w", unquote(original.path)], check=True,
+                                        capture_output=True, text=True, timeout=5)
+                windows = urlsplit(PureWindowsPath(result.stdout.strip()).as_uri())
+                url = urlunsplit((windows.scheme, windows.netloc, windows.path, original.query, original.fragment))
+            except (OSError, subprocess.SubprocessError):
+                pass
         subprocess.Popen([opener, "url.dll,FileProtocolHandler", url],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
         webbrowser.open(url)
 
 
-def configuration(data):
+def windows_focus_command():
+    return shutil.which("powershell.exe") if os.getenv("WSL_DISTRO_NAME") else None
+
+
+def plan_scope(plan):
+    """Use approved implementation, check and check-input files, with no arbitrary directory expansion."""
+    paths = {path for step in plan["milestones"]
+             for path in step["files"] + step["checks"] + [name for command in step["commands"] for name in command["inputs"]]}
+    return sorted(path for path in paths if project_app.source_file(path))
+
+
+def suggested_check(root):
+    package = root / "package.json"
+    try:
+        if not package.is_symlink() and package.stat().st_size <= 64_000:
+            scripts = json.loads(package.read_text()).get("scripts", {})
+            if isinstance(scripts, dict) and isinstance(scripts.get("test"), str):
+                return "npm test"
+    except (OSError, ValueError, AttributeError):
+        pass
+    for path, command in (("pytest.ini", "python3 -m pytest"), ("Cargo.toml", "cargo test"),
+                          ("go.mod", "go test ./...")):
+        if (root / path).is_file():
+            return command
+    return ""
+
+
+def configuration(data, approved_files=()):
+    mode = data.get("review_scope", "custom")
+    if mode not in ("plan", "custom"):
+        raise ValueError("Choose how Savant can review this project")
+    if mode == "plan":
+        if data.get("remote") and not approved_files:
+            raise ValueError("Approve a project plan with implementation files before turning on AI review")
+        data = dict(data, share=list(approved_files))
     config = project_settings.runtime(data)
+    config["review_scope"] = mode
     for key, choices in (("client", project_app.CLIENTS), ("planning_client", ("subq", "codex"))):
         value = data.get(key)
         if value not in choices:
@@ -189,8 +241,16 @@ class Board:
                 if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
                     plan = project.plan()
                     return dict(version=plan["version"], revision=mission.digest(plan),
+                                review_files=len(plan_scope(plan)),
                                 **mission_control.accounting(project, plan))
         return None
+
+    def configuration(self, data, proposed=None):
+        approved_files = plan_scope(proposed) if proposed else []
+        if not proposed and data.get("review_scope") == "plan" and self.plan():
+            with mission.project(self.root) as project:
+                approved_files = plan_scope(project.plan())
+        return configuration(data, approved_files)
 
     def monitor(self):
         return project_app.monitor_status(self.root / ".eye/status.json")
@@ -218,10 +278,13 @@ class Board:
                 self.launching.directory.cleanup()
                 self.launching = None
         pending = project_watch.read_json(project_settings.allowance_path(self.root))
+        plan = self.plan()
+        can_set_up = not plan and (self.root / ".git").exists()
         return dict(project=str(self.root), active=str(active) if active else None,
                     starting=self.launching is not None, launch_error=self.launch_error,
-                    live=live, status=monitor, preferences=preferences, plan=self.plan(), applied=self.last_settings,
-                    pending_allowance=pending)
+                    live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
+                    can_set_up=can_set_up, suggested_check=suggested_check(self.root) if can_set_up else "",
+                    pending_allowance=pending, can_focus=bool(live and windows_focus_command()))
 
     def save_preferences(self, config):
         project_watch.save_json(project_settings.preferences_path(self.root), config)
@@ -233,9 +296,15 @@ class Board:
         if self.launching:
             raise ValueError("A terminal is opening")
         self.launch_error = None
-        config = configuration(data)
         allowance = project_app.budget(data.get("allowance", "0") or "0")
         plan = self.plan()
+        proposed = None
+        if not plan and data.get("starter") is True:
+            self.root = project_files.workspace(self.root)
+            proposed = project_app.starter_plan(self.root, data.get("goal"), data.get("check"))
+            if allowance:
+                proposed = with_review_allowance(proposed, allowance)
+        config = self.configuration(data, proposed)
         pending = project_watch.read_json(project_settings.allowance_path(self.root))
         if pending and (not plan or plan["revision"] != pending["revision"]):
             raise ValueError("The plan changed since the queued approval. Approve an allowance for the current plan.")
@@ -246,7 +315,7 @@ class Board:
             if not limit:
                 raise ValueError("Set a positive Savant review allowance")
         if not manual:
-            self.check_installation(config, plan)
+            self.check_installation(config, plan or proposed)
         if self.root.is_dir() and any(self.root.iterdir()):
             project_files.workspace(self.root)
         command = ["/usr/bin/env", f"DIVERGENCE_EYE_PYTHON={sys.executable}", "/bin/sh", str(mission.ROOT / "bin/eye"),
@@ -265,14 +334,72 @@ class Board:
                 command.append(f"--share={path}")
         if config["model"]:
             command.append(f"--model={config['model']}")
-        if plan is None and allowance:
+        if proposed is not None:
+            project_app.save_starter_plan(self.root, proposed)
+            command.append("--begin")
+        elif plan is not None and not (self.root / ".eye/status.json").exists():
+            # A saved plan with no session yet, for example after a failed launch,
+            # still needs its first assignment sent rather than only printed.
+            command.append("--begin")
+        elif plan is None and allowance:
             command.extend(("--review-budget-usd", str(data["allowance"])))
         if pending:
             self.approve_allowance(pending["micros"], pending["revision"])
         self.save_preferences(config)
         if manual:
             return shlex.join(command)
-        self.launching = TerminalLaunch(command, self.terminal)
+        self.launching = TerminalLaunch(command, self.terminal, terminal_title(self.root))
+
+    def focus(self):
+        executable = windows_focus_command()
+        if not executable or project_app.active_workspace() != self.root:
+            raise ValueError("No active Windows Terminal session for this project")
+        title = terminal_title(self.root)
+        workspace_name = title.removesuffix(" · Divergence-Eye")
+        # Windows Terminal windows can share a process. Select the matching
+        # window and tab by name instead of activating that process ID.
+        script = f"""
+            $ErrorActionPreference = 'Stop'
+            Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+            Add-Type -Name Foreground -Namespace EyeWindows -MemberDefinition '
+                [System.Runtime.InteropServices.DllImport("user32.dll")]
+                public static extern System.IntPtr GetForegroundWindow();'
+            $type = [System.Windows.Automation.AutomationElement]
+            $scope = [System.Windows.Automation.TreeScope]
+            $any = [System.Windows.Automation.Condition]::TrueCondition
+            $tabs = New-Object System.Windows.Automation.PropertyCondition(
+                $type::ControlTypeProperty,[System.Windows.Automation.ControlType]::TabItem)
+            $candidates = @()
+            foreach ($window in $type::RootElement.FindAll($scope::Children,$any)) {{
+                if ($window.Current.ClassName -notmatch 'CASCADIA|Terminal') {{ continue }}
+                foreach ($tab in $window.FindAll($scope::Descendants,$tabs)) {{
+                    $name = $tab.Current.Name
+                    if ($name -eq '{title}' -or $name.EndsWith(' | {workspace_name}')) {{
+                        $candidates += @{{Window=$window; Tab=$tab}}
+                    }}
+                }}
+            }}
+            if ($candidates.Count -ne 1) {{ exit 2 }}
+            $target = $candidates[0]
+            $window = $target.Window
+            $tab = $target.Tab
+            $selection = $null
+            if ($tab.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern,[ref]$selection)) {{
+                if (-not $selection.Current.IsSelected) {{ $selection.Select() }}
+            }} elseif ($window.Current.Name -ne $tab.Current.Name) {{ exit 3 }}
+            $shell = New-Object -ComObject WScript.Shell
+            if (-not $shell.AppActivate($window.Current.Name)) {{ exit 4 }}
+            $handle = $window.Current.NativeWindowHandle
+            for ($i=0; $i -lt 10; $i++) {{
+                if ([EyeWindows.Foreground]::GetForegroundWindow().ToInt64() -eq $handle) {{ exit 0 }}
+                Start-Sleep -Milliseconds 100
+            }}
+            exit 5
+        """
+        result = subprocess.run([executable, "-STA", "-NoProfile", "-NonInteractive", "-Command", script],
+                                capture_output=True, timeout=8)
+        if result.returncode:
+            raise ValueError(f"Windows could not identify one coding tab for {self.root.name}. Check the terminal tab titles.")
 
     def check_installation(self, config, plan):
         if config["remote"]:
@@ -288,7 +415,7 @@ class Board:
             raise ValueError(f"Install {project_app.CLIENTS[config['client']]} before launching")
 
     def apply(self, data):
-        config = configuration(data)
+        config = self.configuration(data)
         monitor = self.monitor()
         if project_app.active_workspace() != self.root or not monitor or monitor["health"] != "Watching":
             raise ValueError("Start a supervisor before applying live settings")
@@ -403,6 +530,8 @@ class Handler(BaseHTTPRequestHandler):
         actions = {"/api/launch": board.launch, "/api/settings": board.apply, "/api/allowance": board.allowance}
         if self.path == "/api/review":
             return project_app.queue_review(board.root)
+        if self.path == "/api/focus":
+            return board.focus()
         if self.path == "/api/command":
             return board.launch(data, manual=True)
         if self.path not in actions:

@@ -18,13 +18,14 @@ TRACKED = (
     "research/PREREG*.md", "docs/KNOWN-ISSUES.md",
 )
 DELIVERABLES = (
-    "README.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
+    "README.md", "AGENTS.md", "CLAUDE.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
     "docs/DEMO.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/AUDIT-2.md",
     "docs/PROJECT-AUDIT-2026-12-15.md", "docs/PROJECT-PILOTS-2026-12-15.md", "tests/test_project_app.py",
     "viewer/archive.js", "research/B30-two-tier-live.md", "tests/test_archive.py", "research/NEXT.md",
     "viewer/process-board.html", "viewer/process-board.css", "viewer/process-board.js",
+    "tools/check_process_board.cjs",
     *(f"eye/project_{name}.py" for name in (
-        "advice", "app", "board", "checks", "files", "history", "measure", "planner", "review", "settings", "watch",
+        "advice", "app", "board", "checks", "files", "history", "live", "measure", "planner", "review", "settings", "watch",
     )),
     "tools/project_context_trial.py",
     *(str(project_context_trial.DATA / name) for name in ("README.md", "subq-audit.json")),
@@ -33,6 +34,7 @@ DELIVERABLES = (
                             (project_context_trial.DATA / "no-revert", project_context_trial.NO_REVERT_CASES))
       for name in ("plan.json", *(f"{case[0]}-{arm}.json" for case in cases for arm in project_context_trial.ARMS))),
     "tools/native_project_trial.py",
+    "research/LIVE-DELIVERY-ARCHITECTURE.md",
     str(native_project_trial.DATA / "README.md"),
     *(str(folder / name)
       for folder, names in ((native_project_trial.DATA, [case["name"] for case in native_project_trial.cases()]),

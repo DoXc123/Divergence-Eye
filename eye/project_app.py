@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import shlex
 import sqlite3
 import subprocess
 import sys
@@ -16,7 +17,7 @@ from uuid import uuid4
 
 from . import mission, project_files, project_live, project_measure, project_planner, project_review, project_settings
 from . import project_watch, watch_feed
-from .mission_plan import read_plan, with_review_allowance
+from .mission_plan import read_plan, validate, with_review_allowance
 
 CLIENTS = {"claude-code": "claude", "codex": "codex"}
 MARKETPLACE = "divergence-eye-local"
@@ -25,9 +26,18 @@ START_PROMPT = (
     "Read .eye/assignments.json and begin the first ready assignment using the approved plan. "
     "Keep .eye out of commits. Use eye mission --root . check TASK when verifying an assignment."
 )
+SOURCE_SUFFIXES = {".c", ".cpp", ".cs", ".css", ".go", ".h", ".html", ".java", ".js", ".jsx", ".md",
+                   ".mjs", ".php", ".py", ".rb", ".rs", ".sh", ".sql", ".toml", ".ts", ".tsx", ".txt",
+                   ".yaml", ".yml"}
+SOURCE_NAMES = {"Dockerfile", "Makefile", "package.json", "tsconfig.json"}
+GENERATED_DIRS = {"node_modules", "vendor", "__pycache__", "dist", "build", "target"}
 
 
 def arguments(commands):
+    setup = commands.add_parser("setup", help="save a project goal and approved check without a model interview")
+    setup.add_argument("--project", type=Path, default=Path.cwd())
+    setup.add_argument("--goal", required=True, help="what the coding assistant should accomplish")
+    setup.add_argument("--check", required=True, help="one verification command, with its arguments")
     start = commands.add_parser("start", help="plan and supervise a local coding project")
     start.add_argument("--project", type=Path, default=Path.cwd())
     start.add_argument("--client", choices=CLIENTS, default="claude-code")
@@ -63,6 +73,44 @@ def arguments(commands):
     measure = commands.add_parser("measure", help="toggle or inspect the local measurement log")
     measure.add_argument("setting", choices=("on", "off", "status"))
     measure.add_argument("--project", type=Path, default=Path.cwd())
+
+
+def source_file(path):
+    name = Path(path)
+    if name.name.startswith(".") or any(part.startswith(".") or part.lower() in GENERATED_DIRS for part in name.parts[:-1]):
+        return False
+    return project_files.shareable(path, ["*"]) and (name.suffix.lower() in SOURCE_SUFFIXES or name.name in SOURCE_NAMES)
+
+
+def starter_plan(root, goal, check):
+    if not isinstance(goal, str) or not goal.strip() or len(goal) > 500 or not goal.isprintable():
+        raise ValueError("Enter the project goal in one line")
+    if not isinstance(check, str) or len(check) > 1000:
+        raise ValueError("Enter one check command")
+    argv = shlex.split(check)
+    if not argv or any(arg in {"&&", "||", ";", "|", ">", ">>", "<", "&"} for arg in argv):
+        raise ValueError("Enter one check command, without shell pipes or redirection")
+    indexed = project_files.git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    paths = sorted({os.fsdecode(raw) for raw in indexed.stdout.split(b"\0") if raw})
+    files = [path for path in paths if source_file(path) and not (root / path).is_symlink() and (root / path).is_file()
+             and (root / path).resolve().is_relative_to(root)][:256]
+    if not files:
+        raise ValueError("Add a source, documentation, or test file before setting up this project")
+    # Commands fingerprint the Git-visible workspace as well as their explicit inputs.
+    return validate(dict(version=1, vision=goal.strip(), constraints=[], milestones=[
+        dict(id="first-assignment", title="First assignment", owner="Coding assistant", goal=goal.strip(),
+             requires=[], files=files, checks=[], commands=[dict(argv=argv, inputs=files)])]))
+
+
+def save_starter_plan(root, plan):
+    project_files.exclude_state(root)
+    revision = mission.digest(plan)
+    with mission.project(root, create=True) as project:
+        if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
+            raise ValueError("This project already has an approved plan. Resume it with eye start.")
+        project.approve(plan, revision)
+    project_measure.record(root / ".eye", "plan_approved", revision=revision, milestones=1)
+    return revision
 
 
 def budget(value):
@@ -318,6 +366,10 @@ def run(args, parser):
         if args.command == "start":
             return start(args)
         root = project_files.workspace(args.project)
+        if args.command == "setup":
+            revision = save_starter_plan(root, starter_plan(root, args.goal, args.check))
+            print(f"Project plan saved · {revision[:12]}")
+            return 0
         if args.command == "measure":
             folder = root / ".eye"
             if args.setting != "status":

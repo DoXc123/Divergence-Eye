@@ -6,7 +6,7 @@ const workspaceForm = get("workspace-form");
 const settingsForm = get("settings-form");
 let state = null;
 let working = false;
-let tab = "findings";
+let tab = "timeline";
 let lastActivity = "";
 let lastMilestones = "";
 let loadSettings = true;
@@ -24,6 +24,13 @@ function notice(text, error = false) {
   message.dataset.kind = error ? "error" : "notice";
   message.textContent = text;
   message.hidden = !text;
+}
+
+function connectionNotice() {
+  get("health").textContent = "Disconnected";
+  get("health").dataset.state = "idle";
+  notice("Cockpit connection lost. Reconnecting…");
+  get("message").dataset.kind = "connection";
 }
 
 async function api(path, body) {
@@ -44,6 +51,9 @@ function readForm() {
   const lines = id => get(id).value.split("\n").map(line => line.trim()).filter(Boolean);
   return {
     project: state.project,
+    starter: Boolean(state.can_set_up && !state.plan && !get("use-interview").checked),
+    goal: get("goal").value.trim(),
+    check: get("check").value.trim(),
     client: get("client").value,
     planning_client: get("planning-client").value,
     model: get("model").value,
@@ -54,6 +64,7 @@ function readForm() {
     steer: get("steer").checked && get("remote").checked && get("client").value === "claude-code",
     protect: lines("protect"),
     share: lines("share"),
+    review_scope: get("review-scope").value,
     allowance: get("allowance").value.trim(),
   };
 }
@@ -68,21 +79,47 @@ function fillForm(config) {
   }
   get("share").value = (config.share || []).join("\n");
   get("protect").value = (config.protect || []).join("\n");
+  get("review-scope").value = config.review_scope || (config.share?.length ? "custom" : "plan");
 }
 
 function renderControls() {
-  if (!state?.project) return;
+  const project = state?.project;
+  const currentSession = Boolean(project && state.active === project);
+  get("start-session").hidden = !project || currentSession;
+  get("show-session").hidden = !currentSession;
+  if (!project) return;
   const elsewhere = state.active && state.active !== state.project;
   const preparing = state.active === state.project && !state.live;
   const legacy = state.live && !state.status.settings;
   const applying = state.live && state.applied && state.applied !== state.status.settings?.applied;
+  const canSetUp = state.can_set_up && !state.plan && !currentSession;
+  const starter = canSetUp && !get("use-interview").checked;
+  get("starter-settings").hidden = !canSetUp;
+  get("starter-settings").disabled = Boolean(working || state.starting);
+  for (const id of ["goal", "check"]) {
+    get(id).disabled = !starter;
+    get(id).required = Boolean(starter);
+  }
   get("open-workspace").disabled = Boolean(state.starting || working);
   get("launch-settings").disabled = Boolean(state.live || preparing || state.starting || working);
+  get("client-choice").disabled = get("launch-settings").disabled;
+  get("client-choice").hidden = state.live;
   get("live-settings").disabled = Boolean(legacy || preparing || state.starting || working);
+  get("advanced-live").disabled = get("live-settings").disabled;
   get("review-settings").hidden = !get("remote").checked;
+  const defaultScope = get("review-scope").value === "plan";
+  get("custom-scope").hidden = defaultScope;
+  const reviewFiles = state.plan?.review_files;
+  get("share-explanation").textContent = defaultScope
+    ? reviewFiles
+      ? `SubQ receives the approved plan and can read its ${reviewFiles} listed source, documentation, and test files.`
+      : "Approve a project plan first. Its source, documentation, and test files will set the review scope."
+    : "SubQ receives the approved plan and can read the files selected in Advanced settings.";
   get("steer-label").hidden = get("client").value !== "claude-code";
   get("steer").disabled = state.live;
-  get("primary").textContent = state.live ? "Apply live settings" : "Open terminal";
+  get("start-session").disabled = Boolean(working || elsewhere || state.starting);
+  get("start-session").textContent = state.starting ? "Opening coding window…" : "Start supervised session";
+  get("primary").hidden = !state.live;
   get("primary").disabled = Boolean(working || applying || elsewhere || preparing || state.starting);
   get("manual").hidden = state.live;
   get("manual").disabled = Boolean(working || state.starting || state.active);
@@ -91,6 +128,7 @@ function renderControls() {
   launchError.hidden = !state.launch_error;
   get("review-now").hidden = !(state.live && state.status.remote);
   get("review-now").disabled = working;
+  get("show-session").disabled = working;
   get("approve-allowance").hidden = !state.plan;
   get("approve-allowance").disabled = working;
   get("approve-allowance").textContent = legacy || preparing ? "Approve for next launch" : "Approve";
@@ -101,8 +139,11 @@ function renderControls() {
   else if (state.starting) hint.textContent = "Opening the terminal…";
   else if (legacy) hint.textContent = "Measurements apply now. Reopen this session from the cockpit for live review and check settings.";
   else if (applying) hint.textContent = "Waiting for the supervisor to apply settings.";
-  else if (state.live) hint.textContent = "Keep working in your terminal. Exit the coding client to end the session.";
-  else hint.textContent = "The interview and coding client open in your terminal.";
+  else if (state.live) hint.textContent = state.status.remote
+    ? "Savant is watching your existing session."
+    : "Your session is active. Turn on AI review to have Savant check changes.";
+  else hint.textContent = starter ? "The coding assistant opens in your terminal with this approved assignment."
+    : "The interview and coding assistant open in your terminal.";
   const allowance = state.plan;
   const pending = state.pending_allowance;
   get("allowance-status").textContent = pending
@@ -128,15 +169,22 @@ function heading(title, status) {
   const head = node("span", "", "row-title");
   head.append(node("span", title));
   if (status) {
-    const badge = node("span", status, "row-state");
+    const badge = node("span", labels[status] || status, "row-state");
     badge.dataset.state = status.toLowerCase();
     head.append(badge);
   }
   return head;
 }
 
+const labels = {
+  verified: "Checked and passed", ready: "Ready for checks", blocked: "Waiting on other work",
+  failed: "Needs attention", stale: "Changes need rechecking", running: "Running",
+  pending: "Queued", completed: "Finished", interrupted: "Paused", superseded: "Replaced",
+  Active: "Needs review", Stale: "Code has changed",
+};
+
 function renderPlan(monitor, plan) {
-  get("plan").textContent = plan ? `v${plan.version} · ${plan.revision.slice(0, 10)}` : "Awaiting approval";
+  get("plan").textContent = plan ? `Plan version ${plan.version}` : "Plan awaiting approval";
   const vision = get("vision");
   vision.hidden = !monitor?.vision;
   vision.textContent = monitor?.vision || "";
@@ -146,23 +194,102 @@ function renderPlan(monitor, plan) {
   lastMilestones = key;
   const parent = get("milestones");
   const opened = new Set([...parent.querySelectorAll("details[open]")].map(el => el.dataset.milestone));
-  const rows = items.map(item => {
+  const total = items.length;
+  const passed = items.filter(item => item.status === "verified").length;
+  const waiting = items.filter(item => item.status === "blocked").length;
+  get("progress-summary").hidden = !total;
+  get("progress-count").textContent = `${passed} of ${total} milestones checked and passed`;
+  get("progress-percent").textContent = total ? `${Math.round(passed / total * 100)}%` : "";
+  get("progress-bar").max = total || 1;
+  get("progress-bar").value = passed;
+  const active = total - passed - waiting;
+  get("progress-key").replaceChildren(...[
+    ...(active ? [node("span", `${active} ready to check or fix`)] : []),
+    ...(waiting ? [node("span", `${waiting} waiting on other milestones`)] : []),
+    ...(total && !active && !waiting ? [node("span", "Every milestone passed its checks")] : []),
+  ]);
+  const titles = new Map(items.map(item => [item.id, item.title]));
+  const actionable = items.filter(item => !["verified", "blocked"].includes(item.status));
+  const waitingItems = items.filter(item => item.status === "blocked");
+  const done = items.filter(item => item.status === "verified");
+  function milestone(item) {
     const details = node("details", "", "milestone");
     details.dataset.milestone = item.id;
     details.open = opened.has(item.id);
     const summary = node("summary");
     summary.append(heading(item.title, item.status));
-    details.append(summary, node("p", item.goal, "row-detail"), node("p", item.reason, "row-detail"));
+    const dependencies = (item.requires || []).map(id => titles.get(id)).filter(Boolean);
+    const reason = item.status === "blocked" && item.reason?.startsWith("Verify first:") && dependencies.length
+      ? `Waiting for ${dependencies.join(", ")} to pass.` : item.reason;
+    details.append(summary, node("p", item.goal, "row-detail"), node("p", reason, "row-detail"));
     if (item.receipt) {
-      const inputs = item.receipt.inputs.join(", ");
-      details.append(node("p", `Receipt #${item.receipt.seq} · ${item.receipt.passed ? "Passed" : "Check open"} · ${inputs}`, "row-detail"));
+      details.append(node("p", `Check record #${item.receipt.seq} · ${item.receipt.passed ? "Passed" : "Needs attention"}`, "row-detail"));
     }
     return details;
-  });
-  parent.replaceChildren(...(rows.length ? rows : [node("p", "Milestones appear after the supervisor publishes the approved plan.", "empty")]));
+  }
+  const openGroups = new Set([...parent.querySelectorAll(".milestone-group[open]")].map(el => el.dataset.group));
+  function group(title, members, key) {
+    const details = node("details", "", "milestone-group");
+    details.dataset.group = key;
+    details.open = openGroups.has(key);
+    details.append(node("summary", `${title} (${members.length})`), ...members.map(milestone));
+    return details;
+  }
+  const rows = actionable.map(milestone);
+  if (waitingItems.length) rows.push(group("Waiting on other milestones", waitingItems, "waiting"));
+  if (done.length) rows.push(group("Checked and passed", done, "done"));
+  parent.replaceChildren(...(rows.length ? rows : [node("p", "Your milestones will appear here after you approve a plan.", "empty")]));
+}
+
+function clockTime(value) {
+  const date = new Date(typeof value === "number" ? value * 1000 : value);
+  return Number.isNaN(date.valueOf()) ? "" : date.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+}
+
+function runTitle(job) {
+  return job.kind === "verification" ? "Independent checks" : "Savant review";
+}
+
+function changedFiles(paths) {
+  const count = Object.keys(paths).length;
+  return `${count} changed ${count === 1 ? "file" : "files"}`;
+}
+
+function timeline(monitor) {
+  const events = [
+    ...(monitor.findings || []).filter(item => item.status === "Active").slice(0, 5).map(item =>
+      [item.at, "Review note", item.status, item.message, item.path]),
+    ...(monitor.changes || []).slice(0, 5).map(item =>
+      [item.at, "Project updated", "", item.summary, item.path]),
+    ...(monitor.jobs || []).flatMap(job => (job.transitions || []).slice(-2).map(item =>
+      [item.at, runTitle(job), item.state === "running" && job.state !== "running" ? "Started" : item.state,
+        item.detail || "", ""])),
+    ...(monitor.handoffs || []).slice(-5).map(item =>
+      [item.at, "Work handed back", "", changedFiles(item.paths), ""]),
+  ];
+  return events.sort((left, right) => {
+    const time = value => typeof value === "number" ? value * 1000 : Date.parse(value) || 0;
+    return time(right[0]) - time(left[0]);
+  }).slice(0, 14).map(([at, title, status, detail, path]) =>
+    [title, status, [clockTime(at), detail, path].filter(Boolean).join(" · ")]);
+}
+
+function runDetails(job) {
+  const events = job.transitions || [];
+  const finish = Date.parse(events.at(-1)?.at);
+  const start = Date.parse(events.findLast(item => item.state === "running")?.at);
+  const duration = Number.isFinite(start) && Number.isFinite(finish) && job.state !== "running"
+    ? Math.max(finish - start, 0) / 1000 : null;
+  const result = job.result?.checks?.map(check => `${check.passed ? "Passed" : "Needs attention"} · ${check.reason}`).join("\n");
+  return [runTitle(job), job.state, [
+    clockTime(events.at(-1)?.at || job.queued_at),
+    result || job.detail,
+    job.findings ? `${job.findings} review notes` : "",
+  ].filter(Boolean).join(" · "), "", duration];
 }
 
 function entries(monitor) {
+  if (tab === "timeline") return timeline(monitor);
   if (tab === "findings") return (monitor.findings || []).map(item => [
     item.rule + " · " + item.path, item.status,
     [item.message, item.history?.map(cite => `Hook ${cite.id.slice(1)} “${cite.quote}”`).join(" · "),
@@ -172,12 +299,11 @@ function entries(monitor) {
   ]);
   if (tab === "changes") return (monitor.changes || []).map(item => [item.path, item.summary,
     item.events.length ? `Hooks ${item.events.map(event => event.id).join(", ")}` : "Repository observation"]);
-  if (tab === "jobs") return [...(monitor.jobs || [])].reverse().map(item => [item.kind + " · " + item.reason, item.state,
-    item.result?.checks?.map(check => `${check.milestone} · ${check.reason}`).join("\n") || item.detail]);
+  if (tab === "jobs") return [...(monitor.jobs || [])].reverse().map(runDetails);
   if (tab === "handoffs") return [...(monitor.handoffs || [])].reverse().map(item => {
     const review = monitor.jobs?.find(job => job.id === item.review);
     const check = monitor.jobs?.find(job => job.id === item.verification);
-    const parts = [`${Object.keys(item.paths).length} changed files`, `plan ${item.revision.slice(0, 10)}`];
+    const parts = [changedFiles(item.paths)];
     if (review) parts.push(`review ${review.state}`);
     if (review?.conversation) {
       const source = review.conversation.mode === "retrieval" ? "retrieved excerpts" : "history excerpts";
@@ -191,29 +317,65 @@ function entries(monitor) {
     parts.push(deliveries.length
       ? deliveries.map(delivery => `warning delivered ${delivery.seconds_before_handoff}s before handoff`).join(" · ")
       : "0 warnings delivered before handoff");
-    return [`${item.event} · hook ${item.hook}`, "Captured", parts.join(" · ")];
+    return [`Work handed back · ${clockTime(item.at)}`, "", parts.join(" · ")];
   });
   return Object.entries(monitor.coverage || {}).map(([path, item]) => [path, item.outcome, item.reason]);
 }
 
 function renderActivity(monitor) {
-  get("capture").textContent = monitor?.capture || "Waiting for a supervised session";
-  get("review").textContent = monitor?.settings?.error || monitor?.review || "";
-  get("updated").textContent = monitor?.updated ? new Date(monitor.updated).toLocaleTimeString() : "";
+  const live = monitor?.health === "Watching";
+  get("capture").textContent = live ? "Following your session" : "Showing saved project activity";
+  const review = monitor?.coverage_counts;
+  const running = (monitor?.jobs || []).filter(item => item.state === "running");
+  const reviewMessage = monitor?.remote
+    ? `Savant review on${review ? ` · ${review["content reviewed"] || 0} files read` : ""}`
+    : "Savant review off";
+  const tasks = [...new Set(running.map(runTitle))];
+  get("review").textContent = monitor
+    ? monitor.settings?.error || [reviewMessage, ...tasks.map(title => `${title} running`)].join(" · ") : "";
+  get("capture").hidden = !monitor;
+  get("review").hidden = !monitor;
+  get("updated").textContent = clockTime(monitor?.updated);
   const items = entries(monitor || {});
   const key = JSON.stringify([tab, items]);
   if (key === lastActivity) return;
   lastActivity = key;
-  const empty = tab === "coverage" ? "No changed files to review." : `No ${tab} recorded.`;
-  get("activity-rows").replaceChildren(...(items.length ? items.map(item => row(...item)) : [node("p", empty, "empty")]));
+  const empty = {
+    timeline: "New activity will appear here as you work.", findings: "No review notes yet.",
+    jobs: "Reviews and checks will appear here as they run.", handoffs: "No work has been handed back yet.",
+    coverage: "No changed files to review.", changes: "No changes recorded yet.",
+  }[tab];
+  const maxDuration = tab === "jobs" ? Math.max(1, ...items.map(item => item[4] ?? 0)) : 1;
+  const rows = items.map(([title, status, detail, quote, duration]) => {
+    const item = row(title, status, detail, quote);
+    if (tab === "jobs" && (duration !== null || status === "running")) {
+      const graph = node("div", "", "run-graph");
+      const bar = node("progress");
+      if (duration !== null) {
+        bar.max = maxDuration;
+        bar.value = duration;
+      }
+      bar.setAttribute("aria-label", `${title} ${duration === null ? "in progress" : `took ${duration} seconds`}`);
+      graph.append(bar, node("span", duration === null ? "In progress" : `${duration}s`));
+      item.append(graph);
+    }
+    return item;
+  });
+  const parent = get("activity-rows");
+  parent.dataset.view = tab;
+  parent.replaceChildren(...(rows.length ? rows : [node("p", empty, "empty")]));
 }
 
 function render(next) {
   if (loadSettings || state?.project !== next.project) {
     get("workspace-path").value = next.project || "";
     fillForm(next.preferences || {});
+    get("goal").value = "";
+    get("check").value = next.suggested_check || "";
+    get("use-interview").checked = false;
     allowanceRevision = null;
     loadSettings = false;
+    get("workspace-picker").open = !next.project;
     get("manual-command").hidden = true;
   }
   if (next.active) get("manual-command").hidden = true;
@@ -224,11 +386,14 @@ function render(next) {
   }
   state = next;
   get("board").hidden = !next.project;
-  get("project-path").textContent = next.project || "Select a Git workspace or an empty folder.";
+  get("workspace-title").textContent = next.project ? next.project.split("/").filter(Boolean).at(-1) || next.project : "Your project";
+  get("project-path").textContent = next.project || "Choose a project folder to get started.";
   const health = get("health");
   const preparing = next.starting || (next.active && next.active === next.project && !next.live);
   health.dataset.state = next.live ? "live" : preparing ? "starting" : "idle";
-  health.textContent = next.live ? next.status.health : preparing ? "Starting session" : next.status?.health || "Idle";
+  health.textContent = next.live && next.status.health === "Watching" ? "Session active"
+    : preparing ? "Starting session" : next.live ? "Session needs attention"
+      : next.active ? "Another project active" : "No active session";
   renderControls();
   renderPlan(next.status, next.plan);
   renderActivity(next.status);
@@ -250,10 +415,17 @@ async function act(endpoint, data, feedback) {
       get("manual-command").hidden = false;
       get("command").value = next.launch_command;
       get("command").select();
+      try {
+        await navigator.clipboard.writeText(next.launch_command);
+        notice("Terminal command copied.");
+      } catch {
+        notice("Copy the selected command into your terminal.");
+      }
     } else if (endpoint === "allowance" && next.pending_allowance) notice("Allowance queued for the next cockpit launch. The current session is still running.");
     else if (feedback) notice(feedback);
   } catch (error) {
-    notice(error.message, true);
+    if (error instanceof TypeError) connectionNotice();
+    else notice(error.message, true);
   } finally {
     working = false;
     renderControls();
@@ -266,6 +438,7 @@ workspaceForm.addEventListener("submit", event => {
 });
 settingsForm.addEventListener("submit", event => {
   event.preventDefault();
+  if (!state?.project || (state.active && !state.live)) return;
   get("manual-command").hidden = true;
   act(state.live ? "settings" : "launch", readForm(), state.live
     ? (state.status.settings ? "Settings sent to the supervisor." : "Measurements updated.")
@@ -275,12 +448,21 @@ settingsForm.addEventListener("change", renderControls);
 settingsForm.addEventListener("input", event => {
   if (event.target !== get("command")) get("manual-command").hidden = true;
 });
-get("manual").addEventListener("click", () => act("command", readForm()));
+get("manual").addEventListener("click", () => {
+  if (settingsForm.reportValidity()) act("command", readForm());
+});
 get("approve-allowance").addEventListener("click", () => {
   act("allowance", {project: state.project, revision: state.plan.revision, allowance: get("allowance").value.trim()},
     "Review allowance approved for this project.");
 });
 get("review-now").addEventListener("click", () => act("review", {project: state.project}, "Savant review requested."));
+get("show-session").addEventListener("click", () => {
+  if (state.can_focus) {
+    act("focus", {project: state.project}, "Windows Terminal brought forward.");
+  } else {
+    notice("Your session is open in the terminal where you started it. Switch to that terminal to continue.");
+  }
+});
 const tabs = [...get("tabs").querySelectorAll("button")];
 function selectTab(button) {
   tab = button.dataset.tab;
@@ -305,12 +487,17 @@ async function poll() {
   try {
     if (!working) {
       const next = await api("state");
-      if (!working) render(next);
+      if (!working) {
+        render(next);
+        if (get("message").dataset.kind === "connection") notice("");
+      }
     }
   } catch (error) {
-    get("health").textContent = "Disconnected";
-    get("health").dataset.state = "idle";
-    notice(error.message, true);
+    if (error instanceof TypeError) {
+      connectionNotice();
+    } else {
+      notice(error.message, true);
+    }
   } finally {
     setTimeout(poll, 1200);
   }

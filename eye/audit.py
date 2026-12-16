@@ -6,7 +6,6 @@ from pathlib import Path
 import sqlite3
 import tempfile
 import time
-import webbrowser
 
 from . import mission, mission_control, registry, watch_feed
 from .mission_plan import evidence_paths
@@ -181,6 +180,8 @@ def run(args, parser):
                else private_view(data, args.db.resolve().parent))
         print(url)
         if not args.no_open:
-            webbrowser.open(url)
+            from .project_board import open_browser
+
+            open_browser(url)
     except (OSError, sqlite3.Error, ValueError) as error:
         parser.error(str(error))
