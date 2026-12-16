@@ -15,7 +15,9 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import shlex
 import statistics
+import subprocess
 import time
 
 from eye import mission, project_reopen, register
@@ -265,6 +267,48 @@ def context_for(item, arm):
     return contexts(item)[arm]
 
 
+def command_native(command, *, timeout=180):
+    """Bridge the native arm to a real client command over JSON stdin/stdout."""
+    if not command or not all(isinstance(part, str) and part for part in command):
+        raise ValueError("Supply a native delivery command")
+
+    def native(item, request, text):
+        payload = dict(case=item["id"], brief=text, request=request["request"])
+        try:
+            result = subprocess.run(command, input=json.dumps(payload), text=True,
+                                    capture_output=True, timeout=timeout)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise ValueError(f"Native delivery could not complete: {type(error).__name__}") from None
+        if result.returncode:
+            raise ValueError(f"Native delivery exited with status {result.returncode}")
+        try:
+            answer = json.loads(result.stdout)
+        except ValueError:
+            raise ValueError("Native delivery did not return JSON") from None
+        if not isinstance(answer, dict):
+            raise ValueError("Native delivery did not return an object")
+        return dict(acknowledged=bool(answer.get("acknowledged")),
+                    verified_repair=bool(answer.get("verified_repair")),
+                    clean_regression=bool(answer.get("clean_regression")),
+                    delivery=answer.get("delivery", dict(channel="native")),
+                    usage=answer.get("usage", {}), seconds=answer.get("seconds"))
+
+    return native
+
+
+def _native_record(output, request, item, native):
+    started = time.monotonic()
+    outcome = native(item, request, native_brief(item)) or {}
+    seconds = outcome.get("seconds", round(time.monotonic() - started, 3))
+    record = dict(request=request["request"], case=item["id"], arm="native",
+                  delivery=outcome.get("delivery", dict(channel="native")),
+                  acknowledged=bool(outcome.get("acknowledged")),
+                  verified_repair=bool(outcome.get("verified_repair")),
+                  clean_regression=bool(outcome.get("clean_regression")),
+                  usage=outcome.get("usage", {}), seconds=round(seconds, 3))
+    output.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+
+
 def collect(directory, ask, native=None, items=None):
     """Run the frozen requests. `ask` answers context arms; `native` delivers briefs."""
     directory = Path(directory)
@@ -279,16 +323,7 @@ def collect(directory, ask, native=None, items=None):
         if request["arm"] == "native":
             if native is None:
                 continue
-            started = time.monotonic()
-            outcome = native(item, request, native_brief(item)) or {}
-            seconds = outcome.get("seconds", round(time.monotonic() - started, 3))
-            record = dict(request=request["request"], case=item["id"], arm="native",
-                          delivery=outcome.get("delivery", dict(channel="native")),
-                          acknowledged=bool(outcome.get("acknowledged")),
-                          verified_repair=bool(outcome.get("verified_repair")),
-                          clean_regression=bool(outcome.get("clean_regression")),
-                          usage=outcome.get("usage", {}), seconds=round(seconds, 3))
-            output.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+            _native_record(output, request, item, native)
             continue
         text = context_for(item, request["arm"])["text"]
         if mission.digest(dict(text=text, arm=request["arm"], model=MODEL,
@@ -302,6 +337,23 @@ def collect(directory, ask, native=None, items=None):
                       answer=answer, usage=usage, seconds=round(seconds, 3),
                       model=MODEL, output_limit=OUTPUT_LIMIT)
         output.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+    return saved
+
+
+def collect_native(directory, native, items=None):
+    """Deliver only the frozen native briefs, leaving context-arm answers untouched."""
+    directory = Path(directory)
+    saved = load_manifest(directory)
+    if saved != manifest(items):
+        raise ValueError("The frozen replay plan changed. Use a new output directory")
+    for request in saved["requests"]:
+        if request["arm"] != "native":
+            continue
+        output = directory / f"{request['case']}-native.json"
+        if output.exists():
+            continue
+        item = next(row for row in (items or cases()) if row["id"] == request["case"])
+        _native_record(output, request, item, native)
     return saved
 
 
@@ -413,12 +465,19 @@ def savant_ask(client):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=DATA)
-    parser.add_argument("--mode", choices=("freeze", "send", "score"), default="freeze")
+    parser.add_argument("--mode", choices=("freeze", "send", "native", "score"), default="freeze")
+    parser.add_argument("--native-command",
+                        help="client bridge run once per native brief; JSON on stdin and stdout")
     parser.add_argument("--max-usd", type=float, default=0,
                         help="approved ceiling for one send run; required with --mode send")
     args = parser.parse_args()
     if args.mode == "freeze":
         print(json.dumps(freeze(args.out), indent=2))
+    elif args.mode == "native":
+        if not args.native_command:
+            parser.error("--mode native needs --native-command")
+        collect_native(args.out, command_native(shlex.split(args.native_command)))
+        print(json.dumps(score(args.out)["summary"]["native"], indent=2))
     elif args.mode == "send":
         from eye.project_review import Savant, model_key
 
@@ -431,7 +490,8 @@ def main():
             key = model_key()
         except ValueError as error:
             parser.error(str(error))
-        collect(args.out, savant_ask(Savant(key, MODEL, timeout=300, socket_timeout=90)))
+        native = command_native(shlex.split(args.native_command)) if args.native_command else None
+        collect(args.out, savant_ask(Savant(key, MODEL, timeout=300, socket_timeout=90)), native=native)
         print(json.dumps(score(args.out)["summary"], indent=2))
     else:
         print(json.dumps(score(args.out), indent=2))

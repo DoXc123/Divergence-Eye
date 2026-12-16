@@ -1,6 +1,7 @@
 """Replay scoring keeps arms paired and missing evidence visible."""
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
@@ -100,6 +101,19 @@ class Replay(unittest.TestCase):
             summary = register_replay.score(folder)["summary"]["native"]
         self.assertEqual(summary["unavailable"], len(register_replay.cases()))
         self.assertEqual(summary["acknowledged"], 0)
+
+    def test_command_native_bridges_a_real_process(self):
+        code = ("import json,sys\n"
+                "data=json.load(sys.stdin)\n"
+                "assert data['brief'].startswith('Repair request')\n"
+                "print(json.dumps(dict(acknowledged=True, verified_repair=True, clean_regression=True,"
+                " delivery=dict(channel='native'), usage=dict(prompt_tokens=0, completion_tokens=0),"
+                " seconds=1.5)))\n")
+        item = register_replay.cases()[0]
+        native = register_replay.command_native([sys.executable, "-c", code])
+        result = native(item, dict(request="a" * 64), register_replay.native_brief(item))
+        self.assertEqual((result["acknowledged"], result["verified_repair"],
+                          result["clean_regression"], result["seconds"]), (True, True, True, 1.5))
 
     def test_missing_answers_are_unavailable_not_silently_scored(self):
         with tempfile.TemporaryDirectory() as folder:
