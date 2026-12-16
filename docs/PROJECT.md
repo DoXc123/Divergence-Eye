@@ -1,6 +1,6 @@
 # Supervise a local project
 
-Use Python 3.12+, Git, and Claude Code or Codex on Linux, macOS, or Windows through WSL. From the checkout or extracted ZIP, open the process board. Use `sh bin/eye cockpit` if your ZIP extractor dropped the executable bit.
+Use Python 3.12+, Git, and Claude Code, Codex or OpenCode on Linux, macOS, or Windows through WSL. From the checkout or extracted ZIP, open the process board. Use `sh bin/eye cockpit` if your ZIP extractor dropped the executable bit.
 
 ```sh
 ./bin/eye cockpit
@@ -40,7 +40,7 @@ Review the plan and its listed verification commands before approving it. You ca
 
 ## Work with the coding client
 
-Claude Code starts with the local plugin. With `--client codex`, the launcher installs the local Codex plugin if needed. Open `/hooks` in Codex and review and trust its hooks before starting an assignment. The launcher prints the first action to send to the client. On an already configured client, `--begin` sends it for you.
+Claude Code starts with the local plugin. With `--client codex`, the launcher installs the local Codex plugin if needed. Open `/hooks` in Codex and review and trust its hooks before starting an assignment. With `--client opencode`, the launcher writes the capture plugin to the project's `.opencode/plugins` folder and keeps it out of Git. The launcher prints the first action to send to the client. On an already configured client, `--begin` sends it for you.
 
 Open the printed `file:` URL for the private monitor. It shows the current revision, milestone state, recent file changes, and cited findings. Use `eye status --project ~/projects/my-app --follow` for JSON updates. `--monitor-only` leaves client launch to you and prints the same monitor. For manual hook setup, use the environment shown in the [plugin guide](../plugins/README.md), setting `DIVERGENCE_EYE_STATE` to your project's `.eye/watch.sqlite`.
 

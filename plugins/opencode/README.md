@@ -1,0 +1,29 @@
+# Divergence-Eye for OpenCode
+
+The cockpit writes `divergence-eye.js` to your project's `.opencode/plugins/` folder when it starts an OpenCode session. OpenCode loads it automatically, and the file stays out of Git through `.git/info/exclude`.
+
+The plugin does nothing unless the launcher sets these environment variables:
+
+- `DIVERGENCE_EYE_WORKSPACE`: the project being supervised.
+- `DIVERGENCE_EYE_STATE`: its private watch journal.
+- `DIVERGENCE_EYE_REPO`: this checkout.
+- `DIVERGENCE_EYE_PYTHON`: the interpreter that runs the collector.
+
+It records prompts, tool calls and their results, and session execution start and end. A tool call records its OpenCode call ID, so a completed write can be paired with its result. The collector applies the same redaction and workspace checks as the Codex and Claude Code plugins.
+
+## Limits
+
+- The plugin captures tool hooks and session execution events. OpenCode permission prompts and TUI-only actions are not recorded.
+- The end-of-turn `Stop` event arrives with `session.execution.succeeded`. A persistent OpenCode server, including the cockpit-launched TUI, records it. A one-shot `opencode run` that shuts its server down immediately can exit before the final event, leaving the prompt and tool calls captured without the closing `Stop`.
+- Subagent sessions are captured under their own session IDs. The journal does not yet link them to the parent session.
+- If OpenCode is already running for the project when the plugin is installed, reload or restart it so the plugin loads.
+- The plugin is local file capture only. Savant review still needs the separate opt-in and a review budget described in [PROJECT.md](../../docs/PROJECT.md#review-with-savant).
+
+## Check capture
+
+Start a supervised OpenCode session from the cockpit, send a short prompt, then run:
+
+```sh
+python3 -m eye.watch_feed status
+python3 -m eye.watch_feed watch
+```

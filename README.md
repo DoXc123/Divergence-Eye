@@ -23,15 +23,15 @@ The first command checks the published replay against its source records. The se
 
 ## Run it on your project
 
-On Linux, macOS, or Windows through WSL, use Python 3.12+, Git, and a signed-in Codex or Claude Code CLI. Point the launcher at the root of your Git project:
+On Linux, macOS, or Windows through WSL, use Python 3.12+, Git, and a signed-in Codex, Claude Code or OpenCode CLI. Point the launcher at the root of your Git project:
 
 ```sh
 sh bin/eye cockpit --project /path/to/your/project --client codex
 ```
 
-Use `--client claude-code` for Claude Code. The browser opens on your project. Enter the first task and the check command you already use, then click **Start supervised session**. The cockpit saves the plan locally and opens the coding window. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted. Keep the launcher running while you use the cockpit.
+Use `--client claude-code` or `--client opencode` for those clients. The browser opens on your project. Enter the first task and the check command you already use, then click **Start supervised session**. The cockpit saves the plan locally and opens the coding window. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted. Keep the launcher running while you use the cockpit.
 
-You can also ask Codex or Claude Code to set up the project from this checkout:
+You can also ask Codex, Claude Code or OpenCode to set up the project from this checkout:
 
 > Set up Divergence-Eye for my Git project using the first task and check command I approve. Follow AGENTS.md and open the supervised session in my coding client.
 

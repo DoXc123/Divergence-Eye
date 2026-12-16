@@ -45,6 +45,11 @@ def exclude_state(root):
         raise ValueError("Move tracked files out of .eye before using it for private project state")
     if git(root, "check-ignore", "-q", "--", ".eye/", check=False).returncode == 0:
         return
+    exclude_local(root, "/.eye/")
+
+
+def exclude_local(root, pattern):
+    """Append one local exclude pattern, leaving tracked project files alone."""
     raw = git(root, "rev-parse", "--path-format=absolute", "--git-path", "info/exclude").stdout
     exclude = Path(os.fsdecode(raw).rstrip("\n"))
     exclude.parent.mkdir(exist_ok=True)
@@ -53,8 +58,8 @@ def exclude_state(root):
         fcntl.flock(handle, fcntl.LOCK_EX)
         handle.seek(0)
         contents = handle.read()
-        if b"/.eye/" not in contents.splitlines():
-            handle.write((b"\n" if contents and not contents.endswith(b"\n") else b"") + b"/.eye/\n")
+        if pattern.encode() not in contents.splitlines():
+            handle.write((b"\n" if contents and not contents.endswith(b"\n") else b"") + pattern.encode() + b"\n")
 
 
 def valid_path(name):
