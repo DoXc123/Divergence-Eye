@@ -473,6 +473,7 @@ function renderFindingArchive(next) {
     option(item.id, `${item.id} · ${item.status} · ${item.rule} · ${item.path}`)));
   if (findings.some(item => item.id === previous)) select.value = previous;
   get("reopen-finding").disabled = !findings.length;
+  get("replan-finding").disabled = !findings.length;
   const archive = next.finding_archive;
   get("finding-state").textContent = archive
     ? `${archive.finding.status} · ${archive.finding.rule}`
@@ -693,6 +694,11 @@ get("reopen-finding").addEventListener("click", () => act("finding", {
   project: state.project,
   id: get("finding-history").value,
 }));
+get("replan-finding").addEventListener("click", () => {
+  if (settingsForm.reportValidity())
+    act("launch", {...readForm(), revise: true, replan_finding: get("finding-history").value},
+      "Planning session opened from the selected finding.");
+});
 get("review-now").addEventListener("click", () => act("review", {project: state.project}, "Savant review requested."));
 get("stop-session").addEventListener("click", () => {
   if (confirm("Close the supervised session and its coding window?"))

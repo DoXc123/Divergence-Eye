@@ -456,6 +456,10 @@ class Board:
                    "--measure" if config["measure"] else "--no-measure"]
         if revise:
             command.append("--revise")
+            if data.get("replan_finding"):
+                if not isinstance(data["replan_finding"], str) or not data["replan_finding"].strip():
+                    raise ValueError("Choose a finding to replan from")
+                command.append(f"--replan-finding={data['replan_finding']}")
         for enabled, flag in ((config["remote"], "--remote-review"), (config["auto_check"], "--auto-check"),
                               (config["review_history"], "--review-history"),
                               (config["steer"], "--steer")):

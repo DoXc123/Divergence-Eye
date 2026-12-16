@@ -189,6 +189,32 @@ class ProjectAppTest(unittest.TestCase):
         job = next(item for item in monitor.jobs if item["kind"] == "review")
         self.assertTrue(job["conversation"]["reopened"]["supplied"])
 
+    def test_incomplete_reopened_evidence_queues_an_audit(self):
+        from tests.test_registry import KEEP, book
+
+        scoped = dict(KEEP, scope=["tests/"])
+        plan = dict(self.plan, version=2, registry=book(scoped))
+        with mission.project(self.root) as project:
+            project.approve(plan, mission.digest(plan))
+
+        def fake(messages, **options):
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["*"], client=fake)
+        monitor.scan()
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        partial = dict(selected=[dict(id="watch:99", source="watch", seq=99, event="PostToolUse",
+                                     task="", paths=["main.js"], text="reopened evidence")],
+                       omitted=["watch:100"], complete=False, spans=[], capture_gaps=[])
+        with patch.object(project_watch.project_reopen, "select", return_value=partial):
+            monitor.scan()
+            result = monitor.messages.get(timeout=5)
+            monitor.messages.put(result)
+            monitor.scan()
+        audits = [job for job in monitor.jobs if job["kind"] == "audit"
+                  and job["reason"] == "incomplete reopened evidence"]
+        self.assertEqual(len(audits), 1)
+
     def test_stale_review_is_kept_as_history_and_a_fresh_one_is_queued(self):
         monitor = project_watch.Supervisor(self.root, allowed=["*"])
         monitor.scan()
@@ -954,9 +980,11 @@ class ProjectAppTest(unittest.TestCase):
                     review_scope="plan", allowance="0")
         with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root.parent / "host-state")}):
             revised = board.launch(dict(data, revise=True), manual=True)
+            replanned = board.launch(dict(data, revise=True, replan_finding="F-1"), manual=True)
             plain = board.launch(dict(data, revise=False), manual=True)
         self.assertIn("--revise", revised)
         self.assertNotIn("--begin", revised)
+        self.assertIn("--replan-finding=F-1", replanned)
         self.assertNotIn("--revise", plain)
         self.assertIn("--begin", plain)
 
@@ -964,13 +992,31 @@ class ProjectAppTest(unittest.TestCase):
         args = argparse.Namespace(revise=True, plan=None, approve=None, review_budget_usd=0)
         seen = {}
 
-        def fake(folder, options, base=None):
-            seen["base"] = base
+        def fake(folder, options, base=None, seed=None):
+            seen.update(base=base, seed=seed)
             return None
 
         with patch.object(project_app, "plan_interactively", side_effect=fake):
             self.assertIsNone(project_app.approve_plan(self.root, args))
         self.assertEqual(seen["base"], self.plan)
+        self.assertIsNone(seen["seed"])
+
+    def test_replan_approval_seeds_the_interview_from_the_finding(self):
+        args = argparse.Namespace(revise=True, plan=None, approve=None, review_budget_usd=0,
+                                  replan_finding="F-1")
+        seen = {}
+        seed = dict(finding="F-1", original_expected="old", current_expected="now")
+
+        def fake(folder, options, base=None, seed=None):
+            seen.update(base=base, seed=seed)
+            return None
+
+        with patch.object(project_app, "plan_interactively", side_effect=fake), \
+                patch.object(project_repair, "replan_seed", return_value=seed) as build:
+            self.assertIsNone(project_app.approve_plan(self.root, args))
+        build.assert_called_once()
+        self.assertEqual(seen["base"], self.plan)
+        self.assertEqual(seen["seed"], seed)
 
     def test_browser_lists_visible_folders_and_rejects_files(self):
         (self.root / "src").mkdir()

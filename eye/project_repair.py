@@ -86,8 +86,24 @@ def make_brief(plan, row, *, recipient=None):
     )
 
 
-def _events(session):
-    return session.db.execute(
+def replan_seed(session, ident):
+    """Bind a Replan interview to the finding, its original rule and the rule now."""
+    row = finding(session.root, ident)
+    if not row:
+        raise ValueError(f"Unknown finding {ident}")
+    plan = session.plan()
+    current = mission.digest(plan)
+    original = plan if row.get("revision") == current else session.plan_by_hash(row["revision"])
+    old, now = make_brief(original, row), make_brief(plan, row)
+    return dict(finding=row["id"], rule=row["rule"], path=row["path"],
+                observed=row.get("message", ""), quote=row.get("quote", ""),
+                original_revision=row.get("revision"), current_revision=current,
+                original_expected=old["expected"], current_expected=now["expected"],
+                paths=old["paths"], checks=old["check_files"], milestones=old["milestones"],
+                sources=old["sources"], rule_status=old["rule_status"])
+
+
+def _events(session):    return session.db.execute(
         "SELECT seq,version,at,task,message FROM events WHERE kind='repair' ORDER BY seq")
 
 

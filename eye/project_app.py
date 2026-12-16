@@ -50,6 +50,8 @@ def arguments(commands):
     start.add_argument("--plan", type=Path, help="import a v1 Mission proposal in place of the interview")
     start.add_argument("--revise", action="store_true",
                        help="resume the planning interview against the active approved revision")
+    start.add_argument("--replan-finding",
+                       help="seed the resumed interview with this archived finding and its drift")
     start.add_argument("--approve", metavar="HASH", help="approve this exact imported proposal")
     start.add_argument("--review-budget-usd", type=budget, default=0,
                        help="add this Savant review allowance to a new plan before approval")
@@ -325,7 +327,7 @@ def client_command(client, executable, begin):
     return command
 
 
-def plan_interactively(folder, args, base=None):
+def plan_interactively(folder, args, base=None, seed=None):
     if not sys.stdin.isatty():
         raise ValueError("Provide --plan and --approve in a noninteractive terminal")
     codex = args.planning_client == "codex"
@@ -345,13 +347,14 @@ def plan_interactively(folder, args, base=None):
         options = dict(timeout=project_planner.REQUEST_TIMEOUT, socket_timeout=project_planner.SOCKET_TIMEOUT)
         clients = [project_review.Savant(key, model or project_review.MODEL, **options) for model in models]
     folder.mkdir(mode=0o700, exist_ok=True)
-    return project_planner.interview(folder, *clients, base=base,
+    return project_planner.interview(folder, *clients, base=base, seed=seed,
                                      write=lambda message: print(message, flush=True))
 
 
 def approve_plan(root, args):
     folder = root / ".eye"
     base = None
+    seed = None
     if (folder / "mission.sqlite").exists():
         with mission.project(root) as project:
             if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
@@ -359,6 +362,10 @@ def approve_plan(root, args):
                     if args.plan or args.approve or args.review_budget_usd:
                         raise ValueError("--revise cannot be combined with an imported plan, --approve or a new allowance")
                     base = project.plan()
+                    if getattr(args, "replan_finding", None):
+                        from . import project_repair
+
+                        seed = project_repair.replan_seed(project, args.replan_finding)
                 elif args.plan or args.review_budget_usd:
                     raise ValueError("This project has an approved plan. Use mission inspect and approve to revise it.")
                 else:
@@ -368,7 +375,7 @@ def approve_plan(root, args):
     if args.plan:
         plan = read_plan(args.plan.expanduser())
     else:
-        plan = plan_interactively(folder, args, base)
+        plan = plan_interactively(folder, args, base, seed)
         if plan is None:
             return None
     if args.review_budget_usd:

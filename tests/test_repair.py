@@ -6,7 +6,7 @@ import unittest
 
 from eye import mission, project_files, project_repair
 from tests.test_mission import milestone
-from tests.test_registry import KEEP, book
+from tests.test_registry import KEEP, VOID, book
 
 
 class Repairs(unittest.TestCase):
@@ -99,6 +99,18 @@ class Repairs(unittest.TestCase):
         self.assertFalse(current["resolvable"])
         with self.assertRaisesRegex(ValueError, "plan changed"):
             project_repair.check(project, row["id"])
+
+    def test_replan_seed_keeps_the_original_and_current_rule(self):
+        project = self.project()
+        seed = project_repair.replan_seed(project, "F-test")
+        self.assertIn("Issued invoices survive deletion requests.", seed["original_expected"])
+        self.assertEqual(seed["original_expected"], seed["current_expected"])
+        revised = dict(self.plan, version=2, registry=book(KEEP, VOID))
+        project.approve(revised, mission.digest(revised))
+        seed = project_repair.replan_seed(project, "F-test")
+        self.assertIn("Issued invoices survive deletion requests.", seed["original_expected"])
+        self.assertIn("An issued invoice may be voided.", seed["current_expected"])
+        self.assertNotEqual(seed["original_revision"], seed["current_revision"])
 
     def test_cockpit_lists_and_requests_repairs(self):
         from eye import project_board

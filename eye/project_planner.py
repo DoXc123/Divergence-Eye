@@ -170,7 +170,7 @@ def _base_key(base):
     return mission.digest(base) if base else None
 
 
-def interview(folder, interviewer, architect, critic, *, read=input, write=print, base=None):
+def interview(folder, interviewer, architect, critic, *, read=input, write=print, base=None, seed=None):
     path = folder / "interview.json"
     state = saved_interview(path)
     key = _base_key(base)
@@ -180,6 +180,13 @@ def interview(folder, interviewer, architect, critic, *, read=input, write=print
     if key and not state.get("base"):
         state["base"] = key
         save(path, state)
+    if seed is not None:
+        if state.get("seed") is not None and state["seed"] != seed:
+            raise ValueError("This planning session is already seeded from another finding. "
+                             "Finish or clear it before starting again.")
+        if state.get("seed") is None:
+            state["seed"] = seed
+            save(path, state)
     while not state["complete"]:
         if not state["question"]:
             if len(state["answers"]) >= MAX_QUESTIONS:
@@ -209,12 +216,13 @@ def interview(folder, interviewer, architect, critic, *, read=input, write=print
 
     proposal = state.get("draft")
     if proposal is None:
-        proposal = draft(architect, state["answers"], folder, base=base, write=write)
+        proposal = draft(architect, state["answers"], folder, base=base, seed=state.get("seed"), write=write)
         state["draft"] = proposal
         save(path, state)
         project_measure.record(folder, "plan_draft", milestones=len(proposal["milestones"]))
     if "issues" not in state:
-        issues = ask(critic, CRITIC, dict(answers=state["answers"], plan=proposal, base=base),
+        issues = ask(critic, CRITIC, dict(answers=state["answers"], plan=proposal, base=base,
+                                         replan_seed=state.get("seed")),
                      folder, "critique", write).get("issues")
         if not isinstance(issues, list) or not all(isinstance(item, str) for item in issues):
             raise ValueError("The planning reviewer did not return an issues list. Restart to resume.")
@@ -223,7 +231,7 @@ def interview(folder, interviewer, architect, critic, *, read=input, write=print
         project_measure.record(folder, "plan_critique", issues=len(issues))
     if state["issues"] and not state.get("revised"):
         proposal = draft(architect, state["answers"], folder, state["issues"], proposal,
-                         base=base, write=write)
+                         base=base, seed=state.get("seed"), write=write)
         state.update(draft=proposal, revised=True)
         save(path, state)
     for issue in state["issues"]:
@@ -248,10 +256,12 @@ def revision(proposal, base):
     return validate(proposal)
 
 
-def draft(client, answers, folder, critique=(), previous=None, *, base=None, write=print):
+def draft(client, answers, folder, critique=(), previous=None, *, base=None, seed=None, write=print):
     prompt = dict(answers=answers, critique=critique, previous=previous)
     if base:
         prompt["base_plan"] = base
+    if seed:
+        prompt["replan_seed"] = seed
     for _ in range(2):
         try:
             proposal = ask(client, ARCHITECT, prompt, folder, "revision" if previous else "draft", write)

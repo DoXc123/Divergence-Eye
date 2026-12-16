@@ -15,8 +15,13 @@ class Fake:
 
     def __init__(self, *replies):
         self.replies = list(replies)
+        self.seen = []
 
     def __call__(self, messages, *, limit):
+        try:
+            self.seen.append(json.loads(messages[-1]["content"]))
+        except ValueError:
+            self.seen.append(messages[-1]["content"])
         return Reply(text=json.dumps(self.replies.pop(0)), finish="stop", model="fake",
                      usage=Usage(in_tok=10, out_tok=5))
 
@@ -54,6 +59,21 @@ class BaseRevision(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Preserve approved registry history"):
             project_planner.draft(Fake(self.answer(records=book(other)), self.answer(records=book(other))),
                                   [], self.folder, base=self.base, write=lambda text: None)
+
+    def test_replan_seed_reaches_the_architect(self):
+        seed = dict(finding="F-1", original_expected="old", current_expected="now")
+        fake = Fake(self.answer())
+        project_planner.draft(fake, [], self.folder, base=self.base, seed=seed, write=lambda text: None)
+        self.assertEqual(fake.seen[0]["replan_seed"], seed)
+
+    def test_resume_refuses_a_different_replan_seed(self):
+        (self.folder / "interview.json").write_text(json.dumps(dict(
+            answers=[], question=None, complete=True, base=mission.digest(self.base),
+            seed=dict(finding="old"), draft=self.base, issues=[])))
+        fake = Fake()
+        with self.assertRaisesRegex(ValueError, "seeded from another finding"):
+            project_planner.interview(self.folder, fake, fake, fake, base=self.base,
+                                      seed=dict(finding="new"))
 
     def test_resume_refuses_a_changed_active_revision(self):
         (self.folder / "interview.json").write_text(json.dumps(dict(

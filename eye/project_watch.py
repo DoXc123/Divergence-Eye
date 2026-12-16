@@ -416,6 +416,10 @@ class Supervisor:
         job["candidate"] = candidate
         if result.context is not None:
             job["conversation"] = result.context
+            reopened = result.context.get("reopened") or {}
+            if job["kind"] != "audit" and reopened and not reopened.get("complete"):
+                self.enqueue_audit(plan_hash, "incomplete reopened evidence",
+                                   paths=sorted(batch), handoff=job.get("handoff"))
         for path, change in batch.items():
             if self.pending.get(path) == change:
                 outcome = "content reviewed" if path in result.content else "metadata only"
