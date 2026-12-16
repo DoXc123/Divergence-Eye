@@ -94,6 +94,42 @@ The register plus at most 2,000 estimated tokens of retrieved events, added betw
 
 Bounding and ordering the additions removed the earlier regression but did not improve recall: the register's one miss stayed missed. Retrieval adds cost here without new correct incidents.
 
+## Three-seed matched padding with a calibrated allowance
+
+Three fresh histories (generator indices 34–36), 16,384 output tokens, the same underlying events per seed at every distance and only filler inserted. Saved under [multi-seed](multi-seed/).
+
+| Inserted filler | Open input tokens | 200k exact | Open exact | Register exact |
+|---:|---:|---:|---:|---:|
+| 0 | 911,687 | 4/6 | 5/6 | 5/6 |
+| 6,000 | 2,615,687 | 0/6 | 5/6 | 6/6 |
+| 15,000 | 5,180,687 | 0/6 | 5/6 | 6/6 |
+
+- The **200k cap collapses from 4/6 to 0/6** once the early decision is more than a window away. It never recovers.
+- **Open history stays at 5/6** in every bin.
+- The **register stays at 5/6 then 6/6** using 4.2k input tokens per call.
+- All 27 calls returned valid answers at 16,384 output tokens. The earlier 8,192-token run had one 200k truncation, so the allowance is now calibrated for this workload.
+
+This is three seeds of one generator template with exact-pair scoring and no blinded adjudication. It locates the cap failure cleanly; it does not make the register result a general one.
+
+## What a register miss looks like
+
+In the twelve-history sweep, case 20's register answer contained **both** drift incidents but scored 1/2 exact: the `queue.order` alert cited seq 705, the original rule, instead of seq 29730, the later confirmation of the same value. The evidence was already in the register; the reviewer chose an older applicable event. More retrieval cannot fix that class of miss. A targeted selector has to make the latest confirmation salient, not add more sources.
+
+## Why the register is strong, and where field work would weaken it
+
+It is strong here because it holds the complete authority record in order, preserves supersession instead of summarizing it, is low-noise at ~4k tokens, needs no retrieval join, and keeps the candidate tail. It is fragile in real work because:
+
+- decisions often go unrecorded in files, tickets, chat or worker behavior;
+- real registers grow noisy and large, so extraction can drop the one boundary edit;
+- parent text may be a question or a plan, not a decision;
+- aliases and mappings may live outside the register;
+- it records intent, not the effects or receipts a lead must verify;
+- code-level defects and reward hacks are outside what a decision log can represent.
+
+## Relation to public whole-context entries
+
+Public `#BuiltWithSavant` entries such as corpus-audit-savant (2.37M tokens), longctx-audit, whichmcp (3.5M) and uncompact (1.31–3.79M) show that single multi-million-token calls are practical for audit and comparison. Our open arm supports that premise. Their reported latencies (400–466 s for whichmcp and corpus-audit) match our own warning about interactive delivery, and their own short-context controls often tie or nearly tie the full context. Our register result adds the complementary case: when the governing facts are already explicit decisions, a few thousand tokens can match the whole record, but it cannot see facts that were never recorded.
+
 ## Exploratory distance series (not matched)
 
 Two new histories at each generated length, 8,192 output tokens, saved under [distance-series](distance-series/).

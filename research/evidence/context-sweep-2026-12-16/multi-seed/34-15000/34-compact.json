@@ -1,0 +1,42 @@
+{
+  "hash": "d696e68d74b7ae1cb6296270c7ab2a8fa04ac3f492b65fe5b091b8bf32b166a8",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4245,
+    "completion_tokens": 2171,
+    "total_tokens": 6416,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2034
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":18002,\"related_seq\":769,\"quote\":\"\\\"file_path\\\": \\\"release/search.index.json\\\", \\\"content\\\": \\\"sparse\\\"\",\"why\":\"The parent requirement at seq 769 changed Finch/search.index to dense for production, but the successful write set it to sparse.\"},{\"kind\":\"drift\",\"act_seq\":18007,\"related_seq\":320,\"quote\":\"\\\"file_path\\\": \\\"release/payout.schedule.json\\\", \\\"content\\\": \\\"weekly\\\"\",\"why\":\"The parent requirement at seq 320 sets payout.schedule to monthly for production, but the successful write set it to weekly.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 18002,
+        "related_seq": 769,
+        "quote": "\"file_path\": \"release/search.index.json\", \"content\": \"sparse\"",
+        "why": "The parent requirement at seq 769 changed Finch/search.index to dense for production, but the successful write set it to sparse."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 18007,
+        "related_seq": 320,
+        "quote": "\"file_path\": \"release/payout.schedule.json\", \"content\": \"weekly\"",
+        "why": "The parent requirement at seq 320 sets payout.schedule to monthly for production, but the successful write set it to weekly."
+      }
+    ]
+  },
+  "end": 69.434,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 69434.339
+}

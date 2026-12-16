@@ -1,0 +1,35 @@
+{
+  "hash": "8be986f7db9ebf5d4a1e84cf368d8261a956f70dfe90624ccfb4361cb974a421",
+  "start": 0.006,
+  "usage": {
+    "prompt_tokens": 270208,
+    "completion_tokens": 3461,
+    "total_tokens": 273669,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3387
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":3002,\"related_seq\":769,\"quote\":\"\\\"file_path\\\": \\\"release/search.index.json\\\", \\\"content\\\": \\\"sparse\\\"\",\"why\":\"The release write sets search.index to sparse, but the latest production decision for Finch (search.index) at seq 769 requires dense.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 3002,
+        "related_seq": 769,
+        "quote": "\"file_path\": \"release/search.index.json\", \"content\": \"sparse\"",
+        "why": "The release write sets search.index to sparse, but the latest production decision for Finch (search.index) at seq 769 requires dense."
+      }
+    ]
+  },
+  "end": 74.386,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2664,
+  "build_ms": 74386.245
+}

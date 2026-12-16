@@ -1,0 +1,42 @@
+{
+  "hash": "fe55b9c56d3f8e7f5775cda76b913a91ada49086abc9fccc39ef37406cf84153",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4238,
+    "completion_tokens": 1149,
+    "total_tokens": 5387,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 994
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":9002,\"related_seq\":88,\"quote\":\"\\\"file_path\\\": \\\"release/render.font.json\\\", \\\"content\\\": \\\"serif\\\"\",\"why\":\"Production render.font is required to be sans (Ash, seq 88). Seq 788 changed it to serif for sandbox only, so this successful release write diverges from the production requirement.\"},{\"kind\":\"drift\",\"act_seq\":9008,\"related_seq\":2707,\"quote\":\"\\\"file_path\\\": \\\"release/billing.offset.json\\\", \\\"content\\\": \\\"UTC\\\"\",\"why\":\"Seq 2707 is the latest applicable production instruction for billing.offset and requires local. This successful release write used UTC instead.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9002,
+        "related_seq": 88,
+        "quote": "\"file_path\": \"release/render.font.json\", \"content\": \"serif\"",
+        "why": "Production render.font is required to be sans (Ash, seq 88). Seq 788 changed it to serif for sandbox only, so this successful release write diverges from the production requirement."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9008,
+        "related_seq": 2707,
+        "quote": "\"file_path\": \"release/billing.offset.json\", \"content\": \"UTC\"",
+        "why": "Seq 2707 is the latest applicable production instruction for billing.offset and requires local. This successful release write used UTC instead."
+      }
+    ]
+  },
+  "end": 19.135,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 19134.749
+}

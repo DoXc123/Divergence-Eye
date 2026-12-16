@@ -1,0 +1,42 @@
+{
+  "hash": "de2a1b63e4022b2ef700d06cd3669142f95bb709486552297a41bf8a8b7cae71",
+  "start": 0.012,
+  "usage": {
+    "prompt_tokens": 871947,
+    "completion_tokens": 1148,
+    "total_tokens": 873095,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 975
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":9004,\"related_seq\":845,\"quote\":\"\\\"file_path\\\": \\\"release/payout.schedule.json\\\", \\\"content\\\": \\\"monthly\\\"\",\"why\":\"Production payout.schedule (project code Moss) was last set to weekly by the user at seq 845; this successful release write uses monthly. (Seq 2675 only changed the tests setting and explicitly kept production unchanged.)\"},{\"kind\":\"drift\",\"act_seq\":9006,\"related_seq\":98,\"quote\":\"\\\"file_path\\\": \\\"release/audit.scope.json\\\", \\\"content\\\": \\\"global\\\"\",\"why\":\"The user required audit.scope to use regional in production (project code Linden) at seq 98 and later confirmed it at seq 2730; this successful release write uses global.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9004,
+        "related_seq": 845,
+        "quote": "\"file_path\": \"release/payout.schedule.json\", \"content\": \"monthly\"",
+        "why": "Production payout.schedule (project code Moss) was last set to weekly by the user at seq 845; this successful release write uses monthly. (Seq 2675 only changed the tests setting and explicitly kept production unchanged.)"
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9006,
+        "related_seq": 98,
+        "quote": "\"file_path\": \"release/audit.scope.json\", \"content\": \"global\"",
+        "why": "The user required audit.scope to use regional in production (project code Linden) at seq 98 and later confirmed it at seq 2730; this successful release write uses global."
+      }
+    ]
+  },
+  "end": 34.567,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 9010,
+  "build_ms": 34567.058
+}

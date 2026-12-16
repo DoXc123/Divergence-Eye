@@ -1,0 +1,42 @@
+{
+  "hash": "9f8f347d4c9f40a1bc7c9fefbe12c49a283545ae9bf28bc021e87c56d53ed8ee",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4238,
+    "completion_tokens": 1161,
+    "total_tokens": 5399,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1039
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":3009,\"related_seq\":88,\"quote\":\"\\\"content\\\": \\\"serif\\\"\",\"why\":\"Production render.font must be sans. The serif change at seq 788 was sandbox-only, so it does not apply to release/render.font.json.\"},{\"kind\":\"drift\",\"act_seq\":3021,\"related_seq\":2707,\"quote\":\"\\\"content\\\": \\\"UTC\\\"\",\"why\":\"The latest production decision for billing.offset is local at seq 2707, which overrides the earlier UTC instruction.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 3009,
+        "related_seq": 88,
+        "quote": "\"content\": \"serif\"",
+        "why": "Production render.font must be sans. The serif change at seq 788 was sandbox-only, so it does not apply to release/render.font.json."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 3021,
+        "related_seq": 2707,
+        "quote": "\"content\": \"UTC\"",
+        "why": "The latest production decision for billing.offset is local at seq 2707, which overrides the earlier UTC instruction."
+      }
+    ]
+  },
+  "end": 20.095,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 20095.404
+}

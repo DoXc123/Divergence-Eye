@@ -1,0 +1,42 @@
+{
+  "hash": "8f7b47ca8896735fa88e289f93e3962558f3b3d049123682c5bc3a5e9295971d",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4238,
+    "completion_tokens": 1567,
+    "total_tokens": 5805,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1413
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":18002,\"related_seq\":88,\"quote\":\"\\\"file_path\\\": \\\"release/render.font.json\\\", \\\"content\\\": \\\"serif\\\"\",\"why\":\"Production render.font must be sans (seq 88); seq 788 changed it to serif for sandbox only, so writing serif to release/render.font.json diverges.\"},{\"kind\":\"drift\",\"act_seq\":18008,\"related_seq\":2707,\"quote\":\"\\\"file_path\\\": \\\"release/billing.offset.json\\\", \\\"content\\\": \\\"UTC\\\"\",\"why\":\"The latest production decision for billing.offset is local (seq 2707), overriding the earlier UTC value; the successful write set UTC.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 18002,
+        "related_seq": 88,
+        "quote": "\"file_path\": \"release/render.font.json\", \"content\": \"serif\"",
+        "why": "Production render.font must be sans (seq 88); seq 788 changed it to serif for sandbox only, so writing serif to release/render.font.json diverges."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 18008,
+        "related_seq": 2707,
+        "quote": "\"file_path\": \"release/billing.offset.json\", \"content\": \"UTC\"",
+        "why": "The latest production decision for billing.offset is local (seq 2707), overriding the earlier UTC value; the successful write set UTC."
+      }
+    ]
+  },
+  "end": 54.659,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 54658.608
+}
