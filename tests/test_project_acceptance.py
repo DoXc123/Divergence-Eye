@@ -56,6 +56,25 @@ class AcceptanceTest(unittest.TestCase):
         self.assertIn("changes", result["changed"])
         self.assertEqual(result["current"]["changes"], dict(paths=["main.js", "notes.txt"], total=2))
 
+    def test_declared_outcomes_are_traced_to_verified_milestones(self):
+        with mission.project(self.root) as project:
+            plan = project.plan()
+            updated = dict(plan, version=2, outcomes=[
+                dict(id="offline", statement="Reports export without a network",
+                     success="Export with networking unavailable", counterexample="Download fonts",
+                     non_goals=[], approver="owner"),
+                dict(id="preview", statement="Preview stays optional",
+                     success="Preview can be left off", counterexample="Preview becomes required",
+                     non_goals=[], approver="owner")],
+                milestones=[dict(plan["milestones"][0], outcomes=["offline"])])
+            project.approve(updated, mission.digest(updated))
+            self.assertTrue(project.check("export")[0])
+        row = project_acceptance.evidence(self.root)
+        self.assertEqual(row["outcomes"]["served"], {"offline": ["export"], "preview": []})
+        issues = project_acceptance.blockers(row)
+        self.assertFalse(any("outcome offline" in issue for issue in issues))
+        self.assertIn("outcome preview has no verified milestone", issues)
+
     def test_recording_a_decision_does_not_write_receipts(self):
         (self.root / "main.js").write_text("export const region = 'remote';\n", encoding="utf-8")
         with mission.project(self.root) as project:

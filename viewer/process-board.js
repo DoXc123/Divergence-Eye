@@ -185,8 +185,25 @@ const labels = {
   Active: "Needs review", Stale: "Code has changed",
 };
 
+function renderOutcomes(plan) {
+  const items = plan?.outcomes || [];
+  const parent = get("outcomes");
+  parent.hidden = !items.length;
+  parent.replaceChildren(...items.map(item => {
+    const details = node("details", "", "milestone");
+    details.dataset.outcome = item.id;
+    details.append(node("summary", `${item.id} · ${item.statement}`),
+      node("p", `Success: ${item.success}`, "row-detail"),
+      node("p", `Not this: ${item.counterexample}`, "row-detail"));
+    if (item.non_goals?.length) details.append(node("p", `Non-goals: ${item.non_goals.join("; ")}`, "row-detail"));
+    if (item.journey) details.append(node("p", `Journey: ${item.journey}`, "row-detail"));
+    return details;
+  }));
+}
+
 function renderPlan(monitor, plan) {
   get("plan").textContent = plan ? `Plan version ${plan.version}` : "Plan awaiting approval";
+  renderOutcomes(plan);
   const vision = get("vision");
   vision.hidden = !monitor?.vision;
   vision.textContent = monitor?.vision || "";

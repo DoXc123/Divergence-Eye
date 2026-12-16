@@ -17,6 +17,14 @@ def sample():
                                  files=["app/main.py"], checks=["tests/test_app.py"], requires=[])])
 
 
+def outcome():
+    return dict(id="offline", statement="Reports export without a network",
+                success="Export from a fresh install with networking unavailable",
+                counterexample="The preview path downloads a font during export",
+                non_goals=["Hosted preview stays optional"], approver="owner",
+                journey="Open a report and export it", visual="docs/export.png")
+
+
 class PlanIntake(unittest.TestCase):
     def test_self_build_plan_round_trip(self):
         plan = read_plan(EXAMPLE)
@@ -72,6 +80,43 @@ class PlanIntake(unittest.TestCase):
             answers["milestones"][0]["checks"] = [check]
             with self.subTest(check=check), self.assertRaises(ValueError):
                 draft(answers)
+
+    def test_outcomes_keep_owner_intent_and_milestone_links(self):
+        answers = sample()
+        answers["outcomes"] = [outcome()]
+        answers["milestones"][0]["outcomes"] = ["offline"]
+        plan = draft(answers)
+        self.assertEqual(plan["outcomes"], [outcome()])
+        self.assertEqual(plan["milestones"][0]["outcomes"], ["offline"])
+        answers["milestones"][0]["outcomes"] = []
+        self.assertEqual(draft(answers)["milestones"][0]["outcomes"], [])
+
+    def test_invalid_outcomes_and_links_are_rejected(self):
+        for change in (dict(id="Offline"), dict(id="offline", success=""), dict(id="offline", approver=None),
+                       dict(id="offline", non_goals="none"), dict(id="offline", non_goals=["a", "a"]),
+                       dict(id="offline", journey=""), dict(id="offline", visual="../secret"),
+                       dict(id="offline", owner="owner")):
+            answers = sample()
+            answers["outcomes"] = [dict(outcome(), **change)]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                draft(answers)
+        answers = sample()
+        answers["outcomes"] = [outcome(), outcome()]
+        with self.assertRaisesRegex(ValueError, "Duplicate outcome"):
+            draft(answers)
+        answers = sample()
+        answers["outcomes"] = []
+        with self.assertRaisesRegex(ValueError, "at least one"):
+            draft(answers)
+        answers = sample()
+        answers["milestones"][0]["outcomes"] = ["offline"]
+        with self.assertRaisesRegex(ValueError, "only when the plan declares"):
+            draft(answers)
+        answers = sample()
+        answers["outcomes"] = [outcome()]
+        answers["milestones"][0]["outcomes"] = ["missing"]
+        with self.assertRaisesRegex(ValueError, "Unknown outcome"):
+            draft(answers)
 
     def test_dependencies_can_be_forward_references_but_never_cyclic(self):
         answers = sample()

@@ -9,6 +9,8 @@ import re
 _ID = re.compile(r"[a-z][a-z0-9_-]{0,47}")
 _CHECK = re.compile(r"tests/test_[a-z0-9_]+\.py")
 _PLAN = {"version", "vision", "constraints", "milestones"}
+_OUTCOME = {"id", "statement", "success", "counterexample", "non_goals", "approver"}
+_OUTCOME_OPTIONAL = {"journey", "visual"}
 _STEP = {"id", "title", "owner", "goal", "requires", "files", "checks"}
 
 
@@ -56,8 +58,8 @@ def _strings(items, label, *, optional=False):
     return items
 
 
-def _identifier(value):
-    if not _ID.fullmatch(_text(value, "Milestone ID")):
+def _identifier(value, label="Milestone ID"):
+    if not _ID.fullmatch(_text(value, label)):
         raise ValueError("Use a lowercase letter followed by up to 47 lowercase letters, digits, - or _")
     return value
 
@@ -81,10 +83,36 @@ def _dependencies(items, allowed):
     return items
 
 
+def outcomes(plan):
+    """Validate owner outcomes and return their IDs. Absent outcomes stay optional."""
+    if "outcomes" not in plan:
+        return set()
+    items = plan["outcomes"]
+    if not isinstance(items, list) or not items:
+        raise ValueError("Outcomes need at least one entry")
+    seen = set()
+    for item in items:
+        optional = _OUTCOME_OPTIONAL & item.keys() if isinstance(item, dict) else set()
+        _fields(item, _OUTCOME | optional, "Outcome")
+        key = _identifier(item["id"], "Outcome ID")
+        if key in seen:
+            raise ValueError(f"Duplicate outcome {key}")
+        seen.add(key)
+        for field in ("statement", "success", "counterexample", "approver"):
+            _text(item[field], f"{key} {field}")
+        _strings(item["non_goals"], "non_goals", optional=True)
+        if "journey" in item:
+            _text(item["journey"], f"{key} journey")
+        if "visual" in item:
+            _paths([item["visual"]], "visual reference")
+    return seen
+
+
 def validate(plan):
     """Validate a complete roadmap without changing its order or dropping fields."""
-    optional = {"policy", "registry"} & plan.keys() if isinstance(plan, dict) else set()
+    optional = {"policy", "registry", "outcomes"} & plan.keys() if isinstance(plan, dict) else set()
     _fields(plan, _PLAN | optional, "Plan")
+    outcome_ids = outcomes(plan)
     if "registry" in plan:
         from . import registry
         registry.validate(plan["registry"])
@@ -97,7 +125,8 @@ def validate(plan):
         raise ValueError("A plan needs at least one milestone")
     graph = {}
     for step in steps:
-        _fields(step, _STEP | ({"commands"} & step.keys() if isinstance(step, dict) else set()), "Milestone")
+        optional = {"commands", "outcomes"} & step.keys() if isinstance(step, dict) else set()
+        _fields(step, _STEP | optional, "Milestone")
         key = _identifier(step["id"])
         if key in graph:
             raise ValueError(f"Duplicate milestone {key}")
@@ -108,6 +137,12 @@ def validate(plan):
             _commands(step["commands"])
         if step["checks"] != [] or "commands" not in step:
             _paths(step["checks"], "checks")
+        if "outcomes" in step:
+            if not outcome_ids:
+                raise ValueError("A milestone can link outcomes only when the plan declares them")
+            for name in _strings(step["outcomes"], "outcomes", optional=True):
+                if name not in outcome_ids:
+                    raise ValueError(f"Unknown outcome {name}")
         graph[key] = step["requires"]
     if "policy" in plan:
         policy = plan["policy"]

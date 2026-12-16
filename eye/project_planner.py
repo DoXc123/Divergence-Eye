@@ -32,9 +32,14 @@ INTERVIEWER = (
 ARCHITECT = (
     "Produce a JSON project plan from the owner's interview and any independent critique. "
     "Do not invent owner decisions. Use printable single-line strings. The exact plan shape is "
-    '{"version":1,"vision":"...","constraints":["..."],"milestones":[{"id":"lowercase-id",'
+    '{"version":1,"vision":"...","constraints":["..."],"outcomes":[{"id":"lowercase-id",'
+    '"statement":"what the owner must be able to do","success":"one observable example",'
+    '"counterexample":"a plausible rejected alternative","non_goals":["..."],"approver":"owner",'
+    '"journey":"how to exercise it","visual":"exact/path"}],"milestones":[{"id":"lowercase-id",'
     '"title":"...","owner":"developer","goal":"observable result","requires":[],"files":["exact/path"],'
-    '"checks":[],"commands":[{"argv":["tool","arg"],"inputs":["exact/path"]}]}]}. '
+    '"checks":[],"commands":[{"argv":["tool","arg"],"inputs":["exact/path"]}],"outcomes":["outcome-id"]}]}. '
+    "Each outcome is one owner-visible result with a stable ID. Link every milestone to the outcomes it serves. "
+    "Keep binding constraints separate from preferences. "
     "Milestones must have project-relative deliverables and a real verification command with declared inputs. "
     "Use requires only for real dependencies: shared files, an output another milestone produces, or verification "
     "that must come first. Independent milestones run in parallel, so do not chain them by default. If two "

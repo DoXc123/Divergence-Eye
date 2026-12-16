@@ -102,10 +102,14 @@ def evidence(root):
         state, _ = project.evaluate()
         receipts = project.verification_receipts(plan["version"])
     paths = changes(root)
+    declared = {item["id"]: item["statement"] for item in plan.get("outcomes", [])}
+    served = {key: [item["id"] for item in state["milestones"] if key in item.get("outcomes", [])]
+              for key in declared}
     return dict(
         plan=state["plan_hash"],
         candidate=candidate(files),
         changes=dict(paths=paths[:200], total=len(paths)),
+        outcomes=dict(declared=declared, served=served) if declared else None,
         milestones={item["id"]: item["status"] for item in state["milestones"]},
         receipts={name: [row["seq"], row["passed"], row["inputs"], row["dependencies"], row["git_workspace"]]
                   for name, row in sorted(receipts.items())},
@@ -133,6 +137,9 @@ def blockers(row):
         result.append("no captured session watermark")
     elif row["watermark"]["capture_gaps"]:
         result.append(f"{row['watermark']['capture_gaps']} capture gap(s)")
+    for key, milestones in (row.get("outcomes") or {}).get("served", {}).items():
+        if not any(row["milestones"].get(name) == "verified" for name in milestones):
+            result.append(f"outcome {key} has no verified milestone")
     return result
 
 

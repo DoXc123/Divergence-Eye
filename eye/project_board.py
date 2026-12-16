@@ -262,7 +262,7 @@ class Board:
                 if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
                     plan = project.plan()
                     return dict(version=plan["version"], revision=mission.digest(plan),
-                                review_files=len(plan_scope(plan)),
+                                review_files=len(plan_scope(plan)), outcomes=plan.get("outcomes", []),
                                 **mission_control.accounting(project, plan))
         return None
 
