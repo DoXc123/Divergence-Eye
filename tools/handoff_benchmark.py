@@ -19,8 +19,8 @@ ARMS = ("whole", "hybrid", "compact")
 CAP = 4096
 
 
-def history(index):
-    rows, truth, _ = study.case(100 + index, length=1800 + 29 * index)
+def history(index, length=None):
+    rows, truth, _ = study.case(100 + index, length=length or 1800 + 29 * index)
     verify_key(rows, truth)
     # Keep one complete block of eight decisions, including two planted errors.
     group = list(truth)[:8]

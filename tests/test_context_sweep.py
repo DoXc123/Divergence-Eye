@@ -1,0 +1,59 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import context_sweep as sweep
+from tools import handoff_benchmark as handoff
+from tools import long_watch as study
+
+
+class ContextSweepTest(unittest.TestCase):
+    def events(self, count=40, size=400):
+        return [dict(seq=i, event="UserPromptSubmit", agent="parent", data={"prompt": "x" * size})
+                for i in range(1, count + 1)]
+
+    def test_bounded_keeps_a_complete_newest_suffix_and_the_tail(self):
+        events = self.events()
+        rows, over, dropped = sweep.bounded(events, 2_000)
+        self.assertEqual(over, 0)
+        self.assertGreater(dropped, 0)
+        self.assertEqual(rows[-sweep.TAIL:], events[-sweep.TAIL:])
+        self.assertEqual(rows, events[len(events) - len(rows):])
+        from eye.contract import api_tokens
+        self.assertLessEqual(sum(api_tokens(len(sweep.line(event)) + 1) for event in rows), 2_000)
+
+    def test_a_tail_larger_than_the_cap_is_kept_and_flagged(self):
+        events = self.events(count=12)
+        rows, over, dropped = sweep.bounded(events, 10)
+        self.assertEqual(rows, events[-sweep.TAIL:])
+        self.assertGreater(over, 0)
+        self.assertEqual(dropped, 2)
+
+    def test_plan_is_deterministic_and_orders_the_cap_arms(self):
+        first, second = list(sweep.plan([0])), list(sweep.plan([0]))
+        self.assertEqual(first, second)
+        self.assertEqual({item["arm"] for item in first}, set(sweep.ARMS))
+        by_arm = {item["arm"]: item for item in first}
+        self.assertGreaterEqual(by_arm["open"]["events"], by_arm["cap-200k"]["events"])
+        self.assertGreaterEqual(by_arm["cap-200k"]["events"], by_arm["cap-32k"]["events"])
+        self.assertNotEqual(by_arm["cap-32k"]["request"], by_arm["open"]["request"])
+
+    def test_score_recounts_a_saved_answer_without_a_model(self):
+        cases = list(sweep.plan([0]))
+        item = next(row for row in cases if row["arm"] == "cap-32k")
+        rows, _, _ = sweep.rows_for(sweep.case(0)[0], "cap-32k")
+        with tempfile.TemporaryDirectory() as folder:
+            record = dict(hash=item["request"], model=study.MODEL, cap=handoff.CAP,
+                          prompt_hash=study.digest(handoff.ROLE), rows=len(rows), end=1, start=0,
+                          finish="stop", answer={"alerts": []}, raw=json.dumps({"alerts": []}),
+                          usage=dict(prompt_tokens=100, completion_tokens=10))
+            (Path(folder) / "00-cap-32k.json").write_text(json.dumps(record))
+            result = sweep.recount(Path(folder), cases)
+        self.assertEqual(result["totals"]["cap-32k"]["calls"], 1)
+        self.assertEqual(result["totals"]["cap-32k"]["invalid"], 0)
+        self.assertIsNone(result["paired_gain"])
+
+
+if __name__ == "__main__":
+    unittest.main()

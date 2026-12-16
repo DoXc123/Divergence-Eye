@@ -1,0 +1,175 @@
+"""Study 1 cap sweep: one Savant reviewer, one case, more raw history.
+
+Freeze the plan first. `--mode send` is an explicit paid action and needs a
+SubQ key and an approved budget. `--mode score` recounts saved answers offline.
+
+Each arm keeps complete events only. The candidate tail is never split or
+dropped; if it alone exceeds the cap the case is marked over-cap instead of
+silently changing the question.
+"""
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import random
+import time
+
+from eye.contract import api_tokens
+from tools import handoff_benchmark as handoff
+from tools import long_watch as study
+from tools.run_long_watch import request
+from tools.score_long_watch import check
+
+DATA = Path(".eye/context-sweep")
+CAPS = (("cap-32k", 32_000), ("cap-200k", 200_000), ("cap-1m", 1_000_000), ("open", 3_200_000))
+ARMS = tuple(name for name, _ in CAPS) + ("compact", "hybrid")
+TAIL = 10
+# Archived reference rates from research/evidence/review-2026-12-14.
+INPUT_USD_PER_TOKEN = 0.10 / 1_000_000
+OUTPUT_USD_PER_TOKEN = 0.50 / 1_000_000
+
+
+def line(event):
+    return json.dumps(event, ensure_ascii=False)
+
+
+def bounded(events, cap):
+    """Keep the newest complete events that fit, always retaining the tail."""
+    tail, past = events[-TAIL:], events[:-TAIL]
+    used = sum(api_tokens(len(line(event)) + 1) for event in tail)
+    kept = []
+    for event in reversed(past):
+        cost = api_tokens(len(line(event)) + 1)
+        if used + cost > cap:
+            break
+        kept.append(event)
+        used += cost
+    return list(reversed(kept)) + tail, max(0, used - cap), len(past) - len(kept)
+
+
+def rows_for(events, arm):
+    cap = dict(CAPS).get(arm)
+    if cap is None:
+        return handoff.select(events, arm), 0, 0
+    rows, over, dropped = bounded(events, cap)
+    return rows, over, dropped
+
+
+def case(index, length=None):
+    events, expected = handoff.history(index, length)
+    return events, expected
+
+
+def plan(indices, length=None):
+    for index in indices:
+        events, expected = case(index, length)
+        for arm in ARMS:
+            rows, over, dropped = rows_for(events, arm)
+            packet = handoff.packet(rows)
+            inputs = api_tokens(len(json.dumps(packet)))
+            yield dict(index=index, length=length, arm=arm, split="pilot" if index < 4 else "held-out",
+                       history=study.digest(events), expected=expected,
+                       request=study.digest(packet), input_tokens=inputs,
+                       events=len(rows), dropped=dropped, over_cap=over,
+                       estimated_usd=round(inputs * INPUT_USD_PER_TOKEN
+                                           + handoff.CAP * OUTPUT_USD_PER_TOKEN, 6))
+
+
+def summary(cases):
+    by_arm = {}
+    for item in cases:
+        row = by_arm.setdefault(item["arm"], Counter())
+        row.update(calls=1, inputs=item["input_tokens"], usd=item["estimated_usd"],
+                   over_cap=int(item["over_cap"] > 0), dropped=item["dropped"])
+    return {arm: dict(counts) for arm, counts in sorted(by_arm.items())}
+
+
+def collect(directory, cases):
+    key = os.getenv("SUBQ_API_KEY") or Path("~/.config/subq/key").expanduser().read_text().strip()
+
+    def run(item):
+        output = directory / f"{item['index']:02}-{item['arm']}.json"
+        if output.exists():
+            return
+        events, _ = case(item["index"], item["length"])
+        rows, _, _ = rows_for(events, item["arm"])
+        packet = handoff.packet(rows)
+        check(study.digest(packet) == item["request"], "changed request")
+        started = time.perf_counter()
+        record = request(key, packet, time.monotonic())
+        record.update(model=study.MODEL, cap=handoff.CAP, prompt_hash=study.digest(handoff.ROLE),
+                      retries=0, rows=len(rows), build_ms=round((time.perf_counter() - started) * 1000, 3))
+        output.write_text(json.dumps(record, indent=2) + "\n")
+        print(output.name, record.get("finish", record.get("error")), record["end"], flush=True)
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(run, cases))
+
+
+def recount(directory, cases):
+    totals, histories = {}, {}
+    for item in cases:
+        events, expected = case(item["index"], item["length"])
+        rows, _, _ = rows_for(events, item["arm"])
+        path = directory / f"{item['index']:02}-{item['arm']}.json"
+        if not path.exists():
+            continue
+        record = json.loads(path.read_text())
+        check(record["hash"] == item["request"] and record["model"] == study.MODEL
+              and record["cap"] == handoff.CAP and record["prompt_hash"] == study.digest(handoff.ROLE)
+              and record["rows"] == len(rows), "receipt mismatch")
+        valid = record.get("finish") == "stop" and "answer" in record
+        answer = record["answer"] if valid else {"alerts": []}
+        try:
+            result = handoff.score(rows, expected, answer)
+        except ValueError:
+            valid = False
+            result = handoff.score(rows, expected, {"alerts": []})
+        histories.setdefault(item["index"], {})[item["arm"]] = result
+        usage = record.get("usage") or {}
+        sums = totals.setdefault(item["arm"], Counter())
+        sums.update(result)
+        sums.update(calls=1, invalid=int(not valid), inputs=usage.get("prompt_tokens", 0),
+                    outputs=usage.get("completion_tokens", 0),
+                    cached=(usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0))
+    paired = {index: row for index, row in histories.items() if "open" in row and "cap-200k" in row}
+    differences = [(row["open"]["exact"] - row["cap-200k"]["exact"]) / row["open"]["possible"]
+                   for row in paired.values() if row["open"]["possible"]]
+    rng = random.Random(161216)
+    samples = sorted(sum(rng.choices(differences, k=len(differences))) / len(differences)
+                     for _ in range(10000)) if differences else []
+    return dict(totals=totals, paired_cases=len(paired), paired_gain=(
+        sum(differences) / len(differences) if differences else None),
+        bootstrap_95=[samples[249], samples[9749]] if samples else None, histories=histories)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=DATA)
+    parser.add_argument("--cases", default="0-15", help="inclusive index range, for example 0-15")
+    parser.add_argument("--length", type=int, help="override the generated event count for a matched distance")
+    parser.add_argument("--mode", choices=["freeze", "plan", "send", "score"], default="plan")
+    args = parser.parse_args()
+    start, _, end = args.cases.partition("-")
+    cases = list(plan(range(int(start), int(end or start) + 1), args.length))
+    path = args.out / "plan.json"
+    if args.mode == "freeze":
+        args.out.mkdir(parents=True, exist_ok=True)
+        with path.open("x") as handle:
+            json.dump(cases, handle, indent=2)
+            handle.write("\n")
+        print(json.dumps(summary(cases), indent=2))
+        return
+    check(json.loads(path.read_text()) == cases, "changed study plan")
+    if args.mode == "send":
+        collect(args.out, cases)
+    elif args.mode == "score":
+        print(json.dumps(recount(args.out, cases), indent=2))
+    else:
+        print(json.dumps(summary(cases), indent=2))
+
+
+if __name__ == "__main__":
+    main()
