@@ -17,6 +17,18 @@ def locked(session):
         yield session.plan()
 
 
+def outcome_map(plan):
+    return {item["id"]: item for item in plan.get("outcomes", [])}
+
+
+def serving(plan):
+    result = {}
+    for step in plan["milestones"]:
+        for name in step.get("outcomes", []):
+            result.setdefault(name, set()).add(step["id"])
+    return result
+
+
 def changes(current, proposal, statuses):
     """Report removals explicitly even when a milestone itself disappears."""
     before = {m["id"]: m for m in current["milestones"]}
@@ -27,14 +39,72 @@ def changes(current, proposal, statuses):
     commands = {name: [command for command in item.get("commands", [])
                        if command not in after.get(name, {}).get("commands", [])]
                 for name, item in before.items()}
-    return dict(added=sorted(after.keys() - before.keys()), removed=removed,
+    changed = sorted(name for name in before.keys() & after.keys() if before[name] != after[name])
+    before_outcomes, after_outcomes = outcome_map(current), outcome_map(proposal)
+    changed_outcomes = {
+        name: {field: [before_outcomes[name].get(field), after_outcomes[name].get(field)]
+               for field in sorted(before_outcomes[name].keys() | after_outcomes[name].keys())
+               if before_outcomes[name].get(field) != after_outcomes[name].get(field)}
+        for name in sorted(before_outcomes.keys() & after_outcomes.keys())
+        if before_outcomes[name] != after_outcomes[name]}
+    before_serving, after_serving = serving(current), serving(proposal)
+    affected = {}
+    for name in sorted(before_outcomes.keys() | after_outcomes.keys()):
+        reasons = []
+        if name in changed_outcomes:
+            reasons.append("definition changed")
+        if before_serving.get(name, set()) != after_serving.get(name, set()):
+            reasons.append("milestones changed")
+        if touched := sorted(before_serving.get(name, set()) & after_serving.get(name, set()) & set(changed)):
+            reasons.append("changed milestone " + ", ".join(touched))
+        if reasons:
+            affected[name] = reasons
+    return dict(version=[current["version"], proposal["version"]],
+                added=sorted(after.keys() - before.keys()), removed=removed,
                 unfinished=[name for name in removed if statuses[name] != "verified"],
-                changed=sorted(name for name in before.keys() & after.keys() if before[name] != after[name]),
+                changed=changed,
                 removed_checks={k: v for k, v in checks.items() if v},
                 **({"removed_commands": {k: v for k, v in commands.items() if v}}
                    if any(commands.values()) else {}),
+                added_constraints=sorted(set(proposal["constraints"]) - set(current["constraints"])),
                 removed_constraints=sorted(set(current["constraints"]) - set(proposal["constraints"])),
+                added_outcomes=sorted(after_outcomes.keys() - before_outcomes.keys()),
+                removed_outcomes=sorted(before_outcomes.keys() - after_outcomes.keys()),
+                changed_outcomes=changed_outcomes, affected_journeys=affected,
+                vision=[current["vision"], proposal["vision"]],
                 previous_policy=current.get("policy", {}), proposed_policy=proposal.get("policy", {}))
+
+
+def render_changes(delta):
+    """Short owner-facing text. Every line comes from the plan objects, never a model summary."""
+    lines = []
+    if delta["version"][0] != delta["version"][1]:
+        lines.append(f"Plan version {delta['version'][0]} → {delta['version'][1]}")
+    if delta["vision"][0] != delta["vision"][1]:
+        lines.append(f"Vision changed: {delta['vision'][0]!r} → {delta['vision'][1]!r}")
+    for label, key in (("Added milestones", "added"), ("Removed milestones", "removed"),
+                       ("Changed milestones", "changed")):
+        if delta[key]:
+            lines.append(f"{label}: {', '.join(delta[key])}")
+    if delta["unfinished"]:
+        lines.append("Removed unfinished work: " + ", ".join(delta["unfinished"]))
+    for name, paths in delta["removed_checks"].items():
+        lines.append(f"Removed checks from {name}: {', '.join(paths)}")
+    for name, commands in delta.get("removed_commands", {}).items():
+        lines.append(f"Removed commands from {name}: {len(commands)}")
+    for label, key in (("Added constraints", "added_constraints"),
+                       ("Removed constraints", "removed_constraints"),
+                       ("Added outcomes", "added_outcomes"), ("Removed outcomes", "removed_outcomes")):
+        if delta[key]:
+            lines.append(f"{label}: {', '.join(delta[key])}")
+    for name, fields in delta["changed_outcomes"].items():
+        lines.append(f"Changed outcome {name}: {', '.join(fields)}")
+    for name, reasons in delta["affected_journeys"].items():
+        lines.append(f"Affected journey {name}: {'; '.join(reasons)}")
+    if delta["previous_policy"] != delta["proposed_policy"]:
+        lines.append("Policy changed: "
+                     + ", ".join(sorted(delta["previous_policy"].keys() | delta["proposed_policy"].keys())))
+    return lines or ["No plan changes."]
 
 
 def diff(session, proposal):

@@ -34,6 +34,34 @@ class Controls(unittest.TestCase):
     def flag(self, level=3):
         return control.advise(self.m, "keep", "REQ-1", self.seq, "Check the issued invoice", level)
 
+    def test_revision_review_reports_outcomes_removed_checks_and_journeys(self):
+        current = dict(self.plan, outcomes=[
+            dict(id="offline", statement="Export offline", success="No network needed",
+                 counterexample="Download a font", non_goals=[], approver="owner"),
+            dict(id="preview", statement="Preview stays optional", success="Preview off by default",
+                 counterexample="Preview becomes required", non_goals=[], approver="owner")],
+            milestones=[dict(self.plan["milestones"][0], outcomes=["offline"]),
+                        dict(self.plan["milestones"][1], outcomes=["preview"])])
+        proposal = dict(current, version=2, constraints=current["constraints"] + ["New limit"],
+                        outcomes=[dict(current["outcomes"][0], journey="Open a report and export it"),
+                                  dict(id="hosted", statement="Hosted preview", success="Preview opens",
+                                       counterexample="Preview is missing", non_goals=[], approver="owner")],
+                        milestones=[dict(current["milestones"][0], checks=[], outcomes=["offline"]),
+                                    dict(current["milestones"][1], id="third", outcomes=["hosted"])])
+        delta = control.changes(current, proposal, {"keep": "verified", "other": "ready"})
+        self.assertEqual((delta["added"], delta["removed"], delta["unfinished"]), (["third"], ["other"], ["other"]))
+        self.assertEqual(delta["removed_checks"], {"keep": current["milestones"][0]["checks"],
+                                                   "other": current["milestones"][1]["checks"]})
+        self.assertEqual((delta["added_outcomes"], delta["removed_outcomes"]), (["hosted"], ["preview"]))
+        self.assertIn("offline", delta["changed_outcomes"])
+        self.assertIn("preview", delta["affected_journeys"])
+        text = "\n".join(control.render_changes(delta))
+        self.assertIn("Removed checks from keep", text)
+        self.assertIn("Affected journey preview", text)
+        self.assertIn("Added constraints: New limit", text)
+        unchanged = control.changes(self.plan, self.plan, {"keep": "verified", "other": "verified"})
+        self.assertEqual(control.render_changes(unchanged), ["No plan changes."])
+
     def test_replace_lead_after_appeal(self):
         number = self.flag()
         self.assertEqual(number, self.flag())

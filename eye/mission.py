@@ -519,7 +519,9 @@ def run(args, parser):
             print(json.dumps(plan, indent=2, ensure_ascii=False))
             if (args.root / ".eye/mission.sqlite").is_file():
                 with project(args.root) as session:
-                    print("Revision changes", json.dumps(control.diff(session, plan), indent=2))
+                    print("Revision review", flush=True)
+                    for line in control.render_changes(control.diff(session, plan)):
+                        print("  " + line)
             print("Approval hash:", digest(plan))
             return
         with project(args.root, create=args.action == "approve") as session:
