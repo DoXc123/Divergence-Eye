@@ -901,6 +901,58 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(resumed.latest["coverage"]["unshared.js"]["outcome"], "skipped")
         self.assertEqual(set(resumed.pending), {"main.js", "unshared.js"})
 
+    def test_routine_review_splits_scoped_jobs_when_over_budget(self):
+        for name in ("second.js", "third.js"):
+            (self.root / name).write_text("export const region = 'local';\n", encoding="utf-8")
+        files = project_files.snapshot(self.root, {})
+        changed = {name: dict(before=None, after=project_files.identity(files[name]), events=[])
+                   for name in ("main.js", "second.js", "third.js")}
+        seen = {}
+
+        def fake(messages, **options):
+            seen["packet"] = json.loads(messages[-1]["content"])
+            return Reply(text='{"findings":[]}', finish="stop", usage=Usage(in_tok=10, out_tok=1))
+
+        def measure(packet, limit=project_review.ROUTINE_INPUT_TOKENS):
+            count = len(packet["evidence"])
+            used = 100 if count > 2 else 10
+            return dict(limit=50, used=used, complete=used <= 50, over=max(0, used - 50),
+                        parts=dict(instructions=1, register=1, obligations=1, evidence=used,
+                                   conversation=0, other=0),
+                        evidence_items=count, conversation_items=0)
+
+        with patch.object(project_review, "measure_packet", side_effect=measure):
+            result = project_review.review(self.root, self.plan, files, changed, ["*"], fake)
+        self.assertTrue(result.budget["deferred"])
+        self.assertTrue(result.budget["complete"])
+        self.assertLessEqual(len(seen["packet"]["evidence"]), 2)
+
+    def test_routine_review_reports_an_unavoidable_over_budget_packet(self):
+        files = project_files.snapshot(self.root, {})
+        changed = {"main.js": dict(before=None, after=project_files.identity(files["main.js"]), events=[])}
+        over = dict(limit=1, used=10, complete=False, over=9,
+                    parts=dict(instructions=1, register=1, obligations=1, evidence=7,
+                               conversation=0, other=0),
+                    evidence_items=1, conversation_items=0)
+        with patch.object(project_review, "measure_packet", return_value=over):
+            with self.assertRaisesRegex(project_review.ReviewBudgetError, "exceeds its 1-token budget"):
+                project_review.review(self.root, self.plan, files, changed, ["*"], lambda *a, **k: None)
+
+    def test_supervisor_queues_a_split_review(self):
+        monitor = project_watch.Supervisor(self.root, allowed=["*"])
+        monitor.scan()
+        job = monitor.enqueue("review", mission.digest(self.plan), "workspace changes")
+        monitor.flight = (job, monitor.files, {"main.js": {"after": None}}, 0)
+        monitor.messages.put((True, project_review.ReviewResult(
+            [], {"main.js"}, set(), budget=dict(limit=50, used=10, complete=True, over=0,
+                                              deferred=["main.js"], parts={}, evidence_items=1,
+                                              conversation_items=0))))
+        monitor.scan()
+        split = [item for item in monitor.jobs if item["reason"] == "routine budget split"]
+        self.assertEqual(len(split), 1)
+        self.assertTrue(split[0]["split"])
+        self.assertEqual(split[0]["paths"], ["main.js"])
+
     def test_cli_status_checks_heartbeat_and_the_supervisor_lock(self):
         path = self.folder / "status.json"
         project_watch.save_json(path, {"health": "Watching"})

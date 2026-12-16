@@ -351,7 +351,8 @@ class Supervisor:
         self.findings.append(dict(finding, id=ident, guard=guard, revision=plan_hash, at=mission.now()))
 
     def review_candidates(self, plan_hash, job=None):
-        paths = job["paths"] if job and job["handoff"] is not None else self.pending
+        paths = (job["paths"] if job and (job["handoff"] is not None or job.get("split"))
+                 else self.pending)
         awaiting = {path for path, _ in self.edit_attempts.values()}
         candidates = []
         for path in paths:
@@ -475,6 +476,15 @@ class Supervisor:
         for path in batch:
             if path not in result.content:
                 coverage[path] = "metadata only"
+        job["budget"] = result.budget
+        deferred = (result.budget or {}).get("deferred") or []
+        if deferred:
+            key = mission.digest(sorted(deferred))
+            if not any(item["kind"] == "review" and item["state"] in ("pending", "interrupted", "running")
+                       and mission.digest(sorted(item.get("paths", []))) == key for item in self.jobs):
+                split = self.enqueue("review", plan_hash, "routine budget split",
+                                     paths=sorted(deferred), handoff=job.get("handoff"))
+                split["split"] = True
         more = self.review_candidates(plan_hash, job) if job["handoff"] is not None else []
         self.transition(job, "pending" if more else "completed")
         self.reviewed = dict(revision=revision, at=mission.now(), paths=len(result.content),
@@ -605,7 +615,8 @@ class Supervisor:
         else:
             selected = self.review_candidates(plan_hash, job)
         awaiting = {path for path, _ in self.edit_attempts.values()}
-        relevant = job["paths"] if job["handoff"] is not None else self.pending
+        relevant = (job["paths"] if job["handoff"] is not None or job.get("split")
+                    else self.pending)
         if not selected and any(path in awaiting and path in self.pending
                                 and project_files.shareable(path, self.allowed) for path in relevant):
             return

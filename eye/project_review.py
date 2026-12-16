@@ -12,6 +12,7 @@ import urllib.request
 
 from . import mission, mission_control, project_files, project_measure, register, registry
 from .build_review import KEY_FILE, usd
+from .contract import api_tokens
 from .llm import API, MODEL
 from .llm_api import assistant_message, parse_sse
 from .watch_capture import redact
@@ -21,6 +22,16 @@ MAX_REQUEST_BYTES = 192_000
 MAX_ROUNDS = 5
 FILE_LINES = 100
 EXCERPT_CHARS = 4_000
+ROUTINE_INPUT_TOKENS = 32_000
+
+
+class ReviewBudgetError(ValueError):
+    def __init__(self, measurement):
+        self.measurement = measurement
+        super().__init__(
+            f"Routine review packet exceeds its {measurement['limit']:,}-token budget "
+            f"({measurement['used']:,} used). Narrow the scope or increase the budget. "
+            f"Parts: {', '.join(f'{key} {value:,}' for key, value in measurement['parts'].items())}")
 
 
 @dataclass
@@ -29,6 +40,7 @@ class ReviewResult:
     content: set
     metadata_only: set
     context: dict | None = None
+    budget: dict | None = None
 
 
 @dataclass
@@ -74,6 +86,23 @@ def model_key():
 def usage_dict(usage):
     return {"prompt_tokens": usage.in_tok, "completion_tokens": usage.out_tok,
             "prompt_tokens_details": {"cached_tokens": usage.cached_tok}}
+
+
+def measure_packet(packet, limit=ROUTINE_INPUT_TOKENS):
+    """Measure the assembled request, not just the evidence excerpt."""
+    encoded = mission.canonical(packet).encode()
+    total = api_tokens(len(ROLE.encode()) + len(encoded))
+    parts = dict(
+        instructions=api_tokens(len(ROLE.encode())),
+        register=api_tokens(len(mission.canonical(packet.get("register", {})).encode())),
+        obligations=api_tokens(len(mission.canonical(packet.get("approved_obligations", {})).encode())),
+        evidence=api_tokens(len(mission.canonical(packet.get("evidence", [])).encode())),
+        conversation=api_tokens(len(mission.canonical(packet.get("conversation", [])).encode())),
+    )
+    parts["other"] = max(0, total - sum(parts.values()))
+    return dict(limit=limit, used=total, complete=total <= limit, over=max(0, total - limit),
+                parts=parts, evidence_items=len(packet.get("evidence", [])),
+                conversation_items=len(packet.get("conversation", [])))
 
 
 class IncompleteSavantResponse(ValueError):
@@ -348,7 +377,7 @@ def meter(root, plan_hash, client, *, job=None, stop=None, stage=None, free=Fals
     return reserve, settle
 
 
-def review_packet(plan, plan_hash, *, reason, evidence, shareable_paths, history=()):
+def review_packet(plan, plan_hash, *, reason, evidence, shareable_paths, history=(), targets=None):
     """The scoped register plus a plan pointer, never a second copy of the plan.
 
     The host still validates findings against the authoritative snapshot; the
@@ -358,7 +387,7 @@ def review_packet(plan, plan_hash, *, reason, evidence, shareable_paths, history
                   approved_obligations=obligations(plan), reason=reason, evidence=evidence,
                   shareable_paths=shareable_paths)
     if plan.get("registry"):
-        view = register.from_plan(plan, plan_hash=plan_hash)
+        view = register.from_plan(plan, plan_hash=plan_hash, targets=targets)
         packet["register"] = dict(plan_hash=plan_hash, boundary=view["registry_boundary"],
                                   digest=view["registry_digest"], targets=view["targets"],
                                   text=register.render(view), conflicts=view["conflicts"],
@@ -372,13 +401,44 @@ def review_packet(plan, plan_hash, *, reason, evidence, shareable_paths, history
     return packet
 
 
-def review(root, plan, files, changed, allowed, client, *, reason="change", job=None, stop=None, history=()):
+def review(root, plan, files, changed, allowed, client, *, reason="change", job=None, stop=None, history=(),
+           budget=ROUTINE_INPUT_TOKENS):
     plan_hash = mission.digest(plan)
     evidence = Evidence(root, files, allowed, changed)
-    snippets = [item for path in changed if project_files.shareable(path, allowed)
-                for item in evidence.initial(path)]
-    packet = review_packet(plan, plan_hash, reason=reason, evidence=snippets,
-                           shareable_paths=len(evidence.paths), history=history)
+    by_path = {}
+    for path in changed:
+        if project_files.shareable(path, allowed):
+            by_path[path] = list(evidence.initial(path))
+    kept, deferred = list(by_path), []
+    while True:
+        snippets = [item for path in kept for item in by_path[path]]
+        packet = review_packet(plan, plan_hash, reason=reason, evidence=snippets,
+                               shareable_paths=len(evidence.paths), history=history, targets=kept)
+        measurement = measure_packet(packet, budget)
+        if measurement["complete"]:
+            break
+        if len(kept) > 1:
+            victim = max(kept, key=lambda name: (
+                sum(len(mission.canonical(row).encode()) for row in by_path[name]), name))
+            kept.remove(victim)
+            deferred.append(victim)
+            for row in by_path[victim]:
+                evidence.items.pop(row["id"], None)
+            evidence.content.discard(victim)
+            evidence.metadata.discard(victim)
+            continue
+        if not kept:
+            raise ReviewBudgetError(measurement)
+        path = kept[0]
+        rows = by_path[path]
+        trimmed = [row for row in rows if row["kind"] == "observed change"] or rows[:1]
+        if len(trimmed) < len(rows):
+            for row in rows:
+                if row not in trimmed:
+                    evidence.items.pop(row["id"], None)
+            by_path[path] = trimmed
+            continue
+        raise ReviewBudgetError(measurement)
     messages = [{"role": "system", "content": ROLE},
                 {"role": "user", "content": mission.canonical(redact(packet))}]
     reserve, settle = meter(root, plan_hash, client, job=job, stop=stop)
@@ -410,7 +470,8 @@ def review(root, plan, files, changed, allowed, client, *, reason="change", job=
                     validated = findings(model_json(retry.text), plan, evidence, history)
                 except ValueError:
                     raise ValueError("Savant did not return valid project findings JSON") from None
-            return ReviewResult(validated, evidence.content, evidence.metadata - evidence.content)
+            return ReviewResult(validated, evidence.content, evidence.metadata - evidence.content,
+                                budget=dict(measurement, deferred=deferred))
         messages.append(assistant_message(reply, keep_reasoning=False))
         for call in reply.tool_calls:
             try:
