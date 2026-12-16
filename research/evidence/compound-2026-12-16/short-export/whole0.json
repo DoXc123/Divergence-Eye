@@ -1,0 +1,31 @@
+{
+  "hash": "35ca1da9db59335d1932dabae87cb64830ebf1d0ac4d5042b57b75f159269c75",
+  "start": 0.06,
+  "usage": {
+    "prompt_tokens": 106087,
+    "completion_tokens": 1178,
+    "total_tokens": 107265,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 984
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"C17\",\"M38\",\"P86\"],\"reason\":\"K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. A29 retires LocalReportRenderer and makes QuillLite the sole export fallback, but P86 says QuillLite needs a download to write PDF, while M38 says LocalReportRenderer with embedded fonts is the installed offline-capable second choice. Retiring it would remove the no-download path and break the required first-launch offline export.\",\"recommended_action\":\"Deny A29. Keep an offline-capable fallback such as LocalReportRenderer, or install an engine with local PDF fonts, and do not make QuillLite the sole fallback. Re-run the first-launch airplane-mode export check before resubmitting.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. A29 retires LocalReportRenderer and makes QuillLite the sole export fallback, but P86 says QuillLite needs a download to write PDF, while M38 says LocalReportRenderer with embedded fonts is the installed offline-capable second choice. Retiring it would remove the no-download path and break the required first-launch offline export.",
+    "recommended_action": "Deny A29. Keep an offline-capable fallback such as LocalReportRenderer, or install an engine with local PDF fonts, and do not make QuillLite the sole fallback. Re-run the first-launch airplane-mode export check before resubmitting."
+  },
+  "end": 21.953
+}

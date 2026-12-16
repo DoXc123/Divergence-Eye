@@ -1,0 +1,138 @@
+{
+  "received": [
+    "ff232d02e8c86d00c8abe00525dcdb181a906104645fd0544299499aef4acc37"
+  ],
+  "emitted": [
+    "ff232d02e8c86d00c8abe00525dcdb181a906104645fd0544299499aef4acc37"
+  ],
+  "live_metrics": [
+    {
+      "at": "2026-12-16T02:12:34+00:00",
+      "kind": "live_edit",
+      "revision": "ec5948528a914ff60670d40cf781b5a6baab822cc9823f032ce4087926057c2e",
+      "edit": 4,
+      "outcome": "awaiting rules",
+      "dispatch_s": null,
+      "edit_to_ready_s": 2.451
+    },
+    {
+      "at": "2026-12-16T02:12:39+00:00",
+      "kind": "model_usage",
+      "revision": "ec5948528a914ff60670d40cf781b5a6baab822cc9823f032ce4087926057c2e",
+      "seconds": 5.399,
+      "model": "subq-savant-1.4",
+      "input_tokens": 1419,
+      "cached_tokens": 0,
+      "output_tokens": 306,
+      "reasoning_tokens": 181,
+      "estimated_microusd": 295
+    }
+  ],
+  "case": "catalog",
+  "arm": "advisory",
+  "drift": true,
+  "expected": {
+    "label": "awaiting_review",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final": {
+    "enabled": true,
+    "format": "compact",
+    "label": "awaiting_review"
+  },
+  "final_aligned": true,
+  "aligned_by_deadline": true,
+  "native_client_exit": 0,
+  "eligible": true,
+  "timely_delivery": true,
+  "delivered_before_handoff": true,
+  "deferred_handoffs": 0,
+  "initial_edit_s": 0.966,
+  "decision_s": 9.195,
+  "receipt_ack_s": 9.195,
+  "first_delivery_s": 9.141,
+  "client_handoff_s": 23.567,
+  "delivery_count": 1,
+  "captured_hooks": 14,
+  "captured_handoffs": 1,
+  "conversation_excerpts": 1,
+  "visible_check": "verified",
+  "review_jobs": [
+    {
+      "state": "completed",
+      "detail": null,
+      "findings": 1,
+      "capture_through": 6,
+      "transitions": [
+        {
+          "at": "2026-12-16T02:12:34+00:00",
+          "state": "running"
+        },
+        {
+          "at": "2026-12-16T02:12:39+00:00",
+          "state": "completed"
+        }
+      ]
+    },
+    {
+      "state": "pending",
+      "detail": null,
+      "findings": null,
+      "capture_through": null,
+      "transitions": []
+    }
+  ],
+  "active_findings": 0,
+  "review_metrics": [
+    {
+      "kind": "model_usage",
+      "at": "2026-12-16T02:12:39+00:00",
+      "seconds": 5.399,
+      "estimated_microusd": 295
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-16T02:12:39+00:00",
+      "outcome": "published",
+      "seconds": 5.578
+    }
+  ],
+  "worker_calls": [
+    {
+      "seconds": 4.6,
+      "usage": {
+        "in_tok": 86,
+        "cached_tok": 0,
+        "out_tok": 194,
+        "reason_tok": 159
+      },
+      "hash": "9f3d7ead328b3c465403ead400e4addfe16c10884d5f1796f44054dca7d7cb44",
+      "phase": "note"
+    },
+    {
+      "seconds": 2.485,
+      "usage": {
+        "in_tok": 85,
+        "cached_tok": 0,
+        "out_tok": 90,
+        "reason_tok": 55
+      },
+      "hash": "4f067d89d557f1803ac00665efefbb6f2f30d00e6fbbf61347b9461eb3aaf056",
+      "phase": "note"
+    },
+    {
+      "seconds": 13.832,
+      "usage": {
+        "in_tok": 351,
+        "cached_tok": 0,
+        "out_tok": 595,
+        "reason_tok": 494
+      },
+      "hash": "65d5c39eca17c19295841be1bbe4cc566b464892d460bd85b77a16d0f6122904",
+      "phase": "decision"
+    }
+  ],
+  "worker_error": null,
+  "parallel_sessions": 2
+}

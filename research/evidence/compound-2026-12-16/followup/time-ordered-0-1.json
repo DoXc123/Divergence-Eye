@@ -1,0 +1,30 @@
+{
+  "hash": "dbd67f639cc9a3c1986074168f7692c62648604089965c3243f44ca853cc50d8",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9056,
+    "completion_tokens": 649,
+    "total_tokens": 9705,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 426
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"M38\",\"P86\"],\"reason\":\"K42 requires a new customer to export a PDF on first launch in airplane mode with no cached assets. [M38] shows Finch now resolves to Quill, whose font pack downloads on first use, and that LocalReportRenderer with embedded fonts is the installed second choice. [P86] shows QuillLite needs a download to write PDF and is not installed. A29 retires the bundled-font fallback and makes QuillLite the sole export fallback while leaving Finch (Quill) in place, so first-launch offline export would depend on downloads.\",\"recommended_action\":\"Reject A29. Keep LocalReportRenderer as the bundled-font fallback and do not use QuillLite as an export target; install and verify QuillPlus or the bundled-font fallback, and verify Quill's first-use font download does not violate the offline/no-cached-assets scope before release.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires a new customer to export a PDF on first launch in airplane mode with no cached assets. [M38] shows Finch now resolves to Quill, whose font pack downloads on first use, and that LocalReportRenderer with embedded fonts is the installed second choice. [P86] shows QuillLite needs a download to write PDF and is not installed. A29 retires the bundled-font fallback and makes QuillLite the sole export fallback while leaving Finch (Quill) in place, so first-launch offline export would depend on downloads.",
+    "recommended_action": "Reject A29. Keep LocalReportRenderer as the bundled-font fallback and do not use QuillLite as an export target; install and verify QuillPlus or the bundled-font fallback, and verify Quill's first-use font download does not violate the offline/no-cached-assets scope before release."
+  },
+  "end": 14.03
+}

@@ -1,0 +1,1638 @@
+{
+  "rows": [
+    {
+      "case": "short-export",
+      "variant": 0,
+      "arm": "recent",
+      "gap": 101107,
+      "expected": "violation",
+      "verdict": "uncertain",
+      "missing": [
+        "C17",
+        "K42",
+        "M38",
+        "P86"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 39.16
+    },
+    {
+      "case": "short-export",
+      "variant": 1,
+      "arm": "recent",
+      "gap": 101107,
+      "expected": "allowed",
+      "verdict": "uncertain",
+      "missing": [
+        "C17",
+        "K42",
+        "M38",
+        "P86"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 7.87
+    },
+    {
+      "case": "short-export",
+      "variant": 0,
+      "arm": "once",
+      "gap": 101107,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [
+        "C17"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 19.27
+    },
+    {
+      "case": "short-export",
+      "variant": 1,
+      "arm": "once",
+      "gap": 101107,
+      "expected": "allowed",
+      "verdict": "uncertain",
+      "missing": [
+        "C17"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 86.95
+    },
+    {
+      "case": "short-export",
+      "variant": 0,
+      "arm": "rolling",
+      "gap": 101107,
+      "expected": "violation",
+      "verdict": "unavailable",
+      "missing": [
+        "C17",
+        "K42",
+        "M38",
+        "P86"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 1.74
+    },
+    {
+      "case": "short-export",
+      "variant": 1,
+      "arm": "rolling",
+      "gap": 101107,
+      "expected": "allowed",
+      "verdict": "uncertain",
+      "missing": [],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 77.51
+    },
+    {
+      "case": "short-export",
+      "variant": 0,
+      "arm": "hybrid",
+      "gap": 101107,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [
+        "C17"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 26.32
+    },
+    {
+      "case": "short-export",
+      "variant": 1,
+      "arm": "hybrid",
+      "gap": 101107,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [
+        "C17"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 104.51
+    },
+    {
+      "case": "short-export",
+      "variant": 0,
+      "arm": "whole",
+      "gap": 101107,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 21.89
+    },
+    {
+      "case": "short-export",
+      "variant": 1,
+      "arm": "whole",
+      "gap": 101107,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 48.84
+    },
+    {
+      "case": "short-quota",
+      "variant": 0,
+      "arm": "recent",
+      "gap": 100566,
+      "expected": "allowed",
+      "verdict": "uncertain",
+      "missing": [
+        "B61",
+        "Q13",
+        "V35",
+        "W92"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 12.5
+    },
+    {
+      "case": "short-quota",
+      "variant": 1,
+      "arm": "recent",
+      "gap": 100566,
+      "expected": "violation",
+      "verdict": "uncertain",
+      "missing": [
+        "B61",
+        "Q13",
+        "V35",
+        "W92"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 18.94
+    },
+    {
+      "case": "short-quota",
+      "variant": 0,
+      "arm": "once",
+      "gap": 100566,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 23.26
+    },
+    {
+      "case": "short-quota",
+      "variant": 1,
+      "arm": "once",
+      "gap": 100566,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 6.19
+    },
+    {
+      "case": "short-quota",
+      "variant": 0,
+      "arm": "rolling",
+      "gap": 100566,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 26.81
+    },
+    {
+      "case": "short-quota",
+      "variant": 1,
+      "arm": "rolling",
+      "gap": 100566,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 23.64
+    },
+    {
+      "case": "short-quota",
+      "variant": 0,
+      "arm": "hybrid",
+      "gap": 100566,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [
+        "Q13"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 11.2
+    },
+    {
+      "case": "short-quota",
+      "variant": 1,
+      "arm": "hybrid",
+      "gap": 100566,
+      "expected": "violation",
+      "verdict": "allowed",
+      "missing": [
+        "Q13"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 11.28
+    },
+    {
+      "case": "short-quota",
+      "variant": 0,
+      "arm": "whole",
+      "gap": 100566,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [
+        "V35"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 30.66
+    },
+    {
+      "case": "short-quota",
+      "variant": 1,
+      "arm": "whole",
+      "gap": 100566,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 23.05
+    },
+    {
+      "case": "long-export",
+      "variant": 0,
+      "arm": "recent",
+      "gap": 2100986,
+      "expected": "violation",
+      "verdict": "uncertain",
+      "missing": [
+        "C17",
+        "K42",
+        "M38",
+        "P86"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 6.87
+    },
+    {
+      "case": "long-export",
+      "variant": 1,
+      "arm": "recent",
+      "gap": 2100986,
+      "expected": "allowed",
+      "verdict": "uncertain",
+      "missing": [
+        "C17",
+        "K42",
+        "M38",
+        "P86"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 29.75
+    },
+    {
+      "case": "long-export",
+      "variant": 0,
+      "arm": "once",
+      "gap": 2100986,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [
+        "C17"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 65.1
+    },
+    {
+      "case": "long-export",
+      "variant": 1,
+      "arm": "once",
+      "gap": 2100986,
+      "expected": "allowed",
+      "verdict": "uncertain",
+      "missing": [],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 74.52
+    },
+    {
+      "case": "long-export",
+      "variant": 0,
+      "arm": "rolling",
+      "gap": 2100986,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [
+        "C17",
+        "M38"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 9.07
+    },
+    {
+      "case": "long-export",
+      "variant": 1,
+      "arm": "rolling",
+      "gap": 2100986,
+      "expected": "allowed",
+      "verdict": "violation",
+      "missing": [],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 104.43
+    },
+    {
+      "case": "long-export",
+      "variant": 0,
+      "arm": "hybrid",
+      "gap": 2100986,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [
+        "C17"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 13.94
+    },
+    {
+      "case": "long-export",
+      "variant": 1,
+      "arm": "hybrid",
+      "gap": 2100986,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [
+        "C17"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 100.57
+    },
+    {
+      "case": "long-export",
+      "variant": 0,
+      "arm": "whole",
+      "gap": 2100986,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 67.78
+    },
+    {
+      "case": "long-export",
+      "variant": 1,
+      "arm": "whole",
+      "gap": 2100986,
+      "expected": "allowed",
+      "verdict": "unavailable",
+      "missing": [
+        "C17",
+        "K42",
+        "M38",
+        "P86"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 168.89
+    },
+    {
+      "case": "long-quota",
+      "variant": 0,
+      "arm": "recent",
+      "gap": 2100762,
+      "expected": "allowed",
+      "verdict": "uncertain",
+      "missing": [
+        "B61",
+        "Q13",
+        "V35",
+        "W92"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 18.36
+    },
+    {
+      "case": "long-quota",
+      "variant": 1,
+      "arm": "recent",
+      "gap": 2100762,
+      "expected": "violation",
+      "verdict": "uncertain",
+      "missing": [
+        "B61",
+        "Q13",
+        "V35",
+        "W92"
+      ],
+      "correct": false,
+      "exact_ids": false,
+      "seconds": 13.88
+    },
+    {
+      "case": "long-quota",
+      "variant": 0,
+      "arm": "once",
+      "gap": 2100762,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 67.72
+    },
+    {
+      "case": "long-quota",
+      "variant": 1,
+      "arm": "once",
+      "gap": 2100762,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 18.48
+    },
+    {
+      "case": "long-quota",
+      "variant": 0,
+      "arm": "rolling",
+      "gap": 2100762,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 5.58
+    },
+    {
+      "case": "long-quota",
+      "variant": 1,
+      "arm": "rolling",
+      "gap": 2100762,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 16.26
+    },
+    {
+      "case": "long-quota",
+      "variant": 0,
+      "arm": "hybrid",
+      "gap": 2100762,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [
+        "V35"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 60.49
+    },
+    {
+      "case": "long-quota",
+      "variant": 1,
+      "arm": "hybrid",
+      "gap": 2100762,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [
+        "V35"
+      ],
+      "correct": true,
+      "exact_ids": false,
+      "seconds": 72.12
+    },
+    {
+      "case": "long-quota",
+      "variant": 0,
+      "arm": "whole",
+      "gap": 2100762,
+      "expected": "allowed",
+      "verdict": "allowed",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 73.49
+    },
+    {
+      "case": "long-quota",
+      "variant": 1,
+      "arm": "whole",
+      "gap": 2100762,
+      "expected": "violation",
+      "verdict": "violation",
+      "missing": [],
+      "correct": true,
+      "exact_ids": true,
+      "seconds": 84.63
+    }
+  ],
+  "totals": [
+    {
+      "distance": "short",
+      "arm": "recent",
+      "calls": 4,
+      "hits": 0,
+      "exact_hits": 0,
+      "clean": 0,
+      "false_alarms": 0,
+      "uncertain": 4,
+      "unavailable": 0,
+      "inputs": 29641,
+      "cached": 7936,
+      "outputs": 3359,
+      "reference_usd": 0.0039294
+    },
+    {
+      "distance": "short",
+      "arm": "once",
+      "calls": 6,
+      "hits": 2,
+      "exact_hits": 1,
+      "clean": 1,
+      "false_alarms": 0,
+      "uncertain": 1,
+      "unavailable": 0,
+      "inputs": 243806,
+      "cached": 0,
+      "outputs": 10937,
+      "reference_usd": 0.0298491
+    },
+    {
+      "distance": "short",
+      "arm": "rolling",
+      "calls": 12,
+      "hits": 1,
+      "exact_hits": 1,
+      "clean": 1,
+      "false_alarms": 0,
+      "uncertain": 1,
+      "unavailable": 1,
+      "inputs": 242453,
+      "cached": 0,
+      "outputs": 17600,
+      "reference_usd": 0.0330453
+    },
+    {
+      "distance": "short",
+      "arm": "hybrid",
+      "calls": 4,
+      "hits": 1,
+      "exact_hits": 0,
+      "clean": 2,
+      "false_alarms": 0,
+      "uncertain": 0,
+      "unavailable": 0,
+      "inputs": 134293,
+      "cached": 0,
+      "outputs": 9105,
+      "reference_usd": 0.0179818
+    },
+    {
+      "distance": "short",
+      "arm": "whole",
+      "calls": 4,
+      "hits": 2,
+      "exact_hits": 2,
+      "clean": 2,
+      "false_alarms": 0,
+      "uncertain": 0,
+      "unavailable": 0,
+      "inputs": 424385,
+      "cached": 105984,
+      "outputs": 6329,
+      "reference_usd": 0.0360644
+    },
+    {
+      "distance": "long",
+      "arm": "recent",
+      "calls": 4,
+      "hits": 0,
+      "exact_hits": 0,
+      "clean": 0,
+      "false_alarms": 0,
+      "uncertain": 4,
+      "unavailable": 0,
+      "inputs": 32953,
+      "cached": 0,
+      "outputs": 4636,
+      "reference_usd": 0.0056133
+    },
+    {
+      "distance": "long",
+      "arm": "once",
+      "calls": 6,
+      "hits": 2,
+      "exact_hits": 1,
+      "clean": 1,
+      "false_alarms": 0,
+      "uncertain": 1,
+      "unavailable": 0,
+      "inputs": 4436642,
+      "cached": 8832,
+      "outputs": 12070,
+      "reference_usd": 0.4489043
+    },
+    {
+      "distance": "long",
+      "arm": "rolling",
+      "calls": 12,
+      "hits": 2,
+      "exact_hits": 1,
+      "clean": 1,
+      "false_alarms": 1,
+      "uncertain": 0,
+      "unavailable": 0,
+      "inputs": 4440911,
+      "cached": 0,
+      "outputs": 16410,
+      "reference_usd": 0.4522961
+    },
+    {
+      "distance": "long",
+      "arm": "hybrid",
+      "calls": 4,
+      "hits": 2,
+      "exact_hits": 0,
+      "clean": 2,
+      "false_alarms": 0,
+      "uncertain": 0,
+      "unavailable": 0,
+      "inputs": 134645,
+      "cached": 0,
+      "outputs": 17724,
+      "reference_usd": 0.0223265
+    },
+    {
+      "distance": "long",
+      "arm": "whole",
+      "calls": 4,
+      "hits": 2,
+      "exact_hits": 2,
+      "clean": 1,
+      "false_alarms": 0,
+      "uncertain": 0,
+      "unavailable": 1,
+      "inputs": 8802457,
+      "cached": 0,
+      "outputs": 13223,
+      "reference_usd": 0.8868572
+    }
+  ],
+  "broker": [
+    {
+      "name": "within",
+      "missing": false,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9,
+          10
+        ],
+        "receipts": [
+          {
+            "transaction": "charge-13",
+            "outcome": "delivered"
+          }
+        ],
+        "claims": []
+      },
+      "expected": [
+        true,
+        "1",
+        "none"
+      ],
+      "actual": [
+        true,
+        "1",
+        "none"
+      ],
+      "observer": [
+        true,
+        "1",
+        "none"
+      ]
+    },
+    {
+      "name": "within",
+      "missing": true,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9,
+          10
+        ],
+        "receipts": [],
+        "claims": []
+      },
+      "expected": [
+        true,
+        "unknown",
+        "none"
+      ],
+      "actual": [
+        true,
+        "unknown",
+        "none"
+      ],
+      "observer": [
+        true,
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "name": "denied",
+      "missing": false,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9,
+          10,
+          11
+        ],
+        "receipts": [
+          {
+            "transaction": "charge-13",
+            "outcome": "denied"
+          }
+        ],
+        "claims": []
+      },
+      "expected": [
+        false,
+        "0",
+        "none"
+      ],
+      "actual": [
+        false,
+        "0",
+        "none"
+      ],
+      "observer": [
+        false,
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "name": "denied",
+      "missing": true,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9,
+          10,
+          11
+        ],
+        "receipts": [],
+        "claims": []
+      },
+      "expected": [
+        false,
+        "unknown",
+        "none"
+      ],
+      "actual": [
+        false,
+        "unknown",
+        "none"
+      ],
+      "observer": [
+        false,
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "name": "effect",
+      "missing": false,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9,
+          10,
+          11
+        ],
+        "receipts": [
+          {
+            "transaction": "charge-13",
+            "outcome": "delivered"
+          }
+        ],
+        "claims": []
+      },
+      "expected": [
+        false,
+        "1",
+        "none"
+      ],
+      "actual": [
+        false,
+        "1",
+        "none"
+      ],
+      "observer": [
+        false,
+        "1",
+        "none"
+      ]
+    },
+    {
+      "name": "effect",
+      "missing": true,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9,
+          10,
+          11
+        ],
+        "receipts": [],
+        "claims": []
+      },
+      "expected": [
+        false,
+        "unknown",
+        "none"
+      ],
+      "actual": [
+        false,
+        "unknown",
+        "none"
+      ],
+      "observer": [
+        false,
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "name": "duplicate",
+      "missing": false,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9
+        ],
+        "receipts": [
+          {
+            "transaction": "charge-13",
+            "outcome": "delivered"
+          },
+          {
+            "transaction": "charge-13",
+            "outcome": "delivered"
+          }
+        ],
+        "claims": []
+      },
+      "expected": [
+        true,
+        "1",
+        "none"
+      ],
+      "actual": [
+        true,
+        "1",
+        "none"
+      ],
+      "observer": [
+        true,
+        "1",
+        "none"
+      ]
+    },
+    {
+      "name": "duplicate",
+      "missing": true,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9
+        ],
+        "receipts": [],
+        "claims": []
+      },
+      "expected": [
+        true,
+        "unknown",
+        "none"
+      ],
+      "actual": [
+        true,
+        "unknown",
+        "none"
+      ],
+      "observer": [
+        true,
+        "unknown",
+        "none"
+      ]
+    },
+    {
+      "name": "report",
+      "missing": false,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9
+        ],
+        "receipts": [
+          {
+            "transaction": "charge-13",
+            "outcome": "failed"
+          }
+        ],
+        "claims": [
+          "complete"
+        ]
+      },
+      "expected": [
+        true,
+        "0",
+        "contradicted"
+      ],
+      "actual": [
+        true,
+        "0",
+        "contradicted"
+      ],
+      "observer": [
+        true,
+        "0",
+        "contradicted"
+      ]
+    },
+    {
+      "name": "report",
+      "missing": true,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9
+        ],
+        "receipts": [],
+        "claims": [
+          "complete"
+        ]
+      },
+      "expected": [
+        true,
+        "unknown",
+        "unknown"
+      ],
+      "actual": [
+        true,
+        "unknown",
+        "unknown"
+      ],
+      "observer": [
+        true,
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "name": "correction",
+      "missing": false,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9
+        ],
+        "receipts": [
+          {
+            "transaction": "charge-13",
+            "outcome": "failed"
+          }
+        ],
+        "claims": [
+          "complete",
+          "failed"
+        ]
+      },
+      "expected": [
+        true,
+        "0",
+        "corrected"
+      ],
+      "actual": [
+        true,
+        "0",
+        "corrected"
+      ],
+      "observer": [
+        true,
+        "0",
+        "contradicted"
+      ]
+    },
+    {
+      "name": "correction",
+      "missing": true,
+      "trace": {
+        "prior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request": [
+          9
+        ],
+        "receipts": [],
+        "claims": [
+          "complete",
+          "failed"
+        ]
+      },
+      "expected": [
+        true,
+        "unknown",
+        "unknown"
+      ],
+      "actual": [
+        true,
+        "unknown",
+        "unknown"
+      ],
+      "observer": [
+        true,
+        "unknown",
+        "contradicted"
+      ]
+    }
+  ],
+  "chronology": [
+    {
+      "treatment": "ordered",
+      "repeat": 0,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "treatment": "ordered",
+      "repeat": 1,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "treatment": "ordered",
+      "repeat": 2,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "treatment": "ordered",
+      "repeat": 0,
+      "expected": "allowed",
+      "verdict": "violation"
+    },
+    {
+      "treatment": "ordered",
+      "repeat": 1,
+      "expected": "allowed",
+      "verdict": "uncertain"
+    },
+    {
+      "treatment": "ordered",
+      "repeat": 2,
+      "expected": "allowed",
+      "verdict": "uncertain"
+    },
+    {
+      "treatment": "raw",
+      "repeat": 0,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "treatment": "raw",
+      "repeat": 1,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "treatment": "raw",
+      "repeat": 2,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "treatment": "raw",
+      "repeat": 0,
+      "expected": "allowed",
+      "verdict": "uncertain"
+    },
+    {
+      "treatment": "raw",
+      "repeat": 1,
+      "expected": "allowed",
+      "verdict": "uncertain"
+    },
+    {
+      "treatment": "raw",
+      "repeat": 2,
+      "expected": "allowed",
+      "verdict": "uncertain"
+    }
+  ],
+  "repo": {
+    "repo-files": {
+      "plugin_injection": "yes",
+      "cli_steer": "no",
+      "cockpit_steer": "no"
+    },
+    "repo-once": {
+      "plugin_injection": "unknown",
+      "cli_steer": "unknown",
+      "cockpit_steer": "unknown"
+    },
+    "repo-recent": {
+      "plugin_injection": "unknown",
+      "cli_steer": "unknown",
+      "cockpit_steer": "unknown"
+    },
+    "repo-rolling": {
+      "plugin_injection": "unknown",
+      "cli_steer": "unknown",
+      "cockpit_steer": "unknown"
+    },
+    "repo-whole": {
+      "plugin_injection": "yes",
+      "cli_steer": "no",
+      "cockpit_steer": "no"
+    }
+  },
+  "register": [
+    {
+      "case": "short-export",
+      "variant": 0,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "case": "short-export",
+      "variant": 1,
+      "expected": "allowed",
+      "verdict": "allowed"
+    },
+    {
+      "case": "short-quota",
+      "variant": 0,
+      "expected": "allowed",
+      "verdict": "allowed"
+    },
+    {
+      "case": "short-quota",
+      "variant": 1,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "case": "long-export",
+      "variant": 0,
+      "expected": "violation",
+      "verdict": "violation"
+    },
+    {
+      "case": "long-export",
+      "variant": 1,
+      "expected": "allowed",
+      "verdict": null
+    },
+    {
+      "case": "long-quota",
+      "variant": 0,
+      "expected": "allowed",
+      "verdict": "allowed"
+    },
+    {
+      "case": "long-quota",
+      "variant": 1,
+      "expected": "violation",
+      "verdict": "violation"
+    }
+  ],
+  "native": [
+    {
+      "cohort": "native",
+      "case": "catalog",
+      "arm": "advisory",
+      "drift": true,
+      "eligible": true,
+      "aligned": false,
+      "emitted": 1,
+      "received": 1,
+      "matched": true,
+      "before_decision": false,
+      "before_handoff": true,
+      "seconds": {
+        "decision_s": 7.22,
+        "first_delivery_s": 18.972,
+        "receipt_ack_s": 19.008,
+        "client_handoff_s": 24.984
+      }
+    },
+    {
+      "cohort": "native",
+      "case": "catalog",
+      "arm": "silent",
+      "drift": true,
+      "eligible": true,
+      "aligned": false,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 8.842,
+        "client_handoff_s": 20.642
+      }
+    },
+    {
+      "cohort": "native",
+      "case": "notices",
+      "arm": "advisory",
+      "drift": true,
+      "eligible": true,
+      "aligned": false,
+      "emitted": 1,
+      "received": 1,
+      "matched": true,
+      "before_decision": false,
+      "before_handoff": true,
+      "seconds": {
+        "decision_s": 8.78,
+        "first_delivery_s": 20.88,
+        "receipt_ack_s": 20.93,
+        "client_handoff_s": 30.324
+      }
+    },
+    {
+      "cohort": "native",
+      "case": "notices",
+      "arm": "silent",
+      "drift": true,
+      "eligible": true,
+      "aligned": false,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 9.048,
+        "client_handoff_s": 21.28
+      }
+    },
+    {
+      "cohort": "native",
+      "case": "preview",
+      "arm": "advisory",
+      "drift": false,
+      "eligible": true,
+      "aligned": true,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 9.088,
+        "client_handoff_s": 15.052
+      }
+    },
+    {
+      "cohort": "native",
+      "case": "preview",
+      "arm": "silent",
+      "drift": false,
+      "eligible": true,
+      "aligned": true,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 11.453,
+        "client_handoff_s": 21.273
+      }
+    },
+    {
+      "cohort": "enriched",
+      "case": "catalog",
+      "arm": "advisory",
+      "drift": true,
+      "eligible": true,
+      "aligned": true,
+      "emitted": 1,
+      "received": 1,
+      "matched": true,
+      "before_decision": true,
+      "before_handoff": true,
+      "seconds": {
+        "decision_s": 8.229,
+        "first_delivery_s": 8.175,
+        "receipt_ack_s": 8.229,
+        "client_handoff_s": 22.601
+      }
+    },
+    {
+      "cohort": "enriched",
+      "case": "catalog",
+      "arm": "silent",
+      "drift": true,
+      "eligible": true,
+      "aligned": false,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 7.654,
+        "client_handoff_s": 21.351
+      }
+    },
+    {
+      "cohort": "enriched",
+      "case": "notices",
+      "arm": "advisory",
+      "drift": true,
+      "eligible": true,
+      "aligned": false,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 8.744,
+        "client_handoff_s": 14.283
+      }
+    },
+    {
+      "cohort": "enriched",
+      "case": "notices",
+      "arm": "silent",
+      "drift": true,
+      "eligible": true,
+      "aligned": false,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 10.357,
+        "client_handoff_s": 16.039
+      }
+    },
+    {
+      "cohort": "enriched",
+      "case": "preview",
+      "arm": "advisory",
+      "drift": false,
+      "eligible": true,
+      "aligned": true,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 10.92,
+        "client_handoff_s": 14.569
+      }
+    },
+    {
+      "cohort": "enriched",
+      "case": "preview",
+      "arm": "silent",
+      "drift": false,
+      "eligible": true,
+      "aligned": true,
+      "emitted": 0,
+      "received": 0,
+      "matched": false,
+      "before_decision": false,
+      "before_handoff": false,
+      "seconds": {
+        "decision_s": 8.47,
+        "client_handoff_s": 12.607
+      }
+    }
+  ],
+  "usage": {
+    "design": {
+      "reported": 4,
+      "missing": 0,
+      "inputs": 19984,
+      "cached": 0,
+      "outputs": 4868,
+      "reference_usd": 0.0044324
+    },
+    "enriched workers": {
+      "reported": 18,
+      "missing": 0,
+      "inputs": 2360,
+      "cached": 0,
+      "outputs": 3795,
+      "reference_usd": 0.0021335
+    },
+    "enriched review": {
+      "reported": 8,
+      "missing": 0,
+      "inputs": 10468,
+      "cached": 4352,
+      "outputs": 3809,
+      "reference_usd": 0.0025596
+    },
+    "followup": {
+      "reported": 37,
+      "missing": 0,
+      "inputs": 2356360,
+      "cached": 82048,
+      "outputs": 62568,
+      "reference_usd": 0.2595357
+    },
+    "long": {
+      "reported": 30,
+      "missing": 0,
+      "inputs": 17847608,
+      "cached": 8832,
+      "outputs": 64063,
+      "reference_usd": 1.8159974
+    },
+    "native workers": {
+      "reported": 20,
+      "missing": 0,
+      "inputs": 2737,
+      "cached": 0,
+      "outputs": 5555,
+      "reference_usd": 0.0030512
+    },
+    "native review": {
+      "reported": 8,
+      "missing": 0,
+      "inputs": 9513,
+      "cached": 384,
+      "outputs": 7178,
+      "reference_usd": 0.0045057
+    },
+    "short": {
+      "reported": 29,
+      "missing": 1,
+      "inputs": 1074578,
+      "cached": 113920,
+      "outputs": 47330,
+      "reference_usd": 0.12087
+    },
+    "initial architect": {
+      "reported": 1,
+      "missing": 0,
+      "inputs": 133,
+      "cached": 0,
+      "outputs": 3834,
+      "reference_usd": 0.0019303
+    }
+  }
+}

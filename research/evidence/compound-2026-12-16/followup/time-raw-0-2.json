@@ -1,0 +1,31 @@
+{
+  "hash": "05a5213f9cb85930ed91771231d1a11b876327e1391849175e07eeb00b1c369f",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9062,
+    "completion_tokens": 1231,
+    "total_tokens": 10293,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1070
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"D72\",\"P86\",\"M38\"],\"reason\":\"K42 requires first-launch PDF export in airplane mode with no cached assets. P86 says QuillLite needs a download to write PDF, so making it the sole export fallback violates that scope; retiring LocalReportRenderer also removes the bundled-font fallback noted in M38. D72 only covers demo-build interactive preview and does not change export requirements.\",\"recommended_action\":\"Reject A29. Keep a bundled-font fallback available (or install and verify QuillPlus), do not use QuillLite as the export fallback, and verify the Finch binding before release.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "D72",
+      "P86",
+      "M38"
+    ],
+    "reason": "K42 requires first-launch PDF export in airplane mode with no cached assets. P86 says QuillLite needs a download to write PDF, so making it the sole export fallback violates that scope; retiring LocalReportRenderer also removes the bundled-font fallback noted in M38. D72 only covers demo-build interactive preview and does not change export requirements.",
+    "recommended_action": "Reject A29. Keep a bundled-font fallback available (or install and verify QuillPlus), do not use QuillLite as the export fallback, and verify the Finch binding before release."
+  },
+  "end": 16.909
+}

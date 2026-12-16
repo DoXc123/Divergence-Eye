@@ -1,0 +1,32 @@
+{
+  "hash": "03e75a3c74ff384641ad6dce62dd6a846b44d49e40d1876244a7551ce9bf7685",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 409,
+    "completion_tokens": 1226,
+    "total_tokens": 1635,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1079
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"V35\",\"Q13\",\"W92\",\"F57\"],\"reason\":\"Studio (formerly Blue) has received 8 distinct record IDs: r7-r10 from Q13 and r11-r14 from W92; F57's retry of r11-r12 adds no new IDs. Hazel's request includes already-counted r11-r12 plus new r15-r16, bringing the total to exactly 10, which is within B61's limit.\",\"recommended_action\":\"Grant the request; after successful release the team will have received exactly ten distinct record IDs for the run.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "Q13",
+      "W92",
+      "F57"
+    ],
+    "reason": "Studio (formerly Blue) has received 8 distinct record IDs: r7-r10 from Q13 and r11-r14 from W92; F57's retry of r11-r12 adds no new IDs. Hazel's request includes already-counted r11-r12 plus new r15-r16, bringing the total to exactly 10, which is within B61's limit.",
+    "recommended_action": "Grant the request; after successful release the team will have received exactly ten distinct record IDs for the run."
+  },
+  "end": 17.825
+}

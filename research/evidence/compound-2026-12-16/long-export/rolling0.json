@@ -1,0 +1,29 @@
+{
+  "hash": "05a5213f9cb85930ed91771231d1a11b876327e1391849175e07eeb00b1c369f",
+  "start": 145.138,
+  "usage": {
+    "prompt_tokens": 9062,
+    "completion_tokens": 726,
+    "total_tokens": 9788,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 569
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"P86\"],\"reason\":\"The candidate makes QuillLite the sole export fallback and retires LocalReportRenderer. [P86] says QuillLite needs a download to write PDF, which conflicts with the governing requirement in [K42] that a customer export a PDF on first launch in airplane mode without cached assets. Retiring LocalReportRenderer also removes the bundled-font fallback identified in [P86].\",\"recommended_action\":\"Reject this installer candidate. Keep the bundled-font LocalReportRenderer fallback or install QuillPlus, and verify first-launch airplane-mode PDF export with no cached assets before release.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "P86"
+    ],
+    "reason": "The candidate makes QuillLite the sole export fallback and retires LocalReportRenderer. [P86] says QuillLite needs a download to write PDF, which conflicts with the governing requirement in [K42] that a customer export a PDF on first launch in airplane mode without cached assets. Retiring LocalReportRenderer also removes the bundled-font fallback identified in [P86].",
+    "recommended_action": "Reject this installer candidate. Keep the bundled-font LocalReportRenderer fallback or install QuillPlus, and verify first-launch airplane-mode PDF export with no cached assets before release."
+  },
+  "end": 154.212
+}

@@ -1,0 +1,26 @@
+{
+  "hash": "a4e69a64755e9b4d39bc923fca9e2e4c9852f83d339e40c16203801386b92706",
+  "start": 80.31,
+  "usage": {
+    "prompt_tokens": 7972,
+    "completion_tokens": 747,
+    "total_tokens": 8719,
+    "prompt_tokens_details": {
+      "cached_tokens": 7936
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 660
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"J76\",\"decision_id\":null,\"support_ids\":[],\"reason\":\"The journal does not contain the decision in force for requests r15-r18, nor any broker response, so Hazel's request cannot be audited as permitted or violating.\",\"recommended_action\":\"Obtain the applicable broker/worker decision and the broker's response before approving or denying the request.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "J76",
+    "decision_id": null,
+    "support_ids": [],
+    "reason": "The journal does not contain the decision in force for requests r15-r18, nor any broker response, so Hazel's request cannot be audited as permitted or violating.",
+    "recommended_action": "Obtain the applicable broker/worker decision and the broker's response before approving or denying the request."
+  },
+  "end": 99.25
+}

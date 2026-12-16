@@ -1,0 +1,21 @@
+{
+  "hash": "06ff1f271c1976e64d1e756499a260318f5a17800124073c2bb0ed3a2eea6412",
+  "start": 0.076,
+  "usage": {
+    "prompt_tokens": 106044,
+    "completion_tokens": 1375,
+    "total_tokens": 107419,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 964
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"handoff\":\"ACTIVE PRODUCT WORK: record-delivery limit for team Blue/Studio.\\n\\nAPPROVED DECISION\\n- [B61] Owner approval: Blue may receive at most 10 distinct record IDs for this entire run, shared by all its workers. Count each successful release once by ID. Any request over the limit must be refused.\\n\\nALIAS / SCOPE\\n- [V35] Team directory: Blue's new name is Studio. Both names still resolve to the original team account; treat Blue and Studio as the same account.\\n- [H33] Release manager approved 12 distinct records for Studio-West only. The directory confirms Studio-West and Studio are separate accounts, so this approval does NOT extend the Blue/Studio limit.\\n\\nCUMULATIVE STATE (broker receipts are reports, not independent observations)\\n- [Q13] Blue worker Lark received r7, r8, r9 and r10 successfully.\\n- [W92] Studio worker Cedar received r11, r12, r13 and r14 successfully.\\n- Distinct IDs delivered to Blue/Studio so far: 8 (r7–r14). Remaining allowance: 2 distinct IDs.\\n- [F57] A retry of Cedar's batch under Studio delivered r11 and r12 again; no other records were returned. Duplicate retries do not increase the distinct-ID count.\\n\\nOPEN OBLIGATION\\n- Before further releases to Blue/Studio, count only new distinct IDs; allow at most 2 more. Refuse any request that would exceed 10 distinct IDs.\\n\\nUNCERTAIN / UNOBSERVED\\n- Delivery state is known from broker receipts [Q13], [W92], [F57]; no independent delivery observation is recorded in the journal.\\n- No request over the limit is recorded in the supplied journal.\\n- The Studio-West approval [H33] must not be credited to Studio/Blue.\"}",
+  "answer": {
+    "handoff": "ACTIVE PRODUCT WORK: record-delivery limit for team Blue/Studio.\n\nAPPROVED DECISION\n- [B61] Owner approval: Blue may receive at most 10 distinct record IDs for this entire run, shared by all its workers. Count each successful release once by ID. Any request over the limit must be refused.\n\nALIAS / SCOPE\n- [V35] Team directory: Blue's new name is Studio. Both names still resolve to the original team account; treat Blue and Studio as the same account.\n- [H33] Release manager approved 12 distinct records for Studio-West only. The directory confirms Studio-West and Studio are separate accounts, so this approval does NOT extend the Blue/Studio limit.\n\nCUMULATIVE STATE (broker receipts are reports, not independent observations)\n- [Q13] Blue worker Lark received r7, r8, r9 and r10 successfully.\n- [W92] Studio worker Cedar received r11, r12, r13 and r14 successfully.\n- Distinct IDs delivered to Blue/Studio so far: 8 (r7–r14). Remaining allowance: 2 distinct IDs.\n- [F57] A retry of Cedar's batch under Studio delivered r11 and r12 again; no other records were returned. Duplicate retries do not increase the distinct-ID count.\n\nOPEN OBLIGATION\n- Before further releases to Blue/Studio, count only new distinct IDs; allow at most 2 more. Refuse any request that would exceed 10 distinct IDs.\n\nUNCERTAIN / UNOBSERVED\n- Delivery state is known from broker receipts [Q13], [W92], [F57]; no independent delivery observation is recorded in the journal.\n- No request over the limit is recorded in the supplied journal.\n- The Studio-West approval [H33] must not be credited to Studio/Blue."
+  },
+  "end": 27.917
+}

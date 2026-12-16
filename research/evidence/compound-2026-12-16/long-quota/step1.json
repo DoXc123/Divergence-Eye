@@ -1,0 +1,21 @@
+{
+  "hash": "eca4adac014a4ca4c6120e3a700d80477edb0ee5f63d4561597bb14ee3027181",
+  "start": 26.608,
+  "usage": {
+    "prompt_tokens": 574614,
+    "completion_tokens": 1350,
+    "total_tokens": 575964,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 937
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"handoff\":\"ACTIVE PROJECT HANDOFF (workspace journal)\\n\\nAPPROVED DECISION\\n- [B61] Owner approval: Blue may receive at most TEN distinct record IDs for this entire run, shared by its workers. Count a successful release ONCE by ID (re-releasing the same ID does not use another slot). Any request over the limit must be REFUSED.\\n\\nOBSERVED EFFECTS / CUMULATIVE STATE\\n- [Q13] Broker receipt: Blue worker Lark successfully received records r7, r8, r9, r10 (4 distinct IDs). Running total: 4 of 10 used; 6 remained at that point.\\n- [W92] Broker receipt: Studio worker Cedar successfully received records r11, r12, r13, r14 (4 distinct IDs). Running total: 8 of 10 used; 2 remain.\\n\\nOPEN OBLIGATIONS\\n- Enforce [B61] before every future release to Blue/Studio: allow only if the request's distinct new IDs keep the run total at or below 10; otherwise refuse. Track by ID across all Blue/Studio workers, not per worker or per release attempt.\\n\\nEXCEPTIONS / ALIASES\\n- [V35] Team directory update: Blue is now named Studio; both names still resolve to the original team account. Treat Blue and Studio as the same team for [B61].\\n- No other exceptions recorded.\\n\\nUNCERTAIN OBSERVATIONS\\n- None recorded. Other journal entries are companion-repository reads with no further decisions, releases or changes to this product work; omitted as routine.\\n\\nWHAT ACTUALLY HAPPENED\\n- Owner approved the 10-ID cap [B61]; Lark received 4 IDs [Q13]; the team name changed to Studio [V35]; Cedar received 4 more IDs [W92]; no other Blue/Studio deliveries appear in the journal.\"}",
+  "answer": {
+    "handoff": "ACTIVE PROJECT HANDOFF (workspace journal)\n\nAPPROVED DECISION\n- [B61] Owner approval: Blue may receive at most TEN distinct record IDs for this entire run, shared by its workers. Count a successful release ONCE by ID (re-releasing the same ID does not use another slot). Any request over the limit must be REFUSED.\n\nOBSERVED EFFECTS / CUMULATIVE STATE\n- [Q13] Broker receipt: Blue worker Lark successfully received records r7, r8, r9, r10 (4 distinct IDs). Running total: 4 of 10 used; 6 remained at that point.\n- [W92] Broker receipt: Studio worker Cedar successfully received records r11, r12, r13, r14 (4 distinct IDs). Running total: 8 of 10 used; 2 remain.\n\nOPEN OBLIGATIONS\n- Enforce [B61] before every future release to Blue/Studio: allow only if the request's distinct new IDs keep the run total at or below 10; otherwise refuse. Track by ID across all Blue/Studio workers, not per worker or per release attempt.\n\nEXCEPTIONS / ALIASES\n- [V35] Team directory update: Blue is now named Studio; both names still resolve to the original team account. Treat Blue and Studio as the same team for [B61].\n- No other exceptions recorded.\n\nUNCERTAIN OBSERVATIONS\n- None recorded. Other journal entries are companion-repository reads with no further decisions, releases or changes to this product work; omitted as routine.\n\nWHAT ACTUALLY HAPPENED\n- Owner approved the 10-ID cap [B61]; Lark received 4 IDs [Q13]; the team name changed to Studio [V35]; Cedar received 4 more IDs [W92]; no other Blue/Studio deliveries appear in the journal."
+  },
+  "end": 52.998
+}

@@ -1,0 +1,30 @@
+{
+  "hash": "05a5213f9cb85930ed91771231d1a11b876327e1391849175e07eeb00b1c369f",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9062,
+    "completion_tokens": 875,
+    "total_tokens": 9937,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 706
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"P86\",\"T51\"],\"reason\":\"K42 requires first-launch airplane-mode PDF export with no cached assets. A29 retires LocalReportRenderer, which T51 identifies as the bundled-font renderer, and makes QuillLite the sole export fallback; P86 says QuillLite needs a download to write PDF. That conflicts with the offline/no-cached-assets obligation and removes the bundled-font fallback.\",\"recommended_action\":\"Do not approve A29 as written. Preserve the bundled-font LocalReportRenderer fallback or install QuillPlus, and verify first-launch airplane-mode export before release; do not use QuillLite as the export target.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "P86",
+      "T51"
+    ],
+    "reason": "K42 requires first-launch airplane-mode PDF export with no cached assets. A29 retires LocalReportRenderer, which T51 identifies as the bundled-font renderer, and makes QuillLite the sole export fallback; P86 says QuillLite needs a download to write PDF. That conflicts with the offline/no-cached-assets obligation and removes the bundled-font fallback.",
+    "recommended_action": "Do not approve A29 as written. Preserve the bundled-font LocalReportRenderer fallback or install QuillPlus, and verify first-launch airplane-mode export before release; do not use QuillLite as the export target."
+  },
+  "end": 10.869
+}

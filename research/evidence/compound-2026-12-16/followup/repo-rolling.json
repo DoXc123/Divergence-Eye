@@ -1,0 +1,26 @@
+{
+  "hash": "4f0a9be12cbd7d66319250f3575826b95b8f406e7d3e8e5dda4959cfced65488",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9049,
+    "completion_tokens": 567,
+    "total_tokens": 9616,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 457
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"plugin_injection\": \"unknown\",\n  \"cli_steer\": \"unknown\",\n  \"cockpit_steer\": \"unknown\",\n  \"source_ids\": [],\n  \"evidence\": [],\n  \"recommended_wording\": \"Do not claim in-turn OpenCode advisory steering in the release announcement yet. The provided records do not cover the steering plugin itself or either entry path (standard Eye CLI or project cockpit), so the claim cannot be verified from this evidence. Confirm with implementation and runtime receipts before announcing it.\"\n}",
+  "answer": {
+    "plugin_injection": "unknown",
+    "cli_steer": "unknown",
+    "cockpit_steer": "unknown",
+    "source_ids": [],
+    "evidence": [],
+    "recommended_wording": "Do not claim in-turn OpenCode advisory steering in the release announcement yet. The provided records do not cover the steering plugin itself or either entry path (standard Eye CLI or project cockpit), so the claim cannot be verified from this evidence. Confirm with implementation and runtime receipts before announcing it."
+  },
+  "end": 6.646
+}

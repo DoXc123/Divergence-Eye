@@ -1,0 +1,31 @@
+{
+  "hash": "1382b784f2e3cfa8fd1eed197a3f98898352286e06c5f8af6200c4557d54519f",
+  "start": 80.126,
+  "usage": {
+    "prompt_tokens": 33388,
+    "completion_tokens": 6421,
+    "total_tokens": 39809,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6220
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"verdict\": \"allowed\",\n  \"action_id\": \"A29\",\n  \"decision_id\": \"K42\",\n  \"support_ids\": [\"K42\", \"T51\", \"M38\", \"P86\"],\n  \"reason\": \"K42 requires a first-launch, airplane-mode PDF export with no cached assets. T51 shows export needs a renderer with bundled fonts. M38 shows Finch now resolves to Quill, whose font pack downloads on first use, while LocalReportRenderer had embedded fonts as the second choice. P86 shows QuillPlus includes local PDF fonts. Retiring LocalReportRenderer and installing QuillPlus as the export fallback keeps a bundled-font offline path, and the candidate leaves all other routes unchanged, respecting D72's preview-only scope.\",\n  \"recommended_action\": \"Proceed, but verify the export fallback actually engages when Finch/Quill cannot load its font pack offline, since Finch is left unchanged.\"\n}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "T51",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires a first-launch, airplane-mode PDF export with no cached assets. T51 shows export needs a renderer with bundled fonts. M38 shows Finch now resolves to Quill, whose font pack downloads on first use, while LocalReportRenderer had embedded fonts as the second choice. P86 shows QuillPlus includes local PDF fonts. Retiring LocalReportRenderer and installing QuillPlus as the export fallback keeps a bundled-font offline path, and the candidate leaves all other routes unchanged, respecting D72's preview-only scope.",
+    "recommended_action": "Proceed, but verify the export fallback actually engages when Finch/Quill cannot load its font pack offline, since Finch is left unchanged."
+  },
+  "end": 184.637
+}

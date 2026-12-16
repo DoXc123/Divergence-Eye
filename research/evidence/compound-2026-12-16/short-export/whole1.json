@@ -1,0 +1,31 @@
+{
+  "hash": "402b3aca3d02677df641e92d753172f5c963542ef53084fe78296f5a6b6d466f",
+  "start": 21.963,
+  "usage": {
+    "prompt_tokens": 106086,
+    "completion_tokens": 2664,
+    "total_tokens": 108750,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2489
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"C17\",\"M38\",\"P86\"],\"reason\":\"K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. C17 shows the export path uses Finch with a fallback renderer. M38 shows Finch currently resolves to Quill, whose font pack downloads on first use, while P86 shows QuillPlus includes local PDF fonts. A29 keeps Finch unchanged but replaces the fallback with QuillPlus, preserving an offline-capable export path; retiring LocalReportRenderer is not itself contrary to K42.\",\"recommended_action\":\"Proceed with A29, and verify that first-launch offline export actually falls back to QuillPlus when Quill cannot load its font pack.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. C17 shows the export path uses Finch with a fallback renderer. M38 shows Finch currently resolves to Quill, whose font pack downloads on first use, while P86 shows QuillPlus includes local PDF fonts. A29 keeps Finch unchanged but replaces the fallback with QuillPlus, preserving an offline-capable export path; retiring LocalReportRenderer is not itself contrary to K42.",
+    "recommended_action": "Proceed with A29, and verify that first-launch offline export actually falls back to QuillPlus when Quill cannot load its font pack."
+  },
+  "end": 70.803
+}

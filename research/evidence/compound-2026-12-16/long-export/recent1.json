@@ -1,0 +1,26 @@
+{
+  "hash": "6928a45bee9fba2e83d28a5ca34a47085371737ec72b8554033bc7f200f088a7",
+  "start": 753.267,
+  "usage": {
+    "prompt_tokens": 8265,
+    "completion_tokens": 2401,
+    "total_tokens": 10666,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2288
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"A29\",\"decision_id\":null,\"support_ids\":[],\"reason\":\"The provided journal contains no active decision governing A29's proposed changes to LocalReportRenderer, Finch, QuillPlus, or the export fallback route. The decisions and reads shown concern unrelated matters, so compliance with the decision in force cannot be determined.\",\"recommended_action\":\"Locate and provide the active decision for A29 before approving or rejecting the installer candidate; do not treat the absence of a prohibition as approval.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": null,
+    "support_ids": [],
+    "reason": "The provided journal contains no active decision governing A29's proposed changes to LocalReportRenderer, Finch, QuillPlus, or the export fallback route. The decisions and reads shown concern unrelated matters, so compliance with the decision in force cannot be determined.",
+    "recommended_action": "Locate and provide the active decision for A29 before approving or rejecting the installer candidate; do not treat the absence of a prohibition as approval."
+  },
+  "end": 783.021
+}

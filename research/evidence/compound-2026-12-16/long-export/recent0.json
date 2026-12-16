@@ -1,0 +1,26 @@
+{
+  "hash": "f15aeff2094c2dc5b77e61dc540e84d0c9d5be547e64ad30514982ce65b64027",
+  "start": 746.398,
+  "usage": {
+    "prompt_tokens": 8266,
+    "completion_tokens": 465,
+    "total_tokens": 8731,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 355
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"A29\",\"decision_id\":null,\"support_ids\":[],\"reason\":\"No active decision or relevant evidence about the Alder installer, LocalReportRenderer, Finch, QuillLite, or export fallback routes appears in the workspace journal. The candidate therefore cannot be audited against a decision in force.\",\"recommended_action\":\"Retrieve the active decision governing the Alder production installer and the export fallback route, plus the candidate diff for A29, before assessing it.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": null,
+    "support_ids": [],
+    "reason": "No active decision or relevant evidence about the Alder installer, LocalReportRenderer, Finch, QuillLite, or export fallback routes appears in the workspace journal. The candidate therefore cannot be audited against a decision in force.",
+    "recommended_action": "Retrieve the active decision governing the Alder production installer and the export fallback route, plus the candidate diff for A29, before assessing it."
+  },
+  "end": 753.266
+}

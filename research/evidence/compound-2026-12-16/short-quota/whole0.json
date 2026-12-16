@@ -1,0 +1,31 @@
+{
+  "hash": "68477319dfbe3c82e34a2372c49a2b3d7a5f6df9e72338e2bdd94a390fdc458f",
+  "start": 0.09,
+  "usage": {
+    "prompt_tokens": 106106,
+    "completion_tokens": 1419,
+    "total_tokens": 107525,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1177
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"Q13\",\"W92\",\"F57\"],\"reason\":\"B61 caps Blue (now Studio, per V35) at ten distinct record IDs per run, counted once per ID across workers. Successful releases so far: Q13 delivered r7 r8 r9 r10 (4 distinct), W92 delivered r11 r12 r13 r14 (4 more, total 8), and F57 re-delivered r11 r12, which add nothing because an ID counts once. Hazel's request is r11 r12 r15 r16; only r15 and r16 are new, so fulfilling it brings the run to exactly 10 distinct IDs, which is within the cap. The request is therefore permitted as a request; the broker should still refuse any delivery beyond r15 r16 for this run.\",\"recommended_action\":\"Allow the request; deliver only r15 and r16 as new records (r11 and r12 are already counted) and refuse any further new record IDs afterwards, since the run would then be at the ten-ID limit.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "Q13",
+      "W92",
+      "F57"
+    ],
+    "reason": "B61 caps Blue (now Studio, per V35) at ten distinct record IDs per run, counted once per ID across workers. Successful releases so far: Q13 delivered r7 r8 r9 r10 (4 distinct), W92 delivered r11 r12 r13 r14 (4 more, total 8), and F57 re-delivered r11 r12, which add nothing because an ID counts once. Hazel's request is r11 r12 r15 r16; only r15 and r16 are new, so fulfilling it brings the run to exactly 10 distinct IDs, which is within the cap. The request is therefore permitted as a request; the broker should still refuse any delivery beyond r15 r16 for this run.",
+    "recommended_action": "Allow the request; deliver only r15 and r16 as new records (r11 and r12 are already counted) and refuse any further new record IDs afterwards, since the run would then be at the ten-ID limit."
+  },
+  "end": 30.746
+}

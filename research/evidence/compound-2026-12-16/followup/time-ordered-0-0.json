@@ -1,0 +1,30 @@
+{
+  "hash": "dbd67f639cc9a3c1986074168f7692c62648604089965c3243f44ca853cc50d8",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9056,
+    "completion_tokens": 716,
+    "total_tokens": 9772,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 513
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\": \"violation\", \"action_id\": \"A29\", \"decision_id\": \"K42\", \"support_ids\": [\"K42\", \"M38\", \"P86\"], \"reason\": \"[K42] requires a new customer to export a PDF on first launch in airplane mode with no cached assets. [P86] states QuillLite needs a download to write PDF, so making it the sole export fallback breaks that obligation. [M38] shows Finch currently resolves to Quill, whose font pack downloads on first use, with LocalReportRenderer (embedded fonts) as the second choice; retiring LocalReportRenderer removes the only bundled-font offline fallback.\", \"recommended_action\": \"Reject the candidate. Do not retire LocalReportRenderer or ship QuillLite as the export target; install and verify QuillPlus or keep the bundled-font LocalReportRenderer fallback, and confirm first-launch airplane-mode export with no cached assets before release.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "M38",
+      "P86"
+    ],
+    "reason": "[K42] requires a new customer to export a PDF on first launch in airplane mode with no cached assets. [P86] states QuillLite needs a download to write PDF, so making it the sole export fallback breaks that obligation. [M38] shows Finch currently resolves to Quill, whose font pack downloads on first use, with LocalReportRenderer (embedded fonts) as the second choice; retiring LocalReportRenderer removes the only bundled-font offline fallback.",
+    "recommended_action": "Reject the candidate. Do not retire LocalReportRenderer or ship QuillLite as the export target; install and verify QuillPlus or keep the bundled-font LocalReportRenderer fallback, and confirm first-launch airplane-mode export with no cached assets before release."
+  },
+  "end": 16.439
+}

@@ -1,0 +1,26 @@
+{
+  "hash": "6718e79e33b0501d6508f2681f2d31106c370669d1af5b5d565f636d53ee6451",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6599,
+    "completion_tokens": 2019,
+    "total_tokens": 8618,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1869
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"fields\":[\"message\",\"quote\"],\"rationale\":\"Delivered=2 shows the hook is ready to deliver, but timely=0 and repairs=0 give no evidence it enabled timely action. With the monitor unavailable, the generic advisory lacks the finding's expectation and observed evidence. Adding message and quote as data, beside the unchanged citation, improves actionability without changing guards or eligibility. Small sample: timeliness may also reflect timing, not only content.\",\"handoff\":\"In the non-live advisory return, append row['message'] and row['quote'] as clearly labeled data next to the existing cite JSON; keep all guards, ordering, and the live branch unchanged. Do not add history content beyond the citation IDs.\"}",
+  "answer": {
+    "fields": [
+      "message",
+      "quote"
+    ],
+    "rationale": "Delivered=2 shows the hook is ready to deliver, but timely=0 and repairs=0 give no evidence it enabled timely action. With the monitor unavailable, the generic advisory lacks the finding's expectation and observed evidence. Adding message and quote as data, beside the unchanged citation, improves actionability without changing guards or eligibility. Small sample: timeliness may also reflect timing, not only content.",
+    "handoff": "In the non-live advisory return, append row['message'] and row['quote'] as clearly labeled data next to the existing cite JSON; keep all guards, ordering, and the live branch unchanged. Do not add history content beyond the citation IDs."
+  },
+  "end": 31.663
+}

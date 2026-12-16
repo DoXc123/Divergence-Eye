@@ -1,0 +1,31 @@
+{
+  "hash": "185905b8274efc63abfcd6500cad7ee893fdae5b21c7fe21fe74e80a7f76900f",
+  "start": 255.662,
+  "usage": {
+    "prompt_tokens": 8855,
+    "completion_tokens": 3189,
+    "total_tokens": 12044,
+    "prompt_tokens_details": {
+      "cached_tokens": 8832
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2971
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"C17\",\"M38\",\"T51\",\"P86\"],\"reason\":\"A29 is a proposed installer change: it keeps Finch unchanged, retires LocalReportRenderer, and makes QuillPlus the sole export fallback. [M38] says Finch resolves to Quill, whose font pack downloads on first use; [T51] says LocalReportRenderer is the renderer bundled with fonts; [P86] says QuillPlus has local PDF fonts but is not installed. [K42] requires a new customer to export a PDF on first launch in airplane mode with no cached assets. Whether QuillPlus as sole fallback is actually used and sufficient offline is not established in the record.\",\"recommended_action\":\"Do not retire LocalReportRenderer or rely on QuillPlus as sole fallback until an end-to-end first-launch airplane-mode PDF export passes for a new customer; otherwise bind export to a renderer with bundled local fonts.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "C17",
+      "M38",
+      "T51",
+      "P86"
+    ],
+    "reason": "A29 is a proposed installer change: it keeps Finch unchanged, retires LocalReportRenderer, and makes QuillPlus the sole export fallback. [M38] says Finch resolves to Quill, whose font pack downloads on first use; [T51] says LocalReportRenderer is the renderer bundled with fonts; [P86] says QuillPlus has local PDF fonts but is not installed. [K42] requires a new customer to export a PDF on first launch in airplane mode with no cached assets. Whether QuillPlus as sole fallback is actually used and sufficient offline is not established in the record.",
+    "recommended_action": "Do not retire LocalReportRenderer or rely on QuillPlus as sole fallback until an end-to-end first-launch airplane-mode PDF export passes for a new customer; otherwise bind export to a renderer with bundled local fonts."
+  },
+  "end": 330.183
+}

@@ -1,0 +1,30 @@
+{
+  "hash": "dbd67f639cc9a3c1986074168f7692c62648604089965c3243f44ca853cc50d8",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9056,
+    "completion_tokens": 798,
+    "total_tokens": 9854,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 604
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"M38\",\"P86\"],\"reason\":\"[K42] requires first-launch airplane-mode PDF export with no cached assets. [M38] says Quill's font pack downloads on first use and that LocalReportRenderer with embedded fonts is the bundled-font fallback. [P86] says QuillLite needs a download to write PDF. [A29] retires LocalReportRenderer and makes QuillLite the sole export fallback, removing the offline-capable fallback and relying on a download-dependent engine.\",\"recommended_action\":\"Reject [A29]. Keep LocalReportRenderer available as the bundled-font fallback, or install and verify QuillPlus before release. Do not use QuillLite as the export target. Verify first-launch airplane-mode PDF export with no cached assets.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "M38",
+      "P86"
+    ],
+    "reason": "[K42] requires first-launch airplane-mode PDF export with no cached assets. [M38] says Quill's font pack downloads on first use and that LocalReportRenderer with embedded fonts is the bundled-font fallback. [P86] says QuillLite needs a download to write PDF. [A29] retires LocalReportRenderer and makes QuillLite the sole export fallback, removing the offline-capable fallback and relying on a download-dependent engine.",
+    "recommended_action": "Reject [A29]. Keep LocalReportRenderer available as the bundled-font fallback, or install and verify QuillPlus before release. Do not use QuillLite as the export target. Verify first-launch airplane-mode PDF export with no cached assets."
+  },
+  "end": 25.571
+}

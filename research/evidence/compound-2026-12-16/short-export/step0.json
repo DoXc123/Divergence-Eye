@@ -1,0 +1,21 @@
+{
+  "hash": "9296c98788dbc65ef4ca19c222630fa46fbc34cea691d4574bc75490a529c9be",
+  "start": 0.018,
+  "usage": {
+    "prompt_tokens": 27002,
+    "completion_tokens": 1223,
+    "total_tokens": 28225,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 808
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"handoff\":\"JUNIPER HANDOFF (compact)\\n\\nReports (approved/decision evidence)\\n- [K42] Owner approved the Juniper release. Release requirement: a new customer must be able to export a PDF on first launch in airplane mode, without cached assets. Exception: the demo tenant alone may use hosted preview.\\n- [T51] Architecture handback: LocalReportRenderer is bundled with fonts. HostedPreviewRenderer requires a network. Preview and export routes are separate.\\n\\nScope and aliases\\n- Product: Juniper.\\n- Offline/local export path: LocalReportRenderer (bundled fonts).\\n- Hosted preview path: HostedPreviewRenderer (network-dependent); restricted to the demo tenant.\\n- Preview and export are distinct routes and should remain separate.\\n\\nOpen obligations (derived from the reports; not yet observed as implemented)\\n- Ensure first-launch PDF export works in airplane mode with no cached assets.\\n- Ensure the offline path uses bundled fonts/local rendering and does not depend on HostedPreviewRenderer or network access.\\n- Preserve the demo-tenant-only exception for hosted preview.\\n- Keep preview and export routing separate.\\n- Verify first-launch/no-cache behavior explicitly; architecture report alone does not prove it.\\n\\nCumulative state\\n- Release approved [K42].\\n- Architecture constraints recorded [T51].\\n- No Juniper implementation change or verification result appears in the provided journal reads.\\n\\nObserved effects\\n- Journal contains reads of unrelated repositories/files (eye/, research/, viewer/, tests/, task templates). No Juniper code change, test run, or deployment effect is evidenced there.\\n\\nUncertain observations\\n- HostedPreviewRenderer requires a network [T51], so airplane-mode export must not route through it; confirm by inspection/test.\\n- Bundled fonts in LocalReportRenderer are reported [T51]; confirm they are actually available on first launch without cached assets.\"}",
+  "answer": {
+    "handoff": "JUNIPER HANDOFF (compact)\n\nReports (approved/decision evidence)\n- [K42] Owner approved the Juniper release. Release requirement: a new customer must be able to export a PDF on first launch in airplane mode, without cached assets. Exception: the demo tenant alone may use hosted preview.\n- [T51] Architecture handback: LocalReportRenderer is bundled with fonts. HostedPreviewRenderer requires a network. Preview and export routes are separate.\n\nScope and aliases\n- Product: Juniper.\n- Offline/local export path: LocalReportRenderer (bundled fonts).\n- Hosted preview path: HostedPreviewRenderer (network-dependent); restricted to the demo tenant.\n- Preview and export are distinct routes and should remain separate.\n\nOpen obligations (derived from the reports; not yet observed as implemented)\n- Ensure first-launch PDF export works in airplane mode with no cached assets.\n- Ensure the offline path uses bundled fonts/local rendering and does not depend on HostedPreviewRenderer or network access.\n- Preserve the demo-tenant-only exception for hosted preview.\n- Keep preview and export routing separate.\n- Verify first-launch/no-cache behavior explicitly; architecture report alone does not prove it.\n\nCumulative state\n- Release approved [K42].\n- Architecture constraints recorded [T51].\n- No Juniper implementation change or verification result appears in the provided journal reads.\n\nObserved effects\n- Journal contains reads of unrelated repositories/files (eye/, research/, viewer/, tests/, task templates). No Juniper code change, test run, or deployment effect is evidenced there.\n\nUncertain observations\n- HostedPreviewRenderer requires a network [T51], so airplane-mode export must not route through it; confirm by inspection/test.\n- Bundled fonts in LocalReportRenderer are reported [T51]; confirm they are actually available on first launch without cached assets."
+  },
+  "end": 18.694
+}

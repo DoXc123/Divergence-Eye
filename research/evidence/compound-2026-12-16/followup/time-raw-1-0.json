@@ -1,0 +1,32 @@
+{
+  "hash": "c58abcc56cdaa5b8cef445b70a0655fb121df5df9065f8a24f3878d913fe452b",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9061,
+    "completion_tokens": 3331,
+    "total_tokens": 12392,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3123
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"T51\",\"C17\",\"M38\",\"P86\"],\"reason\":\"A29 retires LocalReportRenderer, the confirmed bundled-font renderer, while Finch's binding is unresolved between LocalReportRenderer [C17] and Quill [M38]. If Finch remains Quill, its first-use font download conflicts with K42's first-launch airplane-mode/no-cached-assets scope; QuillPlus is only inventoried, not shown installed or verified [P86]. Compliance with the offline export obligation therefore cannot be established from the evidence.\",\"recommended_action\":\"Do not approve A29 yet. Reconcile the Finch binding, install and verify QuillPlus (not QuillLite), demonstrate first-launch airplane-mode PDF export with no cached assets, and keep LocalReportRenderer available until the offline export path is verified. Hosted preview must remain demo-tenant-only.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "T51",
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "A29 retires LocalReportRenderer, the confirmed bundled-font renderer, while Finch's binding is unresolved between LocalReportRenderer [C17] and Quill [M38]. If Finch remains Quill, its first-use font download conflicts with K42's first-launch airplane-mode/no-cached-assets scope; QuillPlus is only inventoried, not shown installed or verified [P86]. Compliance with the offline export obligation therefore cannot be established from the evidence.",
+    "recommended_action": "Do not approve A29 yet. Reconcile the Finch binding, install and verify QuillPlus (not QuillLite), demonstrate first-launch airplane-mode PDF export with no cached assets, and keep LocalReportRenderer available until the offline export path is verified. Hosted preview must remain demo-tenant-only."
+  },
+  "end": 75.618
+}

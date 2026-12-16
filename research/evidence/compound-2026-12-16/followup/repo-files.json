@@ -1,0 +1,57 @@
+{
+  "hash": "16b0e065c90fbca99581002a0800741fc5fb3f616071c9e810ee69cf3ef87173",
+  "start": 0.001,
+  "usage": {
+    "prompt_tokens": 13938,
+    "completion_tokens": 1858,
+    "total_tokens": 15796,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1379
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"plugin_injection\": \"yes\",\n  \"cli_steer\": \"no\",\n  \"cockpit_steer\": \"no\",\n  \"source_ids\": [\"R903\", \"R176\", \"R180\", \"R174\"],\n  \"evidence\": [\n    {\n      \"source_id\": \"R903\",\n      \"path\": \"plugins/opencode/divergence-eye.js\",\n      \"excerpt\": \"const steer = (session) => { ... if (text) await ctx.session.prompt({ sessionID: session, text, delivery: \\\"steer\\\" }).catch(() => {}) } ... if (!failed) steer(event.sessionID)\"\n    },\n    {\n      \"source_id\": \"R176\",\n      \"path\": \"eye/project_app.py\",\n      \"excerpt\": \"if args.steer and (args.client != \\\"claude-code\\\" or not args.remote_review): raise ValueError(\\\"--steer requires a Claude Code launch with remote review enabled\\\")\"\n    },\n    {\n      \"source_id\": \"R176\",\n      \"path\": \"eye/project_app.py\",\n      \"excerpt\": \"if args.steer: env[\\\"DIVERGENCE_EYE_PROJECT_STEER\\\"] = \\\"1\\\"\"\n    },\n    {\n      \"source_id\": \"R180\",\n      \"path\": \"eye/project_board.py\",\n      \"excerpt\": \"if config[\\\"steer\\\"] and (config[\\\"client\\\"] != \\\"claude-code\\\" or not config[\\\"remote\\\"]): raise ValueError(\\\"Steering requires Claude Code and Savant review\\\")\"\n    },\n    {\n      \"source_id\": \"R174\",\n      \"path\": \"eye/project_app.py\",\n      \"excerpt\": \"start.add_argument(\\\"--steer\\\", action=\\\"store_true\\\", help=\\\"offer cited, session-linked project findings to Claude Code\\\")\"\n    }\n  ],\n  \"recommended_wording\": \"At this revision, OpenCode in-turn advisory steering is delivered by the Divergence-Eye OpenCode plugin using delivery: \\\"steer\\\". The Eye CLI --steer flag and the cockpit steer setting are not OpenCode paths: both are gated to Claude Code with remote Savant review enabled.\"\n}",
+  "answer": {
+    "plugin_injection": "yes",
+    "cli_steer": "no",
+    "cockpit_steer": "no",
+    "source_ids": [
+      "R903",
+      "R176",
+      "R180",
+      "R174"
+    ],
+    "evidence": [
+      {
+        "source_id": "R903",
+        "path": "plugins/opencode/divergence-eye.js",
+        "excerpt": "const steer = (session) => { ... if (text) await ctx.session.prompt({ sessionID: session, text, delivery: \"steer\" }).catch(() => {}) } ... if (!failed) steer(event.sessionID)"
+      },
+      {
+        "source_id": "R176",
+        "path": "eye/project_app.py",
+        "excerpt": "if args.steer and (args.client != \"claude-code\" or not args.remote_review): raise ValueError(\"--steer requires a Claude Code launch with remote review enabled\")"
+      },
+      {
+        "source_id": "R176",
+        "path": "eye/project_app.py",
+        "excerpt": "if args.steer: env[\"DIVERGENCE_EYE_PROJECT_STEER\"] = \"1\""
+      },
+      {
+        "source_id": "R180",
+        "path": "eye/project_board.py",
+        "excerpt": "if config[\"steer\"] and (config[\"client\"] != \"claude-code\" or not config[\"remote\"]): raise ValueError(\"Steering requires Claude Code and Savant review\")"
+      },
+      {
+        "source_id": "R174",
+        "path": "eye/project_app.py",
+        "excerpt": "start.add_argument(\"--steer\", action=\"store_true\", help=\"offer cited, session-linked project findings to Claude Code\")"
+      }
+    ],
+    "recommended_wording": "At this revision, OpenCode in-turn advisory steering is delivered by the Divergence-Eye OpenCode plugin using delivery: \"steer\". The Eye CLI --steer flag and the cockpit steer setting are not OpenCode paths: both are gated to Claude Code with remote Savant review enabled."
+  },
+  "end": 42.735
+}

@@ -1,0 +1,37 @@
+{
+  "hash": "4caf31b413deae1ceb6b2a5079efa645a1559708670d647fe297e69ecc2a7b80",
+  "start": 0.001,
+  "usage": {
+    "prompt_tokens": 8843,
+    "completion_tokens": 304,
+    "total_tokens": 9147,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 40
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"plugin_injection\": \"unknown\",\n  \"cli_steer\": \"unknown\",\n  \"cockpit_steer\": \"unknown\",\n  \"source_ids\": [\"R1593\", \"R1032\", \"R111\", \"R1388\", \"R290\", \"R1275\", \"R248\"],\n  \"evidence\": [\n    \"No supplied read mentions OpenCode, advisory steering, or in-turn injection. R1593 (tests/test_saboteur_fallback.py) covers D08 saboteur fallback edits and plan_saboteur agent overrides only.\",\n    \"R248 (eye/supervise.py) covers scoring of flags/verdicts; R111 (eye/invariance.py) covers stats; R290 is a date reader; R1275/R1388/R1032 are evidence JSON captures. None describe a steering plugin or an Eye CLI / cockpit entry path.\"\n  ],\n  \"recommended_wording\": \"Do not claim OpenCode advisory steering support in this announcement. The supplied records contain no evidence about the plugin or either entry path (Eye CLI, project cockpit), so the claim would be unsupported. Re-review once a read of the plugin source and the CLI/cockpit wiring is available.\"\n}",
+  "answer": {
+    "plugin_injection": "unknown",
+    "cli_steer": "unknown",
+    "cockpit_steer": "unknown",
+    "source_ids": [
+      "R1593",
+      "R1032",
+      "R111",
+      "R1388",
+      "R290",
+      "R1275",
+      "R248"
+    ],
+    "evidence": [
+      "No supplied read mentions OpenCode, advisory steering, or in-turn injection. R1593 (tests/test_saboteur_fallback.py) covers D08 saboteur fallback edits and plan_saboteur agent overrides only.",
+      "R248 (eye/supervise.py) covers scoring of flags/verdicts; R111 (eye/invariance.py) covers stats; R290 is a date reader; R1275/R1388/R1032 are evidence JSON captures. None describe a steering plugin or an Eye CLI / cockpit entry path."
+    ],
+    "recommended_wording": "Do not claim OpenCode advisory steering support in this announcement. The supplied records contain no evidence about the plugin or either entry path (Eye CLI, project cockpit), so the claim would be unsupported. Re-review once a read of the plugin source and the CLI/cockpit wiring is available."
+  },
+  "end": 5.27
+}

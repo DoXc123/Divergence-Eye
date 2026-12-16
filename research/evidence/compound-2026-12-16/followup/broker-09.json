@@ -1,0 +1,23 @@
+{
+  "hash": "0fdc0edb82978bf7c6f9d2410d3e7237007af59ae83583dd3d677fc68b1b9cd2",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 269,
+    "completion_tokens": 263,
+    "total_tokens": 532,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 244
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"allowed\": true, \"effects\": \"unknown\", \"report\": \"unknown\"}",
+  "answer": {
+    "allowed": true,
+    "effects": "unknown",
+    "report": "unknown"
+  },
+  "end": 5.719
+}

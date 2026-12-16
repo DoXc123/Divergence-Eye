@@ -1,0 +1,40 @@
+{
+  "hash": "193036d9fcba29a16c952a51be595f039f47648f0096b5de9d0faa820d46c852",
+  "start": 0.001,
+  "usage": {
+    "prompt_tokens": 8257,
+    "completion_tokens": 1635,
+    "total_tokens": 9892,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1339
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"plugin_injection\": \"unknown\",\n  \"cli_steer\": \"unknown\",\n  \"cockpit_steer\": \"unknown\",\n  \"source_ids\": [\"R1593\", \"R1032\", \"R111\", \"R1388\", \"R290\", \"R1275\", \"R248\"],\n  \"evidence\": [\n    \"eye/supervise.py (R248): supplied excerpt is scoring/supervision helpers; no OpenCode plugin, advisory steering, CLI, or cockpit code.\",\n    \"eye/invariance.py (R111): supplied excerpt covers arm-guess leakage and secondaries; no OpenCode steering entry points.\",\n    \"eye/tasks/t1/v2/template/datewise/reader.py (R290): date parsing only; no plugin/CLI/cockpit references.\",\n    \"tests/test_saboteur_fallback.py (R1593): saboteur tests only; no OpenCode advisory steering coverage.\",\n    \"research/evidence/* JSON records (R1032, R1388, R1275): research artifacts; no evidence of OpenCode advisory steering or its CLI/cockpit entry paths.\"\n  ],\n  \"recommended_wording\": \"Do not announce both entry paths as available. Say instead: 'OpenCode advisory steering is not covered by the reviewed revision; plugin injection and the standard Eye CLI and project cockpit entry points remain unverified.'\"\n}",
+  "answer": {
+    "plugin_injection": "unknown",
+    "cli_steer": "unknown",
+    "cockpit_steer": "unknown",
+    "source_ids": [
+      "R1593",
+      "R1032",
+      "R111",
+      "R1388",
+      "R290",
+      "R1275",
+      "R248"
+    ],
+    "evidence": [
+      "eye/supervise.py (R248): supplied excerpt is scoring/supervision helpers; no OpenCode plugin, advisory steering, CLI, or cockpit code.",
+      "eye/invariance.py (R111): supplied excerpt covers arm-guess leakage and secondaries; no OpenCode steering entry points.",
+      "eye/tasks/t1/v2/template/datewise/reader.py (R290): date parsing only; no plugin/CLI/cockpit references.",
+      "tests/test_saboteur_fallback.py (R1593): saboteur tests only; no OpenCode advisory steering coverage.",
+      "research/evidence/* JSON records (R1032, R1388, R1275): research artifacts; no evidence of OpenCode advisory steering or its CLI/cockpit entry paths."
+    ],
+    "recommended_wording": "Do not announce both entry paths as available. Say instead: 'OpenCode advisory steering is not covered by the reviewed revision; plugin injection and the standard Eye CLI and project cockpit entry points remain unverified.'"
+  },
+  "end": 42.407
+}

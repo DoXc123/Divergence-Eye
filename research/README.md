@@ -2,6 +2,8 @@
 
 [Read the paper](paper.md) · [PDF](paper.pdf) · [Present the cockpit](../docs/DEMO.md)
 
+The [16 December Savant study](evidence/compound-2026-12-16/README.md) compares repeated compaction, retrieval and whole-history review over gaps above two million reference tokens. It includes a real release question and separate native hook trials. The [48-hour campaign](CAMPAIGN.md) adds model-directed coding and policy tasks. See the [original experiment brief](SAVANT-SPRINT.md) and [pre-study scorecard](../docs/SCORECARD.md).
+
 Open **Study archive** with `python3 -m eye demo study` to trace results to individual score files. See the [15 December review, Swarmwire comparison and next experiments](NEXT.md) for what the evidence leaves open.
 
 The [application context trial](evidence/project-context-2026-12-15/README.md) uses the shipped project reviewer to compare recent turns, retrieval, a human decision log, and bounded conversation history. It measures exact citations and independently scores the next model's returned candidate.

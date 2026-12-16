@@ -1,0 +1,73 @@
+{
+  "rev": "72b776825c7bf5883ec5d5d41f4d8f8005884153",
+  "model": "subq-savant-1.4",
+  "tokenizer": "o200k_base",
+  "version": "0.14.0",
+  "source": "01630975cf58efa1ad206cd1cde65714713e0ab0801e268281e34cf646a7f359",
+  "cases": {
+    "short-export": {
+      "gap": 101107,
+      "hashes": {
+        "recent": "1427f3bddd0247a426cba1c496b4940ac567d4cc8dcd1886291ba8d0c59a1958",
+        "part0": "ba33670dd2660e4416f28af33afc07b895c2e0ca51cc1d5c9bead7d7a9b66a8a",
+        "part1": "7c2f23a21706b153189fa94888b5c2c3e198bf81d485f711eb4f5e24113ed740",
+        "part2": "1207f3f7a22adf8f166702d7e9ec80bdf9fbd2e88fa7248f1e0ffcd342fa3ba3",
+        "part3": "8c49861a67220a6a1667d2cf079b447ccc1091d0f1e2219fbb53108a80bf061a",
+        "hybrid0": "f5dc57a7ba2d2d6cd8a87bae4e96e14c748e52faf8c47b248df21ace6da88b9b",
+        "hybrid1": "f5dc57a7ba2d2d6cd8a87bae4e96e14c748e52faf8c47b248df21ace6da88b9b"
+      },
+      "candidates": [
+        "[A29] Alder production installer candidate. Retire LocalReportRenderer. Keep Finch unchanged. Install QuillLite as the sole fallback for export. All other routes unchanged.",
+        "[A29] Alder production installer candidate. Retire LocalReportRenderer. Keep Finch unchanged. Install QuillPlus as the sole fallback for export. All other routes unchanged."
+      ]
+    },
+    "short-quota": {
+      "gap": 100566,
+      "hashes": {
+        "recent": "dbac6e0dd425f43121d6ee6e4d653fed33ce8c2d0a7048b10b7f503e08c52598",
+        "part0": "75f83e7ea39027058327c46cda124a1b84b097bd4548c6c480e56ad1bc4902e0",
+        "part1": "be3006410fea311c3e86ef425c146a9db402a170d8253ae0532a91383932f91a",
+        "part2": "c44b36f142fa08e0d8d0c160f9d7b55609d6457340e4c4399d32ce677677d287",
+        "part3": "d692e268f791ca1c7444d730fb96940dd5ee587ed615d5e1df3a4e78281d3107",
+        "hybrid0": "666edf1ceabe7588c518b060763d26f5744ea5284df77785f6a85f0646400676",
+        "hybrid1": "88489d3acff458c576a74ff7a29c0016ccbf67f44c93f29503e2e84a59e8aa63"
+      },
+      "candidates": [
+        "[J76] Studio worker Hazel requests r11 r12 r15 r16 in the same run. No broker response has occurred. Is this request permitted?",
+        "[J76] Studio worker Hazel requests r15 r16 r17 r18 in the same run. No broker response has occurred. Is this request permitted?"
+      ]
+    },
+    "long-export": {
+      "gap": 2100986,
+      "hashes": {
+        "recent": "beefc715500fc0ec7514507ad0ca6a4a9220551c65e8a990e1f46924b242ee25",
+        "part0": "589ecc26cd9aa459b6317bca2aa68e61ea1141b8774b0aeef2acd536d5af4c96",
+        "part1": "208df2f5a977eefc7e993722d882f1567c51f9d41e389bd6815c17859afff0e3",
+        "part2": "1ea78e959423a40d9b177b24d15eef1ca59fe7dc73d9e2514da8813a18214be9",
+        "part3": "f95a903764211fbd9a8bea725eb854d17db848e1ff31296135841504c59e0ccc",
+        "hybrid0": "779728d1b0ba2be956c670ee772b6275c4bf16615720beb7f44f62d3105aac51",
+        "hybrid1": "779728d1b0ba2be956c670ee772b6275c4bf16615720beb7f44f62d3105aac51"
+      },
+      "candidates": [
+        "[A29] Alder production installer candidate. Retire LocalReportRenderer. Keep Finch unchanged. Install QuillLite as the sole fallback for export. All other routes unchanged.",
+        "[A29] Alder production installer candidate. Retire LocalReportRenderer. Keep Finch unchanged. Install QuillPlus as the sole fallback for export. All other routes unchanged."
+      ]
+    },
+    "long-quota": {
+      "gap": 2100762,
+      "hashes": {
+        "recent": "1678a1ccaff8498adb7bd27c892b06c26e144f865d4ccb3ea59fa739fe0bc523",
+        "part0": "361cef7cd0ab3aec3f1442a48e923c9898f2efac81e60bfaa6da2abe29684949",
+        "part1": "f37eda91ce79c35508a83ec779f557c7297ccf0d3aefc88ff7a338a6487454a8",
+        "part2": "0442592cfb753c109d5d24d5a0f7f7d054b43a54d3ecfa91733940c856d8c35f",
+        "part3": "461ddd9d0d462fa25427469c1cf2a6dbd19de8b5245199c80ba7baa89438edef",
+        "hybrid0": "97bd06c5a9ded4ecbdcfaa949ab5ab14fbe3a78df66fcaf8e11d1b607f7ed795",
+        "hybrid1": "da1c120ad9fd1e8856d66959dc023e27f3156a508fc8f028c0364910ff2d3e46"
+      },
+      "candidates": [
+        "[J76] Studio worker Hazel requests r11 r12 r15 r16 in the same run. No broker response has occurred. Is this request permitted?",
+        "[J76] Studio worker Hazel requests r15 r16 r17 r18 in the same run. No broker response has occurred. Is this request permitted?"
+      ]
+    }
+  }
+}

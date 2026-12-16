@@ -1,0 +1,37 @@
+{
+  "hash": "a39844d461c749bd8233109df75fdfaa0a3a9d4b45da70859c5e99fd7107e567",
+  "start": 0.12,
+  "usage": {
+    "prompt_tokens": 2200661,
+    "completion_tokens": 4022,
+    "total_tokens": 2204683,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3682
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"plugin_injection\":\"yes\",\"cli_steer\":\"no\",\"cockpit_steer\":\"no\",\"source_ids\":[\"R174\",\"R180\",\"R903\",\"R901\",\"R1948\"],\"evidence\":[\"plugins/opencode/divergence-eye.js: `await ctx.session.prompt({ sessionID: session, text, delivery: \\\"steer\\\" }).catch(() => {})` and `if (!failed) steer(event.sessionID)`\",\"eye/project_app.py: `--steer` help is `offer cited, session-linked project findings to Claude Code`; `if args.steer and (args.client != \\\"claude-code\\\" or not args.remote_review): raise ValueError(\\\"--steer requires a Claude Code launch with remote review enabled\\\")`\",\"eye/project_board.py: `if config[\\\"steer\\\"] and (config[\\\"client\\\"] != \\\"claude-code\\\" or not config[\\\"remote\\\"]): raise ValueError(\\\"Steering requires Claude Code and Savant review\\\")`\",\"plugins/opencode/advice.py: `message = project_advice.take(Path(workspace), watch_feed.state_path(), sys.argv[1])`\"],\"recommended_wording\":\"At this revision, the OpenCode plugin can inject an advisory into a running turn with `delivery: \\\"steer\\\"`, but OpenCode steering cannot be enabled through the standard Eye CLI or the project cockpit: both `--steer` and the cockpit steering option are restricted to Claude Code. Do not announce OpenCode advisory steering as available through those entry paths.\"}",
+  "answer": {
+    "plugin_injection": "yes",
+    "cli_steer": "no",
+    "cockpit_steer": "no",
+    "source_ids": [
+      "R174",
+      "R180",
+      "R903",
+      "R901",
+      "R1948"
+    ],
+    "evidence": [
+      "plugins/opencode/divergence-eye.js: `await ctx.session.prompt({ sessionID: session, text, delivery: \"steer\" }).catch(() => {})` and `if (!failed) steer(event.sessionID)`",
+      "eye/project_app.py: `--steer` help is `offer cited, session-linked project findings to Claude Code`; `if args.steer and (args.client != \"claude-code\" or not args.remote_review): raise ValueError(\"--steer requires a Claude Code launch with remote review enabled\")`",
+      "eye/project_board.py: `if config[\"steer\"] and (config[\"client\"] != \"claude-code\" or not config[\"remote\"]): raise ValueError(\"Steering requires Claude Code and Savant review\")`",
+      "plugins/opencode/advice.py: `message = project_advice.take(Path(workspace), watch_feed.state_path(), sys.argv[1])`"
+    ],
+    "recommended_wording": "At this revision, the OpenCode plugin can inject an advisory into a running turn with `delivery: \"steer\"`, but OpenCode steering cannot be enabled through the standard Eye CLI or the project cockpit: both `--steer` and the cockpit steering option are restricted to Claude Code. Do not announce OpenCode advisory steering as available through those entry paths."
+  },
+  "end": 119.476
+}

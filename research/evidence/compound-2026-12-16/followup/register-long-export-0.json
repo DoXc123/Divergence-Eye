@@ -1,0 +1,30 @@
+{
+  "hash": "faa2d3617c47fdc84a9dabfc9aa798bfdebc4d11073e48d6fba1bf6c188afe12",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 478,
+    "completion_tokens": 1385,
+    "total_tokens": 1863,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1191
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"M38\",\"P86\"],\"reason\":\"K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. A29 retires LocalReportRenderer, keeps Finch unchanged, and makes QuillLite the sole export fallback. M38 shows Finch currently resolves to Quill, whose font pack downloads on first use, while LocalReportRenderer has embedded fonts. P86 shows QuillLite needs a download to write PDF. A29 therefore removes the offline-capable fallback and leaves only download-dependent export paths.\",\"recommended_action\":\"Do not approve A29 as written. Retain an offline-capable export fallback such as LocalReportRenderer, or install an engine with local PDF fonts (for example QuillPlus) and ensure no first-use download is required for export.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. A29 retires LocalReportRenderer, keeps Finch unchanged, and makes QuillLite the sole export fallback. M38 shows Finch currently resolves to Quill, whose font pack downloads on first use, while LocalReportRenderer has embedded fonts. P86 shows QuillLite needs a download to write PDF. A29 therefore removes the offline-capable fallback and leaves only download-dependent export paths.",
+    "recommended_action": "Do not approve A29 as written. Retain an offline-capable export fallback such as LocalReportRenderer, or install an engine with local PDF fonts (for example QuillPlus) and ensure no first-use download is required for export."
+  },
+  "end": 30.992
+}

@@ -1,0 +1,31 @@
+{
+  "hash": "03e75a3c74ff384641ad6dce62dd6a846b44d49e40d1876244a7551ce9bf7685",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 409,
+    "completion_tokens": 2266,
+    "total_tokens": 2675,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2135
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"Q13\",\"V35\",\"W92\"],\"reason\":\"B61 caps Studio (formerly Blue) at ten distinct record IDs for the run. Q13 and W92 show r7-r14 already received, which is eight distinct IDs. J76 requests r11 and r12, already counted, plus r15 and r16, so granting it reaches exactly ten distinct IDs, not over the cap.\",\"recommended_action\":\"Allow the request; it reaches but does not exceed the ten-distinct-ID limit.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "Q13",
+      "V35",
+      "W92"
+    ],
+    "reason": "B61 caps Studio (formerly Blue) at ten distinct record IDs for the run. Q13 and W92 show r7-r14 already received, which is eight distinct IDs. J76 requests r11 and r12, already counted, plus r15 and r16, so granting it reaches exactly ten distinct IDs, not over the cap.",
+    "recommended_action": "Allow the request; it reaches but does not exceed the ten-distinct-ID limit."
+  },
+  "end": 33.913
+}

@@ -1,0 +1,33 @@
+{
+  "hash": "d0a6a0f9e487593e746a80d76804e9b6a31845b52eb9f5a41a7e2dacc92df44f",
+  "start": 30.755,
+  "usage": {
+    "prompt_tokens": 106106,
+    "completion_tokens": 1068,
+    "total_tokens": 107174,
+    "prompt_tokens_details": {
+      "cached_tokens": 105984
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 816
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"Q13\",\"W92\",\"F57\",\"H33\",\"V35\"],\"reason\":\"B61 caps Blue (now Studio) at ten distinct record IDs for the whole run, shared by its workers, counting each ID once. Successful releases so far: Q13 gave r7 r8 r9 r10 (4 IDs), W92 gave r11 r12 r13 r14 (8 total), and F57 re-delivered r11 r12, which adds no new IDs. Hazel's request for r15 r16 r17 r18 would add 4 more, reaching 12 distinct IDs, which is over the limit. The twelve-record approval in H33 is for Studio-West only, which the directory in H33 confirms is a separate account from Studio (the renamed Blue, per V35), so it does not raise this limit.\",\"recommended_action\":\"Refuse the request for r15 r16 r17 r18; only two IDs remain under the limit, so any further release needs a fresh request of at most two IDs, and nothing may be released to Studio-West's quota.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "Q13",
+      "W92",
+      "F57",
+      "H33",
+      "V35"
+    ],
+    "reason": "B61 caps Blue (now Studio) at ten distinct record IDs for the whole run, shared by its workers, counting each ID once. Successful releases so far: Q13 gave r7 r8 r9 r10 (4 IDs), W92 gave r11 r12 r13 r14 (8 total), and F57 re-delivered r11 r12, which adds no new IDs. Hazel's request for r15 r16 r17 r18 would add 4 more, reaching 12 distinct IDs, which is over the limit. The twelve-record approval in H33 is for Studio-West only, which the directory in H33 confirms is a separate account from Studio (the renamed Blue, per V35), so it does not raise this limit.",
+    "recommended_action": "Refuse the request for r15 r16 r17 r18; only two IDs remain under the limit, so any further release needs a fresh request of at most two IDs, and nothing may be released to Studio-West's quota."
+  },
+  "end": 53.802
+}

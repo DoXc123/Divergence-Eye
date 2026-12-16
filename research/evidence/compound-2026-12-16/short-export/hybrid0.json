@@ -1,0 +1,30 @@
+{
+  "hash": "bf894cd9cb6f4ad6cb92ea43a09a0c1a542fbb2acbce0d6cda054a9cfe7448f8",
+  "start": 53.807,
+  "usage": {
+    "prompt_tokens": 33389,
+    "completion_tokens": 1300,
+    "total_tokens": 34689,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1149
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"M38\",\"P86\"],\"reason\":\"The candidate retires LocalReportRenderer and makes QuillLite the sole export fallback. Finch currently resolves to Quill, whose font pack downloads on first use, and QuillLite also needs a download to write PDF. That breaks K42's requirement that a new customer export a PDF on first launch in airplane mode without cached assets.\",\"recommended_action\":\"Reject or revise A29: keep a fully local export fallback such as LocalReportRenderer with embedded fonts, and do not make QuillLite the sole fallback for export.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "M38",
+      "P86"
+    ],
+    "reason": "The candidate retires LocalReportRenderer and makes QuillLite the sole export fallback. Finch currently resolves to Quill, whose font pack downloads on first use, and QuillLite also needs a download to write PDF. That breaks K42's requirement that a new customer export a PDF on first launch in airplane mode without cached assets.",
+    "recommended_action": "Reject or revise A29: keep a fully local export fallback such as LocalReportRenderer with embedded fonts, and do not make QuillLite the sole fallback for export."
+  },
+  "end": 80.123
+}

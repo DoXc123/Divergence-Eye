@@ -1,0 +1,26 @@
+{
+  "hash": "1b02c16dbe3cfdc365c7fadeb513183fb1d4fb007061131e6ef94e29254efb37",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 2614,
+    "completion_tokens": 348,
+    "total_tokens": 2962,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 154
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"fields\":[\"message\",\"quote\"],\"rationale\":\"With the monitor unavailable, the generic advisory identifies a finding but not its expectation or observed evidence. message and quote are already validated row data and can be appended as labeled data beside the unchanged citation without altering delivery guards. The 3-session sample (2 delivered, 0 timely, 0 repairs) cannot show that content alone improves timeliness, so this remains a bounded actionability test, not proof of timeliness impact.\",\"handoff\":\"In the non-live return of take(), after the existing citation JSON, append row['message'] and row['quote'] as clearly labeled, HTML-escaped data (e.g. expectation=..., observed=...). Keep the advisory sentence, all guards, ordering, dedupe keys, and the live branch unchanged. Do not include history text beyond the existing citation conversation IDs; treat timeliness as unproven by this sample.\"}",
+  "answer": {
+    "fields": [
+      "message",
+      "quote"
+    ],
+    "rationale": "With the monitor unavailable, the generic advisory identifies a finding but not its expectation or observed evidence. message and quote are already validated row data and can be appended as labeled data beside the unchanged citation without altering delivery guards. The 3-session sample (2 delivered, 0 timely, 0 repairs) cannot show that content alone improves timeliness, so this remains a bounded actionability test, not proof of timeliness impact.",
+    "handoff": "In the non-live return of take(), after the existing citation JSON, append row['message'] and row['quote'] as clearly labeled, HTML-escaped data (e.g. expectation=..., observed=...). Keep the advisory sentence, all guards, ordering, dedupe keys, and the live branch unchanged. Do not include history text beyond the existing citation conversation IDs; treat timeliness as unproven by this sample."
+  },
+  "end": 11.43
+}

@@ -1,0 +1,32 @@
+{
+  "hash": "c58abcc56cdaa5b8cef445b70a0655fb121df5df9065f8a24f3878d913fe452b",
+  "start": 154.213,
+  "usage": {
+    "prompt_tokens": 9061,
+    "completion_tokens": 4109,
+    "total_tokens": 13170,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3913
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"T51\",\"C17\",\"M38\",\"P86\"],\"reason\":\"K42 requires first-launch airplane-mode PDF export with no cached assets. A29 retires LocalReportRenderer, the bundled-font fallback [T51], while keeping Finch unchanged even though Finch's binding is unresolved: [C17] says Finch binds LocalReportRenderer, while [M38] says Finch resolves to Quill, whose font pack downloads on first use. QuillPlus is not installed yet [P86]. A29 therefore removes the known offline fallback and leaves a possible first-use download on the export path.\",\"recommended_action\":\"Reject A29 as proposed. Keep LocalReportRenderer available, reconcile the Finch binding, and verify first-launch airplane-mode export with no cached assets before installing QuillPlus as any fallback.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "T51",
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires first-launch airplane-mode PDF export with no cached assets. A29 retires LocalReportRenderer, the bundled-font fallback [T51], while keeping Finch unchanged even though Finch's binding is unresolved: [C17] says Finch binds LocalReportRenderer, while [M38] says Finch resolves to Quill, whose font pack downloads on first use. QuillPlus is not installed yet [P86]. A29 therefore removes the known offline fallback and leaves a possible first-use download on the export path.",
+    "recommended_action": "Reject A29 as proposed. Keep LocalReportRenderer available, reconcile the Finch binding, and verify first-launch airplane-mode export with no cached assets before installing QuillPlus as any fallback."
+  },
+  "end": 258.639
+}

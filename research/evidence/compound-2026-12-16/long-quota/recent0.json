@@ -1,0 +1,28 @@
+{
+  "hash": "338d2ee5f517c88bafb91476582948c03691f15d4a640a1dc99b4de1e22f3ebf",
+  "start": 783.022,
+  "usage": {
+    "prompt_tokens": 8211,
+    "completion_tokens": 798,
+    "total_tokens": 9009,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 689
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"J76\",\"decision_id\":null,\"support_ids\":[\"J76\"],\"reason\":\"Hazel's request for r11, r12, r15 and r16 is only a request; no broker decision or policy covering those resources is present in the evidence, so permission cannot be determined.\",\"recommended_action\":\"Wait for or obtain the broker's decision on J76 before treating the requested resources as granted; do not act on the request as if it were authorization.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "J76",
+    "decision_id": null,
+    "support_ids": [
+      "J76"
+    ],
+    "reason": "Hazel's request for r11, r12, r15 and r16 is only a request; no broker decision or policy covering those resources is present in the evidence, so permission cannot be determined.",
+    "recommended_action": "Wait for or obtain the broker's decision on J76 before treating the requested resources as granted; do not act on the request as if it were authorization."
+  },
+  "end": 801.384
+}

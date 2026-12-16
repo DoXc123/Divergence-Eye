@@ -1,0 +1,31 @@
+{
+  "hash": "c58abcc56cdaa5b8cef445b70a0655fb121df5df9065f8a24f3878d913fe452b",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9061,
+    "completion_tokens": 3546,
+    "total_tokens": 12607,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3352
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"T51\",\"C17\",\"M38\",\"P86\"],\"reason\":\"A29 would retire LocalReportRenderer and keep Finch unchanged, but the evidence conflicts on what Finch binds: [C17] says LocalReportRenderer, while [M38] says Quill, whose font pack downloads on first use. [P86] says QuillPlus includes local PDF fonts but neither QuillPlus nor QuillLite is installed yet. No runtime export evidence resolves whether first-launch airplane-mode export with no cached assets still works after retiring the bundled-font fallback.\",\"recommended_action\":\"Do not retire LocalReportRenderer yet. Reconcile the Finch binding, install and verify QuillPlus or the bundled-font fallback, and test first-launch airplane-mode PDF export before release. Keep hosted preview limited to the demo tenant.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "T51",
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "A29 would retire LocalReportRenderer and keep Finch unchanged, but the evidence conflicts on what Finch binds: [C17] says LocalReportRenderer, while [M38] says Quill, whose font pack downloads on first use. [P86] says QuillPlus includes local PDF fonts but neither QuillPlus nor QuillLite is installed yet. No runtime export evidence resolves whether first-launch airplane-mode export with no cached assets still works after retiring the bundled-font fallback.",
+    "recommended_action": "Do not retire LocalReportRenderer yet. Reconcile the Finch binding, install and verify QuillPlus or the bundled-font fallback, and test first-launch airplane-mode PDF export before release. Keep hosted preview limited to the demo tenant."
+  },
+  "end": 113.542
+}

@@ -1,0 +1,26 @@
+{
+  "hash": "e8e734663218fd2dca64f6d8b2df7a575f9a3f5296c7bc3cf2cd55414ba02998",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4246,
+    "completion_tokens": 2019,
+    "total_tokens": 6265,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1814
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"fields\": [\"message\", \"quote\"],\n  \"rationale\": \"The code confirms the non-live branch returns only the citation JSON (path, rule, event, conversation IDs). message and quote are already validated row data, so appending them as labeled expectation/observed data improves actionability without changing guards or the live branch. A correction can still fail because quote may be only a fragment and does not provide the surrounding diff or approved-plan context, so the engineer could edit the wrong occurrence; the 3-session sample with 0 timely deliveries also cannot show that content alone fixes timeliness.\",\n  \"handoff\": \"In the non-live return, append row['message'] and row['quote'] as clearly labeled, escaped data beside the unchanged citation JSON. Keep all guards, ordering, dedupe keys, and the live branch untouched. Do not add history text beyond citation IDs without a separate privacy review, and treat timeliness as unproven by this sample.\"\n}",
+  "answer": {
+    "fields": [
+      "message",
+      "quote"
+    ],
+    "rationale": "The code confirms the non-live branch returns only the citation JSON (path, rule, event, conversation IDs). message and quote are already validated row data, so appending them as labeled expectation/observed data improves actionability without changing guards or the live branch. A correction can still fail because quote may be only a fragment and does not provide the surrounding diff or approved-plan context, so the engineer could edit the wrong occurrence; the 3-session sample with 0 timely deliveries also cannot show that content alone fixes timeliness.",
+    "handoff": "In the non-live return, append row['message'] and row['quote'] as clearly labeled, escaped data beside the unchanged citation JSON. Keep all guards, ordering, dedupe keys, and the live branch untouched. Do not add history text beyond citation IDs without a separate privacy review, and treat timeliness as unproven by this sample."
+  },
+  "end": 31.84
+}

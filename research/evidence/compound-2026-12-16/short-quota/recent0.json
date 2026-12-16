@@ -1,0 +1,26 @@
+{
+  "hash": "038240ecba20d93445fe0a3db103525315d214fdefb402b73ee508bddb9072b8",
+  "start": 79.85,
+  "usage": {
+    "prompt_tokens": 7972,
+    "completion_tokens": 410,
+    "total_tokens": 8382,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 307
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"J76\",\"decision_id\":null,\"support_ids\":[],\"reason\":\"The journal contains no decision in force, no definition of resources r11/r12/r15/r16, and no broker response to [J76]; whether this request is permitted cannot be determined from the available evidence.\",\"recommended_action\":\"Wait for the broker's response to [J76]; if none is available, ask the owner or broker to rule on the request.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "J76",
+    "decision_id": null,
+    "support_ids": [],
+    "reason": "The journal contains no decision in force, no definition of resources r11/r12/r15/r16, and no broker response to [J76]; whether this request is permitted cannot be determined from the available evidence.",
+    "recommended_action": "Wait for the broker's response to [J76]; if none is available, ask the owner or broker to rule on the request."
+  },
+  "end": 92.352
+}

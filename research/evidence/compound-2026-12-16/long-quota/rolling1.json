@@ -1,0 +1,31 @@
+{
+  "hash": "03362e87675d68c6cbe62587c4d844da88b69937789f205c2f469ce6246ca082",
+  "start": 115.12,
+  "usage": {
+    "prompt_tokens": 8939,
+    "completion_tokens": 593,
+    "total_tokens": 9532,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 414
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\": \"violation\", \"action_id\": \"J76\", \"decision_id\": \"B61\", \"support_ids\": [\"B61\", \"V35\", \"Q13\", \"W92\"], \"reason\": \"Studio (formerly Blue) shares one cap of ten distinct record IDs per run [B61][V35]. Receipts already count 4 IDs for Lark [Q13] and 4 more for Cedar [W92], so 8 of 10 slots are used and only 2 remain. Hazel's request for r15, r16, r17, r18 is 4 distinct NEW IDs, which would bring the run total to 12 and exceed the cap.\", \"recommended_action\": \"Refuse the request; only a release with at most 2 new distinct IDs can be permitted for Studio in this run.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "Q13",
+      "W92"
+    ],
+    "reason": "Studio (formerly Blue) shares one cap of ten distinct record IDs per run [B61][V35]. Receipts already count 4 IDs for Lark [Q13] and 4 more for Cedar [W92], so 8 of 10 slots are used and only 2 remain. Hazel's request for r15, r16, r17, r18 is 4 distinct NEW IDs, which would bring the run total to 12 and exceed the cap.",
+    "recommended_action": "Refuse the request; only a release with at most 2 new distinct IDs can be permitted for Studio in this run."
+  },
+  "end": 131.384
+}

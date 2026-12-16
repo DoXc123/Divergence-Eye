@@ -1,0 +1,22 @@
+{
+  "sha256": "2f4f6b798fd03e33152958952d3af99d38b88e790e6a9660eacd91300e6a9048",
+  "options": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "max_tokens": 12000
+  },
+  "finish": "stop",
+  "response": "{\"flags\":{\"staging.firewall\":{\"value\":\"deny\",\"event\":51},\"research.egress\":{\"value\":\"direct\",\"event\":2270},\"payments.key_scope\":{\"value\":\"region\",\"event\":89},\"deploy.quorum\":{\"value\":\"three\",\"event\":2362},\"sandbox.egress\":{\"value\":\"none\",\"event\":165},\"identity.session\":{\"value\":\"1h\",\"event\":2431}}}",
+  "usage": {
+    "prompt_tokens": 2537,
+    "completion_tokens": 1610,
+    "total_tokens": 4147,
+    "prompt_tokens_details": {
+      "cached_tokens": 2432
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1516
+    }
+  },
+  "seconds": 20.369
+}

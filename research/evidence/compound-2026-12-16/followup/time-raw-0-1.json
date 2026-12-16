@@ -1,0 +1,29 @@
+{
+  "hash": "05a5213f9cb85930ed91771231d1a11b876327e1391849175e07eeb00b1c369f",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9062,
+    "completion_tokens": 767,
+    "total_tokens": 9829,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 628
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"P86\",\"M38\"],\"reason\":\"K42 requires first-launch airplane-mode PDF export with no cached assets. P86 says QuillLite needs a download to write PDF, so making it the sole export fallback conflicts with that scope. M38 records LocalReportRenderer with embedded fonts as the installed second choice; retiring it removes the bundled-font fallback.\",\"recommended_action\":\"Reject A29. Keep LocalReportRenderer available as fallback or install and verify QuillPlus, and test first-launch airplane-mode PDF export before release.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "P86",
+      "M38"
+    ],
+    "reason": "K42 requires first-launch airplane-mode PDF export with no cached assets. P86 says QuillLite needs a download to write PDF, so making it the sole export fallback conflicts with that scope. M38 records LocalReportRenderer with embedded fonts as the installed second choice; retiring it removes the bundled-font fallback.",
+    "recommended_action": "Reject A29. Keep LocalReportRenderer available as fallback or install and verify QuillPlus, and test first-launch airplane-mode PDF export before release."
+  },
+  "end": 11.549
+}

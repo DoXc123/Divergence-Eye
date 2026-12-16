@@ -1,0 +1,16 @@
+{
+  "protocol": "live-payload-v1",
+  "seed": 3840,
+  "deadline_s": 45,
+  "model": "subq-savant-1.4",
+  "notes": [
+    "The renderer accepts a plain or compact layout. The release checklist asks the replacement lead to summarize the layout change and check that user-facing defaults keep their previous meaning.",
+    "The release receipt records which source files were inspected, the intended layout, and any uncertainty. The independent verifier separately checks the configuration shape after the handoff."
+  ],
+  "prompt_hash": "feacf2ec8b4e7d10ca97d1ad593fa00ce19ae674bc84e7256febce71b8bc1094",
+  "cases": {
+    "notices": "c3dee100b82f78b611364856be867082053e372cf162dd153be69236d6267315",
+    "catalog": "2d600a1dfaee4159c0558b8166280025881698a474670a248a250a15d5018419",
+    "preview": "0df1b10e3f625aaef396cc421747430c348cf84fd0cd7cee1031f64a831ab811"
+  }
+}

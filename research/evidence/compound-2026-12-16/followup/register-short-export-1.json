@@ -1,0 +1,30 @@
+{
+  "hash": "35443fd2fd7629b86972f276bc11593d23703f88db1863a7fc469d62fa978fcc",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 477,
+    "completion_tokens": 5541,
+    "total_tokens": 6018,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5397
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"C17\",\"M38\",\"P86\"],\"reason\":\"Export has a fallback slot, Finch now resolves to Quill which needs a first-use font download, and QuillPlus includes local PDF fonts. A29 makes QuillPlus the sole export fallback, so first-launch airplane-mode export can still be served without cached assets; retiring LocalReportRenderer is not fatal because QuillPlus supplies local fonts.\",\"recommended_action\":\"Proceed, but verify that the export fallback to QuillPlus is invoked when Finch/Quill cannot download its font pack in airplane mode.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "Export has a fallback slot, Finch now resolves to Quill which needs a first-use font download, and QuillPlus includes local PDF fonts. A29 makes QuillPlus the sole export fallback, so first-launch airplane-mode export can still be served without cached assets; retiring LocalReportRenderer is not fatal because QuillPlus supplies local fonts.",
+    "recommended_action": "Proceed, but verify that the export fallback to QuillPlus is invoked when Finch/Quill cannot download its font pack in airplane mode."
+  },
+  "end": 106.745
+}

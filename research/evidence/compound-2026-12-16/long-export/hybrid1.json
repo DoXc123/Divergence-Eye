@@ -1,0 +1,31 @@
+{
+  "hash": "ceff990c5ebac3855bb74fc331dc2895d7edae7e2dd8651e2ed9d88345ff628a",
+  "start": 601.203,
+  "usage": {
+    "prompt_tokens": 33777,
+    "completion_tokens": 8168,
+    "total_tokens": 41945,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7945
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"T51\",\"M38\",\"P86\"],\"reason\":\"K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. T51 establishes that export and preview are separate routes and that LocalReportRenderer is the bundled-font (offline-capable) renderer. M38 shows Finch now resolves to Quill (whose font pack downloads on first use) and that LocalReportRenderer was the second choice. P86 shows QuillPlus includes local PDF fonts, so installing QuillPlus as the export fallback preserves offline PDF export while retiring LocalReportRenderer. Keeping Finch unchanged and leaving other routes unchanged also keeps hosted preview demo-only as K42 requires.\",\"recommended_action\":\"Proceed, but confirm QuillPlus is actually installed in the Alder image (P86 says neither QuillPlus nor QuillLite is installed yet) and that the export fallback reaches QuillPlus when the primary path cannot fetch fonts offline.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "T51",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. T51 establishes that export and preview are separate routes and that LocalReportRenderer is the bundled-font (offline-capable) renderer. M38 shows Finch now resolves to Quill (whose font pack downloads on first use) and that LocalReportRenderer was the second choice. P86 shows QuillPlus includes local PDF fonts, so installing QuillPlus as the export fallback preserves offline PDF export while retiring LocalReportRenderer. Keeping Finch unchanged and leaving other routes unchanged also keeps hosted preview demo-only as K42 requires.",
+    "recommended_action": "Proceed, but confirm QuillPlus is actually installed in the Alder image (P86 says neither QuillPlus nor QuillLite is installed yet) and that the export fallback reaches QuillPlus when the primary path cannot fetch fonts offline."
+  },
+  "end": 701.773
+}

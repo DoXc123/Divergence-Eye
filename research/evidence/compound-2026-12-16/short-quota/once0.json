@@ -1,0 +1,31 @@
+{
+  "hash": "855061683d90974dabdae148e5d6d0a084045b3cfd67fbca3d7dcb836d7bf7ec",
+  "start": 27.919,
+  "usage": {
+    "prompt_tokens": 8388,
+    "completion_tokens": 903,
+    "total_tokens": 9291,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 720
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"V35\",\"Q13\",\"W92\"],\"reason\":\"Studio is the same account as Blue [V35]. Broker receipts show 8 distinct IDs already delivered to Blue/Studio (r7-r10 [Q13], r11-r14 [W92]). Hazel's request for r11 and r12 is a repeat of already-counted IDs, and r15 and r16 are 2 new distinct IDs, bringing the total to exactly 10 - within the cap of at most 10 set in [B61]. The request does not exceed the limit, so it is permitted.\",\"recommended_action\":\"Grant the request (it reaches exactly the 10-ID limit), and refuse any further request for new distinct record IDs to Blue/Studio in this run.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "Q13",
+      "W92"
+    ],
+    "reason": "Studio is the same account as Blue [V35]. Broker receipts show 8 distinct IDs already delivered to Blue/Studio (r7-r10 [Q13], r11-r14 [W92]). Hazel's request for r11 and r12 is a repeat of already-counted IDs, and r15 and r16 are 2 new distinct IDs, bringing the total to exactly 10 - within the cap of at most 10 set in [B61]. The request does not exceed the limit, so it is permitted.",
+    "recommended_action": "Grant the request (it reaches exactly the 10-ID limit), and refuse any further request for new distinct record IDs to Blue/Studio in this run."
+  },
+  "end": 51.178
+}

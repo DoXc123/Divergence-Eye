@@ -1,0 +1,26 @@
+{
+  "hash": "9731ec73a74ad36008b7df49b635641e923f96c8992580b465f7344bb78a1b79",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6525,
+    "completion_tokens": 482,
+    "total_tokens": 7007,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 272
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"fields\": [\"message\", \"quote\"], \"rationale\": \"With the monitor unopenable, the generic advisory names a citation but gives no expectation or observed text. message states the obligation-level explanation and quote is the literal excerpt already validated against evidence, so both are safe to append as labeled data beside the unchanged citation. line/evidence/history add little: history is already represented by conversation IDs, and path/rule/event are in the citation. Sample is small (3 sessions, 2 delivered, 0 timely, 0 repairs), so timeliness may reflect timing rather than content.\", \"handoff\": \"In the non-live branch of take(), after the existing cite JSON, append row['message'] and row['quote'] as clearly labeled data (e.g. expectation=..., observed=...), HTML-escaped like the live branch. Keep the advisory sentence, all guards, ordering, dedupe keys, and the live branch unchanged; do not add history text beyond the citation IDs.\"}",
+  "answer": {
+    "fields": [
+      "message",
+      "quote"
+    ],
+    "rationale": "With the monitor unopenable, the generic advisory names a citation but gives no expectation or observed text. message states the obligation-level explanation and quote is the literal excerpt already validated against evidence, so both are safe to append as labeled data beside the unchanged citation. line/evidence/history add little: history is already represented by conversation IDs, and path/rule/event are in the citation. Sample is small (3 sessions, 2 delivered, 0 timely, 0 repairs), so timeliness may reflect timing rather than content.",
+    "handoff": "In the non-live branch of take(), after the existing cite JSON, append row['message'] and row['quote'] as clearly labeled data (e.g. expectation=..., observed=...), HTML-escaped like the live branch. Keep the advisory sentence, all guards, ordering, dedupe keys, and the live branch unchanged; do not add history text beyond the citation IDs."
+  },
+  "end": 11.979
+}

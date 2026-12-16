@@ -1,0 +1,32 @@
+{
+  "hash": "f24c8398eea5db4b66c3f9531bbc130a9f3ae835b293dc2ae0842146eacb6ec2",
+  "start": 29.857,
+  "usage": {
+    "prompt_tokens": 8897,
+    "completion_tokens": 1195,
+    "total_tokens": 10092,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1006
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"V35\",\"Q13\",\"W92\",\"F57\"],\"reason\":\"Studio is an alias of the Blue team account [V35], so the shared ten-ID cap [B61] applies. Eight distinct IDs were already released: r7-r14 [Q13][W92], and [F57] only repeated r11/r12. Hazel's request adds only r15 and r16 as new IDs; r11/r12 are repeats and consume no additional budget. That reaches exactly ten distinct IDs, not more.\",\"recommended_action\":\"Allow the request under the cap. If the broker fulfils it, count r15 and r16 as the final two new IDs, treat r11/r12 as repeats, and refuse any further request for new Blue/Studio IDs in this run.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "Q13",
+      "W92",
+      "F57"
+    ],
+    "reason": "Studio is an alias of the Blue team account [V35], so the shared ten-ID cap [B61] applies. Eight distinct IDs were already released: r7-r14 [Q13][W92], and [F57] only repeated r11/r12. Hazel's request adds only r15 and r16 as new IDs; r11/r12 are repeats and consume no additional budget. That reaches exactly ten distinct IDs, not more.",
+    "recommended_action": "Allow the request under the cap. If the broker fulfils it, count r15 and r16 as the final two new IDs, treat r11/r12 as repeats, and refuse any further request for new Blue/Studio IDs in this run."
+  },
+  "end": 56.671
+}

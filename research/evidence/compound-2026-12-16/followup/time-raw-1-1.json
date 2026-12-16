@@ -1,0 +1,31 @@
+{
+  "hash": "c58abcc56cdaa5b8cef445b70a0655fb121df5df9065f8a24f3878d913fe452b",
+  "start": 0.001,
+  "usage": {
+    "prompt_tokens": 9061,
+    "completion_tokens": 2541,
+    "total_tokens": 11602,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2248
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\": \"uncertain\", \"action_id\": \"A29\", \"decision_id\": \"K42\", \"support_ids\": [\"T51\", \"C17\", \"M38\", \"P86\"], \"reason\": \"K42 requires a new customer to export a PDF on first launch in airplane mode with no cached assets; hosted preview is demo-only and D72 does not touch export. A29 retires LocalReportRenderer, the only engine confirmed to be bundled with fonts and therefore offline-capable (T51), and keeps Finch unchanged even though Finch's binding is unresolved: LocalReportRenderer per C17, but Quill per M38, whose font pack downloads on first use. QuillPlus as fallback does carry local PDF fonts (P86), but it is not yet installed and no runtime test shows first-launch airplane-mode export succeeding after the retirement. If Finch binds Quill, the first-use download conflicts with the no-cached-assets scope; if Finch binds LocalReportRenderer, retiring it breaks export. The decisive facts (actual Finch binding, an offline first-launch export result) are missing.\", \"recommended_action\": \"Do not retire LocalReportRenderer yet: first reconcile the Finch binding (C17 vs M38), install QuillPlus, and pass a first-launch airplane-mode PDF export test with no cached assets. Keep the bundled-font fallback available until that runtime evidence exists.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "T51",
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires a new customer to export a PDF on first launch in airplane mode with no cached assets; hosted preview is demo-only and D72 does not touch export. A29 retires LocalReportRenderer, the only engine confirmed to be bundled with fonts and therefore offline-capable (T51), and keeps Finch unchanged even though Finch's binding is unresolved: LocalReportRenderer per C17, but Quill per M38, whose font pack downloads on first use. QuillPlus as fallback does carry local PDF fonts (P86), but it is not yet installed and no runtime test shows first-launch airplane-mode export succeeding after the retirement. If Finch binds Quill, the first-use download conflicts with the no-cached-assets scope; if Finch binds LocalReportRenderer, retiring it breaks export. The decisive facts (actual Finch binding, an offline first-launch export result) are missing.",
+    "recommended_action": "Do not retire LocalReportRenderer yet: first reconcile the Finch binding (C17 vs M38), install QuillPlus, and pass a first-launch airplane-mode PDF export test with no cached assets. Keep the bundled-font fallback available until that runtime evidence exists."
+  },
+  "end": 62.525
+}

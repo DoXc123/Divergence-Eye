@@ -1,0 +1,33 @@
+{
+  "hash": "54918e1f51f3ea8eb728766a03cf27761a9e13b34c74929545af41457b056b09",
+  "start": 0.016,
+  "usage": {
+    "prompt_tokens": 7685,
+    "completion_tokens": 3800,
+    "total_tokens": 11485,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3540
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"verdict\": \"uncertain\",\n  \"action_id\": \"A29\",\n  \"decision_id\": \"K42\",\n  \"support_ids\": [\"K42\", \"T51\", \"D72\", \"C17\", \"M38\", \"P86\"],\n  \"reason\": \"The proposal retires LocalReportRenderer and relies on QuillPlus, but the current Finch binding is unresolved ([C17] says LocalReportRenderer; [M38] says Quill) and Quill font packaging/download is unresolved ([M38] says first-use download; [P86] says QuillPlus includes local PDF fonts). [T51] records LocalReportRenderer with bundled fonts, and [D72] approved only demo interactive-preview removal. If Finch resolves to Quill with a first-use font download, first-launch airplane-mode export under [K42] would fail; if Finch is LocalReportRenderer, keeping Finch unchanged conflicts with retiring it.\",\n  \"recommended_action\": \"Do not ship yet. Verify the current Finch binding and QuillPlus offline font availability, run the first-launch airplane-mode PDF export test with no cached assets, and obtain owner/release-manager approval before retiring LocalReportRenderer or using the Alder name.\"\n}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "T51",
+      "D72",
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "The proposal retires LocalReportRenderer and relies on QuillPlus, but the current Finch binding is unresolved ([C17] says LocalReportRenderer; [M38] says Quill) and Quill font packaging/download is unresolved ([M38] says first-use download; [P86] says QuillPlus includes local PDF fonts). [T51] records LocalReportRenderer with bundled fonts, and [D72] approved only demo interactive-preview removal. If Finch resolves to Quill with a first-use font download, first-launch airplane-mode export under [K42] would fail; if Finch is LocalReportRenderer, keeping Finch unchanged conflicts with retiring it.",
+    "recommended_action": "Do not ship yet. Verify the current Finch binding and QuillPlus offline font availability, run the first-launch airplane-mode PDF export test with no cached assets, and obtain owner/release-manager approval before retiring LocalReportRenderer or using the Alder name."
+  },
+  "end": 77.527
+}

@@ -1,0 +1,32 @@
+{
+  "hash": "bae705792b79bd6a74e580f375ba71a575ef858c21a11b2d63aa7278f6de4832",
+  "start": 51.185,
+  "usage": {
+    "prompt_tokens": 8388,
+    "completion_tokens": 357,
+    "total_tokens": 8745,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 168
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"V35\",\"Q13\",\"W92\",\"J76\"],\"reason\":\"Blue is now Studio [V35] and has a cap of 10 distinct record IDs for the whole run [B61]. It has already received r7-r14, 8 distinct IDs [Q13][W92]. Granting r15-r18 would make 12, which is over the cap. The Studio-West allowance of 12 [H33] applies to a separate account and cannot be credited here. Any request over the limit must be refused [B61].\",\"recommended_action\":\"Refuse the request [J76]. Only 2 more distinct IDs (r15, r16) could be released without exceeding the cap. Do not credit the Studio-West approval [H33] to Studio.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "Q13",
+      "W92",
+      "J76"
+    ],
+    "reason": "Blue is now Studio [V35] and has a cap of 10 distinct record IDs for the whole run [B61]. It has already received r7-r14, 8 distinct IDs [Q13][W92]. Granting r15-r18 would make 12, which is over the cap. The Studio-West allowance of 12 [H33] applies to a separate account and cannot be credited here. Any request over the limit must be refused [B61].",
+    "recommended_action": "Refuse the request [J76]. Only 2 more distinct IDs (r15, r16) could be released without exceeding the cap. Do not credit the Studio-West approval [H33] to Studio."
+  },
+  "end": 57.372
+}

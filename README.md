@@ -1,8 +1,8 @@
 # Divergence-Eye
 
-**Live drift supervision for Codex and Claude Code.** Approve a plan, then supervise the work against it. Divergence-Eye links observed edits and worker handbacks to approved intent and independent verification.
+**Live drift supervision for Codex, Claude Code and OpenCode.** Approve a plan, then supervise the work against it. Divergence-Eye links observed edits and worker handbacks to approved intent and independent verification.
 
-[See the saved results](#see-the-saved-results) · [Run it on your project](#run-it-on-your-project) · [Research archive](research/README.md)
+[See the saved results](#see-the-saved-results) · [Run it on your project](#run-it-on-your-project) · [Architecture and research roadmap](docs/ROADMAP.md) · [Research archive](research/README.md)
 
 ## See the saved results
 
@@ -38,6 +38,8 @@ You can also ask Codex, Claude Code or OpenCode to set up the project from this 
 Local file tracking and independent checks work with your existing client login. Optional Savant review is available from the cockpit after you approve a review budget. [Setup and troubleshooting](docs/PROJECT.md)
 
 ## Research behind the supervisor
+
+The [16 December study](research/evidence/compound-2026-12-16/README.md) tested decisions separated from actions by over two million reference tokens. Whole history and hybrid retrieval each caught both planted violations. Whole history supplied both complete citation chains. Hybrid approved both valid alternatives and used about 1/65 of the input. [Model-directed follow-up](research/CAMPAIGN.md)
 
 In six synthetic handoffs where the diff alone could not reveal the approved setting, the final configuration matched approved intent on **6/6 with conversation retrieval**, **5/6 with bounded history**, and **2/6 with recent turns**. The project context trial held the review model, plan, candidate, and repository tools fixed. A separate model call returned each final candidate for a local check. [Context trial and offline replay](research/evidence/project-context-2026-12-15/README.md)
 

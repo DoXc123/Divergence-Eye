@@ -1,0 +1,22 @@
+{
+  "model": "subq-savant-1.4",
+  "inputs": [
+    ".eye/compound/brief.md"
+  ],
+  "seconds": 80.9,
+  "turns": 1,
+  "usage": [
+    {
+      "prompt_tokens": 133,
+      "completion_tokens": 3834,
+      "total_tokens": 3967,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3099
+      }
+    }
+  ],
+  "finish_reason": "stop"
+}

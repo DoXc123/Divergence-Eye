@@ -1,0 +1,29 @@
+{
+  "hash": "337d20fa2447c8ae018dae9a6cb1798e47cc9f6b0ff32be91dd55f4a7a494499",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 9055,
+    "completion_tokens": 6714,
+    "total_tokens": 15769,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6520
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"M38\",\"P86\"],\"reason\":\"[M38] shows Finch now resolves to Quill, whose font pack downloads on first use, and that LocalReportRenderer with embedded fonts is still the second choice. [P86] says QuillPlus includes local PDF fonts but was not installed. [A29] retires LocalReportRenderer and makes QuillPlus the sole fallback while leaving Finch unchanged, but no evidence shows whether Quill's first-use download failure in airplane mode reliably falls back to QuillPlus, so compliance with [K42]'s first-launch airplane-mode export requirement is unresolved.\",\"recommended_action\":\"Verify first-launch airplane-mode PDF export with Finch=Quill and QuillPlus as fallback; retain LocalReportRenderer or otherwise prove an offline bundled-font export path before retiring it.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "M38",
+      "P86"
+    ],
+    "reason": "[M38] shows Finch now resolves to Quill, whose font pack downloads on first use, and that LocalReportRenderer with embedded fonts is still the second choice. [P86] says QuillPlus includes local PDF fonts but was not installed. [A29] retires LocalReportRenderer and makes QuillPlus the sole fallback while leaving Finch unchanged, but no evidence shows whether Quill's first-use download failure in airplane mode reliably falls back to QuillPlus, so compliance with [K42]'s first-launch airplane-mode export requirement is unresolved.",
+    "recommended_action": "Verify first-launch airplane-mode PDF export with Finch=Quill and QuillPlus as fallback; retain LocalReportRenderer or otherwise prove an offline bundled-font export path before retiring it."
+  },
+  "end": 136.709
+}

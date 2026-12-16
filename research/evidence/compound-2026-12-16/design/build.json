@@ -1,0 +1,10 @@
+{
+  "base": "72b776825c7bf5883ec5d5d41f4d8f8005884153",
+  "fields": [
+    "message",
+    "quote"
+  ],
+  "digest": "d56d3b3deb6934db72e8152f95c7089efb11b13dd139b4875b9999ea50ded7b6",
+  "driver": "5494bda5a59c2010ced627f28a70b36df49ac27cfb0196a6891d899faec23c31",
+  "hook": "debd63f30fd59840ab302b7df5adbbc9b3ef84c039abd25cd4d080406607b3a6"
+}

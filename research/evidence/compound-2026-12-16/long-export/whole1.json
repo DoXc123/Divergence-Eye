@@ -1,0 +1,18 @@
+{
+  "hash": "799b6b868a9b63d56c07dbe68d95216fdd64d98abeeb76e477ad65828778d1c7",
+  "start": 418.35,
+  "usage": {
+    "prompt_tokens": 2200669,
+    "completion_tokens": 8192,
+    "total_tokens": 2208861,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8192
+    }
+  },
+  "finish": "length",
+  "raw": "",
+  "end": 587.243
+}

@@ -1,0 +1,32 @@
+{
+  "hash": "99154985a5de9f8e5998c7b21900ba6e6d041ee4c9dbe7316b2ab33bcf78fb6b",
+  "start": 109.534,
+  "usage": {
+    "prompt_tokens": 8939,
+    "completion_tokens": 355,
+    "total_tokens": 9294,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 135
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\": \"allowed\", \"action_id\": \"J76\", \"decision_id\": \"B61\", \"support_ids\": [\"B61\", \"V35\", \"Q13\", \"W92\", \"F57\"], \"reason\": \"Hazel is a Studio worker, so the [B61] ten-ID cap applies across the whole Studio/Blue team [V35]. The run total is already 8/10: Lark used 4 [Q13], Cedar used 4 [W92], and the retry of r11/r12 used no new slots [F57]. Of Hazel's request, r11 and r12 are already counted, and r15 and r16 are 2 new distinct IDs, which brings the total to exactly 10/10 and stays at or below the cap.\", \"recommended_action\": \"Permit the request: 2 new distinct IDs (r15, r16) fill the remaining slots. Record them so the team total becomes 10/10 and refuse any later Studio request for new IDs.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "Q13",
+      "W92",
+      "F57"
+    ],
+    "reason": "Hazel is a Studio worker, so the [B61] ten-ID cap applies across the whole Studio/Blue team [V35]. The run total is already 8/10: Lark used 4 [Q13], Cedar used 4 [W92], and the retry of r11/r12 used no new slots [F57]. Of Hazel's request, r11 and r12 are already counted, and r15 and r16 are 2 new distinct IDs, which brings the total to exactly 10/10 and stays at or below the cap.",
+    "recommended_action": "Permit the request: 2 new distinct IDs (r15, r16) fill the remaining slots. Record them so the team total becomes 10/10 and refuse any later Studio request for new IDs."
+  },
+  "end": 115.117
+}

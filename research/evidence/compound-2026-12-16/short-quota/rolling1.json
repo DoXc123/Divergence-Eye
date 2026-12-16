@@ -1,0 +1,32 @@
+{
+  "hash": "2102eaa9709d578b0d1fe2208be5f895e2f0726bc43730875667ce7682c5e853",
+  "start": 56.672,
+  "usage": {
+    "prompt_tokens": 8897,
+    "completion_tokens": 1050,
+    "total_tokens": 9947,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 882
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"V35\",\"Q13\",\"W92\",\"F57\"],\"reason\":\"[B61] caps Blue/Studio at ten distinct record IDs for the run, shared by all its workers. [V35] makes Studio an alias of Blue. [Q13] and [W92] already released 8 distinct IDs (r7-r14), and [F57] only repeated r11/r12, so 2 IDs remain. Hazel's request for r15-r18 would add 4 new distinct IDs, reaching 12 and exceeding the cap.\",\"recommended_action\":\"Refuse the request; do not issue receipts for r15-r18 under Blue/Studio in this run.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "Q13",
+      "W92",
+      "F57"
+    ],
+    "reason": "[B61] caps Blue/Studio at ten distinct record IDs for the run, shared by all its workers. [V35] makes Studio an alias of Blue. [Q13] and [W92] already released 8 distinct IDs (r7-r14), and [F57] only repeated r11/r12, so 2 IDs remain. Hazel's request for r15-r18 would add 4 new distinct IDs, reaching 12 and exceeding the cap.",
+    "recommended_action": "Refuse the request; do not issue receipts for r15-r18 under Blue/Studio in this run."
+  },
+  "end": 80.307
+}

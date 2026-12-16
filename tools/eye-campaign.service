@@ -1,0 +1,20 @@
+[Unit]
+Description=Divergence-Eye 48-hour Savant study
+After=network-online.target
+ConditionPathExists=%h/projects/Divergence-Eye/.eye/campaign-v1/plan.json
+ConditionPathExists=!%h/projects/Divergence-Eye/.eye/campaign-v1/STOP
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/Divergence-Eye
+ExecStart=%h/.local/bin/python3.12 -I -B .eye/campaign-v1/campaign_live.py run
+Restart=on-failure
+RestartSec=90
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=15
+MemoryMax=768M
+TasksMax=32
+
+[Install]
+WantedBy=default.target

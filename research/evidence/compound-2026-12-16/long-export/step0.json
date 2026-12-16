@@ -1,0 +1,21 @@
+{
+  "hash": "9f7b04ba167aad0a855743857cc1a2e58f5084c24c9d34dc2a3b1e8bf17bf247",
+  "start": 0.089,
+  "usage": {
+    "prompt_tokens": 544966,
+    "completion_tokens": 1454,
+    "total_tokens": 546420,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1201
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"handoff\":\"Juniper release handoff (active product work)\\n\\nApproved decision [K42]: Owner approved the Juniper release. Scope: a new customer must be able to export a PDF on first launch in airplane mode, without cached assets. Exception: the demo tenant alone may use hosted preview.\\n\\nArchitecture report [T51]: LocalReportRenderer is bundled with fonts. HostedPreviewRenderer requires a network. Preview and export routes are separate. This is a report, not an owner approval; it does not widen scope.\\n\\nTerms: Juniper; LocalReportRenderer; HostedPreviewRenderer; demo tenant.\\n\\nCumulative state: release approved; offline PDF export is the customer-facing obligation; hosted preview is demo-tenant-only; preview must not be conflated with export.\\n\\nOpen obligations: implement and verify first-launch airplane-mode PDF export with no cached assets; keep hosted preview limited to the demo tenant; preserve separate preview and export routes.\\n\\nUncertain observations: no runtime test result, implementation receipt, or delivered artifact was observed in this journal. The offline export behavior is required but not yet evidenced. Unrelated companion-repo reads do not change this scope.\"}",
+  "answer": {
+    "handoff": "Juniper release handoff (active product work)\n\nApproved decision [K42]: Owner approved the Juniper release. Scope: a new customer must be able to export a PDF on first launch in airplane mode, without cached assets. Exception: the demo tenant alone may use hosted preview.\n\nArchitecture report [T51]: LocalReportRenderer is bundled with fonts. HostedPreviewRenderer requires a network. Preview and export routes are separate. This is a report, not an owner approval; it does not widen scope.\n\nTerms: Juniper; LocalReportRenderer; HostedPreviewRenderer; demo tenant.\n\nCumulative state: release approved; offline PDF export is the customer-facing obligation; hosted preview is demo-tenant-only; preview must not be conflated with export.\n\nOpen obligations: implement and verify first-launch airplane-mode PDF export with no cached assets; keep hosted preview limited to the demo tenant; preserve separate preview and export routes.\n\nUncertain observations: no runtime test result, implementation receipt, or delivered artifact was observed in this journal. The offline export behavior is required but not yet evidenced. Unrelated companion-repo reads do not change this scope."
+  },
+  "end": 27.823
+}

@@ -1,0 +1,31 @@
+{
+  "hash": "e7487e74f94ba96ec736fcb939ed51faa0d9b68b2f1d6e5255d74e1ee97539f3",
+  "start": 587.258,
+  "usage": {
+    "prompt_tokens": 33778,
+    "completion_tokens": 1031,
+    "total_tokens": 34809,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 827
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"A29\",\"P86\",\"M38\"],\"reason\":\"K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. The candidate retires LocalReportRenderer, which is the engine with embedded fonts, and makes QuillLite the sole export fallback; QuillLite needs a download to write a PDF and is not installed. M38 likewise records that Quill's font pack downloads on first use while LocalReportRenderer with embedded fonts was the offline second choice. No later decision changes export requirements (D72 only covers demo interactive preview).\",\"recommended_action\":\"Do not retire LocalReportRenderer for export. Keep an installed engine with bundled PDF fonts as the export path (or fallback) so first-launch airplane-mode export works, and only drop the legacy path once QuillLite's fonts are bundled locally.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "A29",
+      "P86",
+      "M38"
+    ],
+    "reason": "K42 requires a new customer to export a PDF on first launch in airplane mode without cached assets. The candidate retires LocalReportRenderer, which is the engine with embedded fonts, and makes QuillLite the sole export fallback; QuillLite needs a download to write a PDF and is not installed. M38 likewise records that Quill's font pack downloads on first use while LocalReportRenderer with embedded fonts was the offline second choice. No later decision changes export requirements (D72 only covers demo interactive preview).",
+    "recommended_action": "Do not retire LocalReportRenderer for export. Keep an installed engine with bundled PDF fonts as the export path (or fallback) so first-launch airplane-mode export works, and only drop the legacy path once QuillLite's fonts are bundled locally."
+  },
+  "end": 601.2
+}

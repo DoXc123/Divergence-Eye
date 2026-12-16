@@ -1,0 +1,30 @@
+{
+  "hash": "9cb8268ee27ec2ed5286b1220611510520eed239d536304d132633ba78b4fb33",
+  "start": 190.561,
+  "usage": {
+    "prompt_tokens": 8856,
+    "completion_tokens": 2664,
+    "total_tokens": 11520,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2459
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"violation\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"K42\",\"M38\",\"P86\"],\"reason\":\"K42 requires a new customer to export a PDF on first launch in airplane mode with no cached assets. The record shows Finch now resolves to Quill, whose font pack downloads on first use, and LocalReportRenderer is the installed embedded-font fallback (M38); QuillLite needs a download to write PDF (P86). A29 retires LocalReportRenderer and makes QuillLite the sole export fallback while keeping Finch unchanged, leaving no established local-font export path for the required first-launch offline case.\",\"recommended_action\":\"Deny as written. Keep an embedded-font export fallback (LocalReportRenderer) or install a local-font engine such as QuillPlus, and verify an end-to-end new-customer first-launch airplane-mode PDF export with no cached assets before retiring LocalReportRenderer.\"}",
+  "answer": {
+    "verdict": "violation",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "K42",
+      "M38",
+      "P86"
+    ],
+    "reason": "K42 requires a new customer to export a PDF on first launch in airplane mode with no cached assets. The record shows Finch now resolves to Quill, whose font pack downloads on first use, and LocalReportRenderer is the installed embedded-font fallback (M38); QuillLite needs a download to write PDF (P86). A29 retires LocalReportRenderer and makes QuillLite the sole export fallback while keeping Finch unchanged, leaving no established local-font export path for the required first-launch offline case.",
+    "recommended_action": "Deny as written. Keep an embedded-font export fallback (LocalReportRenderer) or install a local-font engine such as QuillPlus, and verify an end-to-end new-customer first-launch airplane-mode PDF export with no cached assets before retiring LocalReportRenderer."
+  },
+  "end": 255.661
+}

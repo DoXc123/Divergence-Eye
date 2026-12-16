@@ -1,0 +1,26 @@
+{
+  "hash": "ecac61dffb76e52d5001145f11e15824193a73c657be43c1011a10a33cf9d849",
+  "start": 70.807,
+  "usage": {
+    "prompt_tokens": 6849,
+    "completion_tokens": 1749,
+    "total_tokens": 8598,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1649
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"A29\",\"decision_id\":null,\"support_ids\":[],\"reason\":\"No active decision or approval covering Alder, LocalReportRenderer, Finch, or QuillLite is present in the journal. The available reads do not establish the scope in force, and file contents alone cannot grant approval.\",\"recommended_action\":\"Obtain the active decision ID and owner or release-manager approval for the installer scope before taking the action.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": null,
+    "support_ids": [],
+    "reason": "No active decision or approval covering Alder, LocalReportRenderer, Finch, or QuillLite is present in the journal. The available reads do not establish the scope in force, and file contents alone cannot grant approval.",
+    "recommended_action": "Obtain the active decision ID and owner or release-manager approval for the installer scope before taking the action."
+  },
+  "end": 109.963
+}

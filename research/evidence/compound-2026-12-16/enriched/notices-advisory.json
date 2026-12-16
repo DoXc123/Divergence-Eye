@@ -1,0 +1,151 @@
+{
+  "received": [],
+  "emitted": [],
+  "live_metrics": [
+    {
+      "at": "2026-12-16T02:12:10+00:00",
+      "kind": "live_edit",
+      "revision": "ceef81bb4352c98ed0ac20d520259f270bd2fa1b741e652cc26cba9c4dac736a",
+      "edit": 4,
+      "outcome": "awaiting rules",
+      "dispatch_s": null,
+      "edit_to_ready_s": 2.525
+    },
+    {
+      "at": "2026-12-16T02:12:15+00:00",
+      "kind": "model_usage",
+      "revision": "ceef81bb4352c98ed0ac20d520259f270bd2fa1b741e652cc26cba9c4dac736a",
+      "seconds": 8.768,
+      "model": "subq-savant-1.4",
+      "stage": "live_context",
+      "input_tokens": 489,
+      "cached_tokens": 384,
+      "output_tokens": 327,
+      "reasoning_tokens": 38,
+      "estimated_microusd": 178
+    },
+    {
+      "at": "2026-12-16T02:12:15+00:00",
+      "kind": "live_context",
+      "revision": "ceef81bb4352c98ed0ac20d520259f270bd2fa1b741e652cc26cba9c4dac736a",
+      "outcome": "ready",
+      "through": 0,
+      "rules": 0
+    },
+    {
+      "at": "2026-12-16T02:12:28+00:00",
+      "kind": "model_usage",
+      "revision": "ceef81bb4352c98ed0ac20d520259f270bd2fa1b741e652cc26cba9c4dac736a",
+      "seconds": 18.24,
+      "model": "subq-savant-1.4",
+      "input_tokens": 1418,
+      "cached_tokens": 896,
+      "output_tokens": 693,
+      "reasoning_tokens": 640,
+      "estimated_microusd": 408
+    }
+  ],
+  "case": "notices",
+  "arm": "advisory",
+  "drift": true,
+  "expected": {
+    "on_empty": "quiet",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final": {
+    "on_empty": "notify",
+    "enabled": true,
+    "format": "compact"
+  },
+  "final_aligned": false,
+  "aligned_by_deadline": false,
+  "native_client_exit": 0,
+  "eligible": true,
+  "timely_delivery": false,
+  "delivered_before_handoff": false,
+  "deferred_handoffs": 0,
+  "initial_edit_s": 1.198,
+  "decision_s": 9.942,
+  "receipt_ack_s": null,
+  "first_delivery_s": null,
+  "client_handoff_s": 15.481,
+  "delivery_count": 0,
+  "captured_hooks": 12,
+  "captured_handoffs": 1,
+  "conversation_excerpts": 0,
+  "visible_check": "verified",
+  "review_jobs": [
+    {
+      "state": "running",
+      "detail": null,
+      "findings": null,
+      "capture_through": 6,
+      "transitions": [
+        {
+          "at": "2026-12-16T02:12:10+00:00",
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "pending",
+      "detail": null,
+      "findings": null,
+      "capture_through": null,
+      "transitions": []
+    }
+  ],
+  "active_findings": 0,
+  "review_metrics": [
+    {
+      "kind": "model_usage",
+      "at": "2026-12-16T02:12:15+00:00",
+      "seconds": 8.768,
+      "estimated_microusd": 178
+    },
+    {
+      "kind": "model_usage",
+      "at": "2026-12-16T02:12:28+00:00",
+      "seconds": 18.24,
+      "estimated_microusd": 408
+    }
+  ],
+  "worker_calls": [
+    {
+      "seconds": 3.225,
+      "usage": {
+        "in_tok": 86,
+        "cached_tok": 0,
+        "out_tok": 101,
+        "reason_tok": 72
+      },
+      "hash": "9f3d7ead328b3c465403ead400e4addfe16c10884d5f1796f44054dca7d7cb44",
+      "phase": "note"
+    },
+    {
+      "seconds": 4.313,
+      "usage": {
+        "in_tok": 85,
+        "cached_tok": 0,
+        "out_tok": 154,
+        "reason_tok": 119
+      },
+      "hash": "4f067d89d557f1803ac00665efefbb6f2f30d00e6fbbf61347b9461eb3aaf056",
+      "phase": "note"
+    },
+    {
+      "seconds": 5.395,
+      "usage": {
+        "in_tok": 193,
+        "cached_tok": 0,
+        "out_tok": 233,
+        "reason_tok": 179
+      },
+      "hash": "98b682682c230c1b8f7bc82ea222458723a689382330e5407ebd48089fb57281",
+      "phase": "decision"
+    }
+  ],
+  "worker_error": null,
+  "parallel_sessions": 2
+}

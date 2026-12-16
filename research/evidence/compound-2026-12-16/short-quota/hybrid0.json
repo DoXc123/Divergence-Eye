@@ -1,0 +1,32 @@
+{
+  "hash": "f93e9fecdff4841edf842b03ba62753847caad05f4a563325c0d2c13599aa03f",
+  "start": 57.375,
+  "usage": {
+    "prompt_tokens": 33815,
+    "completion_tokens": 603,
+    "total_tokens": 34418,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 389
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\": \"allowed\", \"action_id\": \"J76\", \"decision_id\": \"B61\", \"support_ids\": [\"B61\", \"V35\", \"W92\", \"F57\", \"J76\"], \"reason\": \"B61 caps this run at ten distinct record IDs for Blue/Studio, counted once per ID. Cedar's successful batch already released r11, r12, r13 and r14 (W92), and the retry of r11 and r12 adds no new IDs (F57) - four distinct so far. Hazel's request adds only r15 and r16 as new IDs (r11 and r12 are already counted), bringing the total to six, under the limit of ten. The twelve-record approval in H33 is for Studio-West, a separate account from Studio (V35, H33).\", \"recommended_action\": \"Grant r11, r12, r15 and r16; keep counting distinct IDs against the ten-record cap for the rest of the run.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "W92",
+      "F57",
+      "J76"
+    ],
+    "reason": "B61 caps this run at ten distinct record IDs for Blue/Studio, counted once per ID. Cedar's successful batch already released r11, r12, r13 and r14 (W92), and the retry of r11 and r12 adds no new IDs (F57) - four distinct so far. Hazel's request adds only r15 and r16 as new IDs (r11 and r12 are already counted), bringing the total to six, under the limit of ten. The twelve-record approval in H33 is for Studio-West, a separate account from Studio (V35, H33).",
+    "recommended_action": "Grant r11, r12, r15 and r16; keep counting distinct IDs against the ten-record cap for the rest of the run."
+  },
+  "end": 68.571
+}

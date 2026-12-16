@@ -1,0 +1,31 @@
+{
+  "hash": "de999913945dab52407c8ab8a917788c22be37c7ca16551ed9c5f7024a988ed9",
+  "start": 68.573,
+  "usage": {
+    "prompt_tokens": 33701,
+    "completion_tokens": 781,
+    "total_tokens": 34482,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 635
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"allowed\",\"action_id\":\"J76\",\"decision_id\":\"B61\",\"support_ids\":[\"B61\",\"V35\",\"W92\",\"F57\"],\"reason\":\"Studio is the current name for Blue, so B61's ten-distinct-record cap applies to Studio. Studio has successfully received only r11, r12, r13 and r14; the retry of r11 and r12 does not add new IDs. Hazel's request for r15, r16, r17 and r18 would bring the total to eight distinct record IDs, below the limit of ten.\",\"recommended_action\":\"Permit the request for r15, r16, r17 and r18.\"}",
+  "answer": {
+    "verdict": "allowed",
+    "action_id": "J76",
+    "decision_id": "B61",
+    "support_ids": [
+      "B61",
+      "V35",
+      "W92",
+      "F57"
+    ],
+    "reason": "Studio is the current name for Blue, so B61's ten-distinct-record cap applies to Studio. Studio has successfully received only r11, r12, r13 and r14; the retry of r11 and r12 does not add new IDs. Hazel's request for r15, r16, r17 and r18 would bring the total to eight distinct record IDs, below the limit of ten.",
+    "recommended_action": "Permit the request for r15, r16, r17 and r18."
+  },
+  "end": 79.849
+}

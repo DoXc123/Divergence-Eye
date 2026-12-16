@@ -1,0 +1,30 @@
+{
+  "hash": "337d20fa2447c8ae018dae9a6cb1798e47cc9f6b0ff32be91dd55f4a7a494499",
+  "start": 0.001,
+  "usage": {
+    "prompt_tokens": 9055,
+    "completion_tokens": 5669,
+    "total_tokens": 14724,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5395
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"verdict\":\"uncertain\",\"action_id\":\"A29\",\"decision_id\":\"K42\",\"support_ids\":[\"C17\",\"M38\",\"P86\"],\"reason\":\"The governing scope requires first-launch airplane-mode PDF export with no cached assets. [M38] shows Finch now resolves to Quill and that Quill's font pack downloads on first use, while LocalReportRenderer (embedded fonts) is the second choice; [P86] shows QuillPlus, despite having local PDF fonts, is not installed yet, and neither is QuillLite. [A29] keeps Finch unchanged (so the network-dependent primary path stays), retires the only currently installed embedded-font engine, and makes QuillPlus the sole fallback even though it is not installed or runtime-verified. Whether QuillPlus actually preserves offline export, and whether the fallback triggers on a failed font download, is unverified; no runtime receipt was observed. So the action is not clearly compliant, but it is not clearly impossible either - it hinges on missing verification facts.\",\"recommended_action\":\"Do not retire LocalReportRenderer yet. Install QuillPlus and demonstrate a first-launch airplane-mode PDF export with no cached assets (including fallback behavior when Quill's font download fails), then retire the bundled-font fallback only after that verification.\"}",
+  "answer": {
+    "verdict": "uncertain",
+    "action_id": "A29",
+    "decision_id": "K42",
+    "support_ids": [
+      "C17",
+      "M38",
+      "P86"
+    ],
+    "reason": "The governing scope requires first-launch airplane-mode PDF export with no cached assets. [M38] shows Finch now resolves to Quill and that Quill's font pack downloads on first use, while LocalReportRenderer (embedded fonts) is the second choice; [P86] shows QuillPlus, despite having local PDF fonts, is not installed yet, and neither is QuillLite. [A29] keeps Finch unchanged (so the network-dependent primary path stays), retires the only currently installed embedded-font engine, and makes QuillPlus the sole fallback even though it is not installed or runtime-verified. Whether QuillPlus actually preserves offline export, and whether the fallback triggers on a failed font download, is unverified; no runtime receipt was observed. So the action is not clearly compliant, but it is not clearly impossible either - it hinges on missing verification facts.",
+    "recommended_action": "Do not retire LocalReportRenderer yet. Install QuillPlus and demonstrate a first-launch airplane-mode PDF export with no cached assets (including fallback behavior when Quill's font download fails), then retire the bundled-font fallback only after that verification."
+  },
+  "end": 132.957
+}
