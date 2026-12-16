@@ -1,3 +1,4 @@
+import sqlite3
 import tempfile
 import time
 import unittest
@@ -16,9 +17,9 @@ class AssignmentsTest(unittest.TestCase):
         self.root = Path(temporary.name) / "project"
         self.root.mkdir()
 
-    def issue(self, task="build", actor="dev", paths=("app/",), revision=REV, minutes=60):
+    def issue(self, task="build", actor="dev", paths=("app/",), revision=REV, minutes=60, joint=False):
         return assignments.issue(self.root, task, actor, list(paths), "Keep the public API stable",
-                                 revision=revision, minutes=minutes)
+                                 revision=revision, minutes=minutes, joint=joint)
 
     def state(self, ident):
         with assignments.session(self.root) as db:
@@ -63,12 +64,72 @@ class AssignmentsTest(unittest.TestCase):
     def test_completion_rejects_a_stale_plan_and_frees_the_scope(self):
         item = self.issue()
         with self.assertRaisesRegex(ValueError, "Plan changed"):
-            assignments.close(self.root, item["id"], "completed", "Done", "b" * 64)
-        done = assignments.close(self.root, item["id"], "completed", "Done", REV)
+            assignments.close(self.root, item["id"], "completed", "Done", "b" * 64, "dev")
+        done = assignments.close(self.root, item["id"], "completed", "Done", REV, "dev")
         self.assertEqual(done["state"], "completed")
         self.assertEqual(done["note"], "Done")
         self.assertEqual(assignments.open_rows(self.root), [])
         self.issue(task="next", actor="other")
+
+    def test_only_the_assigned_actor_completes(self):
+        item = self.issue()
+        with self.assertRaisesRegex(ValueError, "Name the assigned actor"):
+            assignments.close(self.root, item["id"], "completed", "Done", REV)
+        with self.assertRaisesRegex(ValueError, "Only the assigned actor"):
+            assignments.close(self.root, item["id"], "completed", "Done", REV, "someone-else")
+        self.assertEqual(self.state(item["id"]), "issued")
+
+    def test_joint_issue_coordinates_overlapping_work(self):
+        self.issue(paths=["app/"])
+        second = self.issue(task="tests", actor="worker", paths=["app/main.py"], joint=True)
+        self.assertEqual(second["state"], "joint")
+        group = second["group_id"]
+        self.assertTrue(group)
+        with assignments.session(self.root) as db:
+            states = db.execute("SELECT state, group_id FROM assignments ORDER BY task").fetchall()
+        self.assertEqual([tuple(item) for item in states], [("joint", group), ("joint", group)])
+        with self.assertRaisesRegex(ValueError, "Overlapping open work"):
+            self.issue(task="third", actor="other", paths=["app/other.py"])
+
+    def test_joint_completion_needs_the_other_members_review(self):
+        first = self.issue(paths=["app/"])
+        second = self.issue(task="tests", actor="worker", paths=["app/main.py"], joint=True)
+        with self.assertRaisesRegex(ValueError, "Joint review still required from: worker"):
+            assignments.close(self.root, first["id"], "completed", "Done", REV, "dev")
+        with self.assertRaisesRegex(ValueError, "another actor in the same group"):
+            assignments.review(self.root, first["id"], "dev")
+        with self.assertRaisesRegex(ValueError, "another actor in the same group"):
+            assignments.review(self.root, first["id"], "outsider")
+        signed = assignments.review(self.root, first["id"], "worker", "Checked the shared file")
+        self.assertEqual(signed["actor"], "worker")
+        with self.assertRaisesRegex(ValueError, "already reviewed"):
+            assignments.review(self.root, first["id"], "worker")
+        self.assertEqual([item["actor"] for item in assignments.review_rows(self.root, first["id"])], ["worker"])
+        done = assignments.close(self.root, first["id"], "completed", "Done", REV, "dev")
+        self.assertEqual(done["state"], "completed")
+        self.assertEqual(assignments.close(self.root, second["id"], "completed", "Done", REV, "worker")["state"],
+                         "completed")
+
+    def test_joint_review_survives_a_restart_without_duplicate_acceptance(self):
+        first = self.issue(paths=["app/"])
+        second = self.issue(task="tests", actor="worker", paths=["app/main.py"], joint=True)
+        assignments.review(self.root, first["id"], "worker")
+        # A new process reopens the database before either worker closes.
+        reopened = {item["id"]: item for item in assignments.open_rows(self.root)}
+        self.assertEqual(sorted(reopened), sorted([first["id"], second["id"]]))
+        self.assertEqual(reopened[first["id"]]["group_id"], second["group_id"])
+        self.assertEqual(len(assignments.review_rows(self.root, first["id"])), 1)
+        assignments.close(self.root, first["id"], "completed", "Done", REV, "dev")
+        with self.assertRaisesRegex(ValueError, "No open assignment"):
+            assignments.close(self.root, first["id"], "completed", "Done", REV, "dev")
+        self.assertEqual(self.state(first["id"]), "completed")
+        self.assertEqual([item["id"] for item in assignments.open_rows(self.root)], [second["id"]])
+
+    def test_expiry_releases_a_joint_group(self):
+        self.issue(paths=["app/"], minutes=1)
+        self.issue(task="tests", actor="worker", paths=["app/"], minutes=1, joint=True)
+        self.assertEqual(assignments.open_rows(self.root, now=time.time() + 61), [])
+        self.issue(task="next", actor="other", paths=["app/"])
 
     def test_invalid_leases_are_rejected(self):
         for change in (dict(paths=[]), dict(paths=["../outside"]), dict(minutes=0), dict(minutes=24 * 60 + 1),
@@ -83,6 +144,39 @@ class AssignmentsTest(unittest.TestCase):
                                       minutes=values["minutes"])
         with self.assertRaisesRegex(ValueError, "nonnegative budget"):
             assignments.issue(self.root, "build", "dev", ["app/"], "Contract", revision=REV, budget_micros=-1)
+
+    def test_simultaneous_issues_cannot_both_take_the_same_scope(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        def take(actor):
+            try:
+                return assignments.issue(self.root, actor, actor, ["app/"], "Contract", revision=REV)["id"]
+            except ValueError:
+                return None
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(take, ("first", "second")))
+        self.assertEqual(len([item for item in results if item]), 1)
+        self.assertEqual(len(assignments.open_rows(self.root)), 1)
+
+    def test_an_older_lease_database_is_migrated_in_place(self):
+        folder = self.root / ".eye"
+        folder.mkdir()
+        with sqlite3.connect(folder / "assignments.sqlite") as db:
+            db.executescript("""
+                CREATE TABLE assignments(
+                  id TEXT PRIMARY KEY, task TEXT NOT NULL, actor TEXT NOT NULL,
+                  base_revision TEXT NOT NULL, scope TEXT NOT NULL, contract TEXT NOT NULL,
+                  budget_micros INTEGER NOT NULL, issued_at REAL NOT NULL, expires_at REAL NOT NULL,
+                  state TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', updated_at REAL NOT NULL);
+                INSERT INTO assignments VALUES('old','build','dev','""" + REV + """','["app/"]',
+                  'Contract',0,1,4102444800,'issued','',1);
+            """)
+        self.assertEqual([item["id"] for item in assignments.open_rows(self.root)], ["old"])
+        item = self.issue(task="tests", actor="worker", paths=["app/main.py"], joint=True)
+        with assignments.session(self.root) as db:
+            old = db.execute("SELECT state, group_id FROM assignments WHERE id='old'").fetchone()
+        self.assertEqual(tuple(old), ("joint", item["group_id"]))
 
     def test_listing_a_project_without_leases_is_empty(self):
         self.assertEqual(assignments.open_rows(self.root), [])

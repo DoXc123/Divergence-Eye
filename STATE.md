@@ -3,10 +3,10 @@
 **Updated:** 2026-12-16 · main
 
 ## Now
-Roadmap Milestone 1 is implemented: client capability table, visible review coverage and an acceptance record bound to plan, candidate, changed paths, receipts, findings and coverage. Plans carry owner outcomes and revisions get a deterministic review. A2 has its first slice: expiring assignment leases that serialize overlapping work. The 48-hour campaign is collecting in the background from its frozen copy.
+Roadmap Milestone 1 is implemented: client capability table, visible review coverage and an acceptance record bound to plan, candidate, changed paths, receipts, findings and coverage. Plans carry owner outcomes and revisions get a deterministic review. A2 has its first two slices: expiring assignment leases that serialize overlapping work, then joint groups where overlapping workers must review each other, only the assigned actor can complete, and a reopened process neither duplicates acceptance nor reopens closed work. The 48-hour campaign is collecting in the background from its frozen copy.
 
 ## Next
-1. A2: coordinate separate Git worktrees through the assignment leases; add joint review for overlapping writes and a restart test.
+1. A2: coordinate separate Git worktrees through the assignment leases; add a coordinator above the per-worktree watchers.
 2. A3: demonstrate an integrated candidate that passes component checks but violates the owner journey, then a repaired candidate with fresh evidence in the cockpit.
 3. Delivery evidence: with an approved budget, rerun the native trial against the 10/12 timely-acknowledgement target.
 4. Usefulness: run the five-user exercise (4 of 5 explain the rule, edit and check status unaided in five minutes).

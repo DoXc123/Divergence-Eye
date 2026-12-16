@@ -504,7 +504,7 @@ def arguments(parser):
     sub.add_parser("checkpoint", help="save current progress before a context reset")
     sub.add_parser("resume", help="reconcile the latest checkpoint and prepare open assignments")
     assign = sub.add_parser("assign", help="issue and close leases for parallel work")
-    assign.add_argument("operation", choices=("issue", "list", "renew", "complete", "abandon"))
+    assign.add_argument("operation", choices=("issue", "list", "renew", "review", "complete", "abandon"))
     assign.add_argument("--id")
     assign.add_argument("--task")
     assign.add_argument("--actor")
@@ -513,6 +513,8 @@ def arguments(parser):
     assign.add_argument("--contract")
     assign.add_argument("--minutes", type=int, default=60)
     assign.add_argument("--budget-usd", type=float, default=0)
+    assign.add_argument("--joint", action="store_true",
+                        help="coordinate overlapping work under mutual review")
     assign.add_argument("--note", default="")
 
 
@@ -567,15 +569,18 @@ def execute(session, args):
                 raise ValueError("Use a nonnegative budget in dollars")
             result = assignments.issue(session.root, args.task, args.actor, args.scope, args.contract,
                                        revision=revision, minutes=args.minutes,
-                                       budget_micros=round(args.budget_usd * 1_000_000))
+                                       budget_micros=round(args.budget_usd * 1_000_000),
+                                       joint=args.joint)
         elif args.operation == "list":
             result = assignments.open_rows(session.root)
         elif args.operation == "renew":
             result = assignments.renew(session.root, args.id, args.minutes)
+        elif args.operation == "review":
+            result = assignments.review(session.root, args.id, args.actor, args.note)
         else:
             result = assignments.close(session.root, args.id,
                                        "completed" if args.operation == "complete" else "abandoned",
-                                       args.note, revision)
+                                       args.note, revision, args.actor)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     elif args.action == "checkpoint":
         print("Saved checkpoint", session.checkpoint())
