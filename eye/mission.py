@@ -503,6 +503,17 @@ def arguments(parser):
         cmd.add_argument("--publish", action="store_true", help="write the local plan and recent events to the cockpit")
     sub.add_parser("checkpoint", help="save current progress before a context reset")
     sub.add_parser("resume", help="reconcile the latest checkpoint and prepare open assignments")
+    assign = sub.add_parser("assign", help="issue and close leases for parallel work")
+    assign.add_argument("operation", choices=("issue", "list", "renew", "complete", "abandon"))
+    assign.add_argument("--id")
+    assign.add_argument("--task")
+    assign.add_argument("--actor")
+    assign.add_argument("--scope", action="append", default=[],
+                        help="file, directory ending in /, or *; repeat as needed")
+    assign.add_argument("--contract")
+    assign.add_argument("--minutes", type=int, default=60)
+    assign.add_argument("--budget-usd", type=float, default=0)
+    assign.add_argument("--note", default="")
 
 
 def run(args, parser):
@@ -547,6 +558,25 @@ def execute(session, args):
     elif args.action == "report":
         session.report(args.task, args.message)
         print("Claim recorded. Verification is separate.")
+    elif args.action == "assign":
+        from . import project_assignments as assignments
+
+        revision = digest(session.plan())
+        if args.operation == "issue":
+            if not 0 <= args.budget_usd < 1_000_000:
+                raise ValueError("Use a nonnegative budget in dollars")
+            result = assignments.issue(session.root, args.task, args.actor, args.scope, args.contract,
+                                       revision=revision, minutes=args.minutes,
+                                       budget_micros=round(args.budget_usd * 1_000_000))
+        elif args.operation == "list":
+            result = assignments.open_rows(session.root)
+        elif args.operation == "renew":
+            result = assignments.renew(session.root, args.id, args.minutes)
+        else:
+            result = assignments.close(session.root, args.id,
+                                       "completed" if args.operation == "complete" else "abandoned",
+                                       args.note, revision)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
     elif args.action == "checkpoint":
         print("Saved checkpoint", session.checkpoint())
     elif args.action == "resume":
