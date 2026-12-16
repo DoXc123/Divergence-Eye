@@ -785,6 +785,22 @@ class ProjectAppTest(unittest.TestCase):
         with mission.project(self.root) as project:
             self.assertEqual(project.plan()["milestones"], plan["milestones"])
 
+    def test_browser_lists_visible_folders_and_rejects_files(self):
+        (self.root / "src").mkdir()
+        (self.root / ".hidden").mkdir()
+        (self.root / "linked").symlink_to(self.root / "src")
+        board = project_board.Board(self.root, "codex", None)
+        result = board.browse(str(self.root))
+        self.assertEqual(result["folders"], ["src"])
+        self.assertEqual(result["path"], str(self.root))
+        self.assertEqual(result["parent"], str(self.root.parent))
+        self.assertFalse(result["truncated"])
+        self.assertEqual(project_board.Board(None, "codex", None).browse()["path"], str(Path.home()))
+        with self.assertRaises(ValueError):
+            board.browse(str(self.path))
+        with self.assertRaises(ValueError):
+            board.browse("bad\x00path")
+
     def test_setup_without_planning_service_saves_an_approved_check(self):
         root = project_files.workspace(self.root.parent / "new project", init=True)
         (root / "main.py").write_text("value = 1\n")

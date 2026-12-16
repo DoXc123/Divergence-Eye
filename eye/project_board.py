@@ -235,6 +235,23 @@ class Board:
         self.last_settings = None
         self.launch_error = None
 
+    def browse(self, path=None):
+        """List visible subfolders so the cockpit can offer a picker instead of typed paths."""
+        if path is not None and (not isinstance(path, str) or not path.strip()
+                                 or len(path) > 4096 or not path.isprintable()):
+            raise ValueError("Enter a folder path")
+        target = (Path(path).expanduser() if path else (self.root or Path.home())).resolve()
+        if not target.is_dir():
+            raise ValueError("Choose a folder")
+        try:
+            entries = sorted((entry for entry in target.iterdir()
+                              if entry.is_dir() and not entry.is_symlink() and not entry.name.startswith(".")),
+                             key=lambda entry: entry.name.lower())
+        except OSError as error:
+            raise ValueError(f"Cannot open that folder: {error.strerror or error}") from None
+        return dict(path=str(target), parent=str(target.parent) if target.parent != target else None,
+                    folders=[entry.name for entry in entries[:500]], truncated=len(entries) > 500)
+
     def plan(self):
         if (self.root / ".eye/mission.sqlite").is_file():
             with mission.project(self.root) as project:
@@ -498,7 +515,24 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(404, dict(error="Page not found"))
 
     def do_POST(self):
+        if urlsplit(self.path).path == "/api/browse":
+            return self.browse()
         self.api()
+
+    def browse(self):
+        if not self.authorized() or self.headers.get("Origin") != self.server.origin:
+            return self.send_json(403, dict(error="Reopen the cockpit using the URL printed by the launcher"))
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 32_768 or self.headers.get_content_type() != "application/json":
+                raise ValueError("Invalid settings request")
+            data = json.loads(self.rfile.read(length))
+            if not isinstance(data, dict):
+                raise ValueError("Invalid settings request")
+            result = self.server.board.browse(data.get("path"))
+        except (ValueError, OSError, TypeError) as error:
+            return self.send_json(400, dict(error=str(error)))
+        self.send_json(200, result)
 
     def api(self):
         if not self.authorized() or (self.command == "POST" and self.headers.get("Origin") != self.server.origin):

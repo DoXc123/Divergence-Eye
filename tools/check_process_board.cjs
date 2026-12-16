@@ -97,7 +97,7 @@ async function main() {
   prepareProject();
   let browser, server;
   try {
-    server = spawn(python, ["-B", "-m", "eye", "cockpit", "--project", project,
+    server = spawn(python, ["-B", "-m", "eye", "cockpit",
       "--client", client, "--terminal", path.join(scratch, "terminal"), "--no-open"],
     {cwd: checkout, env, stdio: ["ignore", "pipe", "pipe"]});
     server.stderr.on("data", data => process.stderr.write(data));
@@ -113,6 +113,12 @@ async function main() {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(url);
+    await page.getByLabel("Project folder").fill(scratch);
+    await page.getByRole("button", {name: "Browse…"}).click();
+    await page.getByRole("button", {name: "new project", exact: true}).click();
+    await page.getByRole("button", {name: "Use this folder"}).click();
+    assert.equal(await page.getByLabel("Project folder").inputValue(), project);
+    await page.getByRole("button", {name: "Open project"}).click();
     const start = page.getByRole("button", {name: "Start supervised session"});
     await start.waitFor();
     assert((await start.boundingBox()).y < 110, "Start button belongs in the top bar");

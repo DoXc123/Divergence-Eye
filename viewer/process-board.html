@@ -28,7 +28,16 @@
           <label for="workspace-path">Project folder</label>
           <div class="inline">
             <input id="workspace-path" placeholder="~/projects/my-app" required autocomplete="off" spellcheck="false">
+            <button id="browse" type="button" class="secondary">Browse…</button>
             <button id="open-workspace" type="submit" class="secondary">Open project</button>
+          </div>
+          <div id="folder-browser" hidden>
+            <div class="browser-head">
+              <strong id="browse-path"></strong>
+              <button id="browse-up" type="button" class="secondary">Up</button>
+            </div>
+            <div id="browse-list" class="browser-list"></div>
+            <button id="use-folder" type="button">Use this folder</button>
           </div>
         </form>
       </details>
@@ -54,6 +63,7 @@
             <label class="toggle"><span>AI review with Savant</span><input id="remote" type="checkbox" role="switch" aria-describedby="share-explanation"></label>
             <div id="review-settings" hidden>
               <p id="share-explanation" class="hint"></p>
+              <p id="budget-hint" class="hint" hidden>AI review needs a positive review budget. Set one under Advanced settings.</p>
             </div>
             <label class="toggle"><span>Run checks when work is handed back</span><input id="auto-check" type="checkbox" role="switch"></label>
           </fieldset>
@@ -62,7 +72,7 @@
             <button id="review-now" type="button" class="secondary" hidden>Review recent work</button>
           </div>
           <p id="session-hint" class="hint"></p>
-          <details class="advanced">
+          <details class="advanced" id="advanced">
             <summary>Advanced settings</summary>
             <fieldset id="launch-settings">
               <label for="planning-client">Plan with</label>
