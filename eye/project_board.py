@@ -21,7 +21,7 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 import webbrowser
 
 from . import mission, mission_control, project_acceptance, project_amendment, project_app, project_clients, project_files, project_measure, project_repair, project_review, project_settings
-from . import project_watch, register
+from . import project_watch, register, registry
 from .mission_plan import with_review_allowance
 
 
@@ -217,6 +217,7 @@ class Board:
         self.last_settings = None
         self.planning_client = "subq"
         self.register_view = None
+        self.finding_view = None
         try:
             project_review.model_key()
         except (ValueError, OSError):
@@ -240,6 +241,7 @@ class Board:
         self.last_settings = None
         self.launch_error = None
         self.register_view = None
+        self.finding_view = None
 
     def browse(self, path=None):
         """List visible subfolders so the cockpit can offer a picker instead of typed paths."""
@@ -341,6 +343,30 @@ class Board:
     def register_archive(self):
         return self.register_view
 
+    def reopen_finding(self, data):
+        """Show an archived finding beside the rule that governed it and the rule now."""
+        ident = data.get("id")
+        row = project_repair.finding(self.root, ident)
+        if not row:
+            raise ValueError("Unknown archived finding")
+        key = row.get("revision")
+        if not key:
+            raise ValueError("This finding has no approved plan revision")
+        with mission.project(self.root) as project:
+            archived = project.plan_by_hash(key)
+            current = project.plan()
+            at = registry.boundary(archived["registry"]) if archived.get("registry") else None
+            view = register.compare(archived, current,
+                                    archived_hash=mission.digest(archived),
+                                    current_hash=mission.digest(current),
+                                    at=at, targets=[row["path"]])
+            active = (mission.digest(current) == key and project_repair._current(self.root, row))
+        view["finding"] = {name: row.get(name) for name in
+                           ("id", "rule", "path", "message", "quote", "revision", "at")}
+        view["finding"]["status"] = "Active" if active else "Archived"
+        self.finding_view = view
+        return view
+
     def proposal(self, data):
         operation, key = data.get("operation"), data.get("id")
         if not key:
@@ -386,6 +412,7 @@ class Board:
                     live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
                     capabilities=project_clients.table(), repairs=self.repairs(), proposals=self.proposals(),
                     plan_history=self.plan_history(), register_archive=self.register_archive(),
+                    finding_archive=self.finding_view,
                     acceptance=project_acceptance.read(self.root, monitor),
                     can_set_up=can_set_up, suggested_check=suggested_check(self.root) if can_set_up else "",
                     pending_allowance=pending, can_focus=bool(live and windows_focus_command()))
@@ -672,7 +699,7 @@ class Handler(BaseHTTPRequestHandler):
         actions = {"/api/launch": board.launch, "/api/stop": board.stop, "/api/settings": board.apply,
                    "/api/allowance": board.allowance, "/api/acceptance": board.acceptance,
                    "/api/repair": board.repair, "/api/proposal": board.proposal,
-                   "/api/register": board.register}
+                   "/api/register": board.register, "/api/finding": board.reopen_finding}
         if self.path == "/api/review":
             return project_app.queue_review(board.root, audit=bool(data.get("audit")))
         if self.path == "/api/focus":

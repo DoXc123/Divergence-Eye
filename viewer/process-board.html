@@ -175,6 +175,14 @@
               <button id="decline-proposal" type="button" class="secondary">Decline</button>
             </div>
           </div>
+          <div id="finding-panel" class="acceptance" hidden>
+            <div class="panel-heading"><h3>Archived findings</h3><span id="finding-state" class="muted"></span></div>
+            <p id="finding-archive" class="hint" hidden></p>
+            <div class="inline">
+              <select id="finding-history" aria-label="Finding to reopen"></select>
+              <button id="reopen-finding" type="button" class="secondary">Reopen finding</button>
+            </div>
+          </div>
         </section>
         <section class="panel activity" aria-labelledby="activity-title">
           <div class="panel-heading"><h2 id="activity-title">Live activity</h2><span id="updated" class="muted"></span></div>

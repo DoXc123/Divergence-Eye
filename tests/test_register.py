@@ -128,13 +128,21 @@ class Starter(unittest.TestCase):
 
 class CockpitArchive(unittest.TestCase):
     def test_an_old_handoff_shows_its_rule_beside_the_current_direction(self):
-        from eye import mission, project_board
+        from eye import mission, project_board, project_files
 
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = project_files.workspace(Path(folder), init=True)
             first = plan_with(book(KEEP), milestone("keep", []))
             with mission.project(root, create=True) as project:
                 project.approve(first, mission.digest(first))
+            (root / "keep.txt").write_text("invoice")
+            snapshot = project_files.snapshot(root, {})
+            finding = dict(id="F-archive", rule="retention", path="keep.txt",
+                           message="The invoice was deleted.", quote="invoice",
+                           revision=mission.digest(first), at="2026-12-16T00:00:00+00:00",
+                           guard={"keep.txt": project_files.identity(snapshot["keep.txt"])},
+                           events=[], receipt=dict(candidate="c" * 64))
+            (root / ".eye/supervision.json").write_text(json.dumps(dict(findings=[finding])))
             second = dict(first, version=2, registry=book(KEEP, VOID))
             with mission.project(root) as project:
                 project.approve(second, mission.digest(second))
@@ -144,12 +152,20 @@ class CockpitArchive(unittest.TestCase):
             self.assertIn("[REQ-1]", result["archived"]["text"])
             self.assertNotIn("[DEC-1]", result["archived"]["text"])
             self.assertIn("[DEC-1]", result["current"]["text"])
+            old = board.reopen_finding(dict(id="F-archive"))
+            self.assertEqual(old["at"], 1)
+            self.assertEqual(old["finding"]["status"], "Archived")
+            self.assertIn("[REQ-1]", old["archived"]["text"])
+            self.assertIn("[DEC-1]", old["current"]["text"])
             state = board.snapshot()
             self.assertEqual([row["version"] for row in state["plan_history"]], [2, 1])
             self.assertTrue(state["plan_history"][0]["current"])
             self.assertEqual(state["register_archive"]["plan_hash"], mission.digest(first))
+            self.assertEqual(state["finding_archive"]["finding"]["id"], "F-archive")
             with self.assertRaisesRegex(ValueError, "Unknown or ambiguous"):
                 board.register(dict(hash="f" * 64))
+            with self.assertRaisesRegex(ValueError, "Unknown archived finding"):
+                board.reopen_finding(dict(id="missing"))
 
 
 class CockpitSummary(unittest.TestCase):

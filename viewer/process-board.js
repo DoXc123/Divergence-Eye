@@ -462,6 +462,35 @@ function renderRegister(next) {
   }
 }
 
+function renderFindingArchive(next) {
+  const panel = get("finding-panel");
+  panel.hidden = !next.project;
+  if (!next.project) return;
+  const findings = next.status?.findings || [];
+  const select = get("finding-history");
+  const previous = select.value;
+  select.replaceChildren(...findings.map(item =>
+    option(item.id, `${item.id} · ${item.status} · ${item.rule} · ${item.path}`)));
+  if (findings.some(item => item.id === previous)) select.value = previous;
+  get("reopen-finding").disabled = !findings.length;
+  const archive = next.finding_archive;
+  get("finding-state").textContent = archive
+    ? `${archive.finding.status} · ${archive.finding.rule}`
+    : findings.length ? `${findings.length} finding${findings.length === 1 ? "" : "s"}` : "No findings yet";
+  const output = get("finding-archive");
+  output.hidden = !archive;
+  if (archive) {
+    output.textContent = [
+      `Finding ${archive.finding.id} · ${archive.finding.rule} · ${archive.finding.path} · ${archive.finding.status}`,
+      `${archive.finding.message}${archive.finding.quote ? `\nQuoted: ${archive.finding.quote}` : ""}`,
+      `Rule in force at the original boundary (entry ${archive.at}, plan ${archive.plan_hash.slice(0, 12)})`,
+      archive.archived.text.trimEnd(),
+      `Current approved direction (plan ${archive.current_plan_hash.slice(0, 12)})`,
+      archive.current.text.trimEnd(),
+    ].join("\n\n");
+  }
+}
+
 function renderActivity(monitor) {
   const live = monitor?.health === "Watching";
   get("capture").textContent = live ? "Following your session" : "Showing saved project activity";
@@ -538,6 +567,7 @@ function render(next) {
   renderControls();
   renderPlan(next.status, next.plan);
   renderRegister(next);
+  renderFindingArchive(next);
   renderAcceptance(next);
   renderRepairs(next);
   renderProposals(next);
@@ -658,6 +688,10 @@ get("revise-plan").addEventListener("click", () => {
 get("show-register").addEventListener("click", () => act("register", {
   project: state.project,
   hash: get("register-history").value,
+}));
+get("reopen-finding").addEventListener("click", () => act("finding", {
+  project: state.project,
+  id: get("finding-history").value,
 }));
 get("review-now").addEventListener("click", () => act("review", {project: state.project}, "Savant review requested."));
 get("stop-session").addEventListener("click", () => {
