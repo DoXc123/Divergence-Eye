@@ -123,6 +123,7 @@ async function main() {
     await page.getByLabel("Project folder").fill(scratch);
     await page.getByRole("button", {name: "Browse…"}).click();
     await page.getByRole("button", {name: "new project", exact: true}).click();
+    await page.waitForFunction((path) => document.querySelector("#browse-path")?.textContent === path, project);
     await page.getByRole("button", {name: "Use this folder"}).click();
     assert.equal(await page.getByLabel("Project folder").inputValue(), project);
     await page.getByRole("button", {name: "Open project"}).click();
