@@ -14,7 +14,7 @@ import sqlite3
 from . import mission, project_files, project_watch
 
 DECISIONS = ("accept", "repair", "revise", "defer")
-BINDING = ("plan", "candidate", "milestones", "receipts", "watermark", "findings", "coverage")
+BINDING = ("plan", "candidate", "changes", "milestones", "receipts", "watermark", "findings", "coverage")
 FILE_MODE = os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW
 
 
@@ -30,6 +30,24 @@ def locked(folder):
 def candidate(entries):
     identities = {path: project_files.identity(entry) for path, entry in entries.items()}
     return mission.digest({path: value for path, value in identities.items() if value})
+
+
+def changes(root):
+    """Paths the candidate changes relative to HEAD, including untracked work."""
+    tokens = project_files.git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout.split(b"\0")
+    paths = []
+    index = 0
+    while index < len(tokens):
+        item = tokens[index]
+        index += 1
+        if not item:
+            continue
+        path = os.fsdecode(item[3:])
+        if project_files.valid_path(path):
+            paths.append(path)
+        if b"R" in item[:2] or b"C" in item[:2]:
+            index += 1
+    return sorted(set(paths))
 
 
 def watermark(database):
@@ -83,9 +101,11 @@ def evidence(root):
         plan = project.plan()
         state = project.snapshot()
         receipts = project.verification_receipts(plan["version"])
+    paths = changes(root)
     return dict(
         plan=state["plan_hash"],
         candidate=candidate(files),
+        changes=dict(paths=paths[:200], total=len(paths)),
         milestones={item["id"]: item["status"] for item in state["milestones"]},
         receipts={name: [row["seq"], row["passed"], row["inputs"], row["dependencies"], row["git_workspace"]]
                   for name, row in sorted(receipts.items())},

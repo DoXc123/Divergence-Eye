@@ -44,12 +44,17 @@ class AcceptanceTest(unittest.TestCase):
             project_acceptance.record(self.root, "approve", "Not a decision")
 
     def test_a_changed_candidate_makes_the_saved_acceptance_stale(self):
-        project_acceptance.record(self.root, "accept", "Owner accepts the local candidate.", override=True)
+        row = project_acceptance.record(self.root, "accept", "Owner accepts the local candidate.", override=True)
+        self.assertEqual(row["evidence"]["changes"]["paths"], ["main.js"])
         self.assertEqual(project_acceptance.check(self.root)["state"], "current")
         (self.root / "main.js").write_text("export const region = 'remote';\n", encoding="utf-8")
         result = project_acceptance.check(self.root)
         self.assertEqual(result["state"], "stale")
         self.assertIn("candidate", result["changed"])
+        (self.root / "notes.txt").write_text("next handoff\n", encoding="utf-8")
+        result = project_acceptance.check(self.root)
+        self.assertIn("changes", result["changed"])
+        self.assertEqual(result["current"]["changes"], dict(paths=["main.js", "notes.txt"], total=2))
 
     def test_live_status_reports_plan_candidate_and_missing_supervision(self):
         row = project_acceptance.record(self.root, "accept", "Owner accepts the local candidate.", override=True)
