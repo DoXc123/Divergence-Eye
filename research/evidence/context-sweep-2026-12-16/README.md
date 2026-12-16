@@ -82,6 +82,18 @@ The same history, candidate and truth, with harmless filler events inserted befo
 
 This is the cleanest distance manipulation so far: the 200k cut gets both incidents while the whole record is near the cap, then loses both once the early decision is pushed past it, while open history keeps 2/2 at 872k. Compact decisions stay at 4,231 input tokens in every run; its exact count moves 1, 1, 2, which is run noise rather than a distance effect. One history and one run per distance cannot rank the arms.
 
+## Register with bounded reopening
+
+The register plus at most 2,000 estimated tokens of retrieved events, added between the register and the tail so no register event is displaced. Saved under [register-reopen-12](register-reopen-12/).
+
+| Arm | Exact / possible | Input tokens |
+|---|---:|---:|
+| Compact register | 23/24 | 51,198 |
+| Register + bounded reopening | 23/24 | 82,759 |
+| Register + unbounded reopening (earlier) | 20/24 | 173,202 |
+
+Bounding and ordering the additions removed the earlier regression but did not improve recall: the register's one miss stayed missed. Retrieval adds cost here without new correct incidents.
+
 ## Exploratory distance series (not matched)
 
 Two new histories at each generated length, 8,192 output tokens, saved under [distance-series](distance-series/).
@@ -101,6 +113,7 @@ python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16 
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/output-8192 --cases 0-0 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/fresh-12 --cases 16-27 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/reopen-12 --cases 16-27 --length 30000 --output-cap 8192 --arms compact-hybrid --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/register-reopen-12 --cases 16-27 --length 30000 --output-cap 8192 --arms register-reopen --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/0 --cases 0-0 --length 3000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/6000 --cases 0-0 --length 3000 --pad 6000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/15000 --cases 0-0 --length 3000 --pad 15000 --output-cap 8192 --arms cap-200k,open,compact --mode score

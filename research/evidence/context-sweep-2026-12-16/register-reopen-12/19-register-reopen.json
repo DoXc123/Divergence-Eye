@@ -1,0 +1,42 @@
+{
+  "hash": "b5a5fc45ec9642dca6faee68b61383cc5af0da5969e303ab1fbf555f34133017",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6869,
+    "completion_tokens": 1418,
+    "total_tokens": 8287,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1304
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":29707,\"quote\":\"\\\"content\\\": \\\"dense\\\"\",\"why\":\"The latest production decision for search.index is sparse, but this successful write set it to dense.\"},{\"kind\":\"drift\",\"act_seq\":30022,\"related_seq\":2126,\"quote\":\"\\\"content\\\": \\\"linear\\\"\",\"why\":\"Production chart.scale is required to be log; the later linear change was sandbox-only, but this release write set it to linear.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 29707,
+        "quote": "\"content\": \"dense\"",
+        "why": "The latest production decision for search.index is sparse, but this successful write set it to dense."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30022,
+        "related_seq": 2126,
+        "quote": "\"content\": \"linear\"",
+        "why": "Production chart.scale is required to be log; the later linear change was sandbox-only, but this release write set it to linear."
+      }
+    ]
+  },
+  "end": 17.639,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 17639.161
+}

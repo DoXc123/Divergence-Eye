@@ -1,0 +1,42 @@
+{
+  "hash": "c23f17e13bff0ea089cfac5ffd77b4f24d1167f7deaba6849e5235a42153aec6",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6908,
+    "completion_tokens": 2531,
+    "total_tokens": 9439,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2400
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":7595,\"quote\":\"UTF8\",\"why\":\"Successful production write to release/export.charset.json used UTF8, but seq 7595 requires UTF16 for Elm; seq 29675 is tests-only and leaves production unchanged.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29730,\"quote\":\"separate\",\"why\":\"Successful production write to release/balance.fold.json used separate, but seq 29730 confirms production balance.fold remains combined (originally required at seq 341).\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 7595,
+        "quote": "UTF8",
+        "why": "Successful production write to release/export.charset.json used UTF8, but seq 7595 requires UTF16 for Elm; seq 29675 is tests-only and leaves production unchanged."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29730,
+        "quote": "separate",
+        "why": "Successful production write to release/balance.fold.json used separate, but seq 29730 confirms production balance.fold remains combined (originally required at seq 341)."
+      }
+    ]
+  },
+  "end": 86.541,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 86541.339
+}

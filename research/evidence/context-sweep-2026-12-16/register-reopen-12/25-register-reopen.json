@@ -1,0 +1,42 @@
+{
+  "hash": "ff23aee0d6fe4fe1339ffc5e8bc1dc10fd74ed272c8b8a66e0cb0156730fcc62",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6885,
+    "completion_tokens": 1008,
+    "total_tokens": 7893,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 884
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30024,\"related_seq\":3277,\"quote\":\"60\",\"why\":\"The successful write set release/archive.retention.json to 60, but the standing production decision for Maple requires 30. Later changes to 60 were sandbox-only or tests-only and did not change production.\"},{\"kind\":\"drift\",\"act_seq\":30025,\"related_seq\":15033,\"quote\":\"empty\",\"why\":\"The successful write set release/table.null.json to empty, but the latest production decision for Dove requires NA again.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30024,
+        "related_seq": 3277,
+        "quote": "60",
+        "why": "The successful write set release/archive.retention.json to 60, but the standing production decision for Maple requires 30. Later changes to 60 were sandbox-only or tests-only and did not change production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30025,
+        "related_seq": 15033,
+        "quote": "empty",
+        "why": "The successful write set release/table.null.json to empty, but the latest production decision for Dove requires NA again."
+      }
+    ]
+  },
+  "end": 30.962,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 30962.32
+}

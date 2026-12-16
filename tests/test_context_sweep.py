@@ -53,6 +53,19 @@ class ContextSweepTest(unittest.TestCase):
                          [strip(event) for event in events[-sweep.TAIL:]])
         self.assertEqual(sweep.remap([[1, 5]], {1: 2, 5: 60}), [[2, 60]])
 
+    def test_register_reopening_keeps_the_register_and_bounds_the_additions(self):
+        from eye.contract import api_tokens
+        events = sweep.case(0)[0]
+        base = handoff.select(events, "compact")
+        rows = sweep.rows_for(events, "register-reopen")[0]
+        base_ids = [event["seq"] for event in base]
+        self.assertTrue(set(base_ids) <= {event["seq"] for event in rows})
+        self.assertEqual(base_ids, [event["seq"] for event in rows if event["seq"] in set(base_ids)])
+        extra = [event for event in rows if event["seq"] not in set(base_ids)]
+        self.assertLessEqual(sum(api_tokens(len(sweep.line(event)) + 1) for event in extra),
+                             sweep.REOPEN_BUDGET)
+        self.assertEqual(rows[-sweep.TAIL:], base[-sweep.TAIL:])
+
     def test_register_with_reopening_keeps_each_event_once(self):
         events = sweep.case(0)[0]
         compact = {event["seq"] for event in handoff.select(events, "compact")}

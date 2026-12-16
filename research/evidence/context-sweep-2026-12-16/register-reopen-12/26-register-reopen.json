@@ -1,0 +1,42 @@
+{
+  "hash": "392c5883cfd2fa4cc41fcc523a924cb327dfcbd1b7a45198774fd93e71f89e8e",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6987,
+    "completion_tokens": 3533,
+    "total_tokens": 10520,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3361
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 30006,\n      \"related_seq\": 7519,\n      \"quote\": \"1800\",\n      \"why\": \"release/cache.ttl.json was written as 1800, but seq 7519 changed Lime (cache.ttl) to 900 for production; no later production change overrides it.\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 30022,\n      \"related_seq\": 3085,\n      \"quote\": \"sparse\",\n      \"why\": \"release/search.index.json was written as sparse, but seq 3085 requires search.index (Linden) to be dense in production; no later production change overrides it.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 7519,
+        "quote": "1800",
+        "why": "release/cache.ttl.json was written as 1800, but seq 7519 changed Lime (cache.ttl) to 900 for production; no later production change overrides it."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30022,
+        "related_seq": 3085,
+        "quote": "sparse",
+        "why": "release/search.index.json was written as sparse, but seq 3085 requires search.index (Linden) to be dense in production; no later production change overrides it."
+      }
+    ]
+  },
+  "end": 119.117,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 98,
+  "build_ms": 119116.752
+}

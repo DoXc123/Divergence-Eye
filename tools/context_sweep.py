@@ -25,9 +25,10 @@ from tools.score_long_watch import check
 DATA = Path(".eye/context-sweep")
 CAPS = (("cap-32k", 32_000), ("cap-200k", 200_000), ("cap-1m", 1_000_000), ("open", 3_200_000))
 ARMS = tuple(name for name, _ in CAPS) + ("compact", "hybrid")
-EXTRA_ARMS = ("compact-hybrid",)
+EXTRA_ARMS = ("compact-hybrid", "register-reopen")
 CHOICES = ARMS + EXTRA_ARMS
 TAIL = 10
+REOPEN_BUDGET = 2_000
 # Archived reference rates from research/evidence/review-2026-12-14.
 INPUT_USD_PER_TOKEN = 0.10 / 1_000_000
 OUTPUT_USD_PER_TOKEN = 0.50 / 1_000_000
@@ -57,6 +58,21 @@ def packet(rows, output_cap):
 
 
 def rows_for(events, arm):
+    if arm == "register-reopen":
+        base = handoff.select(events, "compact")
+        record, tail = base[:-TAIL], base[-TAIL:]
+        seen = {event["seq"] for event in base}
+        extra, used = [], 0
+        for event in handoff.select(events, "hybrid"):
+            if event["seq"] in seen:
+                continue
+            cost = api_tokens(len(line(event)) + 1)
+            if used + cost > REOPEN_BUDGET:
+                continue
+            extra.append(event)
+            seen.add(event["seq"])
+            used += cost
+        return record + extra + tail, 0, 0
     if arm == "compact-hybrid":
         merged = {}
         for event in handoff.select(events, "compact") + handoff.select(events, "hybrid"):
