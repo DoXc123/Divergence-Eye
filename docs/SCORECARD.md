@@ -42,3 +42,5 @@ The [cockpit and existing-project setup](PROJECT.md) let users start with their 
 3. **Demonstrate a lead replacement on a real owner journey.** Show an integrated candidate that passes local checks and violates the owner's original requirement, then a repaired candidate with fresh evidence. Compare against the shared log.
 
 The [earlier Savant assessment](../research/evidence/project-context-2026-12-15/subq-audit.json) gave 29/40 on a different snapshot. My higher scores reflect the value I assign to the current project workflow and integrated evidence trail. The difference is not a measured improvement over time.
+
+**Progress since this assessment.** The cockpit now has a client capability table and an acceptance record bound to the plan, candidate, changed paths, receipts, findings and coverage. Plans carry owner outcomes, revisions get a deterministic review, and future campaigns can run parallel episodes under one budget ledger. These are implementation notes, not a rescore.

@@ -151,6 +151,25 @@ class PlanIntake(unittest.TestCase):
         self.assertEqual(release["owner"], "QA")
 
     @patch("builtins.print")
+    def test_guided_interview_collects_outcomes_and_links(self, _print):
+        answers = ["Ship offline", "none", "none", "none", "never", "",
+                   "offline", "Reports export without a network",
+                   "Export from a fresh install with networking unavailable",
+                   "The preview path downloads a font", "", "owner", "", "", "",
+                   "build", "Build", "Dev", "Runs offline", "app.py, readme.md", "tests/test_app.py",
+                   "offline", ""]
+        with patch("builtins.input", side_effect=answers):
+            plan = interview(version=2, guided=True)
+        self.assertEqual(plan["version"], 2)
+        self.assertEqual(plan["constraints"][:4], ["Out of scope — none", "Architecture limits — none",
+                                                  "Worker autonomy — none", "Pause and escalate when — never"])
+        self.assertEqual(plan["outcomes"], [dict(
+            id="offline", statement="Reports export without a network",
+            success="Export from a fresh install with networking unavailable",
+            counterexample="The preview path downloads a font", non_goals=[], approver="owner")])
+        self.assertEqual(plan["milestones"][0]["outcomes"], ["offline"])
+
+    @patch("builtins.print")
     def test_interrupted_interview_never_returns_partial_plan(self, _print):
         with patch("builtins.input", side_effect=["Mission", EOFError]), self.assertRaises(ValueError):
             interview()

@@ -237,6 +237,32 @@ def interview(version=1, *, guided=False):
             break
         if rule not in constraints:
             constraints.append(rule)
+    outcomes = []
+    if guided:
+        print("Describe the owner outcomes. Milestones can link to them by ID. Press Enter at the ID to finish.")
+        while True:
+            key = _ask("Outcome ID or Enter to finish",
+                       lambda s: "" if not s else _identifier(s, "Outcome ID"))
+            if not key:
+                break
+            if key in {item["id"] for item in outcomes}:
+                print(f"Outcome {key} already exists. Choose another ID.")
+                continue
+            statement = _ask("What must the owner be able to do?")
+            success = _ask("Give one observable success example.")
+            counterexample = _ask("What is a plausible rejected alternative?")
+            non_goals = _split(_ask("Non-goals, comma separated. Enter for none.", str))
+            approver = _ask("Who approves this outcome?")
+            journey = _ask("How can someone exercise it? Enter to skip.", str)
+            visual = _ask("Optional visual reference path. Enter to skip.",
+                          lambda s: "" if not s else _paths([s], "visual reference")[0])
+            item = dict(id=key, statement=statement, success=success, counterexample=counterexample,
+                        non_goals=non_goals, approver=approver)
+            if journey:
+                item["journey"] = journey
+            if visual:
+                item["visual"] = visual
+            outcomes.append(item)
     steps = {}
     print("Enter milestones in dependency order. Separate multiple paths or IDs with commas.")
     while True:
@@ -258,7 +284,25 @@ def interview(version=1, *, guided=False):
                      lambda s: _paths(_split(s), "files"))
         checks = _ask("Which tests/test_*.py files independently verify the result?",
                       lambda s: _paths(_split(s), "checks"))
-        steps[key] = dict(id=key, title=title, owner=owner, goal=goal, requires=deps,
-                          files=files, checks=checks)
-    return draft(dict(version=version, vision=vision, constraints=constraints,
-                      milestones=list(steps.values())))
+        links = []
+        if outcomes:
+            known = {item["id"] for item in outcomes}
+
+            def link_outcomes(line):
+                names = _split(line)
+                unknown = sorted(set(names) - known)
+                if unknown:
+                    raise ValueError(f"Unknown outcome {', '.join(unknown)}")
+                return names
+
+            links = _ask(f"Which outcomes does this serve ({', '.join(item['id'] for item in outcomes)})? "
+                         "Enter for none.", link_outcomes)
+        step = dict(id=key, title=title, owner=owner, goal=goal, requires=deps,
+                    files=files, checks=checks)
+        if links:
+            step["outcomes"] = links
+        steps[key] = step
+    result = dict(version=version, vision=vision, constraints=constraints, milestones=list(steps.values()))
+    if outcomes:
+        result["outcomes"] = outcomes
+    return draft(result)

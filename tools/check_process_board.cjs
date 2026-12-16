@@ -168,10 +168,19 @@ async function main() {
     await page.getByText("Session active", {exact: true}).waitFor();
     assert.equal(fs.readFileSync(clientMarker, "utf8"), path.join(project, ".eye", "watch.sqlite"));
     await page.getByText("1 of 1 milestones checked and passed", {exact: true}).waitFor();
+    await page.getByLabel("Acceptance decision").selectOption("accept");
+    await page.getByPlaceholder("Reason").fill("Integrated candidate reviewed");
+    await page.getByLabel("Override open evidence").check();
+    await page.getByRole("button", {name: "Record decision"}).click();
+    await page.getByText(/Accepted · owner/).waitFor();
+    await page.waitForFunction(() => document.querySelector("#acceptance-state")?.textContent === "Current");
+    fs.writeFileSync(path.join(project, "value.py"), "value = 3\n");
+    await page.waitForFunction(() => document.querySelector("#acceptance-state")?.textContent?.startsWith("Stale"));
+    fs.writeFileSync(path.join(project, "value.py"), "value = 1\n");
     fs.writeFileSync(stopFile, "");
     await page.getByText("No active session", {exact: true}).waitFor();
     assert.deepEqual(errors, []);
-    console.log(`Cockpit verified with ${client} stub: first launch, connection recovery, failing and passing checks, mobile controls, and resume.`);
+    console.log(`Cockpit verified with ${client} stub: first launch, connection recovery, failing and passing checks, mobile controls, resume, and acceptance freshness.`);
   } finally {
     fs.writeFileSync(stopFile, "");
     if (browser) await browser.close();

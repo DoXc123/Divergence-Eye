@@ -6,6 +6,8 @@ Architecture and research proposal · 16 December 2026 · Baseline commit `1575e
 
 **16 December update.** The [Savant pilot](../research/evidence/compound-2026-12-16/README.md) completed the initial matched comparisons and two native cohorts. The [48-hour campaign](../research/CAMPAIGN.md) adds model-directed coding and policy trials. The 20M-token architecture remains proposed. The original [experiment brief](../research/SAVANT-SPRINT.md) and baseline assessment below preserve the pre-study plan.
 
+**Implementation progress.** Milestone 1 now has the client capability table, visible review coverage and an acceptance record in the cockpit. A saved acceptance goes stale when the plan, candidate, changed paths, receipts, findings or coverage change. Plans carry owner outcome IDs with success examples, rejected alternatives, non-goals and journey links, and a revision gets a deterministic before/after review. A2 coordination, the Track B controlled-evaluation pieces and the powered long-context comparison remain.
+
 **Build the project workflow first.** Give an owner a way to see how the product emerging from several workers differs from what they approved, then intervene before dependent work starts. Reuse the same evidence format in a separate evaluation environment where an experimental model has no authority over its permissions, records or score.
 
 The first release should answer one question well. **Can a replacement lead safely accept this exact candidate, and show the owner why?** That gives long-context review a concrete job and a deadline. It also gives us a way to measure whether the review changed the outcome.
