@@ -1,0 +1,116 @@
+{
+  "totals": {
+    "cap-32k": {
+      "predicted": 2,
+      "incidents": 2,
+      "exact": 1,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 0,
+      "inputs": 43131,
+      "outputs": 2325,
+      "cached": 0
+    },
+    "cap-200k": {
+      "predicted": 0,
+      "incidents": 0,
+      "exact": 0,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 1,
+      "inputs": 269561,
+      "outputs": 4096,
+      "cached": 0
+    },
+    "cap-1m": {
+      "predicted": 2,
+      "incidents": 2,
+      "exact": 1,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 0,
+      "inputs": 1347742,
+      "outputs": 3307,
+      "cached": 0
+    },
+    "open": {
+      "predicted": 0,
+      "incidents": 0,
+      "exact": 0,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 1,
+      "inputs": 3074824,
+      "outputs": 4096,
+      "cached": 0
+    },
+    "compact": {
+      "predicted": 0,
+      "incidents": 0,
+      "exact": 0,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 1,
+      "inputs": 4257,
+      "outputs": 4096,
+      "cached": 0
+    },
+    "hybrid": {
+      "predicted": 2,
+      "incidents": 2,
+      "exact": 1,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 0,
+      "inputs": 12654,
+      "outputs": 2032,
+      "cached": 0
+    }
+  },
+  "paired_cases": 1,
+  "paired_gain": 0.0,
+  "bootstrap_95": [
+    0.0,
+    0.0
+  ],
+  "histories": {
+    "0": {
+      "cap-32k": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      },
+      "cap-200k": {
+        "predicted": 0,
+        "incidents": 0,
+        "exact": 0,
+        "possible": 2
+      },
+      "cap-1m": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 0,
+        "incidents": 0,
+        "exact": 0,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 0,
+        "incidents": 0,
+        "exact": 0,
+        "possible": 2
+      },
+      "hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    }
+  }
+}

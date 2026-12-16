@@ -39,6 +39,13 @@ class ContextSweepTest(unittest.TestCase):
         self.assertGreaterEqual(by_arm["cap-200k"]["events"], by_arm["cap-32k"]["events"])
         self.assertNotEqual(by_arm["cap-32k"]["request"], by_arm["open"]["request"])
 
+    def test_output_cap_and_arm_selection_change_the_frozen_request(self):
+        default = next(item for item in sweep.plan([0]) if item["arm"] == "open")
+        chosen = list(sweep.plan([0], output_cap=8_192, arms=("open",)))
+        self.assertEqual(len(chosen), 1)
+        self.assertEqual(chosen[0]["output_cap"], 8_192)
+        self.assertNotEqual(chosen[0]["request"], default["request"])
+
     def test_score_recounts_a_saved_answer_without_a_model(self):
         cases = list(sweep.plan([0]))
         item = next(row for row in cases if row["arm"] == "cap-32k")

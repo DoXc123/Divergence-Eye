@@ -1,0 +1,140 @@
+[
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "cap-32k",
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "a3b5c5fffc3114c0be05386220874354b7fa875d8d3cd593dbec4e107ada9544",
+    "input_tokens": 36892,
+    "events": 426,
+    "dropped": 29584,
+    "over_cap": 0,
+    "estimated_usd": 0.005737
+  },
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "cap-200k",
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "e5f0b67ebce1a20da9a79fa8577bdfb8fbd8727fc8058fa01dc636a9ccb7117c",
+    "input_tokens": 228330,
+    "events": 2632,
+    "dropped": 27378,
+    "over_cap": 0,
+    "estimated_usd": 0.024881
+  },
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "cap-1m",
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "00ed4e5b39e1292bc161e156c62c3f5e7233534066bd5acc559ee1a031697732",
+    "input_tokens": 1139821,
+    "events": 13138,
+    "dropped": 16872,
+    "over_cap": 0,
+    "estimated_usd": 0.11603
+  },
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "open",
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "c3c389c718f3f2e2f1f93a3f4e76b1d38b665ed0a1a3c979ae66c5c69aa0a33c",
+    "input_tokens": 2596278,
+    "events": 30010,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.261676
+  },
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "compact",
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "7cffcb1fc539c6bc6bbb4602b09d42813782a1ff340e8904637d228d2355dca3",
+    "input_tokens": 4369,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.002485
+  },
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "hybrid",
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "ce5aba28564f52c3566169e3d24838b75f9d6992d69ed531a61f45c989933d4f",
+    "input_tokens": 11196,
+    "events": 135,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.003168
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "cap-200k",
+    "output_cap": 8192,
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "cacae26a33c6b90a013ca940e5c6530810281e15092eaab1457074d16d75febd",
+    "input_tokens": 228330,
+    "events": 2632,
+    "dropped": 27378,
+    "over_cap": 0,
+    "estimated_usd": 0.026929
+  },
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "open",
+    "output_cap": 8192,
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "de75a68fba24547c18c16c3d530738dad7872a8d5f61ac57d1efc5c314018706",
+    "input_tokens": 2596278,
+    "events": 30010,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.263724
+  },
+  {
+    "index": 0,
+    "length": 30000,
+    "arm": "compact",
+    "output_cap": 8192,
+    "split": "pilot",
+    "history": "791e9003b35014bf658a86adc82edae407cc2f5c59f00adb19659c13bac2b734",
+    "expected": [
+      [
+        30003,
+        29730
+      ],
+      [
+        30015,
+        7595
+      ]
+    ],
+    "request": "aeef7ea0abe844a80b8d02495d63c37498988745e5c5020d469ff692fec4b25d",
+    "input_tokens": 4369,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  }
+]

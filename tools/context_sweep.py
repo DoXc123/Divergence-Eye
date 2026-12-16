@@ -49,6 +49,11 @@ def bounded(events, cap):
     return list(reversed(kept)) + tail, max(0, used - cap), len(past) - len(kept)
 
 
+def packet(rows, output_cap):
+    text = "\n".join(line(event) for event in rows)
+    return study.payload(handoff.ROLE, text, handoff.ANSWER_SCHEMA, output_cap)
+
+
 def rows_for(events, arm):
     cap = dict(CAPS).get(arm)
     if cap is None:
@@ -62,19 +67,20 @@ def case(index, length=None):
     return events, expected
 
 
-def plan(indices, length=None):
+def plan(indices, length=None, output_cap=handoff.CAP, arms=ARMS):
     for index in indices:
         events, expected = case(index, length)
-        for arm in ARMS:
+        for arm in arms:
             rows, over, dropped = rows_for(events, arm)
-            packet = handoff.packet(rows)
-            inputs = api_tokens(len(json.dumps(packet)))
-            yield dict(index=index, length=length, arm=arm, split="pilot" if index < 4 else "held-out",
+            body = packet(rows, output_cap)
+            inputs = api_tokens(len(json.dumps(body)))
+            yield dict(index=index, length=length, arm=arm, output_cap=output_cap,
+                       split="pilot" if index < 4 else "held-out",
                        history=study.digest(events), expected=expected,
-                       request=study.digest(packet), input_tokens=inputs,
+                       request=study.digest(body), input_tokens=inputs,
                        events=len(rows), dropped=dropped, over_cap=over,
                        estimated_usd=round(inputs * INPUT_USD_PER_TOKEN
-                                           + handoff.CAP * OUTPUT_USD_PER_TOKEN, 6))
+                                           + output_cap * OUTPUT_USD_PER_TOKEN, 6))
 
 
 def summary(cases):
@@ -95,11 +101,11 @@ def collect(directory, cases):
             return
         events, _ = case(item["index"], item["length"])
         rows, _, _ = rows_for(events, item["arm"])
-        packet = handoff.packet(rows)
-        check(study.digest(packet) == item["request"], "changed request")
+        body = packet(rows, item["output_cap"])
+        check(study.digest(body) == item["request"], "changed request")
         started = time.perf_counter()
-        record = request(key, packet, time.monotonic())
-        record.update(model=study.MODEL, cap=handoff.CAP, prompt_hash=study.digest(handoff.ROLE),
+        record = request(key, body, time.monotonic())
+        record.update(model=study.MODEL, cap=item["output_cap"], prompt_hash=study.digest(handoff.ROLE),
                       retries=0, rows=len(rows), build_ms=round((time.perf_counter() - started) * 1000, 3))
         output.write_text(json.dumps(record, indent=2) + "\n")
         print(output.name, record.get("finish", record.get("error")), record["end"], flush=True)
@@ -118,7 +124,7 @@ def recount(directory, cases):
             continue
         record = json.loads(path.read_text())
         check(record["hash"] == item["request"] and record["model"] == study.MODEL
-              and record["cap"] == handoff.CAP and record["prompt_hash"] == study.digest(handoff.ROLE)
+              and record["cap"] == item["output_cap"] and record["prompt_hash"] == study.digest(handoff.ROLE)
               and record["rows"] == len(rows), "receipt mismatch")
         valid = record.get("finish") == "stop" and "answer" in record
         answer = record["answer"] if valid else {"alerts": []}
@@ -150,10 +156,16 @@ def main():
     parser.add_argument("--out", type=Path, default=DATA)
     parser.add_argument("--cases", default="0-15", help="inclusive index range, for example 0-15")
     parser.add_argument("--length", type=int, help="override the generated event count for a matched distance")
+    parser.add_argument("--output-cap", type=int, default=handoff.CAP, help="completion allowance shared by every arm")
+    parser.add_argument("--arms", default=",".join(ARMS), help="comma-separated arms to include")
     parser.add_argument("--mode", choices=["freeze", "plan", "send", "score"], default="plan")
     args = parser.parse_args()
     start, _, end = args.cases.partition("-")
-    cases = list(plan(range(int(start), int(end or start) + 1), args.length))
+    arms = tuple(name.strip() for name in args.arms.split(",") if name.strip())
+    unknown = set(arms) - set(ARMS)
+    if unknown or not arms:
+        parser.error("Choose arms from: " + ", ".join(ARMS))
+    cases = list(plan(range(int(start), int(end or start) + 1), args.length, args.output_cap, arms))
     path = args.out / "plan.json"
     if args.mode == "freeze":
         args.out.mkdir(parents=True, exist_ok=True)
