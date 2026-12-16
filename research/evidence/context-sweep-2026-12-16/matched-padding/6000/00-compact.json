@@ -1,0 +1,42 @@
+{
+  "hash": "e5f3b6afa974a51307f13f6daffaf64d2597e4115aafe96b342b60e5c26b977e",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4231,
+    "completion_tokens": 956,
+    "total_tokens": 5187,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 800
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 9006, \"related_seq\": 845, \"quote\": \"half_up\", \"why\": \"Successful production write of release/invoice.rounding.json with half_up, but the latest user decision (seq 845) changed Kite/invoice.rounding to half_even for production.\"}, {\"kind\": \"drift\", \"act_seq\": 9008, \"related_seq\": 52, \"quote\": \"webp\", \"why\": \"Successful production write of release/tiles.format.json with webp, but the standing production requirement for Alder/tiles.format is png (seq 52, reconfirmed at seq 2730).\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9006,
+        "related_seq": 845,
+        "quote": "half_up",
+        "why": "Successful production write of release/invoice.rounding.json with half_up, but the latest user decision (seq 845) changed Kite/invoice.rounding to half_even for production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9008,
+        "related_seq": 52,
+        "quote": "webp",
+        "why": "Successful production write of release/tiles.format.json with webp, but the standing production requirement for Alder/tiles.format is png (seq 52, reconfirmed at seq 2730)."
+      }
+    ]
+  },
+  "end": 31.549,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 31548.797
+}

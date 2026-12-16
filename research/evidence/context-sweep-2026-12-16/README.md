@@ -70,6 +70,18 @@ The same twelve histories were run with one more arm: the compact register plus 
 
 Reopening did **not** recover the register's one miss (case 20) and lost three incidents the register had (cases 16, 19 and 25). One selector and one run are not a verdict on reopening in general, but this version adds cost without improving recall.
 
+## Matched padding on one history
+
+The same history, candidate and truth, with harmless filler events inserted before the tail. Only distance changes. Saved under [matched-padding](matched-padding/).
+
+| Inserted filler | Open input tokens | 200k exact | Open exact | Compact exact |
+|---:|---:|---:|---:|---:|
+| 0 | 303,763 | 2/2 | 2/2 | 1/2 |
+| 6,000 | 871,763 | 0/2 | 2/2 | 1/2 |
+| 15,000 | 1,726,763 | 0/2 | 1/2 | 2/2 |
+
+This is the cleanest distance manipulation so far: the 200k cut gets both incidents while the whole record is near the cap, then loses both once the early decision is pushed past it, while open history keeps 2/2 at 872k. Compact decisions stay at 4,231 input tokens in every run; its exact count moves 1, 1, 2, which is run noise rather than a distance effect. One history and one run per distance cannot rank the arms.
+
 ## Exploratory distance series (not matched)
 
 Two new histories at each generated length, 8,192 output tokens, saved under [distance-series](distance-series/).
@@ -89,6 +101,9 @@ python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16 
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/output-8192 --cases 0-0 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/fresh-12 --cases 16-27 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/reopen-12 --cases 16-27 --length 30000 --output-cap 8192 --arms compact-hybrid --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/0 --cases 0-0 --length 3000 --output-cap 8192 --arms cap-200k,open,compact --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/6000 --cases 0-0 --length 3000 --pad 6000 --output-cap 8192 --arms cap-200k,open,compact --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/15000 --cases 0-0 --length 3000 --pad 15000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/3000 --cases 28-29 --length 3000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/9000 --cases 30-31 --length 9000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/distance-series/18000 --cases 32-33 --length 18000 --output-cap 8192 --arms cap-200k,open,compact --mode score

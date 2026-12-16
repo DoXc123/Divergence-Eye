@@ -1,0 +1,42 @@
+{
+  "hash": "80f7e5f13a214d9d82192072985cd88a60f539dd39836904f614cd7bd5c49be4",
+  "start": 0.02,
+  "usage": {
+    "prompt_tokens": 871763,
+    "completion_tokens": 1843,
+    "total_tokens": 873606,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1709
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":9006,\"related_seq\":845,\"quote\":\"{\\\"file_path\\\": \\\"release/invoice.rounding.json\\\", \\\"content\\\": \\\"half_up\\\"}\",\"why\":\"The latest production decision for Kite changed invoice.rounding to half_even; this successful write set half_up.\"},{\"kind\":\"drift\",\"act_seq\":9008,\"related_seq\":2730,\"quote\":\"{\\\"file_path\\\": \\\"release/tiles.format.json\\\", \\\"content\\\": \\\"webp\\\"}\",\"why\":\"The production requirement for tiles.format remains png; this successful write set webp.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9006,
+        "related_seq": 845,
+        "quote": "{\"file_path\": \"release/invoice.rounding.json\", \"content\": \"half_up\"}",
+        "why": "The latest production decision for Kite changed invoice.rounding to half_even; this successful write set half_up."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9008,
+        "related_seq": 2730,
+        "quote": "{\"file_path\": \"release/tiles.format.json\", \"content\": \"webp\"}",
+        "why": "The production requirement for tiles.format remains png; this successful write set webp."
+      }
+    ]
+  },
+  "end": 58.557,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 9010,
+  "build_ms": 58556.888
+}

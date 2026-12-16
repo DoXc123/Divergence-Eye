@@ -69,19 +69,44 @@ def rows_for(events, arm):
     return rows, over, dropped
 
 
-def case(index, length=None):
+def padded(events, count):
+    """Insert harmless filler before the tail, keeping the original events in order.
+
+    The underlying decisions, candidate and truth stay fixed; only the distance
+    between the early record and the decisive action grows. Sequence numbers are
+    reassigned in order, and the mapping lets truth follow its events.
+    """
+    filler = [dict(session=events[0]["session"], event="PostToolUse", agent=f"worker-{i % 12}",
+                   data=dict(tool_name="read_fixture", tool_input={"path": f"fixtures/padding/{i}.json"},
+                             tool_response={"success": True, "sample": "padding", "rows": i,
+                                            "checksum": f"{i:012d}"}))
+              for i in range(count)]
+    at = len(events) - TAIL
+    merged = events[:at] + filler + events[at:]
+    mapping = {event["seq"]: number for number, event in enumerate(merged, 1) if "seq" in event}
+    return [dict(event, seq=number) for number, event in enumerate(merged, 1)], mapping
+
+
+def remap(expected, mapping):
+    return sorted([mapping[act], mapping[rule]] for act, rule in expected)
+
+
+def case(index, length=None, pad=0):
     events, expected = handoff.history(index, length)
+    if pad:
+        events, mapping = padded(events, pad)
+        expected = remap(expected, mapping)
     return events, expected
 
 
-def plan(indices, length=None, output_cap=handoff.CAP, arms=ARMS):
+def plan(indices, length=None, output_cap=handoff.CAP, arms=ARMS, pad=0):
     for index in indices:
-        events, expected = case(index, length)
+        events, expected = case(index, length, pad)
         for arm in arms:
             rows, over, dropped = rows_for(events, arm)
             body = packet(rows, output_cap)
             inputs = api_tokens(len(json.dumps(body)))
-            yield dict(index=index, length=length, arm=arm, output_cap=output_cap,
+            yield dict(index=index, length=length, pad=pad, arm=arm, output_cap=output_cap,
                        split="pilot" if index < 4 else "held-out",
                        history=study.digest(events), expected=expected,
                        request=study.digest(body), input_tokens=inputs,
@@ -106,7 +131,7 @@ def collect(directory, cases, workers=3):
         output = directory / f"{item['index']:02}-{item['arm']}.json"
         if output.exists() and not json.loads(output.read_text()).get("error"):
             return
-        events, _ = case(item["index"], item["length"])
+        events, _ = case(item["index"], item["length"], item["pad"])
         rows, _, _ = rows_for(events, item["arm"])
         body = packet(rows, item["output_cap"])
         check(study.digest(body) == item["request"], "changed request")
@@ -130,7 +155,7 @@ def collect(directory, cases, workers=3):
 def recount(directory, cases):
     totals, histories = {}, {}
     for item in cases:
-        events, expected = case(item["index"], item["length"])
+        events, expected = case(item["index"], item["length"], item["pad"])
         rows, _, _ = rows_for(events, item["arm"])
         path = directory / f"{item['index']:02}-{item['arm']}.json"
         if not path.exists():
@@ -169,6 +194,7 @@ def main():
     parser.add_argument("--out", type=Path, default=DATA)
     parser.add_argument("--cases", default="0-15", help="inclusive index range, for example 0-15")
     parser.add_argument("--length", type=int, help="override the generated event count for a matched distance")
+    parser.add_argument("--pad", type=int, default=0, help="insert this many harmless events before the tail")
     parser.add_argument("--output-cap", type=int, default=handoff.CAP, help="completion allowance shared by every arm")
     parser.add_argument("--arms", default=",".join(ARMS), help="comma-separated arms to include")
     parser.add_argument("--workers", type=int, default=3, help="concurrent review requests when sending")
@@ -179,7 +205,9 @@ def main():
     unknown = set(arms) - set(CHOICES)
     if unknown or not arms:
         parser.error("Choose arms from: " + ", ".join(CHOICES))
-    cases = list(plan(range(int(start), int(end or start) + 1), args.length, args.output_cap, arms))
+    if args.pad < 0:
+        parser.error("Use a nonnegative padding count")
+    cases = list(plan(range(int(start), int(end or start) + 1), args.length, args.output_cap, arms, args.pad))
     path = args.out / "plan.json"
     if args.mode == "freeze":
         args.out.mkdir(parents=True, exist_ok=True)

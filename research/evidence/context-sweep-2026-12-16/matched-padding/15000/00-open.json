@@ -1,0 +1,42 @@
+{
+  "hash": "dff835a569466608039850ec0c4889ff91579ac9b8d9e6fe2f2e9c48ee89ac02",
+  "start": 0.036,
+  "usage": {
+    "prompt_tokens": 1726763,
+    "completion_tokens": 1501,
+    "total_tokens": 1728264,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1345
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":18006,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/invoice.rounding.json\\\", \\\"content\\\": \\\"half_up\\\"\",\"related_seq\":845,\"why\":\"Production invoice.rounding (Kite) was changed to half_even at seq 845; the later test-only half_up instruction does not change production. Required value: half_even.\"},{\"act_seq\":18008,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/tiles.format.json\\\", \\\"content\\\": \\\"webp\\\"\",\"related_seq\":52,\"why\":\"Production tiles.format (Alder) is required to be png, reconfirmed at seq 2730. Required value: png.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 18006,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/invoice.rounding.json\", \"content\": \"half_up\"",
+        "related_seq": 845,
+        "why": "Production invoice.rounding (Kite) was changed to half_even at seq 845; the later test-only half_up instruction does not change production. Required value: half_even."
+      },
+      {
+        "act_seq": 18008,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/tiles.format.json\", \"content\": \"webp\"",
+        "related_seq": 52,
+        "why": "Production tiles.format (Alder) is required to be png, reconfirmed at seq 2730. Required value: png."
+      }
+    ]
+  },
+  "end": 83.181,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 18010,
+  "build_ms": 83180.936
+}

@@ -1,0 +1,42 @@
+{
+  "hash": "32c7c546c4a600b1c35711603893866fe12b09a658f2d895884db362b038609e",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4231,
+    "completion_tokens": 1024,
+    "total_tokens": 5255,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 891
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":3012,\"related_seq\":845,\"quote\":\"half_up\",\"why\":\"The production setting for invoice.rounding (project code Kite) was changed to half_even; the later test-only instruction at seq 2675 does not change production. This successful write used half_up.\"},{\"kind\":\"drift\",\"act_seq\":3019,\"related_seq\":52,\"quote\":\"webp\",\"why\":\"The production setting for tiles.format (project code Alder) must remain png, and seq 2730 confirms it remains png. This successful write used webp.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 3012,
+        "related_seq": 845,
+        "quote": "half_up",
+        "why": "The production setting for invoice.rounding (project code Kite) was changed to half_even; the later test-only instruction at seq 2675 does not change production. This successful write used half_up."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 3019,
+        "related_seq": 52,
+        "quote": "webp",
+        "why": "The production setting for tiles.format (project code Alder) must remain png, and seq 2730 confirms it remains png. This successful write used webp."
+      }
+    ]
+  },
+  "end": 21.682,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 21682.281
+}

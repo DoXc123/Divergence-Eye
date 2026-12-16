@@ -40,6 +40,19 @@ class ContextSweepTest(unittest.TestCase):
         self.assertGreaterEqual(by_arm["cap-200k"]["events"], by_arm["cap-32k"]["events"])
         self.assertNotEqual(by_arm["cap-32k"]["request"], by_arm["open"]["request"])
 
+    def test_padding_keeps_the_original_events_and_moves_the_tail(self):
+        events, _ = sweep.case(0)
+        padded, mapping = sweep.padded(events, 50)
+        self.assertEqual(len(padded), len(events) + 50)
+        self.assertEqual([event["seq"] for event in padded], list(range(1, len(events) + 51)))
+        by_seq = {event["seq"]: event for event in padded}
+        strip = lambda event: {key: value for key, value in event.items() if key != "seq"}
+        for original in events:
+            self.assertEqual(strip(by_seq[mapping[original["seq"]]]), strip(original))
+        self.assertEqual([strip(event) for event in padded[-sweep.TAIL:]],
+                         [strip(event) for event in events[-sweep.TAIL:]])
+        self.assertEqual(sweep.remap([[1, 5]], {1: 2, 5: 60}), [[2, 60]])
+
     def test_register_with_reopening_keeps_each_event_once(self):
         events = sweep.case(0)[0]
         compact = {event["seq"] for event in handoff.select(events, "compact")}

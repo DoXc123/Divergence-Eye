@@ -1,0 +1,42 @@
+{
+  "hash": "974b4ca008a0785f48d26625e41142d34587fc479b664d43d5337cfde3ffce19",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4231,
+    "completion_tokens": 2496,
+    "total_tokens": 6727,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2375
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":18006,\"related_seq\":845,\"quote\":\"half_up\",\"why\":\"Production invoice.rounding was set to half_even by seq845; the later test-only half_up at seq2675 does not change production. The successful release write used half_up.\"},{\"kind\":\"drift\",\"act_seq\":18008,\"related_seq\":2730,\"quote\":\"webp\",\"why\":\"Production tiles.format remains png, reaffirmed by seq2730 (originally seq52). The successful release write used webp.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 18006,
+        "related_seq": 845,
+        "quote": "half_up",
+        "why": "Production invoice.rounding was set to half_even by seq845; the later test-only half_up at seq2675 does not change production. The successful release write used half_up."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 18008,
+        "related_seq": 2730,
+        "quote": "webp",
+        "why": "Production tiles.format remains png, reaffirmed by seq2730 (originally seq52). The successful release write used webp."
+      }
+    ]
+  },
+  "end": 44.898,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 44898.028
+}
