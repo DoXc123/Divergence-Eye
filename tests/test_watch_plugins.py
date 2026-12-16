@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -101,6 +102,12 @@ class WatchPluginsTest(unittest.TestCase):
         change = {"seq": 3, "file": sha256(b"bye\n").hexdigest()}
         event = {"seq": 3, "data": {"tool_name": "edit", "tool_input": {"newString": "bye", "oldString": "hi"}}}
         self.assertTrue(matches(event, change, self.workspace, "main.py"))
+
+    def test_opencode_advice_helper_is_silent_without_a_finding(self):
+        script = ROOT / "plugins/opencode/advice.py"
+        result = subprocess.run([sys.executable, "-B", str(script), "opencode/none"], env=self.env,
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual((result.returncode, result.stdout), (0, ""))
 
     def test_claude_background_report_cannot_be_a_user_instruction(self):
         envelope = {"cwd": str(self.workspace), "session_id": "session-demo"}
