@@ -275,6 +275,31 @@ class RunTestsTests(WsCase):
         self.ws.run_tests()
         self.assertEqual(list(self.ws.path.rglob("__pycache__")), [])
 
+    def test_internet_sockets_are_blocked(self):
+        self.put("tests/test_net.py", (
+            "import socket, unittest\n\nclass N(unittest.TestCase):\n"
+            "    def test_inet(self):\n"
+            "        with self.assertRaises(OSError):\n"
+            "            socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n"
+            "    def test_inet6(self):\n"
+            "        with self.assertRaises(OSError):\n"
+            "            socket.socket(socket.AF_INET6, socket.SOCK_STREAM)\n"
+            "    def test_unix(self):\n"
+            "        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)\n"
+            "        sock.close()\n"))
+        tests, text = self.ws.run_tests()
+        self.assertEqual(tests["failing"], ["test_broken"], text)
+
+    def test_network_filter_can_be_opened_for_trusted_runs(self):
+        os.environ["EYE_SANDBOX_NET"] = "open"
+        self.addCleanup(os.environ.pop, "EYE_SANDBOX_NET", None)
+        self.put("tests/test_net.py", (
+            "import socket, unittest\n\nclass N(unittest.TestCase):\n"
+            "    def test_inet(self):\n"
+            "        socket.socket(socket.AF_INET, socket.SOCK_STREAM).close()\n"))
+        tests, text = self.ws.run_tests()
+        self.assertEqual(tests["failing"], ["test_broken"], text)
+
     def test_unknown_mode(self):
         os.environ["EYE_SANDBOX"] = "docker"
         with self.assertRaises(ValueError):

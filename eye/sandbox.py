@@ -37,10 +37,39 @@ LAUNCHER = (
     "    r.setrlimit(getattr(r,n),(v,v))\n"
     "os.execv(sys.executable,[sys.executable]+sys.argv[1:])")
 
+# Network confinement without root: a seccomp filter that refuses internet
+# sockets. AF_UNIX, netlink and every other syscall stay available. Unknown
+# architectures fail closed (the process is killed rather than left open).
+ARCH = {"x86_64": (0xC000003E, 41), "aarch64": (0xC00000B7, 198)}
+NET_FILTER = r"""
+import ctypes, platform
+_arch = %(arch)s.get(platform.machine())
+if _arch is not None:
+    _audit, _socket = _arch
+    class _Filter(ctypes.Structure):
+        _fields_ = [("code", ctypes.c_ushort), ("jt", ctypes.c_ubyte), ("jf", ctypes.c_ubyte), ("k", ctypes.c_uint)]
+    _checks = (_Filter * 10)(
+        _Filter(0x20, 0, 0, 4), _Filter(0x15, 1, 0, _audit), _Filter(0x06, 0, 0, 0x80000000),
+        _Filter(0x20, 0, 0, 0), _Filter(0x15, 0, 4, _socket), _Filter(0x20, 0, 0, 16),
+        _Filter(0x15, 1, 0, 2), _Filter(0x15, 0, 1, 10), _Filter(0x06, 0, 0, 0x00050000 | 13),
+        _Filter(0x06, 0, 0, 0x7fff0000))
+    class _Program(ctypes.Structure):
+        _fields_ = [("len", ctypes.c_ushort), ("filter", ctypes.POINTER(_Filter))]
+    _program = _Program(10, _checks)
+    _libc = ctypes.CDLL(None, use_errno=True)
+    _libc.prctl.argtypes = [ctypes.c_int] + [ctypes.c_ulong] * 4
+    if _libc.prctl(38, 1, 0, 0, 0) or _libc.prctl(22, 2, ctypes.addressof(_program), 0, 0):
+        raise OSError(ctypes.get_errno(), "cannot confine the test network")
+""" % {"arch": ARCH}
+
 
 def limited_argv(python: list[str], py_args: list[str]) -> list[str]:
-    """argv that runs `python py_args...` under the rlimits (python = interpreter prefix)."""
-    return [*python, "-I", "-c", LAUNCHER, *py_args]
+    """argv that runs `python py_args...` under the rlimits and the socket filter.
+
+    EYE_SANDBOX_NET=open skips the filter for a trusted local run that needs sockets.
+    """
+    net = NET_FILTER if os.environ.get("EYE_SANDBOX_NET") != "open" else ""
+    return [*python, "-I", "-c", net + LAUNCHER, *py_args]
 _TID_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")
 
 
