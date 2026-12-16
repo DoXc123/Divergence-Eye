@@ -6,13 +6,13 @@ The extension allows three days. Reserve the first 48 hours for collection and t
 
 ## Operating window
 
-The installed WSL user service is `eye-campaign.service`. Collection opened **16 December at 03:18:45 CET** and stops dispatching on **18 December at 03:18:45 CET**. An already authorized call may finish later. The clock continues through downtime. Windows and WSL must be running with network access. The enabled service resumes at user-manager startup after interruptions. There is no independent cloud runner.
+**Stopped early.** The WSL user service `eye-campaign.service` opened on 16 December at 03:18:45 CET and stopped at 05:28:03 CET that day. It recorded five completed cycles and 202 attempts, including partial work, at an estimated $2.8663. The permanent stop marker preserves the ledger and prevents new requests. The [field loop](FIELD-LOOP.md) now has priority.
 
 The user approved $25 for each elapsed 24-hour window and $150 total in local estimates. Two windows limit this run to **$50 estimated**, excluding the earlier manual pilot. The [provider page](https://docs.subq.ai/using-the-api/models/) listed the preview model as free when consulted. The ledger conservatively applies the [archived rates](evidence/review-2026-12-14/README.md#cost-of-the-saved-reviewer-calls) of $0.10 per million uncached input tokens, $0.01 cached and $0.50 output. This controls local dispatch. Provider billing may differ.
 
-A new campaign can run up to eight episodes in parallel: `python3.12 -B -m tools.campaign init --workers 4`. The worker count is frozen in that campaign's plan, and the shared budget ledger admits calls one at a time, so parallelism shortens episodes without raising the daily cap. The campaign already running keeps its original setting.
+A new campaign can run up to eight episodes in parallel: `python3.12 -B -m tools.campaign init --workers 4`. The worker count is frozen in that campaign's plan, and the shared budget ledger admits calls one at a time, so parallelism shortens episodes without raising the daily cap. The stopped campaign kept its original setting.
 
-Run from the checkout. The following commands show status, pause new calls, resume after a pause and permanently stop this campaign, respectively.
+For a campaign in this checkout, these commands show status, pause new calls, resume after a pause and permanently stop dispatch. Resume cannot undo a permanent stop.
 
 ```sh
 python3.12 -B -m tools.campaign status
