@@ -104,6 +104,7 @@ progress { display: block; width: 100%; height: 9px; accent-color: var(--accent)
 .acceptance > .hint, .acceptance > ul { margin: 8px 19px 0; }
 .acceptance ul { padding-left: 18px; }
 .acceptance .inline { flex-wrap: wrap; padding: 10px 19px 14px; }
+#repair-brief { white-space: pre-wrap; font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
 .row { padding: 11px 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
 .row + .row, .milestone + .milestone { border-top: 1px solid var(--border); }
 .row-title { display: flex; justify-content: space-between; gap: 14px; font-weight: 610; }

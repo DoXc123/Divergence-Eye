@@ -166,9 +166,20 @@ def save(path, data):
     mission.atomic(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-def interview(folder, interviewer, architect, critic, *, read=input, write=print):
+def _base_key(base):
+    return mission.digest(base) if base else None
+
+
+def interview(folder, interviewer, architect, critic, *, read=input, write=print, base=None):
     path = folder / "interview.json"
     state = saved_interview(path)
+    key = _base_key(base)
+    if state.get("base") and state["base"] != key:
+        raise ValueError("The active plan changed since this planning session started. "
+                         "Restart the planning session against the current revision.")
+    if key and not state.get("base"):
+        state["base"] = key
+        save(path, state)
     while not state["complete"]:
         if not state["question"]:
             if len(state["answers"]) >= MAX_QUESTIONS:
@@ -198,19 +209,21 @@ def interview(folder, interviewer, architect, critic, *, read=input, write=print
 
     proposal = state.get("draft")
     if proposal is None:
-        proposal = draft(architect, state["answers"], folder, write=write)
+        proposal = draft(architect, state["answers"], folder, base=base, write=write)
         state["draft"] = proposal
         save(path, state)
         project_measure.record(folder, "plan_draft", milestones=len(proposal["milestones"]))
     if "issues" not in state:
-        issues = ask(critic, CRITIC, dict(answers=state["answers"], plan=proposal), folder, "critique", write).get("issues")
+        issues = ask(critic, CRITIC, dict(answers=state["answers"], plan=proposal, base=base),
+                     folder, "critique", write).get("issues")
         if not isinstance(issues, list) or not all(isinstance(item, str) for item in issues):
             raise ValueError("The planning reviewer did not return an issues list. Restart to resume.")
         state["issues"] = issues
         save(path, state)
         project_measure.record(folder, "plan_critique", issues=len(issues))
     if state["issues"] and not state.get("revised"):
-        proposal = draft(architect, state["answers"], folder, state["issues"], proposal, write=write)
+        proposal = draft(architect, state["answers"], folder, state["issues"], proposal,
+                         base=base, write=write)
         state.update(draft=proposal, revised=True)
         save(path, state)
     for issue in state["issues"]:
@@ -218,11 +231,32 @@ def interview(folder, interviewer, architect, critic, *, read=input, write=print
     return proposal
 
 
-def draft(client, answers, folder, critique=(), previous=None, *, write=print):
+def revision(proposal, base):
+    """Host code assigns the version and keeps approved policy and registry history."""
+    if not isinstance(proposal, dict):
+        raise ValueError("The architect did not return a plan object")
+    proposal = dict(proposal, version=base["version"] + 1)
+    proposal.pop("policy", None)
+    if "policy" in base:
+        proposal["policy"] = base["policy"]
+    previous = base.get("registry")
+    if previous:
+        records = proposal.get("registry")
+        if (not isinstance(records, dict) or records.get("project") != previous["project"]
+                or records.get("entries", [])[:len(previous["entries"])] != previous["entries"]):
+            raise ValueError("Preserve approved registry history. Append decisions to the existing registry")
+    return validate(proposal)
+
+
+def draft(client, answers, folder, critique=(), previous=None, *, base=None, write=print):
     prompt = dict(answers=answers, critique=critique, previous=previous)
+    if base:
+        prompt["base_plan"] = base
     for _ in range(2):
         try:
             proposal = ask(client, ARCHITECT, prompt, folder, "revision" if previous else "draft", write)
+            if base:
+                return revision(proposal, base)
             if proposal.get("version") != 1 or "policy" in proposal:
                 raise ValueError("Draft version 1 without a remote spend policy")
             return validate(proposal)

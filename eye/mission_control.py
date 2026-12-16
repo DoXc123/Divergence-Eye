@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from . import mission, registry
+from . import mission, register, registry
 from .mission_plan import _text, evidence_paths
 
 
@@ -59,6 +59,7 @@ def changes(current, proposal, statuses):
             reasons.append("changed milestone " + ", ".join(touched))
         if reasons:
             affected[name] = reasons
+    registry_delta = register.plan_diff(current.get("registry"), proposal.get("registry"))
     return dict(version=[current["version"], proposal["version"]],
                 added=sorted(after.keys() - before.keys()), removed=removed,
                 unfinished=[name for name in removed if statuses[name] != "verified"],
@@ -66,6 +67,7 @@ def changes(current, proposal, statuses):
                 removed_checks={k: v for k, v in checks.items() if v},
                 **({"removed_commands": {k: v for k, v in commands.items() if v}}
                    if any(commands.values()) else {}),
+                **({"registry": registry_delta} if registry_delta else {}),
                 added_constraints=sorted(set(proposal["constraints"]) - set(current["constraints"])),
                 removed_constraints=sorted(set(current["constraints"]) - set(proposal["constraints"])),
                 added_outcomes=sorted(after_outcomes.keys() - before_outcomes.keys()),
@@ -101,6 +103,16 @@ def render_changes(delta):
         lines.append(f"Changed outcome {name}: {', '.join(fields)}")
     for name, reasons in delta["affected_journeys"].items():
         lines.append(f"Affected journey {name}: {'; '.join(reasons)}")
+    if delta.get("registry"):
+        registry_delta = delta["registry"]
+        for item in registry_delta["added"]:
+            supersedes = f"; supersedes {', '.join(item['supersedes'])}" if item["supersedes"] else ""
+            lines.append(f"Added rule {item['id']} ({item['kind']}, {item['authority']}{supersedes}): {item['text']}")
+        for item in registry_delta["removed"]:
+            lines.append(f"Removed rule {item['id']}: {item['text']}")
+        for item in registry_delta["affected"]:
+            lines.append(f"Registry effect {item['rule']} at {item['target']}: "
+                         f"{item['before']} → {item['after']} ({', '.join(item['entries']) or 'none'})")
     if delta["previous_policy"] != delta["proposed_policy"]:
         lines.append("Policy changed: "
                      + ", ".join(sorted(delta["previous_policy"].keys() | delta["proposed_policy"].keys())))
@@ -229,11 +241,15 @@ def context(session, limit):
         raise ValueError("Plan changed while preparing context. Retry")
     records = plan.get("registry")
     if records:
-        targets = {p for item in state["milestones"] if item["status"] != "verified"
-                   for p in evidence_paths(item)}
-        active = {key for path in targets for s in registry.in_force(
-            records, at=registry.boundary(records), target=path) for key in s["entries"] + s["exceptions"]}
-        result["rules"] = [entry for entry in records["entries"] if entry["id"] in active]
+        targets = sorted({p for item in state["milestones"] if item["status"] != "verified"
+                          for p in evidence_paths(item)}) or ["*"]
+        view = register.project(records, targets=targets, plan_hash=state["plan_hash"])
+        seen = set()
+        result["rules"] = [entry for item in view["rules"]
+                           for entry in item["entries"] + item["exceptions"]
+                           if not (entry["id"] in seen or seen.add(entry["id"]))]
+        result["register"] = register.summary(view) | dict(
+            conflicts=view["conflicts"], missing=view["missing"])
     if len(mission.canonical(result).encode()) > limit:
         raise ValueError("Open obligations exceed this budget. Increase --bytes before continuing")
     for event in reversed(state["events"]):

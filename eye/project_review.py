@@ -10,7 +10,7 @@ import time
 import urllib.error
 import urllib.request
 
-from . import mission, mission_control, project_files, project_measure, registry
+from . import mission, mission_control, project_files, project_measure, register, registry
 from .build_review import KEY_FILE, usd
 from .llm import API, MODEL
 from .llm_api import assistant_message, parse_sse
@@ -331,16 +331,37 @@ def meter(root, plan_hash, client, *, job=None, stop=None, stage=None, free=Fals
     return reserve, settle
 
 
+def review_packet(plan, plan_hash, *, reason, evidence, shareable_paths, history=()):
+    """The scoped register plus a plan pointer, never a second copy of the plan.
+
+    The host still validates findings against the authoritative snapshot; the
+    model only needs the governing text and IDs that it may cite.
+    """
+    packet = dict(revision=plan_hash, plan=dict(version=plan["version"], vision=plan["vision"]),
+                  approved_obligations=obligations(plan), reason=reason, evidence=evidence,
+                  shareable_paths=shareable_paths)
+    if plan.get("registry"):
+        view = register.from_plan(plan, plan_hash=plan_hash)
+        packet["register"] = dict(plan_hash=plan_hash, boundary=view["registry_boundary"],
+                                  digest=view["registry_digest"], targets=view["targets"],
+                                  text=register.render(view), conflicts=view["conflicts"],
+                                  missing=view["missing"])
+    else:
+        # A legacy plan has no registry to project. Keep its exact snapshot so
+        # field pointers and the owner's original wording remain available.
+        packet["approved_plan"] = plan
+    if history:
+        packet["conversation"] = list(history)
+    return packet
+
+
 def review(root, plan, files, changed, allowed, client, *, reason="change", job=None, stop=None, history=()):
     plan_hash = mission.digest(plan)
     evidence = Evidence(root, files, allowed, changed)
     snippets = [item for path in changed if project_files.shareable(path, allowed)
                 for item in evidence.initial(path)]
-    packet = dict(revision=plan_hash, approved_obligations=obligations(plan),
-                  approved_plan=plan, reason=reason, evidence=snippets,
-                  shareable_paths=len(evidence.paths))
-    if history:
-        packet["conversation"] = list(history)
+    packet = review_packet(plan, plan_hash, reason=reason, evidence=snippets,
+                           shareable_paths=len(evidence.paths), history=history)
     messages = [{"role": "system", "content": ROLE},
                 {"role": "user", "content": mission.canonical(redact(packet))}]
     reserve, settle = meter(root, plan_hash, client, job=job, stop=stop)

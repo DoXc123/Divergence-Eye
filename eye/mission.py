@@ -503,6 +503,37 @@ def arguments(parser):
         cmd.add_argument("--publish", action="store_true", help="write the local plan and recent events to the cockpit")
     sub.add_parser("checkpoint", help="save current progress before a context reset")
     sub.add_parser("resume", help="reconcile the latest checkpoint and prepare open assignments")
+    reg = sub.add_parser("register", help="show the compact decision register for the approved plan")
+    reg.add_argument("--target", action="append", default=[],
+                     help="path to resolve; repeat as needed (default: every path in the plan)")
+    reg.add_argument("--at", type=int, help="registry boundary for an older handoff")
+    reg.add_argument("--require", action="append", default=[], help="rule name that must be covered")
+    reg.add_argument("--budget", type=int, help="maximum packet size in bytes")
+    reg.add_argument("--refresh", action="store_true", help="ignore the cached view")
+    reg.add_argument("--json", action="store_true", help="emit the full structured view")
+    repair = sub.add_parser("repair", help="steer a finding back as a bound repair request")
+    repair.add_argument("operation", choices=("request", "list", "show", "deliver", "ack", "check",
+                                              "resolve", "reopen"))
+    repair.add_argument("key", nargs="?", help="finding ID for request, repair ID otherwise")
+    repair.add_argument("--recipient", help="assigned recipient for the repair brief")
+    repair.add_argument("--channel", choices=("native", "manual"), default="manual")
+    repair.add_argument("--actor", default="owner")
+    repair.add_argument("--note", default="")
+    amend = sub.add_parser("amend", help="freeze a scoped registry amendment from a finding")
+    amend.add_argument("finding")
+    amend.add_argument("entry", type=Path, help="one JSON registry entry")
+    amend.add_argument("--rationale", default="")
+    sub.add_parser("proposals", help="list frozen amendment proposals and their state")
+    reopen = sub.add_parser("reopen", help="select original sources behind the compact register")
+    reopen.add_argument("--query", default="", help="lexical query for related records")
+    reopen.add_argument("--source", action="append", default=[],
+                        help="explicit record ID such as mission:12 or watch:34; repeat as needed")
+    reopen.add_argument("--budget", type=int, default=64_000, help="maximum packet size in bytes")
+    reopen.add_argument("--rows", type=int, default=120)
+    reopen.add_argument("--through", type=int, help="watch-journal sequence boundary")
+    reopen.add_argument("--audit", action="store_true",
+                        help="take the complete eligible prefix and report omitted spans")
+    reopen.add_argument("--json", action="store_true")
     assign = sub.add_parser("assign", help="issue and close leases for parallel work")
     assign.add_argument("operation", choices=("issue", "list", "coordinate", "renew", "review", "complete",
                                               "abandon"))
@@ -590,6 +621,86 @@ def execute(session, args):
         print("Saved checkpoint", session.checkpoint())
     elif args.action == "resume":
         print(json.dumps(session.resume(), indent=2, ensure_ascii=False))
+    elif args.action == "register":
+        from . import register
+
+        plan = session.plan()
+        key = digest(plan)
+        targets = args.target or None
+        if args.json:
+            view = register.from_plan(plan, plan_hash=key, targets=targets, at=args.at,
+                                      required=args.require)
+            print(json.dumps(view, indent=2, ensure_ascii=False))
+        else:
+            result = register.text_for(plan, plan_hash=key, targets=targets, at=args.at,
+                                       budget=args.budget, required=args.require,
+                                       cache=session.root / ".eye/register-cache",
+                                       refresh=args.refresh)
+            if isinstance(result, dict):
+                print(result["text"], end="")
+                if not result["complete"]:
+                    print(f"INCOMPLETE register view: {len(result['omitted'])} rule(s) omitted. "
+                          f"Scoped jobs: {', '.join(result['splits']) or 'narrow the target list'}.")
+            else:
+                print(result, end="")
+    elif args.action == "repair":
+        from . import project_repair
+
+        if args.operation != "list" and not args.key:
+            raise ValueError("Name the finding or repair ID")
+        if args.operation == "request":
+            result = project_repair.request(session, args.key, recipient=args.recipient)
+        elif args.operation == "list":
+            result = project_repair.statuses(session)
+        elif args.operation == "show":
+            result = project_repair.status(session, args.key)
+        elif args.operation == "deliver":
+            result = project_repair.deliver(session, args.key, channel=args.channel,
+                                           actor=args.actor, reference=args.note)
+        elif args.operation == "ack":
+            result = project_repair.acknowledge(session, args.key, actor=args.actor, note=args.note)
+        elif args.operation == "check":
+            result = project_repair.check(session, args.key)
+        elif args.operation == "resolve":
+            result = project_repair.resolve(session, args.key)
+        else:
+            result = project_repair.reopen(session, args.key, note=args.note)
+        if args.operation in ("show", "deliver"):
+            print(result["brief"])
+        else:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+    elif args.action == "amend":
+        from . import project_amendment
+
+        entry = json.loads(args.entry.read_text(encoding="utf-8"))
+        result = project_amendment.propose(session, args.finding, entry, rationale=args.rationale)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    elif args.action == "proposals":
+        from . import project_amendment
+
+        print(json.dumps(project_amendment.proposals(session), indent=2, ensure_ascii=False))
+    elif args.action == "reopen":
+        from . import project_reopen
+
+        records = project_reopen.build(session.root, through=args.through)
+        if args.audit:
+            result = project_reopen.audit(records, budget=args.budget, rows=args.rows)
+        else:
+            result = project_reopen.packet(session.plan(), records, plan_hash=digest(session.plan()),
+                                           query=args.query, explicit=args.source,
+                                           budget=args.budget, rows=args.rows)
+        if args.json:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        else:
+            if result.get("rules"):
+                print(result["rules"], end="")
+            for row in result["selected"]:
+                print(f"[{row['id']}] {row['source']} {row['event']} {row['text'][:500]}")
+            if not result["complete"]:
+                spans = f" Spans: {', '.join(result['spans'])}." if result.get("spans") else ""
+                print(f"INCOMPLETE: omitted {len(result['omitted'])} record(s).{spans}")
+            if result.get("capture_gaps"):
+                print("Capture gaps: " + ", ".join(result["capture_gaps"]))
     elif args.action == "check":
         from . import project_advice
         from .mission_plan import evidence_paths

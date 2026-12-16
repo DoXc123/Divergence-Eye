@@ -1,6 +1,6 @@
 # Project mode implementation plan
 
-16 December 2026 · [Roadmap](ROADMAP.md) · [Large-context design](CONTEXT-20M.md) · [Live study](../research/CAMPAIGN.md)
+16 December 2026 · [Roadmap](ROADMAP.md) · [Rolling decision register](ROLLING-REGISTER.md) · [Large-context design](CONTEXT-20M.md) · [Live study](../research/CAMPAIGN.md)
 
 **Outcome.** An owner can replace the architect or a worker midway through a large build, change direction deliberately, and trace the integrated candidate back to the product they intended.
 

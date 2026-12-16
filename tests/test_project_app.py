@@ -17,7 +17,7 @@ from urllib.error import URLError
 
 from eye import (claude_watch, mission, mission_control, project_advice, project_app, project_board, project_checks,
                  project_files, project_history, project_live, project_measure, project_planner, project_review, project_settings,
-                 project_watch, watch_feed)
+                 project_repair, project_watch, watch_feed)
 from eye.llm_api import Reply, ToolCall, Usage
 
 
@@ -159,6 +159,25 @@ class ProjectAppTest(unittest.TestCase):
         monitor.scan()
         self.assertIn("became stale", monitor.latest["review"])
         self.assertEqual(monitor.latest["findings"], [])
+
+    def test_stale_review_is_kept_as_history_and_a_fresh_one_is_queued(self):
+        monitor = project_watch.Supervisor(self.root, allowed=["*"])
+        monitor.scan()
+        key = mission.digest(self.plan)
+        job = monitor.enqueue("review", key, "workspace changes")
+        monitor.flight = (job, monitor.files, {"main.js": {"after": None}}, 0)
+        monitor.messages.put((True, project_review.ReviewResult(
+            [dict(path="main.js", rule="C1", message="Old region finding")], {"main.js"}, set())))
+        with mission.project(self.root) as project:
+            revised = dict(self.plan, version=2)
+            project.approve(revised, mission.digest(revised))
+        monitor.scan()
+        self.assertEqual(job["historical"]["findings"][0]["message"], "Old region finding")
+        self.assertEqual(job["historical"]["revision"], key)
+        self.assertEqual(monitor.latest["findings"], [])
+        fresh = [item for item in monitor.jobs if item["kind"] == "review"
+                 and item["revision"] == mission.digest(revised) and item["state"] == "pending"]
+        self.assertEqual(len(fresh), 1)
 
     def test_publishes_review_navigable_to_a_git_edit_and_records_latency(self):
         project_measure.set_enabled(self.folder, True)
@@ -524,6 +543,20 @@ class ProjectAppTest(unittest.TestCase):
                          ["codex", "--no-daemon", project_app.START_PROMPT])
         self.assertEqual(project_app.client_command("opencode", "opencode", True), ["opencode"])
 
+    def test_finding_id_stays_with_the_finding_across_revisions(self):
+        monitor = project_watch.Supervisor(self.root)
+        finding = dict(rule="C1", path="main.js", message="Check region", quote="local",
+                       evidence="working tree")
+        monitor.add_finding(finding, {"main.js": {}}, "a" * 64)
+        ident = monitor.findings[0]["id"]
+        self.assertTrue(ident.startswith("F-"))
+        monitor.add_finding(dict(finding, receipt=dict(job="later")), {"main.js": {}}, "b" * 64)
+        self.assertEqual(len(monitor.findings), 1)
+        self.assertEqual(monitor.findings[0]["id"], ident)
+        self.assertEqual(monitor.findings[0]["revision"], "b" * 64)
+        monitor.add_finding(dict(finding, message="Different region"), {"main.js": {}}, "c" * 64)
+        self.assertNotEqual(monitor.findings[1]["id"], ident)
+
     def test_claude_project_advisory_delivers_once_in_the_same_turn(self):
         database = self.folder / "watch.sqlite"
         events = [
@@ -542,6 +575,34 @@ class ProjectAppTest(unittest.TestCase):
                             {"main.js": project_files.identity(monitor.files["main.js"])}, state["plan_hash"])
         monitor.publish(state, "Watching")
         self.assertIn("main.js", project_advice.take(self.root, database, "fixture"))
+        self.assertIsNone(project_advice.take(self.root, database, "fixture"))
+
+    def test_native_repair_delivery_is_separate_from_acknowledgement(self):
+        database = self.folder / "watch.sqlite"
+        watch_feed.record(database, dict(session="fixture", event="UserPromptSubmit", agent="parent",
+                                        data={"prompt": "Do the task"}), None)
+        monitor = project_watch.Supervisor(self.root)
+        monitor.scan()
+        with mission.project(self.root) as project:
+            state = project.snapshot()
+        snapshot = project_files.snapshot(self.root, {})
+        monitor.add_finding(dict(rule="C1", path="main.js", message="Check region", quote="local",
+                                 evidence="working tree", events=[dict(id=1, session="fixture")]),
+                            {"main.js": project_files.identity(snapshot["main.js"])}, state["plan_hash"])
+        monitor.publish(state, "Watching")
+        with mission.project(self.root) as project:
+            repair = project_repair.request(project, monitor.findings[0]["id"])
+        saved = project_watch.read_json(self.folder / "supervision.json")
+        saved["findings"] = []
+        project_watch.save_json(self.folder / "supervision.json", saved)
+        message = project_advice.take(self.root, database, "fixture")
+        self.assertIn(repair["id"], message)
+        self.assertIn("Expected behavior", message)
+        with mission.project(self.root) as project:
+            row = project_repair.record(project, repair["id"])
+            self.assertEqual((row["state"], len(row["deliveries"]), len(row["acknowledgements"])),
+                             ("delivered", 1, 0))
+            project_repair.acknowledge(project, repair["id"], actor="fixture", note="Seen in session")
         self.assertIsNone(project_advice.take(self.root, database, "fixture"))
 
     def test_live_rule_precedes_edit_and_snap_evidence_reaches_claude(self):
@@ -856,6 +917,31 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(board.plan()["version"], 3)
         with mission.project(self.root) as project:
             self.assertEqual(project.plan()["milestones"], plan["milestones"])
+
+    def test_cockpit_revise_plan_opens_the_base_revision_session(self):
+        board = project_board.Board(self.root, "codex", None)
+        data = dict(client="codex", planning_client="subq", model="", measure=False, auto_check=False,
+                    remote=False, review_history=False, steer=False, protect=[], share=[],
+                    review_scope="plan", allowance="0")
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root.parent / "host-state")}):
+            revised = board.launch(dict(data, revise=True), manual=True)
+            plain = board.launch(dict(data, revise=False), manual=True)
+        self.assertIn("--revise", revised)
+        self.assertNotIn("--begin", revised)
+        self.assertNotIn("--revise", plain)
+        self.assertIn("--begin", plain)
+
+    def test_revise_approval_uses_the_active_snapshot_as_the_planning_base(self):
+        args = argparse.Namespace(revise=True, plan=None, approve=None, review_budget_usd=0)
+        seen = {}
+
+        def fake(folder, options, base=None):
+            seen["base"] = base
+            return None
+
+        with patch.object(project_app, "plan_interactively", side_effect=fake):
+            self.assertIsNone(project_app.approve_plan(self.root, args))
+        self.assertEqual(seen["base"], self.plan)
 
     def test_browser_lists_visible_folders_and_rejects_files(self):
         (self.root / "src").mkdir()

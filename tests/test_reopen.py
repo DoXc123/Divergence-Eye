@@ -1,0 +1,97 @@
+"""Reopening old sources is explicit-first, bounded and honest about omissions."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from eye import mission, project_files, project_reopen, watch_feed
+from tests.test_mission import milestone
+from tests.test_registry import KEEP, book
+
+
+class Reopening(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = project_files.workspace(Path(folder.name) / "app", init=True)
+        (self.root / "keep.txt").write_text("invoice")
+        (self.root / "other.txt").write_text("other")
+        self.plan = dict(version=1, vision="Invoices", constraints=[], registry=book(KEEP),
+                         milestones=[milestone("keep", [])])
+        with mission.project(self.root, create=True) as project:
+            project.approve(self.plan, mission.digest(self.plan))
+            project.report("keep", "The invoice retention work is in progress.")
+        self.database = self.root / ".eye/watch.sqlite"
+        entries = [
+            dict(session="s1", event="PostToolUse", agent="parent",
+                 data=dict(file_path="keep.txt", tool_response="invoice reservation kept")),
+            dict(session="s1", event="UserPromptSubmit", agent="parent",
+                 data=dict(prompt="private conversation about reservations")),
+            dict(session="s1", event="PostToolUse", agent="parent",
+                 data=dict(file_path="keep.txt", tool_response="second edit to the invoice")),
+            dict(session="s1", event="PostToolUse", agent="parent",
+                 data=dict(file_path="other.txt", tool_response="unrelated reservation note")),
+        ]
+        for event in entries:
+            watch_feed.record(self.database, event, None)
+
+    def test_index_uses_existing_ids_and_respects_conversation_consent(self):
+        records = project_reopen.build(self.root, self.database)
+        ids = [row["id"] for row in records]
+        self.assertIn("mission:1", ids)
+        self.assertIn("watch:1", ids)
+        self.assertNotIn("watch:2", ids)
+        with_conv = project_reopen.build(self.root, self.database, include_conversation=True)
+        self.assertIn("watch:2", [row["id"] for row in with_conv])
+        self.assertEqual(records, project_reopen.build(self.root, self.database))
+
+    def test_explicit_sources_come_first_and_missing_ones_are_reported(self):
+        records = project_reopen.build(self.root, self.database)
+        result = project_reopen.select(records, explicit=["watch:4", "mission:999"])
+        self.assertEqual(result["selected"][0]["id"], "watch:4")
+        self.assertEqual(result["explicit_missing"], ["mission:999"])
+
+    def test_lexical_hits_open_neighbours_and_path_aliases(self):
+        records = project_reopen.build(self.root, self.database)
+        hit = project_reopen.select(records, "reservation", rows=4)
+        ids = [row["id"] for row in hit["selected"]]
+        self.assertIn("watch:1", ids)
+        self.assertIn("watch:3", ids)
+        # watch:2 is the neighbouring conversation row, but it is not permitted.
+        self.assertNotIn("watch:2", ids)
+        alias = project_reopen.select(records, explicit=["watch:3"], rows=4)
+        self.assertIn("watch:1", [row["id"] for row in alias["selected"]])
+
+    def test_a_small_budget_reports_omissions_instead_of_pretending(self):
+        records = project_reopen.build(self.root, self.database)
+        tight = project_reopen.select(records, "invoice", budget=180)
+        self.assertFalse(tight["complete"])
+        self.assertTrue(tight["omitted"])
+        self.assertLessEqual(tight["bytes"], 180)
+        whole = project_reopen.select(records, "invoice", budget=100_000)
+        self.assertTrue(whole["complete"])
+
+    def test_audit_reports_omitted_spans_and_capture_gaps(self):
+        watch_feed.record(self.database, dict(session="s1", event="CaptureGap", agent="parent", data={}), None)
+        records = project_reopen.build(self.root, self.database)
+        whole = project_reopen.audit(records, budget=100_000)
+        self.assertTrue(whole["complete"])
+        self.assertEqual(whole["capture_gaps"], ["watch:5"])
+        partial = project_reopen.audit(records, budget=300)
+        self.assertFalse(partial["complete"])
+        self.assertTrue(partial["omitted"])
+        self.assertTrue(partial["spans"])
+        self.assertEqual(partial["capture_gaps"], ["watch:5"])
+
+    def test_packet_keeps_register_text_ahead_of_evidence(self):
+        records = project_reopen.build(self.root, self.database)
+        result = project_reopen.packet(self.plan, records, plan_hash=mission.digest(self.plan),
+                                       query="invoice")
+        self.assertIn("[REQ-1]", result["rules"])
+        self.assertEqual(result["register"]["boundary"], 1)
+        self.assertTrue(result["selected"])
+        self.assertEqual(result["plan_hash"], mission.digest(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

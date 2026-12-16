@@ -19,6 +19,12 @@ function node(tag, value, className) {
   return el;
 }
 
+function option(value, label) {
+  const el = node("option", label);
+  el.value = value;
+  return el;
+}
+
 function notice(text, error = false) {
   const message = get("message");
   message.dataset.kind = error ? "error" : "notice";
@@ -103,6 +109,8 @@ function renderControls() {
     get(id).required = Boolean(starter);
   }
   get("open-workspace").disabled = Boolean(state.starting || working);
+  get("revise-plan").hidden = !(state.plan && !currentSession);
+  get("revise-plan").disabled = Boolean(working || state.starting || elsewhere || preparing);
   get("launch-settings").disabled = Boolean(state.live || preparing || state.starting || working);
   get("client-choice").disabled = get("launch-settings").disabled;
   get("client-choice").hidden = state.live;
@@ -206,6 +214,21 @@ function renderOutcomes(plan) {
 function renderPlan(monitor, plan) {
   get("plan").textContent = plan ? `Plan version ${plan.version}` : "Plan awaiting approval";
   renderOutcomes(plan);
+  const register = get("register");
+  const view = plan?.register;
+  register.hidden = !view;
+  if (view) {
+    const parts = [
+      view.legacy ? "Starter register" : `Register at entry ${view.boundary}`,
+      `${view.rules} rule${view.rules === 1 ? "" : "s"}`,
+      `${view.entries} entr${view.entries === 1 ? "y" : "ies"}`,
+      `${view.targets} target${view.targets === 1 ? "" : "s"}`,
+    ];
+    if (view.conflicts) parts.push(`${view.conflicts} unresolved conflict${view.conflicts === 1 ? "" : "s"}`);
+    if (view.missing) parts.push(`${view.missing} missing rule${view.missing === 1 ? "" : "s"}`);
+    register.textContent = parts.join(" · ");
+    register.title = view.digest ? `Registry ${view.digest}` : "";
+  }
   const vision = get("vision");
   vision.hidden = !monitor?.vision;
   vision.textContent = monitor?.vision || "";
@@ -368,6 +391,54 @@ function renderAcceptance(next) {
   get("record-acceptance").disabled = working;
 }
 
+function renderRepairs(next) {
+  const panel = get("repairs");
+  panel.hidden = !next.project;
+  if (!next.project) return;
+  const findings = (next.status?.findings || []).filter(item => item.status === "Active");
+  const previousFinding = get("repair-finding").value;
+  get("repair-finding").replaceChildren(...findings.map(item =>
+    option(item.id, `${item.id} · ${item.rule} · ${item.path}`)));
+  if (findings.some(item => item.id === previousFinding)) get("repair-finding").value = previousFinding;
+  get("request-repair").disabled = !findings.length;
+  const repairs = next.repairs || [];
+  const previous = get("repair-id").value;
+  get("repair-id").replaceChildren(...repairs.map(item =>
+    option(item.id, `${item.id} · ${item.state} · ${item.rule}`)));
+  if (repairs.some(item => item.id === previous)) get("repair-id").value = previous;
+  const selected = repairs.find(item => item.id === get("repair-id").value);
+  get("repairs-state").textContent = selected
+    ? [selected.state, ...(selected.reasons || [])].join(" · ")
+    : repairs.length ? `${repairs.length} request${repairs.length === 1 ? "" : "s"}` : "No requests yet";
+  const brief = get("repair-brief");
+  brief.hidden = !selected;
+  brief.textContent = selected?.brief || "";
+  get("apply-repair").disabled = !selected;
+}
+
+function renderProposals(next) {
+  const panel = get("proposals");
+  panel.hidden = !next.project;
+  if (!next.project) return;
+  const rows = next.proposals || [];
+  const previous = get("proposal-id").value;
+  get("proposal-id").replaceChildren(...rows.map(item =>
+    option(item.proposal, `${item.proposal.slice(0, 12)} · ${item.state} · ${item.entry}`)));
+  if (rows.some(item => item.proposal === previous)) get("proposal-id").value = previous;
+  const selected = rows.find(item => item.proposal === get("proposal-id").value);
+  get("proposals-state").textContent = selected
+    ? selected.state
+    : rows.length ? `${rows.length} proposal${rows.length === 1 ? "" : "s"}` : "No proposals yet";
+  const detail = get("proposal-detail");
+  detail.hidden = !selected;
+  detail.textContent = selected
+    ? [`Base ${selected.base.slice(0, 12)}`, `Rule ${selected.entry}`, selected.rationale,
+      `Frozen at ${selected.path}`].filter(Boolean).join(" · ")
+    : "";
+  get("approve-proposal").disabled = !selected || selected.state !== "pending";
+  get("decline-proposal").disabled = !selected || selected.state !== "pending";
+}
+
 function renderActivity(monitor) {
   const live = monitor?.health === "Watching";
   get("capture").textContent = live ? "Following your session" : "Showing saved project activity";
@@ -444,6 +515,8 @@ function render(next) {
   renderControls();
   renderPlan(next.status, next.plan);
   renderAcceptance(next);
+  renderRepairs(next);
+  renderProposals(next);
   renderActivity(next.status);
   if (next.applied && next.status?.settings?.applied === next.applied && !next.status.settings.error && !working) {
     if (get("message").textContent === "Settings sent to the supervisor.") notice("Live settings applied.");
@@ -553,6 +626,11 @@ get("approve-allowance").addEventListener("click", () => {
   act("allowance", {project: state.project, revision: state.plan.revision, allowance: get("allowance").value.trim()},
     "Review allowance approved for this project.");
 });
+get("revise-plan").addEventListener("click", () => {
+  if (settingsForm.reportValidity())
+    act("launch", {...readForm(), revise: true},
+      "Planning session opened against the active revision.");
+});
 get("review-now").addEventListener("click", () => act("review", {project: state.project}, "Savant review requested."));
 get("stop-session").addEventListener("click", () => {
   if (confirm("Close the supervised session and its coding window?"))
@@ -564,6 +642,32 @@ get("record-acceptance").addEventListener("click", () => act("acceptance", {
   reason: get("acceptance-reason").value.trim(),
   override: get("acceptance-override").checked,
 }, "Acceptance decision recorded."));
+get("request-repair").addEventListener("click", () => act("repair", {
+  project: state.project,
+  operation: "request",
+  finding: get("repair-finding").value,
+}, "Repair brief created."));
+get("apply-repair").addEventListener("click", () => act("repair", {
+  project: state.project,
+  operation: get("repair-action").value,
+  id: get("repair-id").value,
+  channel: get("repair-action").value === "deliver" ? "manual" : "",
+  actor: "owner",
+  note: get("repair-note").value.trim(),
+}, "Repair request updated."));
+get("repair-id").addEventListener("change", () => renderRepairs(state));
+get("approve-proposal").addEventListener("click", () => {
+  const key = get("proposal-id").value;
+  if (key && confirm(`Approve plan revision ${key.slice(0, 12)} exactly as frozen?`))
+    act("proposal", {project: state.project, operation: "approve", id: key}, "Plan revision approved.");
+});
+get("decline-proposal").addEventListener("click", () => act("proposal", {
+  project: state.project,
+  operation: "decline",
+  id: get("proposal-id").value,
+  note: get("proposal-note").value.trim(),
+}, "Amendment proposal declined."));
+get("proposal-id").addEventListener("change", () => renderProposals(state));
 get("show-session").addEventListener("click", () => {
   if (state.can_focus) {
     act("focus", {project: state.project}, "Windows Terminal brought forward.");

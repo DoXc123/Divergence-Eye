@@ -1,0 +1,158 @@
+"""Reopen original project sources behind a compact register view.
+
+The register says what governs.  This module finds the earlier records that
+justify or contradict a finding: explicit source IDs first, then lexical hits,
+their chronological neighbours, path aliases and related receipts, all inside a
+byte budget.  It builds a disposable index and leaves the journals untouched.
+"""
+from __future__ import annotations
+
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+
+from . import mission, project_files, register
+from .canary.bm25 import BM25, tokenize
+from .watch_capture import redact
+
+BUDGET = 64_000
+ROWS = 120
+HITS = 12
+PATH_KEYS = ("file_path", "path", "notebook_path")
+RECEIPT_KINDS = ("verified", "failed", "stale", "repair", "proposal", "proposal-response")
+
+
+def _paths(value, out=None):
+    out = [] if out is None else out
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in PATH_KEYS and isinstance(item, str):
+                out.append(item)
+            else:
+                _paths(item, out)
+    elif isinstance(value, list):
+        for item in value:
+            _paths(item, out)
+    return sorted(set(out))
+
+
+def build(root, database=None, *, through=None, scope=None, include_conversation=False, limit=20_000):
+    """Index the permitted mission and watcher records with their existing IDs."""
+    root = Path(root).resolve()
+    records = []
+    mission_path = root / ".eye/mission.sqlite"
+    if mission_path.is_file():
+        with mission.project(root) as project:
+            for row in project.db.execute(
+                    "SELECT seq,version,at,task,kind,message,source FROM events ORDER BY seq LIMIT ?", (limit,)):
+                text = redact(" ".join(str(row[key] or "") for key in ("kind", "task", "message", "source")))
+                records.append(dict(id=f"mission:{row['seq']}", source="mission", seq=row["seq"],
+                                    at=row["at"], session="", event=row["kind"], task=row["task"],
+                                    paths=[], text=text))
+    watch_path = Path(database) if database else root / ".eye/watch.sqlite"
+    if watch_path.is_file() and not watch_path.is_symlink():
+        with closing(sqlite3.connect(watch_path.resolve().as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+            rows = db.execute("SELECT seq,payload FROM events WHERE seq<=? ORDER BY seq LIMIT ?",
+                              (through if through is not None else 2 ** 63 - 1, limit)).fetchall()
+        for seq, payload in rows:
+            try:
+                event = json.loads(payload)
+            except ValueError:
+                continue
+            data = event.get("data") or {}
+            paths = _paths(data)
+            if (not paths and not include_conversation
+                    and event.get("event") != "CaptureGap"):
+                continue
+            if scope is not None and paths and not any(project_files.shareable(path, scope) for path in paths):
+                continue
+            text = redact(json.dumps(data, ensure_ascii=False, sort_keys=True))
+            records.append(dict(id=f"watch:{seq}", source="watch", seq=seq,
+                                at=event.get("received_at"), session=event.get("session", ""),
+                                event=event.get("event", ""), task="", paths=paths, text=text))
+    return records
+
+
+def _document(row):
+    return tokenize(" ".join([row["event"], row["task"], *row["paths"], row["text"]]))
+
+
+def select(records, query="", *, explicit=(), budget=BUDGET, rows=ROWS, neighbors=1):
+    """Return citable records and honest coverage for one reopening request."""
+    by_id = {row["id"]: index for index, row in enumerate(records)}
+    ordered, missing = [], []
+    for ident in explicit:
+        index = by_id.get(ident)
+        if index is None:
+            missing.append(ident)
+        elif index not in ordered:
+            ordered.append(index)
+    if query.strip() and records:
+        index = BM25([_document(row) for row in records])
+        for hit, _ in index.top(tokenize(query), HITS):
+            if hit not in ordered:
+                ordered.append(hit)
+    chosen = list(ordered)
+    for index in chosen:
+        row = records[index]
+        for offset in range(1, neighbors + 1):
+            for near in (index - offset, index + offset):
+                if (0 <= near < len(records) and near not in ordered
+                        and records[near]["source"] == row["source"]):
+                    ordered.append(near)
+    paths = {path for index in chosen for path in records[index]["paths"]}
+    for index, row in enumerate(records):
+        if paths.intersection(row["paths"]) and index not in ordered:
+            ordered.append(index)
+    tasks = {records[index]["task"] for index in chosen if records[index]["task"]}
+    for index, row in enumerate(records):
+        if row["task"] in tasks and row["event"] in RECEIPT_KINDS and index not in ordered:
+            ordered.append(index)
+    selected, omitted, size = [], [], 0
+    for index in ordered:
+        row = records[index]
+        length = len(mission.canonical(row).encode("utf-8")) + 2
+        if len(selected) < rows and size + length <= budget:
+            selected.append(row)
+            size += length
+        else:
+            omitted.append(row["id"])
+    return dict(query=query, explicit_missing=missing, selected=selected,
+                omitted=omitted, complete=not omitted, bytes=size)
+
+
+def audit(records, *, budget=BUDGET, rows=ROWS):
+    """Take the complete eligible prefix, or report exactly what a subset omits."""
+    selected, size, cut = [], 0, None
+    for index, row in enumerate(records):
+        length = len(mission.canonical(row).encode("utf-8")) + 2
+        if len(selected) >= rows or size + length > budget:
+            cut = index
+            break
+        selected.append(row)
+        size += length
+    omitted = records[cut:] if cut is not None else []
+    spans = []
+    for source in sorted({row["source"] for row in omitted}):
+        numbers = sorted(row["seq"] for row in omitted if row["source"] == source)
+        start = previous = numbers[0]
+        for number in numbers[1:] + [None]:
+            if number is not None and number == previous + 1:
+                previous = number
+                continue
+            spans.append(f"{source}:{start}" if start == previous else f"{source}:{start}-{previous}")
+            if number is not None:
+                start = previous = number
+    return dict(selected=selected, omitted=[row["id"] for row in omitted], spans=spans,
+                capture_gaps=[row["id"] for row in records if row["event"] == "CaptureGap"],
+                complete=not omitted, bytes=size)
+
+
+def packet(plan, records, *, plan_hash=None, query="", explicit=(), budget=BUDGET, rows=ROWS):
+    """Keep the applicable register text ahead of the reopened evidence."""
+    view = register.from_plan(plan, plan_hash=plan_hash,
+                              targets=register.plan_targets(plan) if plan.get("registry") else ["*"])
+    reopened = select(records, query, explicit=explicit, budget=budget, rows=rows)
+    return dict(plan_hash=plan_hash, register=register.summary(view),
+                rules=register.render(view), **reopened)

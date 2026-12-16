@@ -115,6 +115,10 @@
           <div class="panel-heading"><h2 id="progress-title">Project progress</h2><span id="plan" class="muted"></span></div>
           <p id="vision" class="vision" hidden></p>
           <div id="outcomes" class="rows" hidden></div>
+          <p id="register" class="hint" hidden></p>
+          <div class="inline">
+            <button id="revise-plan" type="button" class="secondary" hidden>Revise plan…</button>
+          </div>
           <div id="progress-summary" class="progress-summary" hidden>
             <div class="progress-caption"><strong id="progress-count"></strong><span id="progress-percent"></span></div>
             <progress id="progress-bar" max="1" value="0" aria-label="Milestones that passed independent checks"></progress>
@@ -135,6 +139,35 @@
               <input id="acceptance-reason" maxlength="1000" placeholder="Reason" autocomplete="off">
               <label class="toggle"><span>Override open evidence</span><input id="acceptance-override" type="checkbox" role="switch"></label>
               <button id="record-acceptance" type="button" class="secondary">Record decision</button>
+            </div>
+          </div>
+          <div id="repairs" class="acceptance" hidden>
+            <div class="panel-heading"><h3>Repair requests</h3><span id="repairs-state" class="muted"></span></div>
+            <p id="repair-brief" class="hint" hidden></p>
+            <div class="inline">
+              <select id="repair-finding" aria-label="Active finding to steer back"></select>
+              <button id="request-repair" type="button" class="secondary">Steer back</button>
+            </div>
+            <div class="inline">
+              <select id="repair-id" aria-label="Repair request"></select>
+              <select id="repair-action" aria-label="Repair action">
+                <option value="deliver">Record delivery</option>
+                <option value="ack">Record acknowledgement</option>
+                <option value="check">Run fresh check</option>
+                <option value="resolve">Resolve finding</option>
+              </select>
+              <input id="repair-note" maxlength="500" placeholder="Note or delivery reference" autocomplete="off">
+              <button id="apply-repair" type="button" class="secondary">Apply</button>
+            </div>
+          </div>
+          <div id="proposals" class="acceptance" hidden>
+            <div class="panel-heading"><h3>Amendment proposals</h3><span id="proposals-state" class="muted"></span></div>
+            <p id="proposal-detail" class="hint" hidden></p>
+            <div class="inline">
+              <select id="proposal-id" aria-label="Amendment proposal"></select>
+              <input id="proposal-note" maxlength="500" placeholder="Rationale for declining" autocomplete="off">
+              <button id="approve-proposal" type="button" class="secondary">Approve exact hash</button>
+              <button id="decline-proposal" type="button" class="secondary">Decline</button>
             </div>
           </div>
         </section>

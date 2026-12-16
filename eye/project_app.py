@@ -48,6 +48,8 @@ def arguments(commands):
     start.add_argument("--planner-model", help="model ID for drafting and revising the plan")
     start.add_argument("--critic-model", help="model ID for the independent planning review")
     start.add_argument("--plan", type=Path, help="import a v1 Mission proposal in place of the interview")
+    start.add_argument("--revise", action="store_true",
+                       help="resume the planning interview against the active approved revision")
     start.add_argument("--approve", metavar="HASH", help="approve this exact imported proposal")
     start.add_argument("--review-budget-usd", type=budget, default=0,
                        help="add this Savant review allowance to a new plan before approval")
@@ -61,6 +63,8 @@ def arguments(commands):
     start.add_argument("--protect", type=project_files.scope, action="append", default=[],
                        help="flag observed changes to this file or directory prefix")
     start.add_argument("--auto-check", action="store_true", help="run approved verification commands on a changed handoff")
+    start.add_argument("--audit-sample", action="store_true",
+                       help="run a deep audit on every fourth handoff, including apparently clean ones")
     start.add_argument("--monitor-only", action="store_true", help="run the supervisor without launching a client")
     start.add_argument("--begin", action="store_true", help="send the first assignment to the client on launch")
     start.add_argument("--steer", action="store_true", help="offer cited, session-linked project findings to Claude Code")
@@ -73,6 +77,7 @@ def arguments(commands):
     stop.add_argument("--project", type=Path, help="only stop when this project is the active one")
     review = commands.add_parser("review", help="queue a deeper repository review in the supervisor")
     review.add_argument("--project", type=Path, default=Path.cwd())
+    review.add_argument("--audit", action="store_true", help="queue a deep background audit instead")
     measure = commands.add_parser("measure", help="toggle or inspect the local measurement log")
     measure.add_argument("setting", choices=("on", "off", "status"))
     measure.add_argument("--project", type=Path, default=Path.cwd())
@@ -320,7 +325,7 @@ def client_command(client, executable, begin):
     return command
 
 
-def plan_interactively(folder, args):
+def plan_interactively(folder, args, base=None):
     if not sys.stdin.isatty():
         raise ValueError("Provide --plan and --approve in a noninteractive terminal")
     codex = args.planning_client == "codex"
@@ -340,23 +345,30 @@ def plan_interactively(folder, args):
         options = dict(timeout=project_planner.REQUEST_TIMEOUT, socket_timeout=project_planner.SOCKET_TIMEOUT)
         clients = [project_review.Savant(key, model or project_review.MODEL, **options) for model in models]
     folder.mkdir(mode=0o700, exist_ok=True)
-    return project_planner.interview(folder, *clients, write=lambda message: print(message, flush=True))
+    return project_planner.interview(folder, *clients, base=base,
+                                     write=lambda message: print(message, flush=True))
 
 
 def approve_plan(root, args):
     folder = root / ".eye"
+    base = None
     if (folder / "mission.sqlite").exists():
         with mission.project(root) as project:
             if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
-                if args.plan or args.review_budget_usd:
+                if args.revise:
+                    if args.plan or args.approve or args.review_budget_usd:
+                        raise ValueError("--revise cannot be combined with an imported plan, --approve or a new allowance")
+                    base = project.plan()
+                elif args.plan or args.review_budget_usd:
                     raise ValueError("This project has an approved plan. Use mission inspect and approve to revise it.")
-                return project.plan()
+                else:
+                    return project.plan()
     if args.approve and not args.plan:
         raise ValueError("--approve requires --plan")
     if args.plan:
         plan = read_plan(args.plan.expanduser())
     else:
-        plan = plan_interactively(folder, args)
+        plan = plan_interactively(folder, args, base)
         if plan is None:
             return None
     if args.review_budget_usd:
@@ -457,19 +469,22 @@ def start(args):
         supervisor = project_watch.Supervisor(root, protected=args.protect, allowed=args.share,
                                               client=client, auto_check=args.auto_check, run=run,
                                               engine=args.client, review_history=args.review_history,
-                                              live_clients=live_clients)
+                                              live_clients=live_clients, audit_sample=args.audit_sample)
         try:
             return run_client(root, args, supervisor, executable)
         finally:
             project_settings.session_path(run).unlink(missing_ok=True)
 
 
-def queue_review(root):
+def queue_review(root, *, audit=False):
     path = root / ".eye" / "status.json"
     state = monitor_status(path)
     if state is None or not state["remote"] or state["health"] != "Watching":
         raise ValueError("Enable Savant review in a running supervisor before requesting a review")
-    project_watch.save_json(path.with_name("review-request.json"), {"id": uuid4().hex[:12]})
+    request = {"id": uuid4().hex[:12]}
+    if audit:
+        request["audit"] = True
+    project_watch.save_json(path.with_name("review-request.json"), request)
 
 
 def run(args, parser):
@@ -495,8 +510,8 @@ def run(args, parser):
             return 0
         path = root / ".eye" / "status.json"
         if args.command == "review":
-            queue_review(root)
-            print("Repository review queued.")
+            queue_review(root, audit=args.audit)
+            print("Background audit queued." if args.audit else "Repository review queued.")
             return 0
         previous = None
         while True:

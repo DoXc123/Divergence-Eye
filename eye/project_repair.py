@@ -1,0 +1,314 @@
+"""Bind a review finding to an owner repair request and its evidence.
+
+A repair is an append-only sequence of mission events, not a mutable note:
+
+    request -> delivery attempt -> acknowledgement -> fresh check -> resolution
+
+Delivery and acknowledgement are separate because a client can accept a message
+without an agent ever acting on it.  Resolution is refused until a check newer
+than the request passes and the cited obligation has been re-evaluated on the
+current revision.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from . import mission, project_files, registry
+from .mission_plan import evidence_paths
+
+
+CHANNELS = ("native", "manual")
+OPEN = ("requested", "delivered", "acknowledged", "checked", "check-failed")
+
+
+def _text(value, label):
+    if not isinstance(value, str) or not value.strip() or not value.isprintable():
+        raise ValueError(f"{label} needs a nonempty line of text")
+    return value
+
+
+def _emit(session, version, data, task=""):
+    """Append one repair event in its own committed transaction."""
+    with session.db:
+        return session.event(version, "repair", mission.canonical(data), task, "Repair workflow")
+
+
+def _finding_rows(root):
+    path = Path(root) / ".eye/supervision.json"
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    rows = saved.get("findings", []) if isinstance(saved, dict) else []
+    return [row for row in rows if isinstance(row, dict)]
+
+
+def finding(root, ident):
+    return next((row for row in reversed(_finding_rows(root)) if row.get("id") == ident), None)
+
+
+def _current(root, row):
+    """A finding is current only while its guard still matches the checkout."""
+    if not row or not row.get("guard"):
+        return False
+    snapshot = project_files.snapshot(Path(root), {})
+    return all(path in snapshot and project_files.identity(snapshot[path]) == expected
+               for path, expected in row["guard"].items())
+
+
+def make_brief(plan, row, *, recipient=None):
+    """The smallest brief that lets a worker reproduce and repair the finding."""
+    path, rule = row["path"], row["rule"]
+    records = plan.get("registry")
+    governing, sources = [], []
+    obligation = dict(status="legacy", entries=[], exceptions=[])
+    if records:
+        obligation = registry.resolve(records, rule, at=registry.boundary(records), target=path)
+        by_id = {item["id"]: item for item in records["entries"]}
+        for key in obligation["entries"] + obligation["exceptions"]:
+            item = by_id[key]
+            governing.append(item["text"])
+            sources.append(dict(id=key, source=item["source"], kind=item["kind"]))
+    milestones = [step for step in plan["milestones"] if path in evidence_paths(step)]
+    checks = sorted({check for step in milestones for check in step["checks"]})
+    paths = sorted({name for step in milestones for name in evidence_paths(step)}) or [path]
+    expected = "\n".join(governing) or "\n".join(step["goal"] for step in milestones) or plan["vision"]
+    return dict(
+        finding=row["id"], rule=rule, path=path, candidate=row.get("receipt", {}).get("candidate"),
+        expected=expected, observed=row.get("message", ""), quote=row.get("quote", ""),
+        paths=paths, check_files=checks, milestones=[step["id"] for step in milestones],
+        recipient=_text(recipient, "Recipient") if recipient else
+        (milestones[0]["owner"] if milestones else "lead"),
+        rule_status=obligation["status"], rule_entries=obligation["entries"],
+        rule_exceptions=obligation["exceptions"], sources=sources,
+        source_events=sorted(event.get("id") for event in row.get("events", []) if event.get("id") is not None),
+    )
+
+
+def _events(session):
+    return session.db.execute(
+        "SELECT seq,version,at,task,message FROM events WHERE kind='repair' ORDER BY seq")
+
+
+def records(session):
+    """Replay repair events into one record per request. Persisted, never guessed."""
+    result = {}
+    for row in _events(session):
+        try:
+            data = json.loads(row["message"])
+        except ValueError:
+            continue
+        rid, action = data.get("repair"), data.get("action")
+        if not rid or not action:
+            continue
+        item = result.setdefault(rid, dict(id=rid, state="requested", deliveries=[],
+                                          acknowledgements=[], checks=[], history=[]))
+        item["history"].append(dict(action=action, seq=row["seq"], at=row["at"], version=row["version"]))
+        if action == "request":
+            item.update(data["request"])
+            item.update(request_seq=row["seq"], request_version=row["version"], requested_at=row["at"],
+                       state="requested")
+        elif action == "deliver":
+            item["deliveries"].append(dict(channel=data["channel"], actor=data["actor"],
+                                           reference=data.get("reference", ""), seq=row["seq"], at=row["at"]))
+            if item["state"] != "acknowledged":
+                item["state"] = "delivered"
+        elif action == "acknowledge":
+            item["acknowledgements"].append(dict(actor=data["actor"], note=data.get("note", ""),
+                                                 seq=row["seq"], at=row["at"]))
+            item["state"] = "acknowledged"
+        elif action == "check":
+            item["checks"].append(dict(data["check"], seq=row["seq"], at=row["at"]))
+            item["state"] = "checked" if data["check"]["passed"] else "check-failed"
+        elif action == "resolve":
+            item["resolution"] = data["resolution"]
+            item["state"] = "resolved"
+        elif action == "reopen":
+            item.pop("resolution", None)
+            item["state"] = "requested"
+    return result
+
+
+def record(session, rid):
+    item = records(session).get(rid)
+    if not item:
+        raise ValueError(f"Unknown repair {rid}")
+    return item
+
+
+def status(session, rid, *, monitor=None):
+    """Re-evaluate the brief's revision, rule, finding and fresh check now."""
+    item = record(session, rid)
+    plan = session.plan()
+    current = mission.digest(plan)
+    stale = item.get("revision") != current
+    records_book = plan.get("registry")
+    if records_book and item.get("rule"):
+        obligation = registry.resolve(records_book, item["rule"], at=registry.boundary(records_book),
+                                      target=item["path"])
+    else:
+        obligation = dict(status="legacy", entries=[], exceptions=[])
+    row = finding(session.root, item.get("finding")) if item.get("finding") else None
+    present = bool(row and row.get("revision") == current and _current(session.root, row))
+    fresh = [check for check in item["checks"] if check["seq"] > item.get("request_seq", 0)]
+    latest = fresh[-1] if fresh else None
+    gone = obligation["status"] in ("rescinded", "missing")
+    checked = bool(latest and latest["passed"])
+    resolvable = not stale and (checked or gone) and (not present or gone)
+    reasons = []
+    if stale:
+        reasons.append("The active plan revision changed. Request a new brief")
+    if not latest:
+        reasons.append("No check has run since the request")
+    elif not latest["passed"]:
+        reasons.append("The freshest check failed")
+    if present and not gone:
+        reasons.append("The cited finding is still active on this candidate")
+    return dict(item, stale=stale, obligation=obligation, finding_present=present,
+                latest_check=latest, resolvable=resolvable, reasons=reasons,
+                brief=render(item))
+
+
+def statuses(session, *, monitor=None, limit=None):
+    items = list(records(session).values())
+    if limit:
+        items = items[-limit:]
+    return [status(session, item["id"], monitor=monitor) for item in items]
+
+
+def pending(session):
+    """The oldest current request still waiting for a native delivery."""
+    current = mission.digest(session.plan())
+    for item in records(session).values():
+        if item["state"] == "requested" and item.get("revision") == current:
+            return item
+    return None
+
+
+def request(session, ident, *, recipient=None):
+    plan = session.plan()
+    revision = mission.digest(plan)
+    row = finding(session.root, ident)
+    if not row:
+        raise ValueError(f"Unknown finding {ident}")
+    if row.get("revision") != revision:
+        raise ValueError("This finding belongs to an older revision. Run a fresh review first")
+    if not _current(session.root, row):
+        raise ValueError("This finding is stale. Run a fresh review before requesting repair")
+    brief = make_brief(plan, row, recipient=recipient)
+    rid = "R-" + mission.digest(dict(finding=brief["finding"], revision=revision,
+                                     candidate=brief["candidate"], recipient=brief["recipient"],
+                                     expected=brief["expected"]))[:12]
+    existing = records(session).get(rid)
+    if existing:
+        return status(session, rid)
+    data = dict(action="request", repair=rid,
+                request=dict(brief, revision=revision, plan_version=plan["version"],
+                             requested_by="owner"))
+    _emit(session, plan["version"], data, brief["milestones"][0] if brief["milestones"] else "")
+    return status(session, rid)
+
+
+def deliver(session, rid, *, channel, actor, reference=""):
+    item = record(session, rid)
+    if channel not in CHANNELS:
+        raise ValueError("Choose native or manual delivery")
+    if item["state"] == "resolved":
+        raise ValueError("This repair is already resolved")
+    _text(actor, "Delivery actor")
+    data = dict(action="deliver", repair=rid, channel=channel, actor=actor,
+                reference=_text(reference, "Delivery reference") if reference else "")
+    _emit(session, item["request_version"], data, item["milestones"][0] if item.get("milestones") else "")
+    return status(session, rid)
+
+
+def acknowledge(session, rid, *, actor, note=""):
+    item = record(session, rid)
+    if not item["deliveries"]:
+        raise ValueError("Record a delivery attempt before an acknowledgement")
+    if item["state"] == "resolved":
+        raise ValueError("This repair is already resolved")
+    data = dict(action="acknowledge", repair=rid, actor=_text(actor, "Acknowledgement actor"),
+                note=_text(note, "Acknowledgement note") if note else "")
+    _emit(session, item["request_version"], data, item["milestones"][0] if item.get("milestones") else "")
+    return status(session, rid)
+
+
+def check(session, rid, *, executed=None):
+    """Run the approved milestones' checks and record the candidate they bound."""
+    item = record(session, rid)
+    current = mission.digest(session.plan())
+    if item.get("revision") != current:
+        raise ValueError("The plan changed. Request a new repair brief")
+    if item["state"] == "resolved":
+        raise ValueError("This repair is already resolved")
+    names = item.get("milestones") or []
+    if not names:
+        raise ValueError("No approved milestone covers this finding. Replan or check it manually")
+    results = []
+    for name in names:
+        passed, reason = session.check(name, executed=executed)
+        results.append(dict(milestone=name, passed=passed, reason=reason))
+    _, proofs = session._evaluate()
+    candidate = mission.digest({name: proofs[name]["fingerprint"] for name in names})
+    result = dict(passed=all(row["passed"] for row in results), results=results,
+                  candidate=candidate, revision=current)
+    _emit(session, item["request_version"], dict(action="check", repair=rid, check=result), names[0])
+    return status(session, rid)
+
+
+def resolve(session, rid):
+    """Refuse to close the finding until the current evidence supports it."""
+    current = status(session, rid)
+    if current["state"] == "resolved":
+        return current
+    if not current["resolvable"]:
+        raise ValueError("; ".join(current["reasons"]) or "The repair is not verified yet")
+    resolution = dict(checked=current["latest_check"], obligation=current["obligation"],
+                      finding_present=current["finding_present"], resolved_at=mission.now())
+    _emit(session, current["request_version"], dict(action="resolve", repair=rid, resolution=resolution),
+          current["milestones"][0] if current.get("milestones") else "")
+    return status(session, rid)
+
+
+def reopen(session, rid, *, note):
+    item = record(session, rid)
+    if item["state"] != "resolved":
+        raise ValueError("Only a resolved repair can be reopened")
+    _emit(session, item["request_version"], dict(action="reopen", repair=rid,
+                                                note=_text(note, "Reopen note")),
+          item["milestones"][0] if item.get("milestones") else "")
+    return status(session, rid)
+
+
+def render(item):
+    """Owner-facing brief. All text comes from the plan, finding or recorded events."""
+    lines = [
+        f"Repair {item['id']} · {item['state']}",
+        f"Finding {item.get('finding')} · rule {item.get('rule')} · path {item.get('path')}",
+        f"Recipient: {item.get('recipient')} · revision {(item.get('revision') or '')[:12]} · "
+        f"candidate {(item.get('candidate') or '')[:12]}",
+        "Expected behavior: " + str(item.get("expected", "")).replace("\n", " "),
+        f"Observed effect: {item.get('observed', '')}",
+        f"Quoted evidence: {item.get('quote', '')}",
+        "Affected paths: " + ", ".join(item.get("paths", [])),
+        "Existing checks: " + (", ".join(item.get("check_files", [])) or "none declared"),
+        "Rule sources: " + (", ".join(f"{row['id']} ({row['source']})" for row in item.get("sources", []))
+                            or "legacy plan fields"),
+    ]
+    if item.get("source_events"):
+        lines.append("Source events: " + ", ".join(map(str, item["source_events"])))
+    if item.get("deliveries"):
+        lines.append("Deliveries: " + "; ".join(f"{row['channel']} by {row['actor']} at {row['at']}"
+                                               for row in item["deliveries"]))
+    if item.get("acknowledgements"):
+        lines.append("Acknowledgements: " + "; ".join(f"{row['actor']} at {row['at']}"
+                                                      for row in item["acknowledgements"]))
+    if item.get("checks"):
+        latest = item["checks"][-1]
+        lines.append(f"Latest check: {'passed' if latest['passed'] else 'failed'} "
+                     f"({'; '.join(row['milestone'] + ': ' + row['reason'] for row in latest['results'])})")
+    if item.get("resolution"):
+        lines.append("Resolved: " + json.dumps(item["resolution"], sort_keys=True))
+    return "\n".join(lines)
