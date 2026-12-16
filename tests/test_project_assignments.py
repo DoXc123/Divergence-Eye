@@ -4,7 +4,7 @@ import time
 import unittest
 from pathlib import Path
 
-from eye import project_assignments as assignments
+from eye import project_assignments as assignments, project_files
 
 
 REV = "a" * 64
@@ -17,9 +17,24 @@ class AssignmentsTest(unittest.TestCase):
         self.root = Path(temporary.name) / "project"
         self.root.mkdir()
 
-    def issue(self, task="build", actor="dev", paths=("app/",), revision=REV, minutes=60, joint=False):
+    def issue(self, task="build", actor="dev", paths=("app/",), revision=REV, minutes=60, joint=False,
+              worktree=None, budget_micros=0):
         return assignments.issue(self.root, task, actor, list(paths), "Keep the public API stable",
-                                 revision=revision, minutes=minutes, joint=joint)
+                                 revision=revision, minutes=minutes, joint=joint, worktree=worktree,
+                                 budget_micros=budget_micros)
+
+    def git_project(self):
+        (self.root / "app").mkdir()
+        (self.root / "app/main.py").write_text("value = 1\n", encoding="utf-8")
+        (self.root / "docs").mkdir()
+        (self.root / "docs/guide.md").write_text("guide\n", encoding="utf-8")
+        project_files.git(self.root, "init", "--quiet")
+        project_files.git(self.root, "add", ".")
+        project_files.git(self.root, "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                          "commit", "-m", "base")
+        tree = self.root.parent / "worker"
+        project_files.git(self.root, "worktree", "add", "--quiet", "-b", "worker", str(tree))
+        return tree
 
     def state(self, ident):
         with assignments.session(self.root) as db:
@@ -144,6 +159,55 @@ class AssignmentsTest(unittest.TestCase):
                                       minutes=values["minutes"])
         with self.assertRaisesRegex(ValueError, "nonnegative budget"):
             assignments.issue(self.root, "build", "dev", ["app/"], "Contract", revision=REV, budget_micros=-1)
+
+    def test_a_lease_records_its_worktree_and_the_coordinator_groups_them(self):
+        worker = self.git_project()
+        main = self.issue(task="lead-work", actor="lead", paths=["app/"], worktree=str(self.root),
+                          budget_micros=500)
+        other = self.issue(task="worker-work", actor="worker", paths=["docs/"], worktree=str(worker),
+                           budget_micros=250)
+        self.assertEqual(main["worktree"], str(self.root.resolve()))
+        self.assertEqual(other["worktree"], str(worker.resolve()))
+        view = assignments.coordinate(self.root)
+        entries = {entry["path"]: entry for entry in view["worktrees"]}
+        self.assertEqual([item["task"] for item in entries[str(self.root.resolve())]["assignments"]],
+                         ["lead-work"])
+        self.assertEqual([item["task"] for item in entries[str(worker.resolve())]["assignments"]],
+                         ["worker-work"])
+        self.assertTrue(entries[str(worker.resolve())]["branch"])
+        self.assertEqual((view["open_leases"], view["budget_micros"], view["total_budget_micros"]),
+                         (2, 750, 750))
+        assignments.close(self.root, main["id"], "completed", "Done", REV, "lead")
+        view = assignments.coordinate(self.root)
+        self.assertEqual((view["open_leases"], view["budget_micros"], view["total_budget_micros"]),
+                         (1, 250, 750))
+
+    def test_a_lease_must_name_a_known_worktree(self):
+        worker = self.git_project()
+        with self.assertRaisesRegex(ValueError, "Choose a Git worktree"):
+            self.issue(worktree=str(self.root.parent / "elsewhere"))
+        self.assertIsNotNone(self.issue(worktree=str(worker))["worktree"])
+
+    def test_overlapping_worktrees_need_joint_review(self):
+        worker = self.git_project()
+        first = self.issue(paths=["app/"], worktree=str(self.root))
+        with self.assertRaisesRegex(ValueError, "Overlapping open work"):
+            self.issue(task="tests", actor="worker", paths=["app/main.py"], worktree=str(worker))
+        second = self.issue(task="tests", actor="worker", paths=["app/main.py"], worktree=str(worker),
+                            joint=True)
+        view = assignments.coordinate(self.root)
+        self.assertEqual(view["conflicts"], [])
+        self.assertEqual(view["pending_reviews"], {first["id"]: ["worker"], second["id"]: ["dev"]})
+        assignments.review(self.root, first["id"], "worker", "Checked the shared file")
+        self.assertEqual(assignments.coordinate(self.root)["pending_reviews"], {second["id"]: ["dev"]})
+
+    def test_a_lease_in_a_removed_worktree_stays_visible(self):
+        worker = self.git_project()
+        item = self.issue(worktree=str(worker))
+        project_files.git(self.root, "worktree", "remove", str(worker))
+        view = assignments.coordinate(self.root)
+        self.assertEqual([entry["id"] for entry in view["unknown_worktrees"]], [item["id"]])
+        self.assertEqual(view["unknown_worktrees"][0]["worktree"], str(worker.resolve()))
 
     def test_simultaneous_issues_cannot_both_take_the_same_scope(self):
         from concurrent.futures import ThreadPoolExecutor

@@ -3,9 +3,9 @@
 Two open assignments may not cover the same path unless they form one joint
 group. That serializes overlapping writes across worktrees and workers, or
 requires each member to review the others before any of them completes. Each
-lease records its task, actor, base plan revision, allowed scope, interface
-contract, budget and expiry. A completed lease keeps its record for the lead
-that takes over.
+lease records its task, actor, worktree, base plan revision, allowed scope,
+interface contract, budget and expiry. A completed lease keeps its record for
+the lead that takes over.
 """
 from contextlib import closing, contextmanager
 import json
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS assignments(
   scope TEXT NOT NULL, contract TEXT NOT NULL, budget_micros INTEGER NOT NULL,
   issued_at REAL NOT NULL, expires_at REAL NOT NULL, state TEXT NOT NULL,
   note TEXT NOT NULL DEFAULT '', updated_at REAL NOT NULL,
-  group_id TEXT NOT NULL DEFAULT '');
+  group_id TEXT NOT NULL DEFAULT '', worktree TEXT NOT NULL DEFAULT '');
 CREATE INDEX IF NOT EXISTS open_assignments ON assignments(state, expires_at);
 CREATE TABLE IF NOT EXISTS reviews(
   assignment_id TEXT NOT NULL, actor TEXT NOT NULL, note TEXT NOT NULL DEFAULT '',
@@ -33,11 +33,12 @@ MAX_MINUTES = 24 * 60
 
 
 def migrate(db):
-    """Add the joint group to a database created before joint review existed."""
+    """Add later lease fields to a database created by an earlier version."""
     columns = {item[1] for item in db.execute("PRAGMA table_info(assignments)")}
-    if "group_id" not in columns:
-        db.execute("ALTER TABLE assignments ADD COLUMN group_id TEXT NOT NULL DEFAULT ''")
-        db.commit()
+    for name in ("group_id", "worktree"):
+        if name not in columns:
+            db.execute(f"ALTER TABLE assignments ADD COLUMN {name} TEXT NOT NULL DEFAULT ''")
+            db.commit()
 
 
 @contextmanager
@@ -99,11 +100,101 @@ def open_rows(root, now=None):
             "SELECT * FROM assignments WHERE state IN ('issued','joint') ORDER BY issued_at")]
 
 
-def issue(root, task, actor, paths, contract, *, revision, minutes=60, budget_micros=0, joint=False):
+def worktrees(root):
+    """The Git worktrees a coordinator may dispatch into, main checkout included."""
+    result = project_files.git(root, "worktree", "list", "--porcelain", check=False)
+    if result.returncode:
+        return []
+    trees, current = [], None
+    for line in result.stdout.decode(errors="replace").splitlines():
+        if line.startswith("worktree "):
+            current = dict(path=str(Path(line.removeprefix("worktree ")).resolve()), head="",
+                           branch="", bare=False, detached=False)
+            trees.append(current)
+        elif current is None:
+            continue
+        elif line.startswith("HEAD "):
+            current["head"] = line.removeprefix("HEAD ")
+        elif line.startswith("branch "):
+            current["branch"] = line.removeprefix("branch ").removeprefix("refs/heads/")
+        elif line == "bare":
+            current["bare"] = True
+        elif line == "detached":
+            current["detached"] = True
+    return trees
+
+
+def place(root, worktree=None):
+    """Resolve one lease's worktree, refusing a directory Git does not know."""
+    main = str(Path(root).resolve())
+    if worktree is None or not str(worktree).strip():
+        return main
+    name = text(str(worktree), "worktree", 4096)
+    path = str(Path(name).expanduser().resolve())
+    known = {tree["path"] for tree in worktrees(root)}
+    if not known:
+        raise ValueError("This project has no Git worktrees to coordinate")
+    if path not in known:
+        raise ValueError("Choose a Git worktree of this project: " + ", ".join(sorted(known)))
+    return path
+
+
+def coordinate(root, now=None):
+    """One read model above the per-worktree watchers: who may write where.
+
+    It joins Git's worktree list with the open leases, so a coordinator can see
+    an idle worktree, a lease in a vanished worktree, an overlap outside a joint
+    group, pending joint reviews and the budget already promised.
+    """
+    main = str(Path(root).resolve())
+    trees = worktrees(root) or [dict(path=main, head="", branch="", bare=False, detached=False)]
+    leases = open_rows(root, now)
+    entries = {tree["path"]: dict(tree, assignments=[]) for tree in trees}
+    unknown = []
+    for item in leases:
+        owner = item["worktree"] or main
+        summary = {key: item[key] for key in
+                   ("id", "task", "actor", "state", "scope", "budget_micros", "expires_at", "group_id")}
+        if owner in entries:
+            entries[owner]["assignments"].append(summary)
+        else:
+            unknown.append(dict(summary, worktree=owner))
+    conflicts = []
+    for index, left in enumerate(leases):
+        for right in leases[index + 1:]:
+            if (left["task"] != right["task"] and overlaps(left["scope"], right["scope"])
+                    and not (left["group_id"] and left["group_id"] == right["group_id"])):
+                conflicts.append(dict(left=left["id"], right=right["id"],
+                                      left_task=left["task"], right_task=right["task"]))
+    with session(root) as db:
+        rows = [dict(item) for item in db.execute("SELECT id, group_id, budget_micros FROM assignments")]
+        reviewed = [dict(item) for item in db.execute("SELECT assignment_id, actor FROM reviews")]
+    groups = {item["id"]: item["group_id"] for item in rows}
+    reviewed_by_group = {}
+    for item in reviewed:
+        reviewed_by_group.setdefault(groups.get(item["assignment_id"], ""), set()).add(item["actor"])
+    pending = {}
+    for item in leases:
+        if item["state"] != "joint":
+            continue
+        others = {other["actor"] for other in leases
+                  if other["group_id"] == item["group_id"] and other["id"] != item["id"]}
+        missing = sorted(others - reviewed_by_group.get(item["group_id"], set()))
+        if missing:
+            pending[item["id"]] = missing
+    return dict(worktrees=sorted(entries.values(), key=lambda entry: entry["path"]),
+                unknown_worktrees=unknown, conflicts=conflicts, pending_reviews=pending,
+                open_leases=len(leases), budget_micros=sum(item["budget_micros"] for item in leases),
+                total_budget_micros=sum(item["budget_micros"] for item in rows))
+
+
+def issue(root, task, actor, paths, contract, *, revision, minutes=60, budget_micros=0, joint=False,
+          worktree=None):
     task = text(task, "task ID", 48)
     actor = text(actor, "actor", 80)
     contract = text(contract, "interface contract", 1000)
     revision = text(revision, "plan revision", 64)
+    worktree = place(root, worktree)
     if type(minutes) is not int or not 1 <= minutes <= MAX_MINUTES:
         raise ValueError(f"Choose an expiry of 1 to {MAX_MINUTES} minutes")
     if type(budget_micros) is not int or budget_micros < 0:
@@ -135,10 +226,10 @@ def issue(root, task, actor, paths, contract, *, revision, minutes=60, budget_mi
         else:
             group, state = "", "issued"
         db.execute("INSERT INTO assignments(id,task,actor,base_revision,scope,contract,budget_micros,"
-                   "issued_at,expires_at,state,note,updated_at,group_id) "
-                   "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                   "issued_at,expires_at,state,note,updated_at,group_id,worktree) "
+                   "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                    (ident, task, actor, revision, json.dumps(wanted), contract, budget_micros,
-                    now, now + minutes * 60, state, "", now, group))
+                    now, now + minutes * 60, state, "", now, group, worktree))
         db.commit()
         return row(db.execute("SELECT * FROM assignments WHERE id=?", (ident,)).fetchone())
 

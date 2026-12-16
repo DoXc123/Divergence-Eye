@@ -504,7 +504,8 @@ def arguments(parser):
     sub.add_parser("checkpoint", help="save current progress before a context reset")
     sub.add_parser("resume", help="reconcile the latest checkpoint and prepare open assignments")
     assign = sub.add_parser("assign", help="issue and close leases for parallel work")
-    assign.add_argument("operation", choices=("issue", "list", "renew", "review", "complete", "abandon"))
+    assign.add_argument("operation", choices=("issue", "list", "coordinate", "renew", "review", "complete",
+                                              "abandon"))
     assign.add_argument("--id")
     assign.add_argument("--task")
     assign.add_argument("--actor")
@@ -515,6 +516,7 @@ def arguments(parser):
     assign.add_argument("--budget-usd", type=float, default=0)
     assign.add_argument("--joint", action="store_true",
                         help="coordinate overlapping work under mutual review")
+    assign.add_argument("--worktree", help="Git worktree where this lease runs (default: this checkout)")
     assign.add_argument("--note", default="")
 
 
@@ -570,9 +572,11 @@ def execute(session, args):
             result = assignments.issue(session.root, args.task, args.actor, args.scope, args.contract,
                                        revision=revision, minutes=args.minutes,
                                        budget_micros=round(args.budget_usd * 1_000_000),
-                                       joint=args.joint)
+                                       joint=args.joint, worktree=args.worktree)
         elif args.operation == "list":
             result = assignments.open_rows(session.root)
+        elif args.operation == "coordinate":
+            result = assignments.coordinate(session.root)
         elif args.operation == "renew":
             result = assignments.renew(session.root, args.id, args.minutes)
         elif args.operation == "review":
