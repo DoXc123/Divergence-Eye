@@ -61,7 +61,7 @@ function readForm() {
     auto_check: get("auto-check").checked,
     remote: get("remote").checked,
     review_history: get("remote").checked && get("review-history").checked,
-    steer: get("steer").checked && get("remote").checked && get("client").value === "claude-code",
+    steer: get("steer").checked && get("remote").checked && Boolean(state.capabilities?.[get("client").value]?.steer_flag),
     protect: lines("protect"),
     share: lines("share"),
     review_scope: get("review-scope").value,
@@ -117,7 +117,7 @@ function renderControls() {
     : "SubQ receives the approved plan and can read the files selected in Advanced settings.";
   const budget = Number(get("allowance").value) || state.plan?.limit || 0;
   get("budget-hint").hidden = !(get("remote").checked && !(budget > 0));
-  get("steer-label").hidden = get("client").value !== "claude-code";
+  get("steer-label").hidden = !state.capabilities?.[get("client").value]?.steer_flag;
   get("steer").disabled = state.live;
   get("start-session").disabled = Boolean(working || elsewhere || state.starting);
   get("start-session").textContent = state.starting ? "Opening coding window…" : "Start supervised session";

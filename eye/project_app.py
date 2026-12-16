@@ -15,11 +15,11 @@ import threading
 import time
 from uuid import uuid4
 
-from . import mission, project_files, project_live, project_measure, project_planner, project_review, project_settings
+from . import mission, project_clients, project_files, project_live, project_measure, project_planner, project_review, project_settings
 from . import project_watch, watch_feed
 from .mission_plan import read_plan, validate, with_review_allowance
 
-CLIENTS = {"claude-code": "claude", "codex": "codex", "opencode": "opencode"}
+CLIENTS = project_clients.EXECUTABLES
 MARKETPLACE = "divergence-eye-local"
 PLUGIN = f"divergence-eye@{MARKETPLACE}"
 START_PROMPT = (
@@ -335,8 +335,10 @@ def run_client(root, args, supervisor, executable):
 def start(args):
     if args.remote_review != bool(args.share):
         raise ValueError("Use --remote-review together with at least one --share scope")
-    if args.steer and (args.client != "claude-code" or not args.remote_review):
-        raise ValueError("--steer requires a Claude Code launch with remote review enabled")
+    if args.steer and not project_clients.supports(args.client, "steer_flag"):
+        raise ValueError("--steer requires a coding client with in-session advisory delivery")
+    if args.steer and not args.remote_review:
+        raise ValueError("--steer requires remote review to be enabled")
     if args.review_history and not args.remote_review:
         raise ValueError("--review-history requires --remote-review")
     if args.live_review and not args.review_history:

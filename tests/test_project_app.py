@@ -448,6 +448,13 @@ class ProjectAppTest(unittest.TestCase):
             with project_app.local_supervisor(self.root):
                 pass
         self.assertEqual(set(project_app.CLIENTS), {"claude-code", "codex", "opencode"})
+        settings = dict(planning_client="subq", review_scope="custom", remote=True,
+                        share=["main.js"], steer=True)
+        with self.assertRaisesRegex(ValueError, "unavailable for this coding client"):
+            project_board.configuration(dict(settings, client="codex"))
+        with self.assertRaisesRegex(ValueError, "require Savant review"):
+            project_board.configuration(dict(settings, client="claude-code", remote=False, share=[]))
+        self.assertTrue(project_board.configuration(dict(settings, client="claude-code"))["steer"])
         self.assertIn("--plugin-dir", project_app.client_command("claude-code", "claude", False))
         self.assertEqual(project_app.client_command("codex", "codex", True),
                          ["codex", "--no-daemon", project_app.START_PROMPT])

@@ -20,7 +20,7 @@ from uuid import uuid4
 from urllib.parse import unquote, urlsplit, urlunsplit
 import webbrowser
 
-from . import mission, mission_control, project_app, project_files, project_measure, project_review, project_settings
+from . import mission, mission_control, project_app, project_clients, project_files, project_measure, project_review, project_settings
 from . import project_watch
 from .mission_plan import with_review_allowance
 
@@ -198,6 +198,10 @@ def configuration(data, approved_files=()):
         if type(value) is not bool:
             raise ValueError(f"Invalid {key} setting")
         config[key] = value
+    if config["steer"] and not project_clients.supports(config["client"], "steer_flag"):
+        raise ValueError("In-session alerts are unavailable for this coding client")
+    if config["steer"] and not config["remote"]:
+        raise ValueError("In-session alerts require Savant review")
     return config
 
 
@@ -300,6 +304,7 @@ class Board:
         return dict(project=str(self.root), active=str(active) if active else None,
                     starting=self.launching is not None, launch_error=self.launch_error,
                     live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
+                    capabilities=project_clients.table(),
                     can_set_up=can_set_up, suggested_check=suggested_check(self.root) if can_set_up else "",
                     pending_allowance=pending, can_focus=bool(live and windows_focus_command()))
 
@@ -326,8 +331,6 @@ class Board:
         if pending and (not plan or plan["revision"] != pending["revision"]):
             raise ValueError("The plan changed since the queued approval. Approve an allowance for the current plan.")
         limit = pending["micros"] if pending else plan["limit"] if plan else allowance
-        if config["steer"] and (config["client"] != "claude-code" or not config["remote"]):
-            raise ValueError("Steering requires Claude Code and Savant review")
         if config["remote"]:
             if not limit:
                 raise ValueError("Set a positive Savant review allowance")
