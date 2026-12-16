@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shlex
 from subprocess import CompletedProcess
+import subprocess
 import sys
 import tempfile
 import threading
@@ -448,14 +449,68 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(state["acceptance"]["freshness"]["state"], "unverified")
         self.assertEqual(set(state["capabilities"]), {"claude-code", "codex", "opencode"})
 
+    def test_cockpit_stop_closes_the_session(self):
+        board = project_board.Board(self.root, "codex", None)
+        with patch.object(project_app, "stop_supervisor", return_value=self.root) as stop:
+            self.assertEqual(board.stop({}), self.root)
+            stop.assert_called_once_with(self.root)
+        with patch.object(project_app, "stop_supervisor", return_value=None):
+            with self.assertRaisesRegex(ValueError, "No supervised session"):
+                board.stop({})
+
     def test_one_supervisor_lock_and_supported_launch_commands(self):
         with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root / ".state")}):
-            with project_app.local_supervisor(self.root):
+            with project_app.local_supervisor(self.root) as run:
+                self.assertEqual(project_app.active_workspace(), self.root)
+                self.assertEqual(project_app.lock_path().read_text(encoding="utf-8").splitlines(),
+                                 [run, str(self.root), str(os.getpid())])
                 with self.assertRaisesRegex(ValueError, "already active"):
                     with project_app.local_supervisor(self.root):
                         self.fail("A second supervisor took the same lock")
             with project_app.local_supervisor(self.root):
                 pass
+        with patch.object(project_app, "command_line",
+                          return_value=["python", "-m", "eye", "start", "--project", str(self.root)]):
+            self.assertTrue(project_app.supervisor_command(os.getpid(), self.root))
+            self.assertFalse(project_app.supervisor_command(os.getpid(), self.root.parent))
+        with patch.object(project_app, "command_line", return_value=["python", "-m", "unittest"]):
+            self.assertFalse(project_app.supervisor_command(os.getpid(), self.root))
+
+    def test_stop_interrupts_the_active_supervisor(self):
+        state_home = self.root.parent / "host-state"
+        env = dict(os.environ, XDG_STATE_HOME=str(state_home),
+                   PYTHONPATH=str(Path(__file__).resolve().parents[1]))
+        script = ("import sys, time\n"
+                  "from pathlib import Path\n"
+                  "from eye import project_app\n"
+                  "with project_app.local_supervisor(Path(sys.argv[1])):\n"
+                  "    print('ready', flush=True)\n"
+                  "    try:\n"
+                  "        time.sleep(60)\n"
+                  "    except KeyboardInterrupt:\n"
+                  "        pass\n")
+        child = subprocess.Popen([sys.executable, "-c", script, str(self.root)], env=env,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+        def cleanup():
+            if child.poll() is None:
+                child.kill()
+            child.wait()
+            child.stdout.close()
+            child.stderr.close()
+        self.addCleanup(cleanup)
+        self.assertEqual(child.stdout.readline().strip(), "ready")
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(state_home)}), \
+                patch.object(project_app, "supervisor_pid", return_value=child.pid):
+            self.assertEqual(project_app.active_workspace(), self.root)
+            with self.assertRaisesRegex(ValueError, "not"):
+                project_app.stop_supervisor(self.root.parent / "elsewhere")
+            self.assertEqual(project_app.stop_supervisor(self.root), self.root)
+            self.assertIsNone(project_app.active_workspace())
+        child.wait(timeout=5)
+        self.assertEqual(child.returncode, 0)
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(state_home)}):
+            self.assertIsNone(project_app.stop_supervisor())
         self.assertEqual(set(project_app.CLIENTS), {"claude-code", "codex", "opencode"})
         settings = dict(planning_client="subq", review_scope="custom", remote=True,
                         share=["main.js"], steer=True)

@@ -86,6 +86,8 @@ function renderControls() {
   const project = state?.project;
   const currentSession = Boolean(project && state.active === project);
   get("start-session").hidden = !project || currentSession;
+  get("stop-session").hidden = !currentSession;
+  get("stop-session").disabled = Boolean(working || state.starting);
   get("show-session").hidden = !currentSession;
   if (!project) return;
   const elsewhere = state.active && state.active !== state.project;
@@ -136,7 +138,7 @@ function renderControls() {
   get("approve-allowance").textContent = legacy || preparing ? "Approve for next launch" : "Approve";
   get("allowance").disabled = working;
   const hint = get("session-hint");
-  if (elsewhere) hint.textContent = `An active session is using ${state.active}.`;
+  if (elsewhere) hint.textContent = `An active session is using ${state.active}. Close it there or run eye stop.`;
   else if (preparing) hint.textContent = "Continue setup and approve the plan in the terminal.";
   else if (state.starting) hint.textContent = "Opening the terminal…";
   else if (legacy) hint.textContent = "Measurements apply now. Reopen this session from the cockpit for live review and check settings.";
@@ -552,6 +554,10 @@ get("approve-allowance").addEventListener("click", () => {
     "Review allowance approved for this project.");
 });
 get("review-now").addEventListener("click", () => act("review", {project: state.project}, "Savant review requested."));
+get("stop-session").addEventListener("click", () => {
+  if (confirm("Close the supervised session and its coding window?"))
+    act("stop", {project: state.project}, "Session closed.");
+});
 get("record-acceptance").addEventListener("click", () => act("acceptance", {
   project: state.project,
   decision: get("acceptance-decision").value,

@@ -371,6 +371,12 @@ class Board:
             return shlex.join(command)
         self.launching = TerminalLaunch(command, self.terminal, terminal_title(self.root))
 
+    def stop(self, data=None):
+        active = project_app.stop_supervisor(self.root)
+        if active is None:
+            raise ValueError("No supervised session is running")
+        return active
+
     def focus(self):
         executable = windows_focus_command()
         if not executable or project_app.active_workspace() != self.root:
@@ -577,7 +583,7 @@ class Handler(BaseHTTPRequestHandler):
             return board.select(data.get("project"))
         if board.root is None or str(board.root) != data.get("project"):
             raise ValueError("Select the workspace again before making changes")
-        actions = {"/api/launch": board.launch, "/api/settings": board.apply,
+        actions = {"/api/launch": board.launch, "/api/stop": board.stop, "/api/settings": board.apply,
                    "/api/allowance": board.allowance, "/api/acceptance": board.acceptance}
         if self.path == "/api/review":
             return project_app.queue_review(board.root)

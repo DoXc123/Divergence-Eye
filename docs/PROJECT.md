@@ -46,6 +46,8 @@ Open the printed `file:` URL for the private monitor. It shows the current revis
 
 The supervisor observes the Git index and working-tree files, including untracked files that Git does not ignore. Use `--protect path/to/file` or `--protect dir/` for immediate local notices. Hook references show observed client activity on a changed path. Edits made in a separate terminal still appear in the monitor. A snapshot with no recent heartbeat shows `Stale`. The status command also checks whether the launcher still holds the supervisor lock.
 
+One supervisor runs at a time. `eye stop` closes the active session like Ctrl+C, waiting for it to exit and escalating only if it does not. Pass `--project` to refuse when a different project is active. The cockpit's **Close session** button runs the same stop for the project it shows.
+
 A milestone can use existing Python `checks` or explicit `commands` approved in the plan. Each command has an `argv` array and exact project-relative `inputs`:
 
 ```json

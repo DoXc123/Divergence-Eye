@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import shlex
+import signal
 import sqlite3
 import subprocess
 import sys
@@ -68,6 +69,8 @@ def arguments(commands):
     status = commands.add_parser("status", help="read the current project monitor")
     status.add_argument("--project", type=Path, default=Path.cwd())
     status.add_argument("--follow", action="store_true")
+    stop = commands.add_parser("stop", help="close the active supervised session")
+    stop.add_argument("--project", type=Path, help="only stop when this project is the active one")
     review = commands.add_parser("review", help="queue a deeper repository review in the supervisor")
     review.add_argument("--project", type=Path, default=Path.cwd())
     measure = commands.add_parser("measure", help="toggle or inspect the local measurement log")
@@ -155,9 +158,96 @@ def local_supervisor(root):
         handle.seek(0)
         handle.truncate()
         run = uuid4().hex
-        handle.write(f"{run}\n{root}\n")
+        handle.write(f"{run}\n{root}\n{os.getpid()}\n")
         handle.flush()
         yield run
+
+
+def command_line(pid):
+    try:
+        raw = Path(f"/proc/{pid}/cmdline").read_bytes()
+    except OSError:
+        return []
+    return [os.fsdecode(part) for part in raw.split(b"\0") if part]
+
+
+def supervisor_command(pid, root):
+    """True when pid is a running `eye start` for root, so a stop never signals a reused PID."""
+    args = command_line(pid)
+    if "eye" not in args or "start" not in args:
+        return False
+    if "--project" in args:
+        index = args.index("--project")
+        if index + 1 >= len(args):
+            return False
+        project = Path(args[index + 1])
+    else:
+        try:
+            project = Path(os.readlink(f"/proc/{pid}/cwd"))
+        except OSError:
+            return False
+    try:
+        return project.resolve() == Path(root).resolve()
+    except OSError:
+        return False
+
+
+def supervisor_pid(root):
+    """The process holding the supervisor lock for root, from the lock record or the process list."""
+    try:
+        lines = lock_path().read_text(encoding="utf-8").splitlines()
+    except (FileNotFoundError, UnicodeDecodeError):
+        lines = []
+    if len(lines) > 2 and lines[2].strip().isdigit():
+        pid = int(lines[2])
+        if supervisor_command(pid, root):
+            return pid
+    try:
+        entries = Path("/proc").iterdir()
+    except OSError:
+        return None
+    for entry in entries:
+        if entry.name.isdigit() and supervisor_command(int(entry.name), root):
+            return int(entry.name)
+    return None
+
+
+def process_alive(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] != "Z"
+    except (OSError, IndexError):
+        return True
+
+
+def stop_supervisor(root=None, seconds=20):
+    """Close the active session like Ctrl+C: interrupt it, then terminate or kill if it will not exit."""
+    active = active_workspace()
+    if active is None:
+        return None
+    if root is not None and Path(root).resolve() != active.resolve():
+        raise ValueError(f"A supervisor is active for {active}, not {root}")
+    pid = supervisor_pid(active)
+    if pid is None:
+        raise ValueError(f"A supervisor is active for {active}, but its process was not found. Close its terminal.")
+    for number, wait in ((signal.SIGINT, seconds), (signal.SIGTERM, 5), (signal.SIGKILL, 5)):
+        if not process_alive(pid):
+            break
+        try:
+            os.kill(pid, number)
+        except ProcessLookupError:
+            break
+        deadline = time.monotonic() + wait
+        while time.monotonic() < deadline and process_alive(pid):
+            time.sleep(0.1)
+    if process_alive(pid):
+        raise ValueError(f"The supervisor for {active} did not exit. Close its terminal.")
+    return active
 
 
 def monitor_status(path):
@@ -386,6 +476,10 @@ def run(args, parser):
     try:
         if args.command == "start":
             return start(args)
+        if args.command == "stop":
+            active = stop_supervisor(args.project)
+            print(f"Closed the supervised session for {active}." if active else "No supervised session is running.")
+            return 0
         root = project_files.workspace(args.project)
         if args.command == "setup":
             revision = save_starter_plan(root, starter_plan(root, args.goal, args.check))
