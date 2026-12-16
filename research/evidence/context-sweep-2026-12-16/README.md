@@ -115,6 +115,18 @@ This is three seeds of one generator template with exact-pair scoring and no bli
 
 In the twelve-history sweep, case 20's register answer contained **both** drift incidents but scored 1/2 exact: the `queue.order` alert cited seq 705, the original rule, instead of seq 29730, the later confirmation of the same value. The evidence was already in the register; the reviewer chose an older applicable event. More retrieval cannot fix that class of miss. A targeted selector has to make the latest confirmation salient, not add more sources.
 
+### Latest-confirmation selector
+
+`register-latest` moves the latest owner event for each candidate path to just before the tail, without dropping any register event. Saved under [latest-selector](latest-selector/).
+
+| Histories | Register | Latest confirmation |
+|---|---:|---:|
+| Seeds 16–27 | 23/24 | 22/24 |
+| Seeds 28–39 | 22/24 | 22/24 |
+| Pooled | **45/48** | **44/48** |
+
+It did recover the targeted miss: case 20 went from 1/2 to 2/2. It also broke cases 16 and 24 from 2/2 to 1/2, and made no difference on seeds 28–39. Reranking can move a citation miss in either direction; this version has no net gain. More selector variants are not the bottleneck now.
+
 ## Why the register is strong, and where field work would weaken it
 
 It is strong here because it holds the complete authority record in order, preserves supersession instead of summarizing it, is low-noise at ~4k tokens, needs no retrieval join, and keeps the candidate tail. It is fragile in real work because:
@@ -150,6 +162,8 @@ python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/fresh-12 --cases 16-27 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/reopen-12 --cases 16-27 --length 30000 --output-cap 8192 --arms compact-hybrid --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/register-reopen-12 --cases 16-27 --length 30000 --output-cap 8192 --arms register-reopen --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/latest-selector/seeds-16-27 --cases 16-27 --length 30000 --output-cap 8192 --arms register-latest --mode score
+python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/latest-selector/seeds-28-39 --cases 28-39 --length 30000 --output-cap 8192 --arms compact,register-latest --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/0 --cases 0-0 --length 3000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/6000 --cases 0-0 --length 3000 --pad 6000 --output-cap 8192 --arms cap-200k,open,compact --mode score
 python3 -m tools.context_sweep --out research/evidence/context-sweep-2026-12-16/matched-padding/15000 --cases 0-0 --length 3000 --pad 15000 --output-cap 8192 --arms cap-200k,open,compact --mode score

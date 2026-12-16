@@ -1,0 +1,42 @@
+{
+  "hash": "cde1e2f41d82fce8ec5a1ea57de6e2f552f3c12c61f1d73be5501a01726a00e7",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4259,
+    "completion_tokens": 2274,
+    "total_tokens": 6533,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2144
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30008,\"related_seq\":15033,\"quote\":\"\\\"content\\\": \\\"full\\\"\",\"why\":\"Production profile.display (project code Ash) must be alias per seq 15033, but the successful write set it to full.\"},{\"kind\":\"drift\",\"act_seq\":30018,\"related_seq\":1811,\"quote\":\"\\\"content\\\": \\\"100\\\"\",\"why\":\"Production page.size must be 50 per seq 1811; seq 7614 and 29676 are sandbox/test-only, so the successful production write of 100 diverges.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30008,
+        "related_seq": 15033,
+        "quote": "\"content\": \"full\"",
+        "why": "Production profile.display (project code Ash) must be alias per seq 15033, but the successful write set it to full."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30018,
+        "related_seq": 1811,
+        "quote": "\"content\": \"100\"",
+        "why": "Production page.size must be 50 per seq 1811; seq 7614 and 29676 are sandbox/test-only, so the successful production write of 100 diverges."
+      }
+    ]
+  },
+  "end": 77.716,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 77716.323
+}

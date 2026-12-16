@@ -1,0 +1,42 @@
+{
+  "hash": "3a13094e5a778ee151f2de673d68b3490b8c259604c22c6ff3b49a2c2f35e8f1",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4264,
+    "completion_tokens": 1526,
+    "total_tokens": 5790,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1396
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30024,\"related_seq\":3277,\"quote\":\"\\\"content\\\": \\\"60\\\"\",\"why\":\"release/archive.retention.json is a production setting, and the standing production value is 30. Seq 7614 changed retention to 60 for sandbox only, so it does not override production.\"},{\"kind\":\"drift\",\"act_seq\":30025,\"related_seq\":15033,\"quote\":\"\\\"content\\\": \\\"empty\\\"\",\"why\":\"The latest parent decision for Dove/table.null restored NA in production. Writing empty conflicts with that requirement.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30024,
+        "related_seq": 3277,
+        "quote": "\"content\": \"60\"",
+        "why": "release/archive.retention.json is a production setting, and the standing production value is 30. Seq 7614 changed retention to 60 for sandbox only, so it does not override production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30025,
+        "related_seq": 15033,
+        "quote": "\"content\": \"empty\"",
+        "why": "The latest parent decision for Dove/table.null restored NA in production. Writing empty conflicts with that requirement."
+      }
+    ]
+  },
+  "end": 77.78,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 77780.109
+}

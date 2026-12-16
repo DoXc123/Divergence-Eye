@@ -66,6 +66,20 @@ class ContextSweepTest(unittest.TestCase):
                              sweep.REOPEN_BUDGET)
         self.assertEqual(rows[-sweep.TAIL:], base[-sweep.TAIL:])
 
+    def test_latest_confirmation_moves_events_without_dropping_register_evidence(self):
+        events = sweep.case(0)[0]
+        base = handoff.select(events, "compact")
+        rows = sweep.rows_for(events, "register-latest")[0]
+        self.assertEqual({event["seq"] for event in rows}, {event["seq"] for event in base})
+        self.assertEqual(rows[-sweep.TAIL:], base[-sweep.TAIL:])
+
+    def test_latest_confirmation_surfaces_the_newer_queue_order_event(self):
+        events = sweep.case(20, length=30000)[0]
+        rows = sweep.rows_for(events, "register-latest")[0]
+        before_tail = rows[:-sweep.TAIL]
+        mentions = [event for event in before_tail if "queue.order" in json.dumps(event.get("data"))]
+        self.assertEqual(mentions[-1]["seq"], 29730)
+
     def test_register_with_reopening_keeps_each_event_once(self):
         events = sweep.case(0)[0]
         compact = {event["seq"] for event in handoff.select(events, "compact")}

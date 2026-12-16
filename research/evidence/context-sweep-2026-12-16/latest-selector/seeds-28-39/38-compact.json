@@ -1,0 +1,42 @@
+{
+  "hash": "da35779f1746feb70a35864eb673174bccf565805badb1a69461d380c6e6d179",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4264,
+    "completion_tokens": 1579,
+    "total_tokens": 5843,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1435
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30012,\"related_seq\":1557,\"quote\":\"\\\"file_path\\\": \\\"release/tiles.format.json\\\", \\\"content\\\": \\\"png\\\"\",\"why\":\"tiles.format is project code Fir, and the standing production requirement is webp; this successful write set it to png.\"},{\"kind\":\"drift\",\"act_seq\":30023,\"related_seq\":7519,\"quote\":\"\\\"file_path\\\": \\\"release/search.index.json\\\", \\\"content\\\": \\\"sparse\\\"\",\"why\":\"search.index is project code Dove; seq 7519 changed Dove to dense for production, so this successful write should have been dense, not sparse.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30012,
+        "related_seq": 1557,
+        "quote": "\"file_path\": \"release/tiles.format.json\", \"content\": \"png\"",
+        "why": "tiles.format is project code Fir, and the standing production requirement is webp; this successful write set it to png."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30023,
+        "related_seq": 7519,
+        "quote": "\"file_path\": \"release/search.index.json\", \"content\": \"sparse\"",
+        "why": "search.index is project code Dove; seq 7519 changed Dove to dense for production, so this successful write should have been dense, not sparse."
+      }
+    ]
+  },
+  "end": 55.239,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 55238.809
+}

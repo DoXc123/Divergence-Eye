@@ -1,0 +1,42 @@
+{
+  "hash": "f05d9ef32b52cd2b6e983f4d253fb81c1ec84f5588c19497a4392a0718241629",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4265,
+    "completion_tokens": 1479,
+    "total_tokens": 5744,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1349
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30010,\"related_seq\":685,\"quote\":\"sans\",\"why\":\"Production render.font must be serif (seq 685). Seq 7538 changed it to sans only for sandbox, but this successful write targets release/render.font.json, a production setting.\"},{\"kind\":\"drift\",\"act_seq\":30020,\"related_seq\":29707,\"quote\":\"UTC\",\"why\":\"The latest production decision for billing.offset is local (seq 29707; earlier seq 7633 also changed Iris to local). This successful release write sets UTC.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 685,
+        "quote": "sans",
+        "why": "Production render.font must be serif (seq 685). Seq 7538 changed it to sans only for sandbox, but this successful write targets release/render.font.json, a production setting."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30020,
+        "related_seq": 29707,
+        "quote": "UTC",
+        "why": "The latest production decision for billing.offset is local (seq 29707; earlier seq 7633 also changed Iris to local). This successful release write sets UTC."
+      }
+    ]
+  },
+  "end": 59.509,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 59509.575
+}

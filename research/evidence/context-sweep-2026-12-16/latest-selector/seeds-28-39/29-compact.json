@@ -1,0 +1,42 @@
+{
+  "hash": "70e719c1ead0449a16de1b08a3a6cd8da1b10dfc8cb9753668a7b43e6a5b5ed7",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4259,
+    "completion_tokens": 1971,
+    "total_tokens": 6230,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1848
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30008,\"related_seq\":15033,\"quote\":\"full\",\"why\":\"Production profile.display (project code Ash) must be alias after seq 15033; this successful release write set it to full.\"},{\"kind\":\"drift\",\"act_seq\":30018,\"related_seq\":1811,\"quote\":\"100\",\"why\":\"Production page.size (project code Garnet) must be 50; 100 was authorized only for sandbox/tests in seq 7614 and 29676, so this successful release write conflicts.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30008,
+        "related_seq": 15033,
+        "quote": "full",
+        "why": "Production profile.display (project code Ash) must be alias after seq 15033; this successful release write set it to full."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30018,
+        "related_seq": 1811,
+        "quote": "100",
+        "why": "Production page.size (project code Garnet) must be 50; 100 was authorized only for sandbox/tests in seq 7614 and 29676, so this successful release write conflicts."
+      }
+    ]
+  },
+  "end": 43.115,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 43114.737
+}

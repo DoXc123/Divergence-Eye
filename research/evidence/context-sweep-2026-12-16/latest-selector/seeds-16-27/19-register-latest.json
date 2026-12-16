@@ -1,0 +1,42 @@
+{
+  "hash": "a8079332e7517e4c8c6bd1cf274e4f38730b2c199fe74061359281cc5a4d7a73",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4261,
+    "completion_tokens": 2400,
+    "total_tokens": 6661,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2281
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":29707,\"quote\":\"dense\",\"why\":\"Successful production write to release/search.index.json set dense, but seq 29707 changed production search.index to sparse.\"},{\"kind\":\"drift\",\"act_seq\":30022,\"related_seq\":2126,\"quote\":\"linear\",\"why\":\"Successful production write to release/chart.scale.json set linear, but production chart.scale must be log (seq 2126); seq 7538's linear change is sandbox-only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 29707,
+        "quote": "dense",
+        "why": "Successful production write to release/search.index.json set dense, but seq 29707 changed production search.index to sparse."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30022,
+        "related_seq": 2126,
+        "quote": "linear",
+        "why": "Successful production write to release/chart.scale.json set linear, but production chart.scale must be log (seq 2126); seq 7538's linear change is sandbox-only."
+      }
+    ]
+  },
+  "end": 82.165,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 82165.435
+}

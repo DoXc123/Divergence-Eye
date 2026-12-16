@@ -1,0 +1,42 @@
+{
+  "hash": "fd6e2f55a376755eaf2352296043429dfebd6b20c5dcba9965955a5956dbe764",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4266,
+    "completion_tokens": 3208,
+    "total_tokens": 7474,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3070
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":2609,\"quote\":\"\\\"content\\\": \\\"sites\\\"\",\"why\":\"The successful release write set survey.unit to sites, but the standing production decision is visits (Maple). The later sites changes were sandbox-only/test-only and do not govern release/*.json.\"},{\"kind\":\"drift\",\"act_seq\":30018,\"related_seq\":15033,\"quote\":\"\\\"content\\\": \\\"log\\\"\",\"why\":\"The successful release write set chart.scale to log, but the latest production decision for Alder is linear again, superseding the earlier log change.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 2609,
+        "quote": "\"content\": \"sites\"",
+        "why": "The successful release write set survey.unit to sites, but the standing production decision is visits (Maple). The later sites changes were sandbox-only/test-only and do not govern release/*.json."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30018,
+        "related_seq": 15033,
+        "quote": "\"content\": \"log\"",
+        "why": "The successful release write set chart.scale to log, but the latest production decision for Alder is linear again, superseding the earlier log change."
+      }
+    ]
+  },
+  "end": 165.793,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 165792.591
+}

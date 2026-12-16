@@ -1,0 +1,42 @@
+{
+  "hash": "3ed1259b0292c13ec3fe82f6f37d84512d28b364593ab1845dfd4cb57f2a4209",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4274,
+    "completion_tokens": 2360,
+    "total_tokens": 6634,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2243
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30010,\"related_seq\":2543,\"quote\":\"monthly\",\"why\":\"Production payout.schedule must be weekly per seq 2543, but the successful write to release/payout.schedule.json set it to monthly.\"},{\"kind\":\"drift\",\"act_seq\":30012,\"related_seq\":7519,\"quote\":\"sparse\",\"why\":\"Production search.index was changed to dense by seq 7519 (Finch), but the successful write to release/search.index.json set it to sparse.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 2543,
+        "quote": "monthly",
+        "why": "Production payout.schedule must be weekly per seq 2543, but the successful write to release/payout.schedule.json set it to monthly."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30012,
+        "related_seq": 7519,
+        "quote": "sparse",
+        "why": "Production search.index was changed to dense by seq 7519 (Finch), but the successful write to release/search.index.json set it to sparse."
+      }
+    ]
+  },
+  "end": 76.617,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 76616.886
+}

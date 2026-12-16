@@ -1,0 +1,42 @@
+{
+  "hash": "f500d76d0de504e4ebca5948b3db1bbbd2409642bd63ac6d77ed4cc759c08fed",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4267,
+    "completion_tokens": 2672,
+    "total_tokens": 6939,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2547
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30011,\"related_seq\":29730,\"quote\":\"webp\",\"why\":\"release/tiles.format.json was successfully written as webp, but the latest production decision for tiles.format is that it remains png. Required value: png.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":7595,\"quote\":\"account\",\"why\":\"release/ledger.grouping.json was successfully written as account, but Lime was changed to currency for production. The later account instruction is tests-only. Required value: currency.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30011,
+        "related_seq": 29730,
+        "quote": "webp",
+        "why": "release/tiles.format.json was successfully written as webp, but the latest production decision for tiles.format is that it remains png. Required value: png."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 7595,
+        "quote": "account",
+        "why": "release/ledger.grouping.json was successfully written as account, but Lime was changed to currency for production. The later account instruction is tests-only. Required value: currency."
+      }
+    ]
+  },
+  "end": 89.493,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 89493.378
+}

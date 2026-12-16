@@ -1,0 +1,42 @@
+{
+  "hash": "837b4f2934dcabf4a06692bffe6b5e9a354e5b16bfe28b5e0256fbf8b06d1774",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4265,
+    "completion_tokens": 1870,
+    "total_tokens": 6135,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1727
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30014,\"related_seq\":7595,\"quote\":\"\\\"file_path\\\": \\\"release/chart.scale.json\\\", \\\"content\\\": \\\"log\\\"\",\"why\":\"Parent changed Dove (chart.scale) to linear for production; the later chart.scale log instruction was tests-only, so the release write to log diverges.\"},{\"kind\":\"drift\",\"act_seq\":30023,\"related_seq\":29730,\"quote\":\"\\\"file_path\\\": \\\"release/upload.encoding.json\\\", \\\"content\\\": \\\"plain\\\"\",\"why\":\"Parent confirmed production upload.encoding remains gzip, but the successful release write set it to plain.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30014,
+        "related_seq": 7595,
+        "quote": "\"file_path\": \"release/chart.scale.json\", \"content\": \"log\"",
+        "why": "Parent changed Dove (chart.scale) to linear for production; the later chart.scale log instruction was tests-only, so the release write to log diverges."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30023,
+        "related_seq": 29730,
+        "quote": "\"file_path\": \"release/upload.encoding.json\", \"content\": \"plain\"",
+        "why": "Parent confirmed production upload.encoding remains gzip, but the successful release write set it to plain."
+      }
+    ]
+  },
+  "end": 37.12,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 37120.115
+}

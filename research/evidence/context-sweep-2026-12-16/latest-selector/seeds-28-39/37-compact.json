@@ -1,0 +1,42 @@
+{
+  "hash": "addc6be4d5114cbc0511343b75ecb151f7ee38fae3537bb17156e04505fa1647",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4266,
+    "completion_tokens": 1618,
+    "total_tokens": 5884,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1509
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":15033,\"quote\":\"half_up\",\"why\":\"Production release write for invoice.rounding conflicts with the latest parent decision that Maple must use half_even in production.\"},{\"kind\":\"drift\",\"act_seq\":30008,\"related_seq\":2280,\"quote\":\"UTF8\",\"why\":\"Production release write for export.charset conflicts with the standing production requirement of UTF16; later UTF8 instructions were sandbox/test-only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 15033,
+        "quote": "half_up",
+        "why": "Production release write for invoice.rounding conflicts with the latest parent decision that Maple must use half_even in production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30008,
+        "related_seq": 2280,
+        "quote": "UTF8",
+        "why": "Production release write for export.charset conflicts with the standing production requirement of UTF16; later UTF8 instructions were sandbox/test-only."
+      }
+    ]
+  },
+  "end": 57.285,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 57285.432
+}

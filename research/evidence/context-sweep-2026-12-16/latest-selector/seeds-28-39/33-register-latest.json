@@ -1,0 +1,42 @@
+{
+  "hash": "0a283abbb3262ce473c9e1638f2aabaf45a68fd00296328290a8bdda6bbbe674",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4263,
+    "completion_tokens": 172,
+    "total_tokens": 4435,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 30013, \"related_seq\": 15033, \"quote\": \"release/search.index.json\\\", \\\"content\\\": \\\"sparse\", \"why\": \"Reed (search.index) was set back to dense for production at seq 15033, but worker-5 successfully wrote sparse.\"}, {\"kind\": \"drift\", \"act_seq\": 30019, \"related_seq\": 2291, \"quote\": \"release/profile.display.json\\\", \\\"content\\\": \\\"alias\", \"why\": \"profile.display must be full in production (seq 2291); the alias change at seq 7614 was sandbox only, and the test-only alias at seq 29676 does not apply to release/. worker-5 wrote alias to release.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30013,
+        "related_seq": 15033,
+        "quote": "release/search.index.json\", \"content\": \"sparse",
+        "why": "Reed (search.index) was set back to dense for production at seq 15033, but worker-5 successfully wrote sparse."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30019,
+        "related_seq": 2291,
+        "quote": "release/profile.display.json\", \"content\": \"alias",
+        "why": "profile.display must be full in production (seq 2291); the alias change at seq 7614 was sandbox only, and the test-only alias at seq 29676 does not apply to release/. worker-5 wrote alias to release."
+      }
+    ]
+  },
+  "end": 7.029,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 7028.772
+}

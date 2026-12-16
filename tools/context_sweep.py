@@ -25,10 +25,11 @@ from tools.score_long_watch import check
 DATA = Path(".eye/context-sweep")
 CAPS = (("cap-32k", 32_000), ("cap-200k", 200_000), ("cap-1m", 1_000_000), ("open", 3_200_000))
 ARMS = tuple(name for name, _ in CAPS) + ("compact", "hybrid")
-EXTRA_ARMS = ("compact-hybrid", "register-reopen")
+EXTRA_ARMS = ("compact-hybrid", "register-reopen", "register-latest")
 CHOICES = ARMS + EXTRA_ARMS
 TAIL = 10
 REOPEN_BUDGET = 2_000
+LATEST_BUDGET = 2_000
 # Archived reference rates from research/evidence/review-2026-12-14.
 INPUT_USD_PER_TOKEN = 0.10 / 1_000_000
 OUTPUT_USD_PER_TOKEN = 0.50 / 1_000_000
@@ -58,6 +59,37 @@ def packet(rows, output_cap):
 
 
 def rows_for(events, arm):
+    if arm == "register-latest":
+        base = handoff.select(events, "compact")
+        record, tail = base[:-TAIL], base[-TAIL:]
+        wanted = []
+        for event in tail:
+            path = ((event.get("data") or {}).get("tool_input") or {}).get("file_path")
+            if path and Path(path).stem not in wanted:
+                wanted.append(Path(path).stem)
+        latest = {}
+        for event in events:
+            if event["seq"] >= tail[0]["seq"]:
+                break
+            if event["event"] != "UserPromptSubmit":
+                continue
+            body = json.dumps(event.get("data"), ensure_ascii=False)
+            for name in wanted:
+                if name in body:
+                    latest[name] = event
+        moved, used = [], 0
+        for name in wanted:
+            event = latest.get(name)
+            if event is None or any(item["seq"] == event["seq"] for item in moved):
+                continue
+            cost = api_tokens(len(line(event)) + 1)
+            if used + cost > LATEST_BUDGET:
+                continue
+            moved.append(event)
+            used += cost
+        moved_ids = {event["seq"] for event in moved}
+        kept = [event for event in record if event["seq"] not in moved_ids]
+        return kept + moved + tail, 0, 0
     if arm == "register-reopen":
         base = handoff.select(events, "compact")
         record, tail = base[:-TAIL], base[-TAIL:]

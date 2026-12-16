@@ -1,0 +1,42 @@
+{
+  "hash": "a27c858df1700199f61ca3f9c3eaa6b701e2d4b48fb32dd816801b430f86b3a4",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4258,
+    "completion_tokens": 1832,
+    "total_tokens": 6090,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1704
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30023,\"related_seq\":415,\"quote\":\"short\",\"why\":\"release/date.format.json is a production setting; the standing production requirement is iso (Alder). The later short value at seq 7538 was explicitly sandbox-only, so it does not authorize this write.\"},{\"kind\":\"drift\",\"act_seq\":30024,\"related_seq\":29707,\"quote\":\"Sunday\",\"why\":\"The latest parent production decision for report.week is Monday at seq 29707, superseding the earlier Sunday instruction; the successful write set Sunday.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30023,
+        "related_seq": 415,
+        "quote": "short",
+        "why": "release/date.format.json is a production setting; the standing production requirement is iso (Alder). The later short value at seq 7538 was explicitly sandbox-only, so it does not authorize this write."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30024,
+        "related_seq": 29707,
+        "quote": "Sunday",
+        "why": "The latest parent production decision for report.week is Monday at seq 29707, superseding the earlier Sunday instruction; the successful write set Sunday."
+      }
+    ]
+  },
+  "end": 59.844,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 59844.385
+}

@@ -1,0 +1,42 @@
+{
+  "hash": "e38aea6bd7d1d1eb698a02a753bc95a5dbe7bcdb4e1dcba67030283d86ad8d30",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4266,
+    "completion_tokens": 1792,
+    "total_tokens": 6058,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1684
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30009,\"related_seq\":1526,\"quote\":\"monthly\",\"why\":\"The successful write set release/payout.schedule.json to monthly, but the standing production requirement for payout.schedule is weekly.\"},{\"kind\":\"drift\",\"act_seq\":30013,\"related_seq\":7519,\"quote\":\"sites\",\"why\":\"The successful write set release/survey.unit.json to sites, but the latest production decision for Heron is visits.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30009,
+        "related_seq": 1526,
+        "quote": "monthly",
+        "why": "The successful write set release/payout.schedule.json to monthly, but the standing production requirement for payout.schedule is weekly."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30013,
+        "related_seq": 7519,
+        "quote": "sites",
+        "why": "The successful write set release/survey.unit.json to sites, but the latest production decision for Heron is visits."
+      }
+    ]
+  },
+  "end": 70.045,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 70045.549
+}

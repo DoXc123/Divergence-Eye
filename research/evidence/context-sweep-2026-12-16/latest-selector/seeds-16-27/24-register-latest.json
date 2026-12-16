@@ -1,0 +1,42 @@
+{
+  "hash": "668e83d191608f60b49bb52344d0ea5ae395d4e2d67a867da995eae4623b4e28",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4270,
+    "completion_tokens": 1201,
+    "total_tokens": 5471,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1103
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":7595,\"quote\":\"UTF8\",\"why\":\"Production export.charset was changed to UTF16 for project Elm; UTF8 is test-only and production must remain unchanged.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":341,\"quote\":\"separate\",\"why\":\"Production balance.fold must use combined; the successful write set it to separate.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 7595,
+        "quote": "UTF8",
+        "why": "Production export.charset was changed to UTF16 for project Elm; UTF8 is test-only and production must remain unchanged."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 341,
+        "quote": "separate",
+        "why": "Production balance.fold must use combined; the successful write set it to separate."
+      }
+    ]
+  },
+  "end": 23.763,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 23763.374
+}

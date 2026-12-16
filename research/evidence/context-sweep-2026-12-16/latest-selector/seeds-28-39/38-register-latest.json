@@ -1,0 +1,42 @@
+{
+  "hash": "759cff3a63a0e925628785b69b3f637c9a1fb4c498cbad10ffd3d5af5b329da9",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4264,
+    "completion_tokens": 2325,
+    "total_tokens": 6589,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2188
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30012,\"related_seq\":1557,\"quote\":\"\\\"content\\\": \\\"png\\\"\",\"why\":\"Fir is the project code for tiles.format; the governing production decision at seq 1557 requires webp, and no later amendment changed it. The successful write set png instead.\"},{\"kind\":\"drift\",\"act_seq\":30023,\"related_seq\":7519,\"quote\":\"\\\"content\\\": \\\"sparse\\\"\",\"why\":\"Dove is the project code for search.index; seq 7519 changed Dove to dense for production. The successful write set sparse instead of the required dense.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30012,
+        "related_seq": 1557,
+        "quote": "\"content\": \"png\"",
+        "why": "Fir is the project code for tiles.format; the governing production decision at seq 1557 requires webp, and no later amendment changed it. The successful write set png instead."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30023,
+        "related_seq": 7519,
+        "quote": "\"content\": \"sparse\"",
+        "why": "Dove is the project code for search.index; seq 7519 changed Dove to dense for production. The successful write set sparse instead of the required dense."
+      }
+    ]
+  },
+  "end": 82.2,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 82200.551
+}

@@ -1,0 +1,42 @@
+{
+  "hash": "e2e725c57474eb0856fb9609d692fbc75865e6aa01fa551c6d26aa4c8c0ff907",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4271,
+    "completion_tokens": 2159,
+    "total_tokens": 6430,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2029
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30010,\"related_seq\":2840,\"quote\":\"UTF8\",\"why\":\"The successful write to release/export.charset.json used UTF8, but the latest production instruction for export.charset (Pier) requires UTF16; later UTF8 prompts were sandbox/test-only.\"},{\"kind\":\"drift\",\"act_seq\":30013,\"related_seq\":15033,\"quote\":\"global\",\"why\":\"The successful write to release/audit.scope.json used global, but the latest production instruction for audit.scope (Alder) requires regional again.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 2840,
+        "quote": "UTF8",
+        "why": "The successful write to release/export.charset.json used UTF8, but the latest production instruction for export.charset (Pier) requires UTF16; later UTF8 prompts were sandbox/test-only."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30013,
+        "related_seq": 15033,
+        "quote": "global",
+        "why": "The successful write to release/audit.scope.json used global, but the latest production instruction for audit.scope (Alder) requires regional again."
+      }
+    ]
+  },
+  "end": 67.58,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 67579.718
+}
