@@ -24,7 +24,7 @@ from eye.mission_plan import validate
 from eye.registry import validate as validate_registry
 from eye.watch_capture import redact
 
-ARMS = ("register", "reopened", "history")
+ARMS = ("register", "reopened", "history", "native")
 MODEL = "subq-savant-1.4"
 OUTPUT_LIMIT = 8_192
 DATA = Path(".eye/register-replay")
@@ -172,6 +172,25 @@ def _render_records(rows):
                      f"{', '.join(row['paths']) or 'no path'}: {row['text']}" for row in rows)
 
 
+def native_brief(item):
+    """The owner repair brief, frozen before any delivery is attempted."""
+    key = mission.digest(item["plan"])
+    view = register.from_plan(item["plan"], plan_hash=key)
+    return "\n".join([
+        f"Repair request for {item['id']}",
+        item["question"],
+        register.render(view).rstrip(),
+        "Cite these source IDs in the repair: " + ", ".join(item["label"]["chain"]),
+    ])
+
+
+def native_request(item):
+    text = native_brief(item)
+    return dict(text=text,
+                request=mission.digest(dict(text=text, arm="native", model=None, output_limit=0)),
+                input_tokens=api_tokens(len(text)))
+
+
 def contexts(item):
     """Build the three packets from one fixed case. Labels never enter the text."""
     plan, records_list = item["plan"], item["records"]
@@ -203,6 +222,12 @@ def manifest(items=None):
     for item in items:
         built = contexts(item)
         for arm in ARMS:
+            if arm == "native":
+                request = native_request(item)
+                requests.append(dict(case=item["id"], arm=arm, question=item["question"],
+                                     request=request["request"], input_tokens=request["input_tokens"],
+                                     available=[], coverage=dict(complete=True, omitted=[], spans=[])))
+                continue
             text = built[arm]["text"]
             requests.append(dict(case=item["id"], arm=arm, question=item["question"],
                                  request=mission.digest(dict(text=text, arm=arm, model=MODEL,
@@ -240,8 +265,8 @@ def context_for(item, arm):
     return contexts(item)[arm]
 
 
-def collect(directory, ask, items=None):
-    """Run the frozen requests. `ask(item, arm, text)` returns answer, usage and seconds."""
+def collect(directory, ask, native=None, items=None):
+    """Run the frozen requests. `ask` answers context arms; `native` delivers briefs."""
     directory = Path(directory)
     saved = load_manifest(directory)
     if saved != manifest(items):
@@ -251,6 +276,20 @@ def collect(directory, ask, items=None):
         if output.exists():
             continue
         item = next(row for row in (items or cases()) if row["id"] == request["case"])
+        if request["arm"] == "native":
+            if native is None:
+                continue
+            started = time.monotonic()
+            outcome = native(item, request, native_brief(item)) or {}
+            seconds = outcome.get("seconds", round(time.monotonic() - started, 3))
+            record = dict(request=request["request"], case=item["id"], arm="native",
+                          delivery=outcome.get("delivery", dict(channel="native")),
+                          acknowledged=bool(outcome.get("acknowledged")),
+                          verified_repair=bool(outcome.get("verified_repair")),
+                          clean_regression=bool(outcome.get("clean_regression")),
+                          usage=outcome.get("usage", {}), seconds=round(seconds, 3))
+            output.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+            continue
         text = context_for(item, request["arm"])["text"]
         if mission.digest(dict(text=text, arm=request["arm"], model=MODEL,
                                output_limit=OUTPUT_LIMIT)) != request["request"]:
@@ -303,6 +342,25 @@ def score(directory, items=None):
         record = json.loads(path.read_text())
         if record.get("request") != request["request"]:
             raise ValueError("A saved answer does not match the frozen replay plan")
+        if request["arm"] == "native":
+            usage = record.get("usage") or {}
+            prompt = usage.get("prompt_tokens", 0)
+            output = usage.get("completion_tokens", 0)
+            validated = bool(record.get("acknowledged") and record.get("verified_repair")
+                             and record.get("clean_regression"))
+            totals["native"].update(
+                acknowledged=int(bool(record.get("acknowledged"))),
+                verified_repairs=int(bool(record.get("verified_repair"))),
+                clean_regressions=int(bool(record.get("clean_regression"))),
+                input_tokens=prompt, output_tokens=output,
+                estimated_microusd=round((prompt * INPUT_USD_PER_TOKEN
+                                          + output * OUTPUT_USD_PER_TOKEN) * 1e6))
+            rows.append(dict(case=request["case"], arm="native",
+                             acknowledged=bool(record.get("acknowledged")),
+                             verified_repair=bool(record.get("verified_repair")),
+                             clean_regression=bool(record.get("clean_regression")),
+                             validated=validated, seconds=record.get("seconds")))
+            continue
         record["available"] = request["available"]
         result = score_one(saved["labels"][request["case"]], record)
         totals[request["arm"]].update(
@@ -315,6 +373,16 @@ def score(directory, items=None):
     for arm, counts in totals.items():
         usable = [row for row in rows if row["arm"] == arm and not row.get("unavailable")]
         validated = [row["seconds"] for row in usable if row.get("validated") and row.get("seconds") is not None]
+        if arm == "native":
+            summary[arm] = dict(
+                cases=counts["cases"], unavailable=counts["unavailable"],
+                acknowledged=counts["acknowledged"], verified_repairs=counts["verified_repairs"],
+                clean_regressions=counts["clean_regressions"],
+                input_tokens=counts["input_tokens"], output_tokens=counts["output_tokens"],
+                estimated_usd=round(counts["estimated_microusd"] / 1e6, 6),
+                median_seconds_to_validated=round(statistics.median(validated), 3) if validated else None,
+            )
+            continue
         summary[arm] = dict(
             cases=counts["cases"], unavailable=counts["unavailable"],
             verdict_accuracy=round(counts["correct"] / max(1, counts["cases"] - counts["unavailable"]), 3),

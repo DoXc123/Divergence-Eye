@@ -73,6 +73,34 @@ class Replay(unittest.TestCase):
         self.assertEqual(older["missing"], ["watch:7"])
         self.assertFalse(older["complete"])
 
+    def test_native_delivery_is_scored_separately(self):
+        def native(item, request, text):
+            self.assertIn(item["question"], text)
+            return dict(acknowledged=True, verified_repair=True,
+                        clean_regression=item["id"] != "older-receipt",
+                        delivery=dict(channel="native"),
+                        usage=dict(prompt_tokens=0, completion_tokens=0), seconds=2.0)
+
+        with tempfile.TemporaryDirectory() as folder:
+            register_replay.freeze(folder)
+            register_replay.collect(folder, fake, native=native)
+            result = register_replay.score(folder)
+        count = len(register_replay.cases())
+        summary = result["summary"]["native"]
+        self.assertEqual((summary["cases"], summary["unavailable"]), (count, 0))
+        self.assertEqual(summary["acknowledged"], count)
+        self.assertEqual(summary["verified_repairs"], count)
+        self.assertEqual(summary["clean_regressions"], count - 1)
+        self.assertEqual(summary["median_seconds_to_validated"], 2.0)
+
+    def test_native_arm_is_unavailable_without_an_adapter(self):
+        with tempfile.TemporaryDirectory() as folder:
+            register_replay.freeze(folder)
+            register_replay.collect(folder, fake)
+            summary = register_replay.score(folder)["summary"]["native"]
+        self.assertEqual(summary["unavailable"], len(register_replay.cases()))
+        self.assertEqual(summary["acknowledged"], 0)
+
     def test_missing_answers_are_unavailable_not_silently_scored(self):
         with tempfile.TemporaryDirectory() as folder:
             register_replay.freeze(folder)
