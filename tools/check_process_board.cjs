@@ -79,6 +79,13 @@ function prepareProject() {
     'while [ ! -f "$EYE_TEST_STOP" ]; do sleep 0.1; done',
     "",
   ].join("\n"), {mode: 0o700});
+  fs.writeFileSync(path.join(scratch, "opencode"), [
+    "#!/bin/sh",
+    "set -eu",
+    'printf "%s" "$DIVERGENCE_EYE_STATE" > "$EYE_TEST_ASSISTANT"',
+    'while [ ! -f "$EYE_TEST_STOP" ]; do sleep 0.1; done',
+    "",
+  ].join("\n"), {mode: 0o700});
   fs.writeFileSync(path.join(scratch, "terminal"), '#!/bin/sh\nexec "$@"\n', {mode: 0o700});
 }
 
@@ -129,6 +136,7 @@ async function main() {
     await page.getByText("Session active", {exact: true}).waitFor();
     assert.equal(fs.readFileSync(clientMarker, "utf8"), path.join(project, ".eye", "watch.sqlite"));
     if (client === "codex") assert(fs.existsSync(env.EYE_TEST_PLUGIN));
+    if (client === "opencode") assert(fs.existsSync(path.join(project, ".opencode/plugins/divergence-eye.js")));
 
     await page.route("**/api/state", route => route.abort(), {times: 1});
     await page.getByText("Cockpit connection lost. Reconnecting…").waitFor();

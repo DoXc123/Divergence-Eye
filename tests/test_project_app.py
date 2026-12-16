@@ -447,10 +447,11 @@ class ProjectAppTest(unittest.TestCase):
                         self.fail("A second supervisor took the same lock")
             with project_app.local_supervisor(self.root):
                 pass
-        self.assertEqual(set(project_app.CLIENTS), {"claude-code", "codex"})
+        self.assertEqual(set(project_app.CLIENTS), {"claude-code", "codex", "opencode"})
         self.assertIn("--plugin-dir", project_app.client_command("claude-code", "claude", False))
         self.assertEqual(project_app.client_command("codex", "codex", True),
                          ["codex", "--no-daemon", project_app.START_PROMPT])
+        self.assertEqual(project_app.client_command("opencode", "opencode", True), ["opencode"])
 
     def test_claude_project_advisory_delivers_once_in_the_same_turn(self):
         database = self.folder / "watch.sqlite"
@@ -800,6 +801,16 @@ class ProjectAppTest(unittest.TestCase):
             board.browse(str(self.path))
         with self.assertRaises(ValueError):
             board.browse("bad\x00path")
+
+    def test_opencode_setup_installs_its_plugin_outside_git(self):
+        project_app.opencode_setup(self.root)
+        target = self.root / ".opencode/plugins/divergence-eye.js"
+        source = mission.ROOT / "plugins/opencode/divergence-eye.js"
+        self.assertEqual(target.read_text(encoding="utf-8"), source.read_text(encoding="utf-8"))
+        project_app.opencode_setup(self.root)
+        exclude = (self.root / ".git/info/exclude").read_text(encoding="utf-8")
+        self.assertEqual(exclude.count("/.opencode/plugins/divergence-eye.js"), 1)
+        self.assertEqual(project_app.client_command("opencode", "/bin/opencode", True), ["/bin/opencode"])
 
     def test_setup_without_planning_service_saves_an_approved_check(self):
         root = project_files.workspace(self.root.parent / "new project", init=True)

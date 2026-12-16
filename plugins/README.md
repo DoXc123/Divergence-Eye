@@ -6,8 +6,9 @@ The plugins record coding sessions in a private local SQLite journal. Use Python
 | --- | --- |
 | Claude Code | [Load the Claude Code plugin](claude-code/README.md) |
 | Codex | [Install and trust the Codex plugin](codex/README.md) |
+| OpenCode | [Start it from the cockpit](opencode/README.md) |
 
-The [project launcher](../docs/PROJECT.md) sets up a workspace and its journal. For manual capture, set `DIVERGENCE_EYE_WORKSPACE` to the absolute path of the workspace you want to observe. Codex session IDs use the prefix `codex/`. Set `DIVERGENCE_EYE_STATE` to an absolute database path to give a workspace its own journal. The default is `$XDG_STATE_HOME/divergence-eye/watch.sqlite`, with `~/.local/state` used when `XDG_STATE_HOME` is unset.
+The [project launcher](../docs/PROJECT.md) sets up a workspace and its journal. For manual capture, set `DIVERGENCE_EYE_WORKSPACE` to the absolute path of the workspace you want to observe. Codex and OpenCode session IDs use the prefix `codex/` or `opencode/`. Set `DIVERGENCE_EYE_STATE` to an absolute database path to give a workspace its own journal. The default is `$XDG_STATE_HOME/divergence-eye/watch.sqlite`, with `~/.local/state` used when `XDG_STATE_HOME` is unset.
 
 The installed plugins use the identifier `divergence-eye`. Keep that spelling in plugin commands and state paths.
 

@@ -19,7 +19,7 @@ from . import mission, project_files, project_live, project_measure, project_pla
 from . import project_watch, watch_feed
 from .mission_plan import read_plan, validate, with_review_allowance
 
-CLIENTS = {"claude-code": "claude", "codex": "codex"}
+CLIENTS = {"claude-code": "claude", "codex": "codex", "opencode": "opencode"}
 MARKETPLACE = "divergence-eye-local"
 PLUGIN = f"divergence-eye@{MARKETPLACE}"
 START_PROMPT = (
@@ -205,12 +205,27 @@ def codex_setup(executable):
     return True
 
 
+def opencode_setup(root):
+    """Install the capture plugin in the project where OpenCode will load it."""
+    source = mission.ROOT / "plugins/opencode/divergence-eye.js"
+    target = root / ".opencode/plugins/divergence-eye.js"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.is_symlink() or (target.exists() and not target.is_file()):
+        raise ValueError(f"Move {target} out of the way before starting OpenCode")
+    text = source.read_text(encoding="utf-8")
+    if not target.exists() or target.read_text(encoding="utf-8") != text:
+        target.write_text(text, encoding="utf-8")
+    project_files.exclude_local(root, "/.opencode/plugins/divergence-eye.js")
+
+
 def client_command(client, executable, begin):
     if client == "claude-code":
         command = [executable, "--plugin-dir", str(mission.ROOT / "plugins" / client)]
+    elif client == "opencode":
+        command = [executable]
     else:
         command = [executable, "--no-daemon"]
-    if begin:
+    if begin and client != "opencode":
         command.append(START_PROMPT)
     return command
 
@@ -293,6 +308,10 @@ def run_client(root, args, supervisor, executable):
         if installed and args.begin:
             print("Send the first assignment after reviewing the newly installed hooks.", flush=True)
             args.begin = False
+    if args.client == "opencode" and not args.monitor_only:
+        opencode_setup(root)
+        if args.begin:
+            print(START_PROMPT, flush=True)
     supervisor.scan()
     print(f"Project monitor {(supervisor.folder / 'monitor.html').as_uri()}", flush=True)
     if not args.monitor_only and not args.begin:

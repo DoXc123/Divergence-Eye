@@ -6,7 +6,7 @@ import re
 from . import registry
 from .mission import file_digest
 
-WRITES = ("Write", "Edit", "write_file", "edit_file")
+WRITES = ("Write", "Edit", "write_file", "edit_file", "write", "edit")
 
 
 def edit_state(event):
@@ -27,6 +27,13 @@ def edit_state(event):
         if (result.get("error") or result.get("is_error") or result.get("success") is False
                 or result.get("status") in ("error", "failed", "failure")):
             return "failed"
+        files = result.get("metadata", {}).get("files") if isinstance(result.get("metadata"), dict) else None
+        if isinstance(files, list) and files:
+            states = {item.get("status") for item in files if isinstance(item, dict)}
+            if states & {"error", "failed", "failure"}:
+                return "failed"
+            if states & {"modified", "created", "updated"}:
+                return "completed"
         # Claude Code returns structured file changes, often without a success flag.
         if (result.get("success") is True or result.get("filePath") and
                 (result.get("type") in ("create", "update") or result.get("structuredPatch"))):
@@ -92,12 +99,13 @@ def matches(event, change, root, name):
     args = event["data"]["tool_input"]
     if not change or change["seq"] != event["seq"] or not change["file"]:
         return False
-    if event["data"]["tool_name"] in ("Write", "write_file"):
+    if event["data"]["tool_name"] in ("Write", "write_file", "write"):
         content = args.get("content")
         return isinstance(content, str) and sha256(content.encode()).hexdigest() == change["file"]
-    new = args.get("new_string")
+    new = args.get("new_string", args.get("newString"))
+    old = args.get("old_string", args.get("oldString"))
     try:
-        return bool(new and isinstance(new, str) and new != args.get("old_string")
+        return bool(new and isinstance(new, str) and new != old
                     and new.encode() in (root / name).read_bytes())
     except OSError:
         return False

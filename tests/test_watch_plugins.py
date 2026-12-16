@@ -1,4 +1,5 @@
 import json
+from hashlib import sha256
 import os
 from pathlib import Path
 import shutil
@@ -8,6 +9,8 @@ import unittest
 
 from eye.claude_watch import capture as capture_claude
 from eye.codex_watch import EVENTS
+from eye.opencode_watch import capture as capture_opencode
+from eye.watch_evidence import edit_state, matches
 from eye.watch_feed import journal, read_events
 
 
@@ -68,6 +71,36 @@ class WatchPluginsTest(unittest.TestCase):
         self.assertEqual(codex[-2]["parent_session"], "codex/same-id")
         self.assertEqual(codex[2]["data"]["child_agent_id"], codex[4]["agent"])
         self.assertEqual(codex[-3]["data"]["tool_response"], "[redacted protected path output]")
+
+    def test_opencode_plugin_records_prompts_tools_and_stop_once(self):
+        envelope = {"cwd": str(self.workspace), "session_id": "ses_1"}
+        edit = {"path": str(self.workspace / "main.py"), "oldString": "a", "newString": "b"}
+        capture_opencode({**envelope, "hook_event_name": "UserPromptSubmit", "prompt": "Fix it.",
+                          "prompt_id": "msg_1"}, self.workspace, self.db)
+        capture_opencode({**envelope, "hook_event_name": "PreToolUse", "tool_name": "edit",
+                          "tool_use_id": "call_1", "tool_input": edit}, self.workspace, self.db)
+        capture_opencode({**envelope, "hook_event_name": "PostToolUse", "tool_name": "edit",
+                          "tool_use_id": "call_1", "tool_input": edit, "executed": True,
+                          "tool_response": {"metadata": {"files": [{"status": "modified"}]}}},
+                         self.workspace, self.db)
+        capture_opencode({**envelope, "hook_event_name": "Stop", "prompt_id": "msg_1"}, self.workspace, self.db)
+        capture_opencode({**envelope, "hook_event_name": "Stop", "prompt_id": "msg_1"}, self.workspace, self.db)
+        capture_opencode({**envelope, "cwd": str(self.outside), "hook_event_name": "UserPromptSubmit",
+                          "prompt": "outside", "prompt_id": "msg_2"}, self.workspace, self.db)
+        rows = self.events()
+        self.assertEqual([row["event"] for row in rows], ["UserPromptSubmit", "PreToolUse", "PostToolUse", "Stop"])
+        self.assertEqual({row["session"] for row in rows}, {"opencode/ses_1"})
+        self.assertEqual(rows[2]["data"]["tool_use_id"], "call_1")
+
+    def test_opencode_tool_results_count_as_completed_edits(self):
+        event = {"event": "PostToolUse", "data": {
+            "tool_name": "edit", "executed": True,
+            "tool_response": {"metadata": {"files": [{"status": "modified"}]}}}}
+        self.assertEqual(edit_state(event), "completed")
+        (self.workspace / "main.py").write_text("bye\n")
+        change = {"seq": 3, "file": sha256(b"bye\n").hexdigest()}
+        event = {"seq": 3, "data": {"tool_name": "edit", "tool_input": {"newString": "bye", "oldString": "hi"}}}
+        self.assertTrue(matches(event, change, self.workspace, "main.py"))
 
     def test_claude_background_report_cannot_be_a_user_instruction(self):
         envelope = {"cwd": str(self.workspace), "session_id": "session-demo"}
