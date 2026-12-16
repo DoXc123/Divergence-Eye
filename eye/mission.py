@@ -223,6 +223,10 @@ class Mission:
         return dict(objections=objections, vision=plan["vision"], constraints=plan["constraints"], version=version,
                     plan_hash=key, at=now(), milestones=list(tasks.values())), proof
 
+    def evaluate(self):
+        """Read the current plan state without recording receipts."""
+        return self._evaluate()
+
     def snapshot(self):
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")

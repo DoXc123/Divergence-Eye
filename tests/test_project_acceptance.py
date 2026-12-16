@@ -56,6 +56,16 @@ class AcceptanceTest(unittest.TestCase):
         self.assertIn("changes", result["changed"])
         self.assertEqual(result["current"]["changes"], dict(paths=["main.js", "notes.txt"], total=2))
 
+    def test_recording_a_decision_does_not_write_receipts(self):
+        (self.root / "main.js").write_text("export const region = 'remote';\n", encoding="utf-8")
+        with mission.project(self.root) as project:
+            before = len(project.history())
+            state, _ = project.evaluate()
+            self.assertEqual(state["milestones"][0]["status"], "stale")
+        project_acceptance.record(self.root, "defer", "Wait for a fresh check")
+        with mission.project(self.root) as project:
+            self.assertEqual(len(project.history()), before)
+
     def test_live_status_reports_plan_candidate_and_missing_supervision(self):
         row = project_acceptance.record(self.root, "accept", "Owner accepts the local candidate.", override=True)
         self.assertEqual(project_acceptance.freshness(row, None),

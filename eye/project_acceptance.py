@@ -99,7 +99,7 @@ def evidence(root):
     files = project_files.snapshot(root, {})
     with mission.project(root) as project:
         plan = project.plan()
-        state = project.snapshot()
+        state, _ = project.evaluate()
         receipts = project.verification_receipts(plan["version"])
     paths = changes(root)
     return dict(
