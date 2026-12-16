@@ -4,7 +4,7 @@
 
 **Outcome.** An owner can replace the architect or a worker midway through a large build, change direction deliberately, and trace the integrated candidate back to the product they intended.
 
-**Progress.** Priorities 1, 2 and 5 have a first vertical slice: outcomes flow from the plan to the cockpit and acceptance, acceptance records the candidate, receipts, warnings and coverage, and project-level leases serialize overlapping work or require mutual joint review before completion. A coordinator joins Git's worktree list with open leases, so each lease names its worktree and a vanished worktree, overlap or pending review stays visible. Durable handoff packets and precomputed intervention remain.
+**Progress.** Priorities 1, 2 and 5 have a first vertical slice: outcomes flow from the plan to the cockpit and acceptance, acceptance records the candidate, receipts, warnings and coverage, and project-level leases serialize overlapping work or require mutual joint review before completion. A coordinator joins Git's worktree list with open leases, so each lease names its worktree and a vanished worktree, overlap or pending review stays visible. Acceptance now records dependencies, blocked milestones, protected-check changes and cumulative lease plus review budgets; an integrated journey can fail while its components pass. Durable handoff packets and precomputed intervention remain.
 
 ## First vertical slice
 

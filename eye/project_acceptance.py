@@ -11,10 +11,11 @@ import os
 from pathlib import Path
 import sqlite3
 
-from . import mission, project_files, project_watch
+from . import mission, mission_control, project_assignments, project_files, project_watch
 
 DECISIONS = ("accept", "repair", "revise", "defer")
-BINDING = ("plan", "candidate", "changes", "milestones", "receipts", "watermark", "findings", "coverage")
+BINDING = ("plan", "candidate", "changes", "milestones", "receipts", "watermark", "findings", "coverage",
+           "budgets")
 FILE_MODE = os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW
 
 
@@ -101,16 +102,30 @@ def evidence(root):
         plan = project.plan()
         state, _ = project.evaluate()
         receipts = project.verification_receipts(plan["version"])
+        review_budget = mission_control.accounting(project, plan)
     paths = changes(root)
     declared = {item["id"]: item["statement"] for item in plan.get("outcomes", [])}
     served = {key: [item["id"] for item in state["milestones"] if key in item.get("outcomes", [])]
               for key in declared}
+    verified = {item["id"] for item in state["milestones"] if item["status"] == "verified"}
+    pins = plan.get("policy", {}).get("check_hashes", {})
     return dict(
         plan=state["plan_hash"],
         candidate=candidate(files),
         changes=dict(paths=paths[:200], total=len(paths)),
         outcomes=dict(declared=declared, served=served) if declared else None,
+        dependencies={item["id"]: item["requires"] for item in state["milestones"]},
+        blocked={item["id"]: [name for name in item["requires"] if name not in verified]
+                 for item in state["milestones"] if item["status"] != "verified" and
+                 any(name not in verified for name in item["requires"])},
+        checks=dict(declared=sorted({path for item in plan["milestones"] for path in item["checks"]}),
+                    pinned=sorted(pins),
+                    changed=sorted(path for path, pin in pins.items()
+                                   if mission.file_digest(root, path) != pin)),
         milestones={item["id"]: item["status"] for item in state["milestones"]},
+        budgets=dict(project_assignments.budget(root) or
+                     dict(open=0, total=0, leases=0, open_leases=0),
+                     review=review_budget),
         receipts={name: [row["seq"], row["passed"], row["inputs"], row["dependencies"], row["git_workspace"]]
                   for name, row in sorted(receipts.items())},
         watermark=watermark(root / ".eye/watch.sqlite"),

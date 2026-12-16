@@ -100,6 +100,21 @@ def open_rows(root, now=None):
             "SELECT * FROM assignments WHERE state IN ('issued','joint') ORDER BY issued_at")]
 
 
+def budget(root):
+    """Read the promised budget without creating or migrating the ledger."""
+    path = Path(root) / ".eye/assignments.sqlite"
+    if not path.is_file():
+        return None
+    try:
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+            rows = db.execute("SELECT state, budget_micros FROM assignments").fetchall()
+    except sqlite3.Error:
+        return None
+    open_rows_ = [amount for state, amount in rows if state in OPEN]
+    return dict(open=sum(open_rows_), total=sum(amount for _, amount in rows),
+                leases=len(rows), open_leases=len(open_rows_))
+
+
 def worktrees(root):
     """The Git worktrees a coordinator may dispatch into, main checkout included."""
     result = project_files.git(root, "worktree", "list", "--porcelain", check=False)

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from eye import mission, project_acceptance, project_files, watch_feed
+from eye import mission, project_acceptance, project_assignments, project_files, watch_feed
 
 
 class AcceptanceTest(unittest.TestCase):
@@ -74,6 +74,74 @@ class AcceptanceTest(unittest.TestCase):
         issues = project_acceptance.blockers(row)
         self.assertFalse(any("outcome offline" in issue for issue in issues))
         self.assertIn("outcome preview has no verified milestone", issues)
+
+    def test_an_integrated_journey_fails_after_components_pass_then_recovers(self):
+        (self.root / "a.py").write_text("a\n", encoding="utf-8")
+        (self.root / "b.py").write_text("b\n", encoding="utf-8")
+        (self.root / "journey.txt").write_text("waiting\n", encoding="utf-8")
+        with mission.project(self.root) as project:
+            plan = project.plan()
+            updated = dict(
+                plan, version=2,
+                outcomes=[dict(id="offline", statement="Reports export offline", success="Export with no network",
+                               counterexample="Requires a network", non_goals=[], approver="owner")],
+                milestones=[
+                    dict(id="component-a", title="A", owner="developer", goal="A", requires=[], files=["a.py"],
+                         checks=[], commands=[dict(argv=["true"], inputs=["a.py"])]),
+                    dict(id="component-b", title="B", owner="developer", goal="B", requires=[], files=["b.py"],
+                         checks=[], commands=[dict(argv=["true"], inputs=["b.py"])]),
+                    dict(id="journey", title="Offline journey", owner="developer", goal="Export offline",
+                         requires=["component-a", "component-b"], files=["journey.txt"], checks=[],
+                         commands=[dict(argv=["grep", "-q", "ready", "journey.txt"], inputs=["journey.txt"])],
+                         outcomes=["offline"])])
+            project.approve(updated, mission.digest(updated), accept_removals=True)
+            for name in ("component-a", "component-b"):
+                self.assertTrue(project.check(name)[0])
+            passed, reason = project.check("journey")
+            self.assertFalse(passed)
+            self.assertIn("exited with status 1", reason)
+        row = project_acceptance.evidence(self.root)
+        self.assertEqual(row["dependencies"]["journey"], ["component-a", "component-b"])
+        self.assertEqual(row["blocked"], {})
+        self.assertEqual(row["milestones"]["journey"], "failed")
+        issues = project_acceptance.blockers(row)
+        self.assertIn("journey: failed", issues)
+        self.assertIn("outcome offline has no verified milestone", issues)
+        with self.assertRaisesRegex(ValueError, "Resolve or override"):
+            project_acceptance.record(self.root, "accept")
+        (self.root / "journey.txt").write_text("ready\n", encoding="utf-8")
+        with mission.project(self.root) as project:
+            with self.assertRaisesRegex(ValueError, "Verify first: component-a, component-b"):
+                project.check("journey")
+            for name in ("component-a", "component-b"):
+                self.assertTrue(project.check(name)[0])
+            self.assertTrue(project.check("journey")[0])
+        row = project_acceptance.evidence(self.root)
+        self.assertEqual(row["milestones"]["journey"], "verified")
+        issues = project_acceptance.blockers(row)
+        self.assertNotIn("journey: failed", issues)
+        self.assertNotIn("outcome offline has no verified milestone", issues)
+        project_acceptance.record(self.root, "accept", "Offline journey passed.", override=True)
+        self.assertEqual(project_acceptance.check(self.root)["state"], "current")
+
+    def test_promised_lease_budget_is_bound_to_acceptance(self):
+        revision = project_acceptance.evidence(self.root)["plan"]
+        project_assignments.issue(self.root, "export", "developer", ["main.js"], "Contract",
+                                  revision=revision, budget_micros=250_000)
+        row = project_acceptance.record(self.root, "accept", "Budgeted candidate.", override=True)
+        self.assertEqual({key: row["evidence"]["budgets"][key] for key in ("open", "total", "leases", "open_leases")},
+                         dict(open=250_000, total=250_000, leases=1, open_leases=1))
+        self.assertEqual(row["evidence"]["budgets"]["review"],
+                         dict(limit=0, committed=0, overrun=0, remaining=0))
+        self.assertEqual(project_acceptance.check(self.root)["state"], "current")
+        project_assignments.issue(self.root, "notes", "writer", ["notes.txt"], "Contract",
+                                  revision=revision, budget_micros=100_000)
+        result = project_acceptance.check(self.root)
+        self.assertEqual(result["state"], "stale")
+        self.assertIn("budgets", result["changed"])
+        self.assertEqual(
+            {key: result["current"]["budgets"][key] for key in ("open", "total", "leases", "open_leases")},
+            dict(open=350_000, total=350_000, leases=2, open_leases=2))
 
     def test_recording_a_decision_does_not_write_receipts(self):
         (self.root / "main.js").write_text("export const region = 'remote';\n", encoding="utf-8")

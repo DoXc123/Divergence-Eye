@@ -353,6 +353,10 @@ function renderAcceptance(next) {
   if (row) summary.push(`${row.decision === "accept" ? "Accepted" : `${row.decision} requested`} · ${row.actor} · ${clockTime(row.at)}`);
   if (row?.reason) summary.push(row.reason);
   if (row?.override) summary.push("accepted with open evidence");
+  const budgets = row?.evidence?.budgets;
+  if (budgets) summary.push(`$${(budgets.open / 1e6).toFixed(2)} promised across ${budgets.open_leases} open lease(s)`);
+  const changed = row?.evidence?.checks?.changed || [];
+  if (changed.length) summary.push(`${changed.length} protected check(s) changed`);
   get("acceptance-summary").textContent = row
     ? summary.join(" · ")
     : "Review the candidate and its evidence, then record a decision.";
