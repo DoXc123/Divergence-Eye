@@ -11,6 +11,12 @@ The plugin does nothing unless the launcher sets these environment variables:
 
 It records prompts, tool calls and their results, and session execution start and end. A tool call records its OpenCode call ID, so a completed write can be paired with its result. The collector applies the same redaction and workspace checks as the Codex and Claude Code plugins.
 
+## Live steering
+
+When a supervised session has AI review with steering enabled and the delivery guard finds a current, verified advisory for an edit, the plugin injects it into the running turn with `session.prompt` and `delivery: "steer"`. OpenCode treats it as a mid-turn message, so the model can act before the turn ends. The injected advisory is not captured as a user prompt, and the guard records each advisory once.
+
+A verified advisory needs an approved plan revision, a fresh `supervision.json`, a completed edit hook and current candidate inputs. The plugin never invents a finding, and a stale or unverifiable one is withheld.
+
 ## Limits
 
 - The plugin captures tool hooks and session execution events. OpenCode permission prompts and TUI-only actions are not recorded.

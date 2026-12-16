@@ -4,6 +4,7 @@
 import { spawn } from "node:child_process"
 
 let queue = Promise.resolve()
+const ADVISORY = "Divergence-Eye "
 
 function send(payload) {
   return new Promise((resolve) => {
@@ -26,6 +27,27 @@ function send(payload) {
   })
 }
 
+function advisory(session) {
+  return new Promise((resolve) => {
+    const repo = process.env.DIVERGENCE_EYE_REPO
+    if (!repo) return resolve("")
+    const child = spawn(process.env.DIVERGENCE_EYE_PYTHON || "python3",
+      ["-B", `${repo}/plugins/opencode/advice.py`, `opencode/${session}`], { env: process.env })
+    let out = ""
+    const timer = setTimeout(() => {
+      child.kill()
+      resolve("")
+    }, 8000)
+    const done = () => {
+      clearTimeout(timer)
+      resolve(out.trim())
+    }
+    child.stdout.on("data", (chunk) => { out += chunk })
+    child.on("error", done)
+    child.on("exit", done)
+  })
+}
+
 export default {
   id: "divergence-eye",
   async setup(ctx) {
@@ -36,8 +58,15 @@ export default {
       const payload = { hook_event_name: name, cwd: directory, ...fields }
       queue = queue.then(() => send(payload))
     }
+    const steer = (session) => {
+      queue = queue.then(async () => {
+        const text = await advisory(session)
+        if (text) await ctx.session.prompt({ sessionID: session, text, delivery: "steer" }).catch(() => {})
+      })
+    }
     await ctx.session.hook("prompt", (event) => {
       last = event.messageID || last
+      if ((event.prompt?.text || "").startsWith(ADVISORY)) return
       capture("UserPromptSubmit", {
         session_id: event.sessionID,
         prompt: event.prompt?.text || "",
@@ -65,6 +94,7 @@ export default {
         error: failed ? String(event.result ?? event.status) : undefined,
         executed: true,
       })
+      if (!failed) steer(event.sessionID)
     })
     const controller = new AbortController()
     void (async () => {
@@ -77,7 +107,10 @@ export default {
         else if (event.type === "session.execution.interrupted") capture("Interrupt", { session_id: session, prompt_id: last, reason: "interrupted" })
         else if (event.type === "session.execution.failed") capture("Stop", { session_id: session, prompt_id: last, outcome: "failed" })
         else capture("Stop", { session_id: session, prompt_id: last })
-        if (event.type !== "session.created") await queue
+        if (event.type !== "session.created") {
+          steer(session)
+          await queue
+        }
       }
     })().catch(() => {})
     return () => controller.abort()
