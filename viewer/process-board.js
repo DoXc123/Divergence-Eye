@@ -115,6 +115,8 @@ function renderControls() {
       ? `SubQ receives the approved plan and can read its ${reviewFiles} listed source, documentation, and test files.`
       : "Approve a project plan first. Its source, documentation, and test files will set the review scope."
     : "SubQ receives the approved plan and can read the files selected in Advanced settings.";
+  const budget = Number(get("allowance").value) || state.plan?.limit || 0;
+  get("budget-hint").hidden = !(get("remote").checked && !(budget > 0));
   get("steer-label").hidden = get("client").value !== "claude-code";
   get("steer").disabled = state.live;
   get("start-session").disabled = Boolean(working || elsewhere || state.starting);
@@ -376,6 +378,7 @@ function render(next) {
     allowanceRevision = null;
     loadSettings = false;
     get("workspace-picker").open = !next.project;
+    get("folder-browser").hidden = true;
     get("manual-command").hidden = true;
   }
   if (next.active) get("manual-command").hidden = true;
@@ -411,6 +414,7 @@ async function act(endpoint, data, feedback) {
     const next = await api(endpoint, data);
     if (endpoint === "project") loadSettings = true;
     render(next);
+    if (endpoint === "project" && next.project && next.can_set_up && !next.plan) get("goal").focus();
     if (next.launch_command) {
       get("manual-command").hidden = false;
       get("command").value = next.launch_command;
@@ -436,6 +440,42 @@ workspaceForm.addEventListener("submit", event => {
   event.preventDefault();
   act("project", {project: get("workspace-path").value});
 });
+
+function showBrowser(result) {
+  get("folder-browser").hidden = false;
+  get("browse-path").textContent = result.path;
+  get("browse-up").disabled = !result.parent;
+  get("browse-up").dataset.path = result.parent || "";
+  get("use-folder").dataset.path = result.path;
+  get("browse-list").replaceChildren(
+    ...result.folders.map(name => {
+      const button = node("button", name);
+      button.type = "button";
+      button.addEventListener("click", () => loadFolder(result.path.replace(/\/$/, "") + "/" + name));
+      return button;
+    }),
+    ...(result.folders.length ? [] : [node("p", "No folders here. Go up or type a path.", "empty")]),
+    ...(result.truncated ? [node("p", "Showing the first 500 folders.", "empty")] : []),
+  );
+}
+
+async function loadFolder(path) {
+  try {
+    showBrowser(await api("browse", {path}));
+  } catch (error) {
+    notice(error.message, true);
+  }
+}
+
+get("browse").addEventListener("click", () => loadFolder(get("workspace-path").value.trim() || null));
+get("browse-up").addEventListener("click", event => {
+  if (event.currentTarget.dataset.path) loadFolder(event.currentTarget.dataset.path);
+});
+get("use-folder").addEventListener("click", event => {
+  get("workspace-path").value = event.currentTarget.dataset.path;
+  get("folder-browser").hidden = true;
+  get("open-workspace").focus();
+});
 settingsForm.addEventListener("submit", event => {
   event.preventDefault();
   if (!state?.project || (state.active && !state.live)) return;
@@ -444,7 +484,13 @@ settingsForm.addEventListener("submit", event => {
     ? (state.status.settings ? "Settings sent to the supervisor." : "Measurements updated.")
     : "");
 });
-settingsForm.addEventListener("change", renderControls);
+settingsForm.addEventListener("change", event => {
+  if (event.target.id === "remote" && get("remote").checked) {
+    const budget = Number(get("allowance").value) || state?.plan?.limit || 0;
+    if (!(budget > 0)) get("advanced").open = true;
+  }
+  renderControls();
+});
 settingsForm.addEventListener("input", event => {
   if (event.target !== get("command")) get("manual-command").hidden = true;
 });
