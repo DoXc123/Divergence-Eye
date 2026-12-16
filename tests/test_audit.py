@@ -100,7 +100,7 @@ class Audits(unittest.TestCase):
         ok, result = monitor.audit_messages.get(timeout=5)
         self.assertTrue(ok)
         monitor.audit_messages.put((ok, result))
-        monitor.finish_audit(self.key)
+        monitor.finish_audit(self.key, self.plan)
         self.assertEqual(job["state"], "completed")
         self.assertEqual(job["coverage"]["selected"], job["audit"]["selected"])
         self.assertEqual(job["coverage"]["spans"], job["audit"]["spans"])
@@ -108,6 +108,16 @@ class Audits(unittest.TestCase):
         self.assertEqual(len(monitor.findings), 1)
         self.assertEqual(monitor.findings[0]["evidence"], job["audit"]["selected"][0])
         self.assertEqual(monitor.findings[0]["receipt"]["job"], job["id"])
+        contract = job["contract"]
+        for key in ("trigger", "mode", "plan", "registry_boundary", "candidate", "watermark",
+                    "scope", "request", "rules", "sources"):
+            self.assertIn(key, contract)
+        self.assertEqual((contract["mode"], contract["plan"], contract["registry_boundary"]),
+                         ("audit", self.key, 1))
+        self.assertEqual(contract["watermark"], 3)
+        self.assertEqual(contract["sources"], job["audit"]["selected"])
+        self.assertEqual(contract["candidate"], job["coverage"]["packet"])
+        self.assertIn("REQ-1", contract["rules"])
 
     def test_handoff_records_the_scheduled_audit(self):
         event = dict(seq=1, session="s1", event="Stop", received_at=time.time(), data={})

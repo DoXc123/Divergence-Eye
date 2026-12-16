@@ -374,8 +374,9 @@ class Board:
         with mission.project(self.root) as project:
             if operation == "approve":
                 proposal = project_amendment.load(project, key)
-                project.approve(proposal, key)
-                return dict(proposal=key, version=proposal["version"], state="active")
+                receipt = project.approve(proposal, key)
+                return dict(proposal=key, version=proposal["version"], state="active",
+                            duplicate=bool(receipt and receipt.get("duplicate")))
             if operation == "decline":
                 return project_amendment.decline(project, key, note=data.get("note", ""))
             if operation == "show":

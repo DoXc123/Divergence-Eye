@@ -96,7 +96,12 @@ class Amendments(unittest.TestCase):
         declined = board.proposal(dict(operation="decline", id=first["proposal"], note="Later"))
         self.assertEqual(declined["state"], "declined")
         approved = board.proposal(dict(operation="approve", id=second["proposal"]))
-        self.assertEqual((approved["state"], approved["version"]), ("active", 2))
+        self.assertEqual((approved["state"], approved["version"], approved["duplicate"]),
+                         ("active", 2, False))
+        with self.assertRaisesRegex(ValueError, "already approved"):
+            board.proposal(dict(operation="approve", id=second["proposal"]))
+        with self.assertRaisesRegex(ValueError, "Next plan version"):
+            board.proposal(dict(operation="approve", id=first["proposal"]))
         state = board.snapshot()
         self.assertEqual(state["plan"]["version"], 2)
         states = {row["proposal"]: row["state"] for row in state["proposals"]}

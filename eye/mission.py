@@ -148,6 +148,9 @@ class Mission:
             raise ValueError("Plan changed. Inspect it again before approval")
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
+            existing = self.db.execute("SELECT version FROM plans WHERE digest=?", (key,)).fetchone()
+            if existing:
+                raise ValueError(f"Plan v{existing['version']} is already approved")
             last = self.db.execute("SELECT MAX(version) FROM plans").fetchone()[0] or 0
             if plan["version"] != last + 1:
                 raise ValueError(f"Next plan version must be {last + 1}")
@@ -174,6 +177,7 @@ class Mission:
             self.db.execute("INSERT INTO plans VALUES (?,?,?)", (last + 1, key, canonical(plan)))
             self.event(last + 1, "approval", f"Activated plan v{last + 1} · {key[:12]}. Recheck all milestones.",
                        source="Operator command")
+            return dict(version=last + 1, plan=key, duplicate=False)
 
     def history(self, limit=100):
         return [dict(row) for row in reversed(self.db.execute(

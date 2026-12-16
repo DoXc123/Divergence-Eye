@@ -188,6 +188,15 @@ class ProjectAppTest(unittest.TestCase):
         self.assertTrue(any(row["id"].startswith(("watch:", "mission:")) for row in conversation))
         job = next(item for item in monitor.jobs if item["kind"] == "review")
         self.assertTrue(job["conversation"]["reopened"]["supplied"])
+        contract = job["contract"]
+        self.assertEqual((contract["mode"], contract["plan"], contract["registry_boundary"]),
+                         ("register+reopen", mission.digest(plan), 1))
+        self.assertEqual(contract["watermark"], monitor.cursor)
+        self.assertEqual(contract["scope"], ["*"])
+        self.assertTrue(contract["request"])
+        self.assertIsInstance(contract["rules"], list)
+        self.assertTrue(contract["sources"])
+        self.assertIsNotNone(contract["candidate"])
 
     def test_incomplete_reopened_evidence_queues_an_audit(self):
         from tests.test_registry import KEEP, book
