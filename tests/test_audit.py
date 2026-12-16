@@ -6,6 +6,7 @@ import time
 import unittest
 
 from eye import mission, project_files, project_watch, watch_feed
+from eye.llm_api import Reply, Usage
 from tests.test_mission import milestone
 from tests.test_registry import KEEP, book
 
@@ -79,6 +80,34 @@ class Audits(unittest.TestCase):
         path.write_text(json.dumps(dict(id="two")))
         self.assertEqual(self.monitor.handle_request(self.key)["kind"], "review")
         self.assertIsNone(self.monitor.handle_request(self.key))
+
+    def test_audit_execution_validates_sources_and_records_coverage(self):
+        def fake(messages, **options):
+            packet = json.loads(messages[-1]["content"])
+            row = packet["records"][0]
+            return Reply(text=json.dumps(dict(findings=[
+                dict(rule="REQ-1", evidence=row["id"], quote=row["text"][:8],
+                     message="The original record confirms this."),
+                dict(rule="REQ-1", evidence="watch:999", quote="not supplied",
+                     message="This source does not exist."),
+            ])), finish="stop", usage=Usage(in_tok=100, out_tok=20))
+
+        monitor = project_watch.Supervisor(self.root, protected=["main.js"], client=fake,
+                                           audit_budget=100_000)
+        monitor.cursor = 3
+        job = monitor.enqueue_audit(self.key, "owner requested audit")
+        monitor.start_audit(self.plan, self.key)
+        ok, result = monitor.audit_messages.get(timeout=5)
+        self.assertTrue(ok)
+        monitor.audit_messages.put((ok, result))
+        monitor.finish_audit(self.key)
+        self.assertEqual(job["state"], "completed")
+        self.assertEqual(job["coverage"]["selected"], job["audit"]["selected"])
+        self.assertEqual(job["coverage"]["spans"], job["audit"]["spans"])
+        self.assertEqual(job["findings"], 1)
+        self.assertEqual(len(monitor.findings), 1)
+        self.assertEqual(monitor.findings[0]["evidence"], job["audit"]["selected"][0])
+        self.assertEqual(monitor.findings[0]["receipt"]["job"], job["id"])
 
     def test_handoff_records_the_scheduled_audit(self):
         event = dict(seq=1, session="s1", event="Stop", received_at=time.time(), data={})
