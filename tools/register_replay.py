@@ -26,7 +26,7 @@ from eye.watch_capture import redact
 
 ARMS = ("register", "reopened", "history")
 MODEL = "subq-savant-1.4"
-OUTPUT_LIMIT = 2_048
+OUTPUT_LIMIT = 8_192
 DATA = Path(".eye/register-replay")
 REOPEN_BUDGET = 8_000
 HISTORY_BUDGET = 64_000
@@ -297,19 +297,18 @@ def main():
     if args.mode == "freeze":
         print(json.dumps(freeze(args.out), indent=2))
     elif args.mode == "send":
-        import os
-
-        from eye.project_review import Savant
+        from eye.project_review import Savant, model_key
 
         saved = load_manifest(args.out)
         estimate = sum(row["input_tokens"] for row in saved["requests"]) * INPUT_USD_PER_TOKEN \
             + len(saved["requests"]) * OUTPUT_LIMIT * OUTPUT_USD_PER_TOKEN
         if not args.max_usd or estimate > args.max_usd:
             parser.error(f"This run is estimated at ${estimate:.4f}. Approve a --max-usd ceiling first")
-        key = os.getenv("SUBQ_API_KEY", "").strip()
-        if not key:
-            parser.error("Set SUBQ_API_KEY to send the frozen replay")
-        collect(args.out, savant_ask(Savant(key, MODEL)))
+        try:
+            key = model_key()
+        except ValueError as error:
+            parser.error(str(error))
+        collect(args.out, savant_ask(Savant(key, MODEL, timeout=300, socket_timeout=90)))
         print(json.dumps(score(args.out)["summary"], indent=2))
     else:
         print(json.dumps(score(args.out), indent=2))
