@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from . import mission, mission_control, project_checks, project_files, project_history, project_measure, project_review
 from . import project_live, project_reopen, project_settings
-from . import registry, watch_feed
+from . import register, registry, watch_feed
 from .watch_evidence import edit_state, project_path, target
 
 POLL_SECONDS = 1
@@ -25,6 +25,7 @@ HANDOFF_EVENTS = {"Stop", "SubagentStop", "SubagentNotification", "SessionEnd"}
 AUDIT_BUDGET = 48_000
 AUDIT_ROWS = 80
 AUDIT_EVERY = 4
+REOPEN_BUDGET = 12_000
 
 
 def read_json(path, default=None):
@@ -510,6 +511,31 @@ class Supervisor:
                     history = project_history.select(rows, mode, query)
                     context = dict(available=len(rows), supplied=[row["id"] for row in history],
                                    digest=mission.digest(history), through=through, mode=mode)
+                if not audit_mode and plan.get("registry"):
+                    view = register.from_plan(plan, plan_hash=plan_hash,
+                                              targets=sorted(batch) or ["*"])
+                    escalate = requested or bool(view["conflicts"]) or not any(
+                        rule["status"] in ("active", "rescinded") for rule in view["rules"])
+                    escalate |= any(row.get("revision") == plan_hash and row.get("path") in batch
+                                    for row in self.findings)
+                    if escalate:
+                        sources = project_reopen.build(self.root, self.folder / "watch.sqlite",
+                                                       through=through, scope=self.allowed or None,
+                                                       include_conversation=self.review_history)
+                        query = " ".join([*project_review.obligations(plan).values(), *batch])
+                        reopened = project_reopen.select(sources, query, budget=REOPEN_BUDGET)
+                        known = {row["id"] for row in history}
+                        extra = [row for row in reopened["selected"] if row["id"] not in known]
+                        if extra:
+                            history = [*history, *extra]
+                            context = context or dict(available=len(sources), through=through,
+                                                      mode="register+reopen")
+                            context.update(
+                                supplied=[row["id"] for row in history], digest=mission.digest(history),
+                                reopened=dict(supplied=[row["id"] for row in extra],
+                                              complete=reopened["complete"],
+                                              omitted=reopened["omitted"], spans=[],
+                                              capture_gaps=[]))
                 result = project_review.review(self.root, plan, files, batch, allowed, client,
                                                reason=job["reason"], job=job["id"], stop=stop, history=history)
                 result.context = context

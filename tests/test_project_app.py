@@ -160,6 +160,35 @@ class ProjectAppTest(unittest.TestCase):
         self.assertIn("became stale", monitor.latest["review"])
         self.assertEqual(monitor.latest["findings"], [])
 
+    def test_registry_review_escalates_to_reopened_sources(self):
+        from tests.test_registry import KEEP, book
+
+        scoped = dict(KEEP, scope=["tests/"])
+        plan = dict(self.plan, version=2, registry=book(scoped))
+        with mission.project(self.root) as project:
+            project.approve(plan, mission.digest(plan))
+        seen = {}
+
+        def fake(messages, **options):
+            seen.update(json.loads(messages[-1]["content"]))
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["*"], client=fake)
+        monitor.scan()
+        watch_feed.record(self.folder / "watch.sqlite",
+                          dict(session="s1", event="PostToolUse", agent="parent",
+                               data=dict(file_path="main.js",
+                                         tool_response="region evidence for reopened review")), None)
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        monitor.scan()
+        result = monitor.messages.get(timeout=5)
+        monitor.messages.put(result)
+        monitor.scan()
+        conversation = seen.get("conversation") or []
+        self.assertTrue(any(row["id"].startswith(("watch:", "mission:")) for row in conversation))
+        job = next(item for item in monitor.jobs if item["kind"] == "review")
+        self.assertTrue(job["conversation"]["reopened"]["supplied"])
+
     def test_stale_review_is_kept_as_history_and_a_fresh_one_is_queued(self):
         monitor = project_watch.Supervisor(self.root, allowed=["*"])
         monitor.scan()

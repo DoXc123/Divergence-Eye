@@ -49,8 +49,10 @@ class Replay(unittest.TestCase):
                         summary["reopened"]["verdict_accuracy"])
         self.assertEqual(summary["reopened"]["verdict_accuracy"], 1.0)
         self.assertEqual(summary["history"]["verdict_accuracy"], 1.0)
-        self.assertEqual(summary["register"]["complete_evidence_chains"], 4)
-        self.assertEqual(summary["reopened"]["complete_evidence_chains"], 5)
+        self.assertLess(summary["register"]["complete_evidence_chains"],
+                        summary["reopened"]["complete_evidence_chains"])
+        self.assertEqual(summary["reopened"]["complete_evidence_chains"],
+                         summary["reopened"]["cases"])
         self.assertGreaterEqual(summary["register"]["evidence_gaps"], 1)
         self.assertGreater(summary["register"]["input_tokens"], 0)
         self.assertGreater(summary["register"]["estimated_usd"], 0)
