@@ -446,6 +446,7 @@ function showBrowser(result) {
   get("browse-path").textContent = result.path;
   get("browse-up").disabled = !result.parent;
   get("browse-up").dataset.path = result.parent || "";
+  get("use-folder").disabled = false;
   get("use-folder").dataset.path = result.path;
   get("browse-list").replaceChildren(
     ...result.folders.map(name => {
@@ -459,11 +460,17 @@ function showBrowser(result) {
   );
 }
 
+let browseRequest = 0;
+
 async function loadFolder(path) {
+  const request = ++browseRequest;
+  get("use-folder").disabled = true;
+  get("browse-up").disabled = true;
   try {
-    showBrowser(await api("browse", {path}));
+    const result = await api("browse", {path});
+    if (request === browseRequest) showBrowser(result);
   } catch (error) {
-    notice(error.message, true);
+    if (request === browseRequest) notice(error.message, true);
   }
 }
 
