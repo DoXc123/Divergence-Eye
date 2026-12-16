@@ -20,7 +20,7 @@ from uuid import uuid4
 from urllib.parse import unquote, urlsplit, urlunsplit
 import webbrowser
 
-from . import mission, mission_control, project_app, project_clients, project_files, project_measure, project_review, project_settings
+from . import mission, mission_control, project_acceptance, project_app, project_clients, project_files, project_measure, project_review, project_settings
 from . import project_watch
 from .mission_plan import with_review_allowance
 
@@ -305,6 +305,7 @@ class Board:
                     starting=self.launching is not None, launch_error=self.launch_error,
                     live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
                     capabilities=project_clients.table(),
+                    acceptance=project_acceptance.read(self.root, monitor),
                     can_set_up=can_set_up, suggested_check=suggested_check(self.root) if can_set_up else "",
                     pending_allowance=pending, can_focus=bool(live and windows_focus_command()))
 
@@ -456,6 +457,18 @@ class Board:
         project_measure.set_enabled(folder, config["measure"])
         self.save_preferences(config)
 
+    def acceptance(self, data):
+        if not self.plan():
+            raise ValueError("Approve a plan before recording acceptance")
+        row = project_acceptance.record(self.root, data.get("decision"), data.get("reason", ""),
+                                        override=data.get("override", False))
+        issues = project_acceptance.blockers(row["evidence"])
+        project_measure.record(self.root / ".eye", "acceptance", decision=row["decision"],
+                               override=row["override"], plan=row["evidence"]["plan"],
+                               candidate=row["evidence"]["candidate"], blockers=len(issues),
+                               open_evidence=issues)
+        return row
+
     def allowance(self, data):
         micros = project_app.budget(data.get("allowance", ""))
         revision = data.get("revision")
@@ -564,7 +577,8 @@ class Handler(BaseHTTPRequestHandler):
             return board.select(data.get("project"))
         if board.root is None or str(board.root) != data.get("project"):
             raise ValueError("Select the workspace again before making changes")
-        actions = {"/api/launch": board.launch, "/api/settings": board.apply, "/api/allowance": board.allowance}
+        actions = {"/api/launch": board.launch, "/api/settings": board.apply,
+                   "/api/allowance": board.allowance, "/api/acceptance": board.acceptance}
         if self.path == "/api/review":
             return project_app.queue_review(board.root)
         if self.path == "/api/focus":

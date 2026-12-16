@@ -689,7 +689,10 @@ class Supervisor:
                 review += f" · {waiting} queued for Savant when review is enabled"
         if coverage:
             review += " · " + " · ".join(f"{count} {outcome}" for outcome, count in counts.items())
+        identities = {path: project_files.identity(entry) for path, entry in (self.files or {}).items()}
         self.latest = dict(project=self.root.name, vision=state["vision"], revision=self.revision,
+                           candidate=mission.digest({path: value for path, value in identities.items() if value}),
+                           captured_through=self.cursor,
                            health=health, updated=mission.now(), heartbeat=time.time(), run=self.run, capture=capture,
                            review=review, remote=bool(self.client), measurements=project_measure.enabled(self.folder),
                            live_review=self.live.status(self.files) if self.live else None,

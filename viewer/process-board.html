@@ -119,6 +119,22 @@
             <div id="progress-key" class="progress-key"></div>
           </div>
           <div id="milestones" class="rows"></div>
+          <div id="acceptance" class="acceptance">
+            <div class="panel-heading"><h3>Acceptance</h3><span id="acceptance-state" class="muted"></span></div>
+            <p id="acceptance-summary" class="hint"></p>
+            <ul id="acceptance-blockers" class="hint"></ul>
+            <div id="acceptance-form" class="inline" hidden>
+              <select id="acceptance-decision" aria-label="Acceptance decision">
+                <option value="accept">Accept this candidate</option>
+                <option value="repair">Request repair</option>
+                <option value="revise">Revise the plan</option>
+                <option value="defer">Defer the decision</option>
+              </select>
+              <input id="acceptance-reason" maxlength="1000" placeholder="Reason" autocomplete="off">
+              <label class="toggle"><span>Override open evidence</span><input id="acceptance-override" type="checkbox" role="switch"></label>
+              <button id="record-acceptance" type="button" class="secondary">Record decision</button>
+            </div>
+          </div>
         </section>
         <section class="panel activity" aria-labelledby="activity-title">
           <div class="panel-heading"><h2 id="activity-title">Live activity</h2><span id="updated" class="muted"></span></div>

@@ -324,6 +324,27 @@ function entries(monitor) {
   return Object.entries(monitor.coverage || {}).map(([path, item]) => [path, item.outcome, item.reason]);
 }
 
+function renderAcceptance(next) {
+  const row = next.acceptance;
+  const fresh = row?.freshness;
+  get("acceptance").hidden = !next.project;
+  get("acceptance-state").textContent = !row ? "No decision yet"
+    : fresh?.state === "current" ? "Current"
+      : fresh?.state === "stale" ? `Stale · ${fresh.changed.join(", ")} changed`
+        : fresh?.reason || "Not verified";
+  const summary = [];
+  if (row) summary.push(`${row.decision === "accept" ? "Accepted" : `${row.decision} requested`} · ${row.actor} · ${clockTime(row.at)}`);
+  if (row?.reason) summary.push(row.reason);
+  if (row?.override) summary.push("accepted with open evidence");
+  get("acceptance-summary").textContent = row
+    ? summary.join(" · ")
+    : "Review the candidate and its evidence, then record a decision.";
+  const blockers = row?.blockers || [];
+  get("acceptance-blockers").replaceChildren(...blockers.map(item => node("li", item)));
+  get("acceptance-form").hidden = !next.project;
+  get("record-acceptance").disabled = working;
+}
+
 function renderActivity(monitor) {
   const live = monitor?.health === "Watching";
   get("capture").textContent = live ? "Following your session" : "Showing saved project activity";
@@ -399,6 +420,7 @@ function render(next) {
       : next.active ? "Another project active" : "No active session";
   renderControls();
   renderPlan(next.status, next.plan);
+  renderAcceptance(next);
   renderActivity(next.status);
   if (next.applied && next.status?.settings?.applied === next.applied && !next.status.settings.error && !working) {
     if (get("message").textContent === "Settings sent to the supervisor.") notice("Live settings applied.");
@@ -509,6 +531,12 @@ get("approve-allowance").addEventListener("click", () => {
     "Review allowance approved for this project.");
 });
 get("review-now").addEventListener("click", () => act("review", {project: state.project}, "Savant review requested."));
+get("record-acceptance").addEventListener("click", () => act("acceptance", {
+  project: state.project,
+  decision: get("acceptance-decision").value,
+  reason: get("acceptance-reason").value.trim(),
+  override: get("acceptance-override").checked,
+}, "Acceptance decision recorded."));
 get("show-session").addEventListener("click", () => {
   if (state.can_focus) {
     act("focus", {project: state.project}, "Windows Terminal brought forward.");

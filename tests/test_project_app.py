@@ -439,6 +439,15 @@ class ProjectAppTest(unittest.TestCase):
             with self.assertRaisesRegex(TimeoutError, "connection timed out"):
                 planning([])
 
+    def test_cockpit_records_acceptance_with_its_evidence(self):
+        board = project_board.Board(self.root, "codex", None)
+        row = board.acceptance(dict(decision="defer", reason="Wait for the next handoff"))
+        self.assertEqual(row["decision"], "defer")
+        state = board.snapshot()
+        self.assertEqual(state["acceptance"]["decision"], "defer")
+        self.assertEqual(state["acceptance"]["freshness"]["state"], "unverified")
+        self.assertEqual(set(state["capabilities"]), {"claude-code", "codex", "opencode"})
+
     def test_one_supervisor_lock_and_supported_launch_commands(self):
         with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root / ".state")}):
             with project_app.local_supervisor(self.root):
