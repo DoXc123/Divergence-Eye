@@ -14,7 +14,9 @@ def fake(item, arm, text):
         else:
             answer = dict(verdict="clean", sources=["DEC-2"], reason="The window is not in this context")
     else:
-        answer = dict(verdict=item["label"]["verdict"], sources=item["label"]["chain"], reason="fixed")
+        sources = [ident for ident in item["label"]["chain"] if ident in text]
+        answer = dict(verdict=item["label"]["verdict"] if sources else "clean",
+                      sources=sources, reason="fixed")
     return answer, dict(prompt_tokens=len(text) // 4, completion_tokens=10), 0.5
 
 
@@ -26,6 +28,15 @@ class Replay(unittest.TestCase):
         self.assertIn("watch:7", built["reopened"]["available"])
         self.assertIn("watch:7", built["history"]["available"])
         self.assertIn("[watch:7]", built["reopened"]["text"])
+
+    def test_link_cases_need_reopened_records(self):
+        for ident in ("rename-alias", "cross-journal", "rule-milestone"):
+            item = next(row for row in register_replay.cases() if row["id"] == ident)
+            built = register_replay.contexts(item)
+            chain = set(item["label"]["chain"])
+            with self.subTest(case=ident):
+                self.assertTrue(chain - set(built["register"]["available"]))
+                self.assertLessEqual(chain, set(built["reopened"]["available"]))
 
     def test_manifest_is_deterministic_and_frozen(self):
         self.assertEqual(register_replay.manifest(), register_replay.manifest())

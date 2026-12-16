@@ -10,10 +10,12 @@ from __future__ import annotations
 from contextlib import closing
 import json
 from pathlib import Path
+import re
 import sqlite3
 
-from . import mission, project_files, register
+from . import mission, project_files, register, registry
 from .canary.bm25 import BM25, tokenize
+from .mission_plan import evidence_paths
 from .watch_capture import redact
 
 BUDGET = 64_000
@@ -78,6 +80,86 @@ def _document(row):
     return tokenize(" ".join([row["event"], row["task"], *row["paths"], row["text"]]))
 
 
+_REFERENCE = re.compile(r"\b(mission|watch):(\d+)\b")
+_PATH_TOKEN = re.compile(r"[\w.-]+(?:/[\w.-]+)+\.[A-Za-z0-9]+")
+
+
+def link(records, plan=None):
+    """Add rename, cross-journal and rule-to-milestone edges to indexed records."""
+    rows = [dict(row) for row in records]
+    by_id = {row["id"]: row for row in rows}
+    edges = {row["id"]: set(row.get("links", [])) for row in rows}
+
+    def add(left, right):
+        if left != right and left in by_id and right in by_id:
+            edges[left].add(right)
+            edges[right].add(left)
+
+    parent = {}
+
+    def find(name):
+        parent.setdefault(name, name)
+        while parent[name] != name:
+            parent[name] = parent[parent[name]]
+            name = parent[name]
+        return name
+
+    def union(left, right):
+        left, right = find(left), find(right)
+        if left != right:
+            parent[right] = left
+
+    for row in rows:
+        text = row.get("text", "")
+        lowered = text.lower()
+        if any(word in lowered for word in ("rename", "renamed", "moved", "move")) or \
+                any(key in text for key in ('"old_path"', '"new_path"', '"previous_path"')):
+            names = list(row.get("paths", [])) + _PATH_TOKEN.findall(text)
+            for name in names[1:]:
+                union(names[0], name)
+
+    groups = {}
+    for row in rows:
+        for name in row.get("paths", []):
+            groups.setdefault(find(name), []).append(row["id"])
+    for members in groups.values():
+        for other in members[1:]:
+            add(members[0], other)
+
+    for row in rows:
+        for source, number in _REFERENCE.findall(row.get("text", "")):
+            add(row["id"], f"{source}:{int(number)}")
+
+    if plan and plan.get("registry"):
+        book = plan["registry"]
+        at = registry.boundary(book)
+        rule_milestones = {}
+        for step in plan["milestones"]:
+            for path in evidence_paths(step):
+                for state in registry.in_force(book, at=at, target=path):
+                    for key in [state["rule"], *state["entries"], *state["exceptions"]]:
+                        rule_milestones.setdefault(key, set()).add(step["id"])
+        milestone_records = {}
+        for step in plan["milestones"]:
+            paths = set(evidence_paths(step))
+            milestone_records[step["id"]] = {
+                row["id"] for row in rows
+                if row.get("task") == step["id"] or paths.intersection(row.get("paths", []))}
+        for row in rows:
+            tokens = {row["task"]} if row.get("task") else set()
+            for path in row.get("paths", []):
+                for state in registry.in_force(book, at=at, target=path):
+                    tokens.update([state["rule"], *state["entries"], *state["exceptions"]])
+            for token in tokens:
+                for milestone in rule_milestones.get(token, ()):
+                    for ident in milestone_records.get(milestone, ()):
+                        add(row["id"], ident)
+
+    for row in rows:
+        row["links"] = sorted(edges[row["id"]])
+    return rows
+
+
 def select(records, query="", *, explicit=(), budget=BUDGET, rows=ROWS, neighbors=1):
     """Return citable records and honest coverage for one reopening request."""
     by_id = {row["id"]: index for index, row in enumerate(records)}
@@ -109,6 +191,11 @@ def select(records, query="", *, explicit=(), budget=BUDGET, rows=ROWS, neighbor
     for index, row in enumerate(records):
         if row["task"] in tasks and row["event"] in RECEIPT_KINDS and index not in ordered:
             ordered.append(index)
+    for index in chosen:
+        for ident in records[index].get("links", []):
+            other = by_id.get(ident)
+            if other is not None and other not in ordered:
+                ordered.append(other)
     selected, omitted, size = [], [], 0
     for index in ordered:
         row = records[index]

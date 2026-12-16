@@ -83,6 +83,41 @@ class Reopening(unittest.TestCase):
         self.assertTrue(partial["spans"])
         self.assertEqual(partial["capture_gaps"], ["watch:5"])
 
+    def test_rename_aliases_link_the_old_and_new_path(self):
+        rows = [
+            dict(id="watch:20", source="watch", seq=20, event="PostToolUse", task="",
+                 paths=["reports/old.py"], text="renamed reports/old.py to reports/new.py"),
+            dict(id="watch:21", source="watch", seq=21, event="PostToolUse", task="",
+                 paths=["reports/new.py"], text="edited the new report"),
+        ]
+        linked = project_reopen.link(rows)
+        result = project_reopen.select(linked, explicit=["watch:20"], rows=5)
+        self.assertIn("watch:21", [row["id"] for row in result["selected"]])
+
+    def test_cross_journal_receipt_reference_links_both_records(self):
+        rows = [
+            dict(id="mission:5", source="mission", seq=5, event="report", task="keep",
+                 paths=[], text="The original receipt is watch:30."),
+            dict(id="watch:30", source="watch", seq=30, event="Stop", task="",
+                 paths=[], text="owner receipt"),
+        ]
+        linked = project_reopen.link(rows)
+        result = project_reopen.select(linked, explicit=["mission:5"], rows=5)
+        self.assertEqual([row["id"] for row in result["selected"]], ["mission:5", "watch:30"])
+
+    def test_rule_to_milestone_links_governed_paths_to_their_work(self):
+        plan = dict(version=1, vision="Invoices", constraints=[], registry=book(KEEP),
+                    milestones=[dict(milestone("keep", []), files=["src/a.py"])])
+        rows = [
+            dict(id="watch:30", source="watch", seq=30, event="PostToolUse", task="",
+                 paths=["src/a.py"], text="edited the governed file"),
+            dict(id="mission:7", source="mission", seq=7, event="verified", task="keep",
+                 paths=[], text="independent check passed"),
+        ]
+        linked = project_reopen.link(rows, plan)
+        result = project_reopen.select(linked, explicit=["watch:30"], rows=5)
+        self.assertIn("mission:7", [row["id"] for row in result["selected"]])
+
     def test_packet_keeps_register_text_ahead_of_evidence(self):
         records = project_reopen.build(self.root, self.database)
         result = project_reopen.packet(self.plan, records, plan_hash=mission.digest(self.plan),

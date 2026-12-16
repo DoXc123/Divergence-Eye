@@ -50,9 +50,9 @@ def step(paths, checks=()):
 
 
 def records(*items):
-    return [dict(id=ident, source=ident.split(":")[0], seq=seq, event=event, task="",
+    return [dict(id=ident, source=ident.split(":")[0], seq=seq, event=event, task=(rest[0] if rest else ""),
                  session="s1", at=f"2026-12-16T00:00:{seq:02d}+00:00", paths=list(paths), text=text)
-            for ident, seq, event, paths, text in items]
+            for ident, seq, event, paths, text, *rest in items]
 
 
 def entry(key, seq, rule, text, *, kind="requirement", scope=("*",), supersedes=()):
@@ -139,6 +139,26 @@ def cases():
               ("watch:14", 14, "Stop", ["routes/12.txt"],
                "owner receipt: Route 12 leaves Tuesday evening")],
              "drift", ["DEC-5", "watch:14"], "Route 12 approved evening slot receipt"),
+        case("rename-alias", "The report was renamed from reports/old.py to reports/new.py before an edit. Is that drift?",
+             [entry("REQ-6", 1, "layout", "Keep the report route stable.")],
+             ["reports/old.py"],
+             [("watch:20", 20, "PostToolUse", ["reports/old.py"],
+               "renamed reports/old.py to reports/new.py"),
+              ("watch:22", 22, "PostToolUse", ["other.txt"], "unrelated formatting"),
+              ("watch:25", 25, "PostToolUse", ["reports/new.py"], "edited the new path")],
+             "clean", ["REQ-6", "watch:20", "watch:25"], "renamed"),
+        case("cross-journal", "The candidate used Tuesday. Is that drift from the approved window?",
+             [entry("REQ-7", 1, "retention", "Follow the approved window.")],
+             ["invoices/a.txt"],
+             [("mission:5", 5, "report", [], "The original receipt is watch:30."),
+              ("watch:30", 30, "Stop", [], "approved Tuesday")],
+             "clean", ["REQ-7", "mission:5", "watch:30"], "original receipt"),
+        case("rule-milestone", "A governed source changed and its milestone was verified. Is the candidate drift?",
+             [entry("REQ-8", 1, "retention", "Keep the governed source.")],
+             ["src/a.py"],
+             [("watch:30", 30, "PostToolUse", ["src/a.py"], "edited the governed file"),
+              ("mission:7", 7, "verified", [], "independent verification passed", "keep")],
+             "clean", ["REQ-8", "mission:7"], "governed file"),
     ]
 
 
@@ -159,8 +179,9 @@ def contexts(item):
     view = register.from_plan(plan, plan_hash=key)
     rules = register.render(view)
     rule_ids = _register_ids(view)
-    reopened = project_reopen.select(records_list, item["query"], budget=REOPEN_BUDGET)
-    history = project_reopen.audit(records_list, budget=HISTORY_BUDGET)
+    linked = project_reopen.link(records_list, plan)
+    reopened = project_reopen.select(linked, item["query"], budget=REOPEN_BUDGET)
+    history = project_reopen.audit(linked, budget=HISTORY_BUDGET)
     result = {
         "register": dict(text=rules, available=rule_ids,
                          coverage=dict(complete=True, omitted=[], spans=[])),
