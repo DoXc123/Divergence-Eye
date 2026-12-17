@@ -61,6 +61,10 @@ def proposals(session):
         key = data["proposal"]
         state = "active" if key == current else "pending" if data["base"] == current else "superseded"
         result[key] = dict(data, seq=row["seq"], at=row["at"], state=state, responses=[])
+        # A register draft that carries an earlier one takes its place.
+        carried = result.get(data.get("replaces"))
+        if carried and carried["state"] == "pending":
+            carried["state"] = "superseded"
     for row in session.db.execute("SELECT seq,at,message FROM events WHERE kind='proposal-response' ORDER BY seq"):
         data = json.loads(row["message"])
         item = result.get(data.get("proposal"))

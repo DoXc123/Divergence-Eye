@@ -138,20 +138,37 @@ def exact_setting(text):
 
 
 def plan_rules(plan):
-    """Exact settings the approved plan already states, so checking them needs no model.
+    """Exact settings the approved plan or register already states, so checking them needs no model.
 
-    Only when the plan names a single JSON file is it clear where a setting belongs.
+    A register entry can be scoped to its JSON file. Otherwise the plan must name a single JSON
+    file for it to be clear where a setting belongs.
     """
     named = {name for step in plan["milestones"] for name in step.get("files", []) if name.endswith(".json")}
-    if plan.get("registry") or len(named) != 1:
-        return []
-    [path] = named
-    rules = [dict(path=path, rule=key, expected=text, exception="", history=[], json=spec)
-             for key, text in plan_authority(plan, path).items() if (spec := exact_setting(text))]
+    book = plan.get("registry")
+    if not book:
+        return _unambiguous([dict(path=path, rule=key, expected=text, exception="", history=[], json=spec)
+                             for path in named if len(named) == 1
+                             for key, text in plan_authority(plan, path).items() if (spec := exact_setting(text))])
+    by_id = {entry["id"]: entry for entry in book["entries"]}
+    paths = {path for entry in by_id.values() for path in entry["scope"] if path.endswith(".json")}
+    rules = []
+    for path in sorted(paths | (named if len(named) == 1 else set())):
+        for state in registry.in_force(book, at=registry.boundary(book), target=path):
+            if state["status"] != "active" or state["exceptions"]:
+                continue  # A model has to judge whether an exception applies.
+            entry = by_id[state["entries"][0]]
+            if spec := exact_setting(entry["text"]):
+                said = re.match(r"event:(\d+)\b", entry["source"])
+                rules.append(dict(path=path, rule=entry["id"], expected=entry["text"], exception="", history=[],
+                                  json=spec, since=int(said[1]) if said else 0))
+    return _unambiguous(rules)
+
+
+def _unambiguous(rules):
     values = {}
     for rule in rules:
-        values.setdefault(rule["json"]["field"], set()).add(json.dumps(rule["json"]["value"]))
-    return [rule for rule in rules if len(values[rule["json"]["field"]]) == 1]
+        values.setdefault((rule["path"], rule["json"]["field"]), set()).add(json.dumps(rule["json"]["value"]))
+    return [rule for rule in rules if len(values[rule["path"], rule["json"]["field"]]) == 1]
 
 
 def validate_rules(answer, plan, paths, rows):
@@ -311,7 +328,8 @@ def exact_checks(root, path, rules, text, prompts):
         verdict, quote = decision
         field = rule["json"]["field"]
         observed = json.loads(text)[field]
-        if raised(rule["json"], observed, prompts):
+        # The message an entry came from is already in the rule. Only later ones can change it.
+        if raised(rule["json"], observed, [text for seq, text in prompts if seq > rule.get("since", 0)]):
             continue
         if verdict == "drift":
             before = committed(root, path)
@@ -386,7 +404,7 @@ class LiveReview:
         self.instruction = 0
         self.gap = 0
         self.exact = []
-        self.prompts = []  # Every captured owner prompt under this plan and scope.
+        self.prompts = []  # (event, text) for every captured owner prompt under this plan and scope.
         self.retry_at = 0
         self.context_error = None
         self.context_flight = None
@@ -418,13 +436,13 @@ class LiveReview:
             if key and (self.root / ".eye/watch.sqlite").exists():
                 with journal(self.root) as db:
                     self.instruction, self.gap = history_markers(db)
-                    self.prompts = [text for _, text in instruction_row(db, limit=-1)]
+                    self.prompts = instruction_row(db, limit=-1)
         if key:
             for event in events:
                 name = event["event"]
                 if name == "UserPromptSubmit" and event["agent"] == "parent":
                     if event["seq"] > self.instruction:
-                        self.prompts.append(event["data"].get("prompt"))
+                        self.prompts.append((event["seq"], event["data"].get("prompt")))
                     self.instruction = max(self.instruction, event["seq"])
                 if name == "CaptureGap":
                     self.gap = event["seq"]

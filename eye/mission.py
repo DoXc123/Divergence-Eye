@@ -532,6 +532,10 @@ def arguments(parser):
     reg.add_argument("--budget", type=int, help="maximum packet size in bytes")
     reg.add_argument("--refresh", action="store_true", help="ignore the cached view")
     reg.add_argument("--json", action="store_true", help="emit the full structured view")
+    reg.add_argument("--build", action="store_true",
+                     help="send new captured owner messages to Savant and draft register entries for approval")
+    reg.add_argument("--share", action="append", default=[],
+                     help="with --build, file or directory prefix messages may mention; repeat as needed")
     repair = sub.add_parser("repair", help="steer a finding back as a bound repair request")
     repair.add_argument("operation", choices=("request", "list", "show", "deliver", "ack", "check",
                                               "resolve", "reopen"))
@@ -645,6 +649,18 @@ def execute(session, args):
     elif args.action == "register":
         from . import register
 
+        if args.build != bool(args.share):
+            raise ValueError("Use --build together with at least one --share scope")
+        if args.build:
+            from . import project_files, project_review, register_build
+
+            result = register_build.propose(session, register_build.client(project_review.model_key()), [
+                project_files.scope(item) for item in args.share])
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            if result["proposal"]:
+                print(f"Nothing has changed yet. To activate it, run: eye mission --root {session.root} approve "
+                      f"{result['path']} --hash {result['proposal']}")
+            return
         plan = session.plan()
         key = digest(plan)
         targets = args.target or None
