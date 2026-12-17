@@ -58,6 +58,8 @@ Generator indices 16–27 (unused by the earlier handoff study), 30,000 events e
 
 **What it does not show.** All twelve histories come from one generator template. The compact arm is an append-only log of parent decisions, which on these fixtures states the rules directly. There is no blinded adjudication, no fresh repository and no natural drift. The result is a matched synthetic pilot that locates where the 200k cut loses necessary early evidence; it is not a confirmatory ranking of context strategies.
 
+**The 200k label is the selector's estimate, not the provider's count.** All twelve cap-200k requests were billed **269,366 to 269,835 input tokens**, about 35% above the nominal cap, because selection sizes events with a character-based estimate. The arm still held an order of magnitude less than open history, but it was not a strict 200k window. `tools.context_sweep --mode score` now reports `over_budget` and `max_input` per arm, and the saved plan replays without the later `pad` field.
+
 ## Register with reopening
 
 The same twelve histories were run with one more arm: the compact register plus hybrid retrieval events, deduplicated. Saved under [reopen-12](reopen-12/).
