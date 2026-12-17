@@ -12,6 +12,16 @@ The [project launcher](../docs/PROJECT.md) sets up a workspace and its journal. 
 
 The installed plugins use the identifier `divergence-eye`. Keep that spelling in plugin commands and state paths.
 
+## What each client can do
+
+`eye/project_clients.py` is the single table, and the cockpit reads it. Delivery is not acknowledgement: it means Eye offered a finding on a supported path. No client path reports that a person or agent received it, so acknowledgement is none everywhere.
+
+| Client | Capture | Advisory delivery | Acknowledgement | `--steer` | Automatic first prompt |
+| --- | --- | --- | --- | --- | --- |
+| Claude Code | hooks to the journal | hook (`additionalContext`) | none | yes | yes |
+| Codex | hooks to the journal | none | none | no | yes |
+| OpenCode | plugin to the journal | plugin injection | none | no | no |
+
 ## Check capture
 
 Send a short prompt in the watched workspace. In a second terminal, open this checkout and run these commands with the same `DIVERGENCE_EYE_STATE` if you set one.

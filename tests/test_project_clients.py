@@ -8,8 +8,13 @@ class ProjectClientsTest(unittest.TestCase):
         self.assertEqual(set(project_clients.EXECUTABLES), set(project_clients.CAPABILITIES))
         for client in project_clients.EXECUTABLES:
             declared = project_clients.capabilities(client)
+            self.assertEqual(set(declared), set(project_clients.STAGES))
             self.assertTrue(declared["capture"])
             self.assertIn(declared["advisory"], (None, "hook", "plugin"))
+
+    def test_delivery_is_not_counted_as_acknowledgement(self):
+        self.assertEqual([client for client in project_clients.EXECUTABLES
+                          if project_clients.capabilities(client)["acknowledgement"]], [])
 
     def test_only_the_hook_client_takes_the_steer_flag(self):
         self.assertEqual([client for client in project_clients.EXECUTABLES
