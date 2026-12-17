@@ -116,6 +116,22 @@ class Replay(unittest.TestCase):
         self.assertEqual((result["acknowledged"], result["verified_repair"],
                           result["clean_regression"], result["seconds"]), (True, True, True, 1.5))
 
+    def test_family_intervals_are_deterministic_and_bracket_accuracy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            register_replay.freeze(folder)
+            register_replay.collect(folder, fake)
+            first = register_replay.score(folder)
+            second = register_replay.score(folder)
+        self.assertEqual(first["families"], second["families"])
+        self.assertTrue(first["families"]["reopened"])
+        for groups in first["families"].values():
+            for cell in groups.values():
+                if cell["accuracy"] is None:
+                    continue
+                low, high = cell["accuracy_95"]
+                self.assertLessEqual(low, cell["accuracy"])
+                self.assertGreaterEqual(high, cell["accuracy"])
+
     def test_missing_answers_are_unavailable_not_silently_scored(self):
         with tempfile.TemporaryDirectory() as folder:
             register_replay.freeze(folder)

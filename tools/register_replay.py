@@ -15,6 +15,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import random
 import shlex
 import statistics
 import subprocess
@@ -68,6 +69,21 @@ def case(ident, question, entries, paths, evidence, verdict, chain, query, *, ch
                          registry=validate_registry(dict(project="replay", entries=entries))))
     return dict(id=ident, question=question, plan=plan, records=records(*evidence),
                 label=dict(verdict=verdict, chain=list(chain)), query=query)
+
+
+FAMILIES = {
+    "scoped-amendment": "scope", "scoped-exception": "scope", "rescinded-rule": "scope",
+    "scoped-supersession": "scope", "multiple-rules": "scope",
+    "older-receipt": "receipt", "older-receipt-2": "receipt",
+    "already-in-register": "baseline", "no-applicable-rule": "coverage",
+    "clean-amendment": "exception",
+    "rename-alias": "links", "cross-journal": "links", "rule-milestone": "links",
+    "rename-chain": "links", "cross-journal-reverse": "links",
+}
+
+
+def family(item):
+    return FAMILIES.get(item["id"], "other")
 
 
 def cases():
@@ -253,7 +269,8 @@ def manifest(items=None):
                                  available=built[arm]["available"],
                                  coverage=built[arm]["coverage"]))
     body = dict(model=MODEL, output_limit=OUTPUT_LIMIT, arms=list(ARMS),
-                labels={item["id"]: item["label"] for item in items}, requests=requests)
+                labels={item["id"]: item["label"] for item in items},
+                families={item["id"]: family(item) for item in items}, requests=requests)
     return dict(body, digest=mission.digest(body))
 
 
@@ -393,6 +410,17 @@ def score_one(label, record):
                 validated=complete)
 
 
+def interval(values, *, seed=20261217, rounds=10_000):
+    """Deterministic bootstrap 95% interval for a proportion over cases."""
+    if not values:
+        return None
+    if len(set(values)) == 1:
+        return [values[0], values[0]]
+    rng = random.Random(seed)
+    means = sorted(sum(rng.choices(values, k=len(values))) / len(values) for _ in range(rounds))
+    return [round(means[249], 3), round(means[9749], 3)]
+
+
 def score(directory, items=None):
     directory = Path(directory)
     saved = load_manifest(directory)
@@ -459,7 +487,37 @@ def score(directory, items=None):
             estimated_usd=round(counts["estimated_microusd"] / 1e6, 6),
             median_seconds_to_validated=round(statistics.median(validated), 3) if validated else None,
         )
-    return dict(summary=summary, cases=rows)
+    grouped = {}
+    for row in rows:
+        if row.get("unavailable"):
+            continue
+        name = saved.get("families", {}).get(row["case"], "other")
+        cell = grouped.setdefault(row["arm"], {}).setdefault(
+            name, dict(correct=[], complete=[], validated=[]))
+        if row["arm"] == "native":
+            cell["validated"].append(int(row["validated"]))
+        else:
+            cell["correct"].append(int(row["correct"]))
+            cell["complete"].append(int(row["complete"]))
+    families = {}
+    for arm, groups in grouped.items():
+        families[arm] = {}
+        for name, cell in sorted(groups.items()):
+            if arm == "native":
+                values = cell["validated"]
+                families[arm][name] = dict(
+                    cases=len(values),
+                    accuracy=round(sum(values) / len(values), 3) if values else None,
+                    accuracy_95=interval(values))
+            else:
+                correct, complete = cell["correct"], cell["complete"]
+                families[arm][name] = dict(
+                    cases=len(correct),
+                    accuracy=round(sum(correct) / len(correct), 3) if correct else None,
+                    accuracy_95=interval(correct),
+                    complete=sum(complete),
+                    complete_95=interval(complete))
+    return dict(summary=summary, families=families, cases=rows)
 
 
 def savant_ask(client):
