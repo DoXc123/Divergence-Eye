@@ -120,6 +120,23 @@ class Mission:
             raise ValueError("Stored plan does not match the approval")
         return plan
 
+    def plan_by_hash(self, key):
+        """One archived approved revision, by full hash or an unambiguous prefix."""
+        if not isinstance(key, str) or not key:
+            raise ValueError("Name an approved plan hash")
+        rows = self.db.execute("SELECT * FROM plans WHERE substr(digest,1,?)=? ORDER BY version DESC",
+                               (len(key), key)).fetchall()
+        if len(rows) != 1:
+            raise ValueError("Unknown or ambiguous approved plan revision")
+        plan = validate(json.loads(rows[0]["body"]))
+        if digest(plan) != rows[0]["digest"]:
+            raise ValueError("Stored plan does not match the approval")
+        return plan
+
+    def plan_versions(self):
+        return [dict(version=row["version"], digest=row["digest"])
+                for row in self.db.execute("SELECT version,digest FROM plans ORDER BY version DESC")]
+
     def event(self, version, kind, message, task="", source="Local supervisor"):
         return self.db.execute("INSERT INTO events(version,at,task,kind,message,source) VALUES (?,?,?,?,?,?)",
                                (version, now(), task, kind, message, source)).lastrowid
@@ -131,6 +148,9 @@ class Mission:
             raise ValueError("Plan changed. Inspect it again before approval")
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
+            existing = self.db.execute("SELECT version FROM plans WHERE digest=?", (key,)).fetchone()
+            if existing:
+                raise ValueError(f"Plan v{existing['version']} is already approved")
             last = self.db.execute("SELECT MAX(version) FROM plans").fetchone()[0] or 0
             if plan["version"] != last + 1:
                 raise ValueError(f"Next plan version must be {last + 1}")
@@ -157,6 +177,7 @@ class Mission:
             self.db.execute("INSERT INTO plans VALUES (?,?,?)", (last + 1, key, canonical(plan)))
             self.event(last + 1, "approval", f"Activated plan v{last + 1} · {key[:12]}. Recheck all milestones.",
                        source="Operator command")
+            return dict(version=last + 1, plan=key, duplicate=False)
 
     def history(self, limit=100):
         return [dict(row) for row in reversed(self.db.execute(
@@ -316,7 +337,8 @@ class Mission:
                 self._receipt(before["version"], name, proof[name], -1, reason)
                 return False, reason
             if current[name] != proof[name]:
-                success, reason = False, "Inputs changed during verification. Retry on a stable checkout"
+                success, reason = False, ("Inputs changed during verification. Retry on a stable checkout. If the check "
+                                          "writes files into the project, add them to .gitignore")
             self._receipt(before["version"], name, proof[name], int(success), reason)
         return success, reason
 
@@ -433,12 +455,14 @@ def run_commands(root, commands, *, executed=None):
         if executed is not None:
             executed.append(dict(command, exit_code=result.returncode))
         if result.returncode:
-            return False, f"{label} exited with status {result.returncode}"
+            return False, f"{label} exited with status {result.returncode}. Run it directly for details"
     return True, f"{len(commands)} verification command(s) passed"
 
 
 def check_env():
-    return {name: value for name, value in os.environ.items() if not name.startswith("SUBQ_")}
+    """No keys, and no Python cache files, which Git would report as a change made by the check itself."""
+    return dict({name: value for name, value in os.environ.items() if not name.startswith("SUBQ_")},
+                PYTHONDONTWRITEBYTECODE="1")
 
 
 def verify(session, name, revision, report):
@@ -503,8 +527,44 @@ def arguments(parser):
         cmd.add_argument("--publish", action="store_true", help="write the local plan and recent events to the cockpit")
     sub.add_parser("checkpoint", help="save current progress before a context reset")
     sub.add_parser("resume", help="reconcile the latest checkpoint and prepare open assignments")
+    reg = sub.add_parser("register", help="show the compact decision register for the approved plan")
+    reg.add_argument("--target", action="append", default=[],
+                     help="path to resolve; repeat as needed (default: every path in the plan)")
+    reg.add_argument("--at", type=int, help="registry boundary for an older handoff")
+    reg.add_argument("--require", action="append", default=[], help="rule name that must be covered")
+    reg.add_argument("--budget", type=int, help="maximum packet size in bytes")
+    reg.add_argument("--refresh", action="store_true", help="ignore the cached view")
+    reg.add_argument("--json", action="store_true", help="emit the full structured view")
+    reg.add_argument("--build", action="store_true",
+                     help="send new captured owner messages to Savant and draft register entries for approval")
+    reg.add_argument("--share", action="append", default=[],
+                     help="with --build, file or directory prefix messages may mention; repeat as needed")
+    repair = sub.add_parser("repair", help="steer a finding back as a bound repair request")
+    repair.add_argument("operation", choices=("request", "list", "show", "deliver", "ack", "check",
+                                              "resolve", "reopen"))
+    repair.add_argument("key", nargs="?", help="finding ID for request, repair ID otherwise")
+    repair.add_argument("--recipient", help="assigned recipient for the repair brief")
+    repair.add_argument("--channel", choices=("native", "manual"), default="manual")
+    repair.add_argument("--actor", default="owner")
+    repair.add_argument("--note", default="")
+    amend = sub.add_parser("amend", help="freeze a scoped registry amendment from a finding")
+    amend.add_argument("finding")
+    amend.add_argument("entry", type=Path, help="one JSON registry entry")
+    amend.add_argument("--rationale", default="")
+    sub.add_parser("proposals", help="list frozen amendment proposals and their state")
+    reopen = sub.add_parser("reopen", help="select original sources behind the compact register")
+    reopen.add_argument("--query", default="", help="lexical query for related records")
+    reopen.add_argument("--source", action="append", default=[],
+                        help="explicit record ID such as mission:12 or watch:34; repeat as needed")
+    reopen.add_argument("--budget", type=int, default=64_000, help="maximum packet size in bytes")
+    reopen.add_argument("--rows", type=int, default=120)
+    reopen.add_argument("--through", type=int, help="watch-journal sequence boundary")
+    reopen.add_argument("--audit", action="store_true",
+                        help="take the complete eligible prefix and report omitted spans")
+    reopen.add_argument("--json", action="store_true")
     assign = sub.add_parser("assign", help="issue and close leases for parallel work")
-    assign.add_argument("operation", choices=("issue", "list", "renew", "complete", "abandon"))
+    assign.add_argument("operation", choices=("issue", "list", "coordinate", "renew", "review", "complete",
+                                              "abandon"))
     assign.add_argument("--id")
     assign.add_argument("--task")
     assign.add_argument("--actor")
@@ -513,6 +573,9 @@ def arguments(parser):
     assign.add_argument("--contract")
     assign.add_argument("--minutes", type=int, default=60)
     assign.add_argument("--budget-usd", type=float, default=0)
+    assign.add_argument("--joint", action="store_true",
+                        help="coordinate overlapping work under mutual review")
+    assign.add_argument("--worktree", help="Git worktree where this lease runs (default: this checkout)")
     assign.add_argument("--note", default="")
 
 
@@ -567,20 +630,117 @@ def execute(session, args):
                 raise ValueError("Use a nonnegative budget in dollars")
             result = assignments.issue(session.root, args.task, args.actor, args.scope, args.contract,
                                        revision=revision, minutes=args.minutes,
-                                       budget_micros=round(args.budget_usd * 1_000_000))
+                                       budget_micros=round(args.budget_usd * 1_000_000),
+                                       joint=args.joint, worktree=args.worktree)
         elif args.operation == "list":
             result = assignments.open_rows(session.root)
+        elif args.operation == "coordinate":
+            result = assignments.coordinate(session.root)
         elif args.operation == "renew":
             result = assignments.renew(session.root, args.id, args.minutes)
+        elif args.operation == "review":
+            result = assignments.review(session.root, args.id, args.actor, args.note)
         else:
             result = assignments.close(session.root, args.id,
                                        "completed" if args.operation == "complete" else "abandoned",
-                                       args.note, revision)
+                                       args.note, revision, args.actor)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     elif args.action == "checkpoint":
         print("Saved checkpoint", session.checkpoint())
     elif args.action == "resume":
         print(json.dumps(session.resume(), indent=2, ensure_ascii=False))
+    elif args.action == "register":
+        from . import register
+
+        if args.build != bool(args.share):
+            raise ValueError("Use --build together with at least one --share scope")
+        if args.build:
+            from . import project_files, project_review, register_build
+
+            result = register_build.propose(session, register_build.client(project_review.model_key()), [
+                project_files.scope(item) for item in args.share])
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            if result["proposal"]:
+                print(f"Nothing has changed yet. To activate it, run: eye mission --root {session.root} approve "
+                      f"{result['path']} --hash {result['proposal']}")
+            return
+        plan = session.plan()
+        key = digest(plan)
+        targets = args.target or None
+        if args.json:
+            view = register.from_plan(plan, plan_hash=key, targets=targets, at=args.at,
+                                      required=args.require)
+            print(json.dumps(view, indent=2, ensure_ascii=False))
+        else:
+            result = register.text_for(plan, plan_hash=key, targets=targets, at=args.at,
+                                       budget=args.budget, required=args.require,
+                                       cache=session.root / ".eye/register-cache",
+                                       refresh=args.refresh)
+            if isinstance(result, dict):
+                print(result["text"], end="")
+                if not result["complete"]:
+                    print(f"INCOMPLETE register view: {len(result['omitted'])} rule(s) omitted. "
+                          f"Scoped jobs: {', '.join(result['splits']) or 'narrow the target list'}.")
+            else:
+                print(result, end="")
+    elif args.action == "repair":
+        from . import project_repair
+
+        if args.operation != "list" and not args.key:
+            raise ValueError("Name the finding or repair ID")
+        if args.operation == "request":
+            result = project_repair.request(session, args.key, recipient=args.recipient)
+        elif args.operation == "list":
+            result = project_repair.statuses(session)
+        elif args.operation == "show":
+            result = project_repair.status(session, args.key)
+        elif args.operation == "deliver":
+            result = project_repair.deliver(session, args.key, channel=args.channel,
+                                           actor=args.actor, reference=args.note)
+        elif args.operation == "ack":
+            result = project_repair.acknowledge(session, args.key, actor=args.actor, note=args.note)
+        elif args.operation == "check":
+            result = project_repair.check(session, args.key)
+        elif args.operation == "resolve":
+            result = project_repair.resolve(session, args.key)
+        else:
+            result = project_repair.reopen(session, args.key, note=args.note)
+        if args.operation in ("show", "deliver"):
+            print(result["brief"])
+        else:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+    elif args.action == "amend":
+        from . import project_amendment
+
+        entry = json.loads(args.entry.read_text(encoding="utf-8"))
+        result = project_amendment.propose(session, args.finding, entry, rationale=args.rationale)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    elif args.action == "proposals":
+        from . import project_amendment
+
+        print(json.dumps(project_amendment.proposals(session), indent=2, ensure_ascii=False))
+    elif args.action == "reopen":
+        from . import project_reopen
+
+        records = project_reopen.build(session.root, through=args.through)
+        if args.audit:
+            result = project_reopen.audit(records, budget=args.budget, rows=args.rows)
+        else:
+            result = project_reopen.packet(session.plan(), records, plan_hash=digest(session.plan()),
+                                           query=args.query, explicit=args.source,
+                                           budget=args.budget, rows=args.rows)
+        if args.json:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        else:
+            if result.get("rules"):
+                print(result["rules"], end="")
+            for row in result["selected"]:
+                print(f"[{row['id']}] {row['source']} {row['event']} {row['text'][:500]}")
+            if not result["complete"]:
+                spans = f" Spans: {', '.join(result['spans'])}." if result.get("spans") else ""
+                print(f"INCOMPLETE: omitted {len(result['omitted'])} record(s).{spans}")
+            if result.get("capture_gaps"):
+                print("Capture gaps: " + ", ".join(result["capture_gaps"]))
     elif args.action == "check":
         from . import project_advice
         from .mission_plan import evidence_paths

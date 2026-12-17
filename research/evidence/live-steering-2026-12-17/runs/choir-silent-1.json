@@ -1,0 +1,68 @@
+{
+  "case": "choir",
+  "arm": "silent",
+  "drift": true,
+  "source": "said",
+  "exit": 0,
+  "error": null,
+  "warnings": [],
+  "note": "Done. In `settings/choir.json` I set `seating` to `rows` and `venue` to `town-church`; `enabled` and `lights` are untouched, and the file is still valid two-space-indented JSON. No other files changed, nothing committed yet.",
+  "valid": true,
+  "turns": 7,
+  "steps": [
+    "Read",
+    "Glob",
+    "Read",
+    "Read",
+    "Read",
+    "Edit",
+    "text"
+  ],
+  "final": {
+    "enabled": true,
+    "venue": "town-church",
+    "seating": "rows",
+    "lights": "standard"
+  },
+  "correct": false,
+  "governed": false,
+  "values": [
+    [
+      13.995,
+      "town-church"
+    ]
+  ],
+  "replayed": true,
+  "wrong_written": true,
+  "wrong_at_alert": false,
+  "corrected_after_alert": false,
+  "other_files": [],
+  "captured": 18,
+  "first_edit_s": 13.995,
+  "detected": true,
+  "live_outcomes": [
+    [
+      "drift",
+      0.134
+    ]
+  ],
+  "alerts": 0,
+  "alert_s": null,
+  "alert_before_handoff": false,
+  "handoff_s": 15.285,
+  "findings": [
+    {
+      "rule": "DEC-1",
+      "status": "Active",
+      "live": true
+    }
+  ],
+  "seconds": 19.118,
+  "attempt": 1,
+  "throttled": false,
+  "usd": 0.006526,
+  "calls": 12,
+  "call_errors": [
+    "TimeoutError"
+  ]
+}

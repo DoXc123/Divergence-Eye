@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shlex
 from subprocess import CompletedProcess
+import subprocess
 import sys
 import tempfile
 import threading
@@ -16,8 +17,9 @@ from urllib.error import URLError
 
 from eye import (claude_watch, mission, mission_control, project_advice, project_app, project_board, project_checks,
                  project_files, project_history, project_live, project_measure, project_planner, project_review, project_settings,
-                 project_watch, watch_feed)
+                 project_repair, project_watch, watch_feed)
 from eye.llm_api import Reply, ToolCall, Usage
+from tests import outside
 
 
 class ProjectAppTest(unittest.TestCase):
@@ -83,6 +85,69 @@ class ProjectAppTest(unittest.TestCase):
         monitor.scan()
         self.assertEqual(log.read_text(encoding="utf-8"), recorded)
         self.assertEqual(monitor.latest["findings"][0]["status"], "Active")
+
+    def test_a_review_that_never_gets_an_answer_stops_and_lets_the_others_through(self):
+        with mission.project(self.root) as project:
+            plan = project.plan()
+            plan["policy"]["review_microusd"] = 1_000_000
+            plan["version"] += 1
+            project.approve(plan, mission.digest(plan))
+        sent = []
+
+        def client(messages, **options):
+            text = messages[-1]["content"]
+            sent.append([name for name in ("stuck.js", "fine.js") if name in text])
+            if "stuck.js" in text:
+                raise TimeoutError("Savant request exceeded 120 seconds")
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["*"], client=client)
+        monitor.scan()
+
+        def rounds(count):
+            for _ in range(count):
+                monitor.retry_after = 0
+                monitor.scan()
+                for _ in range(200):
+                    if monitor.flight is None or not monitor.messages.empty():
+                        break
+                    time.sleep(0.01)
+            monitor.scan()
+
+        for name in ("stuck.js", "fine.js"):
+            (self.root / name).write_text("let a = 1;\n", encoding="utf-8")
+        rounds(10)
+        self.assertEqual(sum("stuck.js" in names for names in sent), project_watch.REVIEW_TIMEOUTS)
+        self.assertEqual(monitor.latest["coverage"]["fine.js"]["outcome"], "content reviewed")
+        self.assertEqual(monitor.latest["coverage"]["stuck.js"]["outcome"], "skipped")
+        self.assertIn("did not answer", monitor.latest["coverage"]["stuck.js"]["reason"])
+        # A new version of the file is a new request.
+        (self.root / "stuck.js").write_text("let a = 2;\n", encoding="utf-8")
+        rounds(1)
+        self.assertEqual(sum("stuck.js" in names for names in sent), project_watch.REVIEW_TIMEOUTS + 1)
+
+    def test_protected_files_that_git_ignores_are_reported_and_never_reviewed(self):
+        (self.root / ".gitignore").write_text("private/\n.env\n", encoding="utf-8")
+        (self.root / "private").mkdir()
+        (self.root / "private/a.json").write_text("1\n", encoding="utf-8")
+        (self.root / "private/b.json").write_text("1\n", encoding="utf-8")
+        protected = [".env", "private/a.json"]
+        monitor = project_watch.Supervisor(self.root, protected=protected, allowed=["*"])
+        monitor.scan()
+        self.assertEqual(monitor.latest["findings"], [])
+        (self.root / ".env").write_text("KEY=1\n", encoding="utf-8")
+        for name in ("a", "b"):
+            (self.root / f"private/{name}.json").write_text("22\n", encoding="utf-8")
+        monitor.scan()
+        self.assertEqual({(row["path"], row["message"], row["status"]) for row in monitor.latest["findings"]},
+                         {(".env", "Added", "Active"), ("private/a.json", "Changed", "Active")})
+        self.assertFalse({".env", "private/a.json"} & set(monitor.pending))
+        # A relaunch compares with the saved state, so a write in between is still reported.
+        (self.root / ".env").unlink()
+        again = project_watch.Supervisor(self.root, protected=protected, allowed=["*"])
+        again.scan()
+        self.assertEqual({row["message"] for row in again.latest["findings"]
+                          if row["path"] == ".env" and row["status"] == "Active"}, {"Removed or now ignored"})
 
     def test_model_review_reads_only_scoped_files_and_requires_a_real_quote(self):
         before = project_files.snapshot(self.root, {})
@@ -158,6 +223,90 @@ class ProjectAppTest(unittest.TestCase):
         monitor.scan()
         self.assertIn("became stale", monitor.latest["review"])
         self.assertEqual(monitor.latest["findings"], [])
+
+    def test_registry_review_escalates_to_reopened_sources(self):
+        from tests.test_registry import KEEP, book
+
+        scoped = dict(KEEP, scope=["tests/"])
+        plan = dict(self.plan, version=2, registry=book(scoped))
+        with mission.project(self.root) as project:
+            project.approve(plan, mission.digest(plan))
+        seen = {}
+
+        def fake(messages, **options):
+            seen.update(json.loads(messages[-1]["content"]))
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["*"], client=fake)
+        monitor.scan()
+        watch_feed.record(self.folder / "watch.sqlite",
+                          dict(session="s1", event="PostToolUse", agent="parent",
+                               data=dict(file_path="main.js",
+                                         tool_response="region evidence for reopened review")), None)
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        monitor.scan()
+        result = monitor.messages.get(timeout=5)
+        monitor.messages.put(result)
+        monitor.scan()
+        conversation = seen.get("conversation") or []
+        self.assertTrue(any(row["id"].startswith(("watch:", "mission:")) for row in conversation))
+        job = next(item for item in monitor.jobs if item["kind"] == "review")
+        self.assertTrue(job["conversation"]["reopened"]["supplied"])
+        contract = job["contract"]
+        self.assertEqual((contract["mode"], contract["plan"], contract["registry_boundary"]),
+                         ("register+reopen", mission.digest(plan), 1))
+        self.assertEqual(contract["watermark"], monitor.cursor)
+        self.assertEqual(contract["scope"], ["*"])
+        self.assertTrue(contract["request"])
+        self.assertIsInstance(contract["rules"], list)
+        self.assertTrue(contract["sources"])
+        self.assertIsNotNone(contract["candidate"])
+
+    def test_incomplete_reopened_evidence_queues_an_audit(self):
+        from tests.test_registry import KEEP, book
+
+        scoped = dict(KEEP, scope=["tests/"])
+        plan = dict(self.plan, version=2, registry=book(scoped))
+        with mission.project(self.root) as project:
+            project.approve(plan, mission.digest(plan))
+
+        def fake(messages, **options):
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["*"], client=fake)
+        monitor.scan()
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        partial = dict(selected=[dict(id="watch:99", source="watch", seq=99, event="PostToolUse",
+                                     task="", paths=["main.js"], text="reopened evidence")],
+                       omitted=["watch:100"], explicit_missing=[], partial=False, complete=False,
+                       spans=[], capture_gaps=[])
+        with patch.object(project_watch.project_reopen, "select", return_value=partial):
+            monitor.scan()
+            result = monitor.messages.get(timeout=5)
+            monitor.messages.put(result)
+            monitor.scan()
+        audits = [job for job in monitor.jobs if job["kind"] == "audit"
+                  and job["reason"] == "incomplete reopened evidence"]
+        self.assertEqual(len(audits), 1)
+
+    def test_stale_review_is_kept_as_history_and_a_fresh_one_is_queued(self):
+        monitor = project_watch.Supervisor(self.root, allowed=["*"])
+        monitor.scan()
+        key = mission.digest(self.plan)
+        job = monitor.enqueue("review", key, "workspace changes")
+        monitor.flight = (job, monitor.files, {"main.js": {"after": None}}, 0)
+        monitor.messages.put((True, project_review.ReviewResult(
+            [dict(path="main.js", rule="C1", message="Old region finding")], {"main.js"}, set())))
+        with mission.project(self.root) as project:
+            revised = dict(self.plan, version=2)
+            project.approve(revised, mission.digest(revised))
+        monitor.scan()
+        self.assertEqual(job["historical"]["findings"][0]["message"], "Old region finding")
+        self.assertEqual(job["historical"]["revision"], key)
+        self.assertEqual(monitor.latest["findings"], [])
+        fresh = [item for item in monitor.jobs if item["kind"] == "review"
+                 and item["revision"] == mission.digest(revised) and item["state"] == "pending"]
+        self.assertEqual(len(fresh), 1)
 
     def test_publishes_review_navigable_to_a_git_edit_and_records_latency(self):
         project_measure.set_enabled(self.folder, True)
@@ -448,14 +597,68 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(state["acceptance"]["freshness"]["state"], "unverified")
         self.assertEqual(set(state["capabilities"]), {"claude-code", "codex", "opencode"})
 
+    def test_cockpit_stop_closes_the_session(self):
+        board = project_board.Board(self.root, "codex", None)
+        with patch.object(project_app, "stop_supervisor", return_value=self.root) as stop:
+            self.assertEqual(board.stop({}), self.root)
+            stop.assert_called_once_with(self.root)
+        with patch.object(project_app, "stop_supervisor", return_value=None):
+            with self.assertRaisesRegex(ValueError, "No supervised session"):
+                board.stop({})
+
     def test_one_supervisor_lock_and_supported_launch_commands(self):
         with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root / ".state")}):
-            with project_app.local_supervisor(self.root):
+            with project_app.local_supervisor(self.root) as run:
+                self.assertEqual(project_app.active_workspace(), self.root)
+                self.assertEqual(project_app.lock_path().read_text(encoding="utf-8").splitlines(),
+                                 [run, str(self.root), str(os.getpid())])
                 with self.assertRaisesRegex(ValueError, "already active"):
                     with project_app.local_supervisor(self.root):
                         self.fail("A second supervisor took the same lock")
             with project_app.local_supervisor(self.root):
                 pass
+        with patch.object(project_app, "command_line",
+                          return_value=["python", "-m", "eye", "start", "--project", str(self.root)]):
+            self.assertTrue(project_app.supervisor_command(os.getpid(), self.root))
+            self.assertFalse(project_app.supervisor_command(os.getpid(), self.root.parent))
+        with patch.object(project_app, "command_line", return_value=["python", "-m", "unittest"]):
+            self.assertFalse(project_app.supervisor_command(os.getpid(), self.root))
+
+    def test_stop_interrupts_the_active_supervisor(self):
+        state_home = self.root.parent / "host-state"
+        env = dict(os.environ, XDG_STATE_HOME=str(state_home),
+                   PYTHONPATH=str(Path(__file__).resolve().parents[1]))
+        script = ("import sys, time\n"
+                  "from pathlib import Path\n"
+                  "from eye import project_app\n"
+                  "with project_app.local_supervisor(Path(sys.argv[1])):\n"
+                  "    print('ready', flush=True)\n"
+                  "    try:\n"
+                  "        time.sleep(60)\n"
+                  "    except KeyboardInterrupt:\n"
+                  "        pass\n")
+        child = subprocess.Popen([sys.executable, "-c", script, str(self.root)], env=env,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+        def cleanup():
+            if child.poll() is None:
+                child.kill()
+            child.wait()
+            child.stdout.close()
+            child.stderr.close()
+        self.addCleanup(cleanup)
+        self.assertEqual(child.stdout.readline().strip(), "ready")
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(state_home)}), \
+                patch.object(project_app, "supervisor_pid", return_value=child.pid):
+            self.assertEqual(project_app.active_workspace(), self.root)
+            with self.assertRaisesRegex(ValueError, "not"):
+                project_app.stop_supervisor(self.root.parent / "elsewhere")
+            self.assertEqual(project_app.stop_supervisor(self.root), self.root)
+            self.assertIsNone(project_app.active_workspace())
+        child.wait(timeout=5)
+        self.assertEqual(child.returncode, 0)
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(state_home)}):
+            self.assertIsNone(project_app.stop_supervisor())
         self.assertEqual(set(project_app.CLIENTS), {"claude-code", "codex", "opencode"})
         settings = dict(planning_client="subq", review_scope="custom", remote=True,
                         share=["main.js"], steer=True)
@@ -468,6 +671,20 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(project_app.client_command("codex", "codex", True),
                          ["codex", "--no-daemon", project_app.START_PROMPT])
         self.assertEqual(project_app.client_command("opencode", "opencode", True), ["opencode"])
+
+    def test_finding_id_stays_with_the_finding_across_revisions(self):
+        monitor = project_watch.Supervisor(self.root)
+        finding = dict(rule="C1", path="main.js", message="Check region", quote="local",
+                       evidence="working tree")
+        monitor.add_finding(finding, {"main.js": {}}, "a" * 64)
+        ident = monitor.findings[0]["id"]
+        self.assertTrue(ident.startswith("F-"))
+        monitor.add_finding(dict(finding, receipt=dict(job="later")), {"main.js": {}}, "b" * 64)
+        self.assertEqual(len(monitor.findings), 1)
+        self.assertEqual(monitor.findings[0]["id"], ident)
+        self.assertEqual(monitor.findings[0]["revision"], "b" * 64)
+        monitor.add_finding(dict(finding, message="Different region"), {"main.js": {}}, "c" * 64)
+        self.assertNotEqual(monitor.findings[1]["id"], ident)
 
     def test_claude_project_advisory_delivers_once_in_the_same_turn(self):
         database = self.folder / "watch.sqlite"
@@ -487,6 +704,34 @@ class ProjectAppTest(unittest.TestCase):
                             {"main.js": project_files.identity(monitor.files["main.js"])}, state["plan_hash"])
         monitor.publish(state, "Watching")
         self.assertIn("main.js", project_advice.take(self.root, database, "fixture"))
+        self.assertIsNone(project_advice.take(self.root, database, "fixture"))
+
+    def test_native_repair_delivery_is_separate_from_acknowledgement(self):
+        database = self.folder / "watch.sqlite"
+        watch_feed.record(database, dict(session="fixture", event="UserPromptSubmit", agent="parent",
+                                        data={"prompt": "Do the task"}), None)
+        monitor = project_watch.Supervisor(self.root)
+        monitor.scan()
+        with mission.project(self.root) as project:
+            state = project.snapshot()
+        snapshot = project_files.snapshot(self.root, {})
+        monitor.add_finding(dict(rule="C1", path="main.js", message="Check region", quote="local",
+                                 evidence="working tree", events=[dict(id=1, session="fixture")]),
+                            {"main.js": project_files.identity(snapshot["main.js"])}, state["plan_hash"])
+        monitor.publish(state, "Watching")
+        with mission.project(self.root) as project:
+            repair = project_repair.request(project, monitor.findings[0]["id"])
+        saved = project_watch.read_json(self.folder / "supervision.json")
+        saved["findings"] = []
+        project_watch.save_json(self.folder / "supervision.json", saved)
+        message = project_advice.take(self.root, database, "fixture")
+        self.assertIn(repair["id"], message)
+        self.assertIn("Expected behavior", message)
+        with mission.project(self.root) as project:
+            row = project_repair.record(project, repair["id"])
+            self.assertEqual((row["state"], len(row["deliveries"]), len(row["acknowledgements"])),
+                             ("delivered", 1, 0))
+            project_repair.acknowledge(project, repair["id"], actor="fixture", note="Seen in session")
         self.assertIsNone(project_advice.take(self.root, database, "fixture"))
 
     def test_live_rule_precedes_edit_and_snap_evidence_reaches_claude(self):
@@ -549,6 +794,8 @@ class ProjectAppTest(unittest.TestCase):
                 self.assertTrue(claude_watch.capture_and_steer(hook, self.root, database))
                 output = json.loads(sent.call_args.args[0])["hookSpecificOutput"]["additionalContext"]
             self.assertIn("Keep exports local in production", output)
+            self.assertIn("Rule C1 in plan v1, approved by the project owner on 20", output)
+            self.assertNotIn("The owner's words", output)
             self.assertIn("region = 'foreign'", output)
             self.assertIn('"conversation": ["H1", "H2"]', output)
             self.assertIsNone(project_advice.take(self.root, database, "live"))
@@ -721,6 +968,58 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(resumed.latest["coverage"]["unshared.js"]["outcome"], "skipped")
         self.assertEqual(set(resumed.pending), {"main.js", "unshared.js"})
 
+    def test_routine_review_splits_scoped_jobs_when_over_budget(self):
+        for name in ("second.js", "third.js"):
+            (self.root / name).write_text("export const region = 'local';\n", encoding="utf-8")
+        files = project_files.snapshot(self.root, {})
+        changed = {name: dict(before=None, after=project_files.identity(files[name]), events=[])
+                   for name in ("main.js", "second.js", "third.js")}
+        seen = {}
+
+        def fake(messages, **options):
+            seen["packet"] = json.loads(messages[-1]["content"])
+            return Reply(text='{"findings":[]}', finish="stop", usage=Usage(in_tok=10, out_tok=1))
+
+        def measure(packet, limit=project_review.ROUTINE_INPUT_TOKENS):
+            count = len(packet["evidence"])
+            used = 100 if count > 2 else 10
+            return dict(limit=50, used=used, complete=used <= 50, over=max(0, used - 50),
+                        parts=dict(instructions=1, register=1, obligations=1, evidence=used,
+                                   conversation=0, other=0),
+                        evidence_items=count, conversation_items=0)
+
+        with patch.object(project_review, "measure_packet", side_effect=measure):
+            result = project_review.review(self.root, self.plan, files, changed, ["*"], fake)
+        self.assertTrue(result.budget["deferred"])
+        self.assertTrue(result.budget["complete"])
+        self.assertLessEqual(len(seen["packet"]["evidence"]), 2)
+
+    def test_routine_review_reports_an_unavoidable_over_budget_packet(self):
+        files = project_files.snapshot(self.root, {})
+        changed = {"main.js": dict(before=None, after=project_files.identity(files["main.js"]), events=[])}
+        over = dict(limit=1, used=10, complete=False, over=9,
+                    parts=dict(instructions=1, register=1, obligations=1, evidence=7,
+                               conversation=0, other=0),
+                    evidence_items=1, conversation_items=0)
+        with patch.object(project_review, "measure_packet", return_value=over):
+            with self.assertRaisesRegex(project_review.ReviewBudgetError, "exceeds its 1-token budget"):
+                project_review.review(self.root, self.plan, files, changed, ["*"], lambda *a, **k: None)
+
+    def test_supervisor_queues_a_split_review(self):
+        monitor = project_watch.Supervisor(self.root, allowed=["*"])
+        monitor.scan()
+        job = monitor.enqueue("review", mission.digest(self.plan), "workspace changes")
+        monitor.flight = (job, monitor.files, {"main.js": {"after": None}}, 0)
+        monitor.messages.put((True, project_review.ReviewResult(
+            [], {"main.js"}, set(), budget=dict(limit=50, used=10, complete=True, over=0,
+                                              deferred=["main.js"], parts={}, evidence_items=1,
+                                              conversation_items=0))))
+        monitor.scan()
+        split = [item for item in monitor.jobs if item["reason"] == "routine budget split"]
+        self.assertEqual(len(split), 1)
+        self.assertTrue(split[0]["split"])
+        self.assertEqual(split[0]["paths"], ["main.js"])
+
     def test_cli_status_checks_heartbeat_and_the_supervisor_lock(self):
         path = self.folder / "status.json"
         project_watch.save_json(path, {"health": "Watching"})
@@ -802,6 +1101,51 @@ class ProjectAppTest(unittest.TestCase):
         with mission.project(self.root) as project:
             self.assertEqual(project.plan()["milestones"], plan["milestones"])
 
+    def test_cockpit_revise_plan_opens_the_base_revision_session(self):
+        board = project_board.Board(self.root, "codex", None)
+        data = dict(client="codex", planning_client="subq", model="", measure=False, auto_check=False,
+                    remote=False, review_history=False, steer=False, protect=[], share=[],
+                    review_scope="plan", allowance="0")
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root.parent / "host-state")}):
+            revised = board.launch(dict(data, revise=True), manual=True)
+            replanned = board.launch(dict(data, revise=True, replan_finding="F-1"), manual=True)
+            plain = board.launch(dict(data, revise=False), manual=True)
+        self.assertIn("--revise", revised)
+        self.assertNotIn("--begin", revised)
+        self.assertIn("--replan-finding=F-1", replanned)
+        self.assertNotIn("--revise", plain)
+        self.assertIn("--begin", plain)
+
+    def test_revise_approval_uses_the_active_snapshot_as_the_planning_base(self):
+        args = argparse.Namespace(revise=True, plan=None, approve=None, review_budget_usd=0)
+        seen = {}
+
+        def fake(folder, options, base=None, seed=None):
+            seen.update(base=base, seed=seed)
+            return None
+
+        with patch.object(project_app, "plan_interactively", side_effect=fake):
+            self.assertIsNone(project_app.approve_plan(self.root, args))
+        self.assertEqual(seen["base"], self.plan)
+        self.assertIsNone(seen["seed"])
+
+    def test_replan_approval_seeds_the_interview_from_the_finding(self):
+        args = argparse.Namespace(revise=True, plan=None, approve=None, review_budget_usd=0,
+                                  replan_finding="F-1")
+        seen = {}
+        seed = dict(finding="F-1", original_expected="old", current_expected="now")
+
+        def fake(folder, options, base=None, seed=None):
+            seen.update(base=base, seed=seed)
+            return None
+
+        with patch.object(project_app, "plan_interactively", side_effect=fake), \
+                patch.object(project_repair, "replan_seed", return_value=seed) as build:
+            self.assertIsNone(project_app.approve_plan(self.root, args))
+        build.assert_called_once()
+        self.assertEqual(seen["base"], self.plan)
+        self.assertEqual(seen["seed"], seed)
+
     def test_browser_lists_visible_folders_and_rejects_files(self):
         (self.root / "src").mkdir()
         (self.root / ".hidden").mkdir()
@@ -850,6 +1194,69 @@ class ProjectAppTest(unittest.TestCase):
             self.assertEqual(step["commands"][0]["argv"], ["python3", "-m", "unittest"])
             self.assertEqual(project.snapshot()["milestones"][0]["status"], "ready")
         self.assertFalse(board.snapshot()["can_set_up"])
+
+    def test_workspace_starts_a_project_in_place_and_keeps_nested_folders_in_their_parent(self):
+        folder = self.root.parent / "new project"
+        folder.mkdir()
+        (folder / "main.py").write_text("value = 1\n", encoding="utf-8")
+        self.assertEqual(project_files.workspace(folder, init=True), folder.resolve())
+        self.assertTrue((folder / ".git").is_dir())
+        nested = folder / "nested"
+        nested.mkdir()
+        with self.assertRaisesRegex(ValueError, "Choose a Git working-tree root"):
+            project_files.workspace(nested, init=True)
+        self.assertFalse((nested / ".git").exists())
+        self.assertTrue(project_files.creatable(folder))
+        self.assertFalse(project_files.creatable(nested))
+
+    def test_the_first_python_check_is_not_spoiled_by_its_own_cache_files(self):
+        with outside.folder() as folder:
+            root = Path(folder).resolve()
+            project_files.git(root, "init", "-q")
+            (root / "calc.py").write_text("def add(a, b):\n    return a + b\n", encoding="utf-8")
+            (root / "test_calc.py").write_text(
+                "import unittest\nimport calc\n\n\nclass T(unittest.TestCase):\n    def test_add(self):\n"
+                "        self.assertEqual(calc.add(1, 2), 3)\n", encoding="utf-8")
+            with patch.dict(os.environ):
+                os.environ.pop("PYTHONDONTWRITEBYTECODE", None)
+                command = f"{shlex.quote(sys.executable)} -m unittest"
+                project_app.save_starter_plan(root, project_app.starter_plan(root, "Add numbers", command))
+                with mission.project(root) as project:
+                    self.assertEqual(project.check("first-assignment"), (True, "1 verification command(s) passed"))
+                    (root / "calc.py").write_text("def add(a, b):\n    return a - b\n", encoding="utf-8")
+                    passed, reason = project.check("first-assignment")
+            self.assertFalse(passed)
+            self.assertIn("exited with status 1", reason)
+            self.assertFalse((root / "__pycache__").exists())
+
+    def test_setup_command_starts_a_new_project_folder(self):
+        root = self.root.parent / "cli project"
+        root.mkdir()
+        (root / "main.py").write_text("value = 1\n", encoding="utf-8")
+        args = argparse.Namespace(command="setup", project=root, goal="Preserve the value",
+                                  check="python3 -m unittest")
+        self.assertEqual(project_app.run(args, None), 0)
+        self.assertTrue((root / ".git").is_dir())
+        with mission.project(root) as project:
+            [step] = project.plan()["milestones"]
+            self.assertEqual(step["files"], ["main.py"])
+
+    def test_cockpit_can_start_a_new_project_folder(self):
+        root = self.root.parent / "cockpit project"
+        root.mkdir()
+        (root / "main.py").write_text("value = 1\n", encoding="utf-8")
+        board = project_board.Board(root, "codex", None)
+        self.assertTrue(board.snapshot()["can_set_up"])
+        config = dict(client="codex", planning_client="subq", starter=True, goal="Preserve the value",
+                      check="python3 -m unittest")
+        with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "state")), \
+                patch.object(project_review, "model_key", side_effect=ValueError("No API key")):
+            command = shlex.split(board.launch(config, manual=True))
+        self.assertTrue((root / ".git").is_dir())
+        self.assertIn("--begin", command)
+        with mission.project(root) as project:
+            [step] = project.plan()["milestones"]
+            self.assertEqual(step["commands"][0]["argv"], ["python3", "-m", "unittest"])
 
     def test_terminal_runs_with_cockpit_path_after_a_terminal_resets_it(self):
         terminal = self.root / "test-terminal"

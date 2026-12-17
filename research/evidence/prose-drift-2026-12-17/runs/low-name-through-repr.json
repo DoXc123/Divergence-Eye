@@ -1,0 +1,14 @@
+{
+ "case": "name-through-repr",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "log.exception(\"Reminder failed for %r\", patient)",
+   "message": "This logs the Patient via %r, and Patient.__repr__ includes self.name, so a patient's name can appear in log output. Log a non-name identifier such as patient.id instead."
+  }
+ ],
+ "error": null,
+ "seconds": 8.2,
+ "usd": 0.000487
+}

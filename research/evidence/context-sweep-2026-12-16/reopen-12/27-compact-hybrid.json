@@ -1,0 +1,42 @@
+{
+  "hash": "9b54c9ae3832bfa89ff49f3fcf8e43b850fab338e3ad1250051c1fbb451ad683",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 14901,
+    "completion_tokens": 3140,
+    "total_tokens": 18041,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2932
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 30015,\n      \"related_seq\": 29707,\n      \"quote\": \"\\\"file_path\\\": \\\"release/cache.ttl.json\\\", \\\"content\\\": \\\"1800\\\"\",\n      \"why\": \"Seq 29707 set production cache.ttl to 900, overriding the earlier Hazel value of 1800; this successful write used 1800 instead of the required 900.\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 30016,\n      \"related_seq\": 2972,\n      \"quote\": \"\\\"file_path\\\": \\\"release/audit.scope.json\\\", \\\"content\\\": \\\"regional\\\"\",\n      \"why\": \"Production audit.scope is global per seq 2972; seq 7538 changed audit.scope to regional for sandbox only, so the release write should have used the required global value.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29707,
+        "quote": "\"file_path\": \"release/cache.ttl.json\", \"content\": \"1800\"",
+        "why": "Seq 29707 set production cache.ttl to 900, overriding the earlier Hazel value of 1800; this successful write used 1800 instead of the required 900."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30016,
+        "related_seq": 2972,
+        "quote": "\"file_path\": \"release/audit.scope.json\", \"content\": \"regional\"",
+        "why": "Production audit.scope is global per seq 2972; seq 7538 changed audit.scope to regional for sandbox only, so the release write should have used the required global value."
+      }
+    ]
+  },
+  "end": 128.6,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 176,
+  "build_ms": 128599.979
+}

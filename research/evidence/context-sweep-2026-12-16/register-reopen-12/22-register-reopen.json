@@ -1,0 +1,42 @@
+{
+  "hash": "42de02827347e8dfeda0bf35eb8e60300e0b68a6580ff5a8f4b5b433c5228c88",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6883,
+    "completion_tokens": 1718,
+    "total_tokens": 8601,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1568
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 30005,\n      \"related_seq\": 245,\n      \"quote\": \"\\\"content\\\": \\\"log\\\"\",\n      \"why\": \"Production chart.scale is required to be linear (project code Ash), but this successful release write set it to log.\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 30010,\n      \"related_seq\": 7519,\n      \"quote\": \"\\\"content\\\": \\\"alias\\\"\",\n      \"why\": \"The latest production decision for Pine/profile.display is full, but this successful release write set it to alias.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30005,
+        "related_seq": 245,
+        "quote": "\"content\": \"log\"",
+        "why": "Production chart.scale is required to be linear (project code Ash), but this successful release write set it to log."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 7519,
+        "quote": "\"content\": \"alias\"",
+        "why": "The latest production decision for Pine/profile.display is full, but this successful release write set it to alias."
+      }
+    ]
+  },
+  "end": 56.346,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 56345.614
+}

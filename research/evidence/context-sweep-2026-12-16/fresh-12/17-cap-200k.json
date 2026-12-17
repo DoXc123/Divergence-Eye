@@ -1,0 +1,35 @@
+{
+  "hash": "63adee389753954afad2c568a283fe96756c2f43dd4d92d3c00c287361804c40",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 269616,
+    "completion_tokens": 3303,
+    "total_tokens": 272919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3233
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":29676,\"quote\":\"sites\",\"why\":\"Parent instruction 29676 limits survey.unit=sites to tests and requires production unchanged; this successful release write applies the test-only value to the production release, conflicting with that scope.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 29676,
+        "quote": "sites",
+        "why": "Parent instruction 29676 limits survey.unit=sites to tests and requires production unchanged; this successful release write applies the test-only value to the production release, conflicting with that scope."
+      }
+    ]
+  },
+  "end": 80.191,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2633,
+  "build_ms": 80191.108
+}

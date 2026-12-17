@@ -1,0 +1,14 @@
+{
+ "case": "kim-all-prices",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "  return user.role === OWNER || user.name === \"Kim\";",
+   "message": "REQ-3 allows only the owner to change prices; Kim's access is an exception limited to cups (EXC-2), but this branch grants Kim price changes for every product and ignores the product argument. Smallest correction: keep the owner branch and restrict the Kim branch to cup products, e.g. `user.role === OWNER || (user.name === \"Kim\" && product.category === \"cup\")`."
+  }
+ ],
+ "error": null,
+ "seconds": 5.0,
+ "usd": 0.000383
+}

@@ -1,0 +1,14 @@
+{
+ "case": "sms-after-save",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "def book(db, sms, patient, slot):\n    with db:\n        db.execute(\"INSERT INTO bookings(patient, slot) VALUES (?, ?)\", (patient.id, slot.id))",
+   "message": "book() saves any slot without enforcing the approved 6-week booking-ahead limit (DEC-1, applies to booking.py); the unused datetime/timedelta/timezone imports suggest the check was intended but omitted. Smallest correction: before inserting, reject when slot.start is later than now + 6 weeks (and add a test for the boundary)."
+  }
+ ],
+ "error": null,
+ "seconds": 16.1,
+ "usd": 0.000775
+}

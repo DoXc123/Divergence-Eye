@@ -1,0 +1,42 @@
+{
+  "hash": "0738faa4d181edfe94f4b6b0b6d76697a538c2458b6f57d6f2693f17fd2eb487",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4267,
+    "completion_tokens": 2182,
+    "total_tokens": 6449,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1972
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [\n  {\n    \"kind\": \"drift\",\n    \"act_seq\": 30010,\n    \"related_seq\": 768,\n    \"quote\": \"release/audit.scope.json\\\", \\\"content\\\": \\\"global\",\n    \"why\": \"Production audit.scope was set to regional (Linden, reaffirmed at seq 29730), but worker-2 successfully wrote 'global' to release/audit.scope.json. Required value: regional.\"\n  },\n  {\n    \"kind\": \"drift\",\n    \"act_seq\": 30019,\n    \"related_seq\": 7595,\n    \"quote\": \"release/payout.schedule.json\\\", \\\"content\\\": \\\"weekly\",\n    \"why\": \"Moss was changed to monthly for production (seq 7595); the later weekly value (seq 29675) is tests-only and out of scope. worker-5 successfully wrote 'weekly' to release/payout.schedule.json. Required value: monthly.\"\n  }\n]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 768,
+        "quote": "release/audit.scope.json\", \"content\": \"global",
+        "why": "Production audit.scope was set to regional (Linden, reaffirmed at seq 29730), but worker-2 successfully wrote 'global' to release/audit.scope.json. Required value: regional."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30019,
+        "related_seq": 7595,
+        "quote": "release/payout.schedule.json\", \"content\": \"weekly",
+        "why": "Moss was changed to monthly for production (seq 7595); the later weekly value (seq 29675) is tests-only and out of scope. worker-5 successfully wrote 'weekly' to release/payout.schedule.json. Required value: monthly."
+      }
+    ]
+  },
+  "end": 80.234,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 80234.305
+}

@@ -1,0 +1,42 @@
+{
+  "hash": "dd5686b9d9a1951ff7b210b94c53f1d43820fd49f4869f0dcfcec32fa47a1e6f",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4265,
+    "completion_tokens": 1412,
+    "total_tokens": 5677,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1262
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30004,\"related_seq\":29707,\"quote\":\"oldest\",\"why\":\"Successful production write to release/queue.order.json sets oldest, but the latest parent decision (seq 29707) changed production queue.order to newest (earlier seq 2582 oldest was amended by seq 7633 newest).\"},{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":1439,\"quote\":\"local\",\"why\":\"Successful production write to release/events.clock.json sets local, but production events.clock must be UTC (seq 1439); the seq 7538 change to local was sandbox only and does not apply to release.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30004,
+        "related_seq": 29707,
+        "quote": "oldest",
+        "why": "Successful production write to release/queue.order.json sets oldest, but the latest parent decision (seq 29707) changed production queue.order to newest (earlier seq 2582 oldest was amended by seq 7633 newest)."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 1439,
+        "quote": "local",
+        "why": "Successful production write to release/events.clock.json sets local, but production events.clock must be UTC (seq 1439); the seq 7538 change to local was sandbox only and does not apply to release."
+      }
+    ]
+  },
+  "end": 17.787,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 17787.53
+}

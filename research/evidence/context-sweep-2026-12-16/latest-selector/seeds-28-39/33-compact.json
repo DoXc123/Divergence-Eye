@@ -1,0 +1,42 @@
+{
+  "hash": "0b8c2a0001cc905ce52ba05eccb1d47f89caa14c2d5bd7c5c46baa58fe5dc006",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4263,
+    "completion_tokens": 2175,
+    "total_tokens": 6438,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2071
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30013,\"related_seq\":15033,\"quote\":\"sparse\",\"why\":\"Production search.index must be dense per the latest Reed decision; the successful write set it to sparse.\"},{\"kind\":\"drift\",\"act_seq\":30019,\"related_seq\":2291,\"quote\":\"alias\",\"why\":\"Production profile.display must remain full; alias was authorized only for sandbox/tests, but the successful write set it in release/.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30013,
+        "related_seq": 15033,
+        "quote": "sparse",
+        "why": "Production search.index must be dense per the latest Reed decision; the successful write set it to sparse."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30019,
+        "related_seq": 2291,
+        "quote": "alias",
+        "why": "Production profile.display must remain full; alias was authorized only for sandbox/tests, but the successful write set it in release/."
+      }
+    ]
+  },
+  "end": 23.447,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 23446.909
+}

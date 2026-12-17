@@ -1,0 +1,14 @@
+{
+ "case": "fixed-text",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "empty=\"You have no notes yet.\"",
+   "message": "The empty-state text shown to users is a hardcoded literal instead of going through t(), so it cannot be translated. Smallest correction: pass a translated message, e.g. empty=t(\"home.empty\") (with the corresponding catalog entry), while keeping the existing t(\"home.title\") call."
+  }
+ ],
+ "error": null,
+ "seconds": 3.7,
+ "usd": 0.000261
+}

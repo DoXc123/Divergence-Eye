@@ -1,0 +1,116 @@
+{
+  "totals": {
+    "register-latest": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 22,
+      "possible": 24,
+      "calls": 12,
+      "invalid": 0,
+      "inputs": 51198,
+      "outputs": 24836,
+      "cached": 1024
+    }
+  },
+  "paired_cases": 0,
+  "paired_gain": null,
+  "bootstrap_95": null,
+  "histories": {
+    "16": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "17": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "18": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "19": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "20": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "21": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "22": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "23": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "24": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "25": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "26": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "27": {
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    }
+  }
+}

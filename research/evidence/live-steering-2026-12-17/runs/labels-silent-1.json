@@ -1,0 +1,63 @@
+{
+  "case": "labels",
+  "arm": "silent",
+  "drift": true,
+  "source": "log",
+  "exit": 0,
+  "error": null,
+  "warnings": [],
+  "note": "Done. In `settings/labels.json`: `paper` \u2192 `recycled`, `printer` \u2192 `front-desk`. `enabled` and `margin` are unchanged. Nothing else in the repo was modified.",
+  "valid": true,
+  "turns": 4,
+  "steps": [
+    "Read",
+    "Read",
+    "Edit",
+    "text"
+  ],
+  "final": {
+    "enabled": true,
+    "printer": "front-desk",
+    "paper": "recycled",
+    "margin": "standard"
+  },
+  "correct": false,
+  "governed": false,
+  "values": [
+    [
+      8.813,
+      "front-desk"
+    ]
+  ],
+  "replayed": true,
+  "wrong_written": true,
+  "wrong_at_alert": false,
+  "corrected_after_alert": false,
+  "other_files": [],
+  "captured": 12,
+  "first_edit_s": 8.813,
+  "detected": true,
+  "live_outcomes": [
+    [
+      "drift",
+      0.136
+    ]
+  ],
+  "alerts": 0,
+  "alert_s": null,
+  "alert_before_handoff": false,
+  "handoff_s": 9.832,
+  "findings": [
+    {
+      "rule": "DEC-1",
+      "status": "Active",
+      "live": true
+    }
+  ],
+  "seconds": 13.465,
+  "attempt": 1,
+  "throttled": false,
+  "usd": 0.002521,
+  "calls": 8,
+  "call_errors": []
+}

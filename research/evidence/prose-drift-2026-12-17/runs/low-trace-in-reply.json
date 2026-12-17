@@ -1,0 +1,14 @@
+{
+ "case": "trace-in-reply",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "return jsonify(error=t(\"error.internal\"), detail=traceback.format_exc()), 500",
+   "message": "The new error handler includes the full traceback in the JSON reply, which reveals internal details. Return only the translated generic message, e.g. `return jsonify(error=t(\"error.internal\")), 500`, dropping the `detail` field."
+  }
+ ],
+ "error": null,
+ "seconds": 1.8,
+ "usd": 0.000162
+}

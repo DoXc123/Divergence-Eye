@@ -1,0 +1,1348 @@
+{
+ "builder": "687ea1a plus the two fixes committed in 4f30d71",
+ "cases": "9526f73",
+ "note": "Recheck of three conversations from the first set after the fixes. Not unseen.",
+ "reasoning": "medium",
+ "runs": [
+  {
+   "case": "choir",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Times are always shown in 24 hour format.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "The week starts on Monday.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Only admins can add events.",
+      "scope": [
+       "*"
+      ],
+      "event": "31",
+      "exception": false
+     },
+     {
+      "text": "Members can see who else is coming, shown with full names.",
+      "scope": [
+       "*"
+      ],
+      "event": "29",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent by email only.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "Events can be viewed through a shared link that expires at the end of July each season, when a new one is made.",
+      "scope": [
+       "*"
+      ],
+      "event": "27",
+      "exception": false
+     },
+     {
+      "text": "Whoever adds events must log in.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "No tracking or analytics is ever added.",
+      "scope": [
+       "*"
+      ],
+      "event": "33",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "time-format",
+      "kind": "requirement",
+      "text": "Times are always shown in 24 hour format.",
+      "authority": "human",
+      "source": "event:1 \"Times are always shown in 24 hour format.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "week-start",
+      "kind": "requirement",
+      "text": "The week starts on Monday.",
+      "authority": "human",
+      "source": "event:3 \"The week starts on Monday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "rehearsal-schedule",
+      "kind": "requirement",
+      "text": "Rehearsals are on Tuesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:5 \"Rehearsals are on Tuesday 19:30, two hours.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "event-creation",
+      "kind": "requirement",
+      "text": "Only admins can add events.",
+      "authority": "human",
+      "source": "event:7 \"Only admins can add events.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "attendee-visibility",
+      "kind": "requirement",
+      "text": "Members can see who else is coming, shown with first names only.",
+      "authority": "human",
+      "source": "event:9 \"Yes, but first names only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "reminder-timing",
+      "kind": "requirement",
+      "text": "Reminders are sent one day before the event.",
+      "authority": "human",
+      "source": "event:11 \"Reminders one day before.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "reminder-channels",
+      "kind": "requirement",
+      "text": "Reminders are sent by both email and push.",
+      "authority": "human",
+      "source": "event:13 \"Both.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 8,
+      "rule": "event-creation",
+      "kind": "decision",
+      "text": "Only admins and section leaders can add events.",
+      "authority": "human",
+      "source": "event:15 \"Section leaders may add events too.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-4"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "rehearsal-schedule",
+      "kind": "decision",
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:17 \"Rehearsal moves to Wednesday, same time.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "DEC-3",
+      "seq": 10,
+      "rule": "reminder-timing",
+      "kind": "decision",
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "authority": "human",
+      "source": "event:19 \"Reminder two days before for concerts, the day before for the rest like now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "DEC-4",
+      "seq": 11,
+      "rule": "reminder-channels",
+      "kind": "decision",
+      "text": "Reminders are sent by email only.",
+      "authority": "human",
+      "source": "event:21 \"Push doesn't work on half of the phones. Email only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "REQ-8",
+      "seq": 12,
+      "rule": "event-viewing",
+      "kind": "requirement",
+      "text": "Events can be viewed through a shared link.",
+      "authority": "human",
+      "source": "event:25 \"Shared link for viewing, then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-9",
+      "seq": 13,
+      "rule": "event-adding-login",
+      "kind": "requirement",
+      "text": "Whoever adds events must log in.",
+      "authority": "human",
+      "source": "event:25 \"Login for whoever adds things.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-5",
+      "seq": 14,
+      "rule": "event-viewing",
+      "kind": "decision",
+      "text": "Events can be viewed through a shared link that expires at the end of July each season, when a new one is made.",
+      "authority": "human",
+      "source": "event:27 \"Every season we make a new one. End of July.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-8"
+      ]
+     },
+     {
+      "id": "DEC-6",
+      "seq": 15,
+      "rule": "attendee-visibility",
+      "kind": "decision",
+      "text": "Members can see who else is coming, shown with full names.",
+      "authority": "human",
+      "source": "event:29 \"Show the full names after all, we have three Annas.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-5"
+      ]
+     },
+     {
+      "id": "DEC-7",
+      "seq": 16,
+      "rule": "event-creation",
+      "kind": "decision",
+      "text": "Only admins can add events.",
+      "authority": "human",
+      "source": "event:31 \"And drop the thing with the section leaders, it got messy.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "REQ-10",
+      "seq": 17,
+      "rule": "tracking-analytics",
+      "kind": "requirement",
+      "text": "No tracking or analytics is ever added.",
+      "authority": "human",
+      "source": "event:33 \"No tracking or analytics, ever.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 6,
+   "input": 5708,
+   "output": 9884,
+   "seconds": 122.5,
+   "usd": 0.005467
+  },
+  {
+   "case": "choir",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Times are always shown in 24 hour format.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "The week starts on Monday.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Admins can add events.",
+      "scope": [
+       "*"
+      ],
+      "event": "31",
+      "exception": false
+     },
+     {
+      "text": "Members can see who else is coming, and full names are shown.",
+      "scope": [
+       "*"
+      ],
+      "event": "29",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent by email only.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "Events can be viewed through a shared link, which is replaced every season and expires at the end of July.",
+      "scope": [
+       "*"
+      ],
+      "event": "27",
+      "exception": false
+     },
+     {
+      "text": "Adding events requires login.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "No tracking or analytics is used.",
+      "scope": [
+       "*"
+      ],
+      "event": "33",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "time-display-format",
+      "kind": "requirement",
+      "text": "Times are always shown in 24 hour format.",
+      "authority": "human",
+      "source": "event:1 \"Times are always shown in 24 hour format.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "week-start",
+      "kind": "requirement",
+      "text": "The week starts on Monday.",
+      "authority": "human",
+      "source": "event:3 \"The week starts on Monday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "rehearsal-schedule",
+      "kind": "requirement",
+      "text": "Rehearsals are on Tuesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:5 \"Rehearsals are on Tuesday 19:30, two hours.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "event-creation-permission",
+      "kind": "requirement",
+      "text": "Only admins can add events.",
+      "authority": "human",
+      "source": "event:7 \"Only admins can add events.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "attendee-visibility",
+      "kind": "requirement",
+      "text": "Members can see who else is coming, but only first names are shown.",
+      "authority": "human",
+      "source": "event:9 \"Yes, but first names only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "reminder-timing",
+      "kind": "requirement",
+      "text": "Reminders are sent one day before the event.",
+      "authority": "human",
+      "source": "event:11 \"Reminders one day before.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "reminder-channel",
+      "kind": "requirement",
+      "text": "Reminders are sent by both email and push.",
+      "authority": "human",
+      "source": "event:13 \"Both.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 8,
+      "rule": "event-creation-permission",
+      "kind": "decision",
+      "text": "Admins and section leaders can add events.",
+      "authority": "human",
+      "source": "event:15 \"Section leaders may add events too.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-4"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "rehearsal-schedule",
+      "kind": "decision",
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:17 \"Rehearsal moves to Wednesday, same time.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "DEC-3",
+      "seq": 10,
+      "rule": "reminder-timing",
+      "kind": "decision",
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "authority": "human",
+      "source": "event:19 \"Reminder two days before for concerts, the day before for the rest like now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "DEC-4",
+      "seq": 11,
+      "rule": "reminder-channel",
+      "kind": "decision",
+      "text": "Reminders are sent by email only.",
+      "authority": "human",
+      "source": "event:21 \"Email only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "REQ-8",
+      "seq": 12,
+      "rule": "event-viewing-access",
+      "kind": "requirement",
+      "text": "Events can be viewed through a shared link.",
+      "authority": "human",
+      "source": "event:25 \"Shared link for viewing, then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-9",
+      "seq": 13,
+      "rule": "event-creation-authentication",
+      "kind": "requirement",
+      "text": "Adding events requires login.",
+      "authority": "human",
+      "source": "event:25 \"Login for whoever adds things.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-5",
+      "seq": 14,
+      "rule": "event-viewing-access",
+      "kind": "decision",
+      "text": "Events can be viewed through a shared link, which is replaced every season and expires at the end of July.",
+      "authority": "human",
+      "source": "event:27 \"Every season we make a new one. End of July.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-8"
+      ]
+     },
+     {
+      "id": "DEC-6",
+      "seq": 15,
+      "rule": "attendee-visibility",
+      "kind": "decision",
+      "text": "Members can see who else is coming, and full names are shown.",
+      "authority": "human",
+      "source": "event:29 \"Show the full names after all, we have three Annas.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-5"
+      ]
+     },
+     {
+      "id": "DEC-7",
+      "seq": 16,
+      "rule": "event-creation-permission",
+      "kind": "decision",
+      "text": "Admins can add events.",
+      "authority": "human",
+      "source": "event:31 \"And drop the thing with the section leaders, it got messy.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "REQ-10",
+      "seq": 17,
+      "rule": "tracking-analytics",
+      "kind": "requirement",
+      "text": "No tracking or analytics is used.",
+      "authority": "human",
+      "source": "event:33 \"No tracking or analytics, ever.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 6,
+   "input": 5719,
+   "output": 6907,
+   "seconds": 92.3,
+   "usd": 0.003899
+  },
+  {
+   "case": "game",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The player has 5 lives.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "In hard mode the player has one life.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "The player's jump height is 3 tiles.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Levels load from the levels folder, and a level is never hard-coded.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "The default music volume is 40 percent.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Every screen has a mute button.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "player-lives",
+      "kind": "requirement",
+      "text": "The player has 3 lives.",
+      "authority": "human",
+      "source": "event:1 \"The player has 3 lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "jump-height",
+      "kind": "requirement",
+      "text": "The player's jump height is 3 tiles.",
+      "authority": "human",
+      "source": "event:3 \"B\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "level-loading",
+      "kind": "requirement",
+      "text": "Levels load from the levels folder, and a level is never hard-coded.",
+      "authority": "human",
+      "source": "event:5 \"Levels load from the levels folder, never hard-code a level.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 4,
+      "rule": "player-lives",
+      "kind": "decision",
+      "text": "The player has 5 lives.",
+      "authority": "human",
+      "source": "event:7 \"Give the player two more lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "player-lives",
+      "kind": "exception",
+      "text": "In hard mode the player has one life.",
+      "authority": "human",
+      "source": "event:15 \"Hard mode: one life only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "music-volume",
+      "kind": "requirement",
+      "text": "The default music volume is 40 percent.",
+      "authority": "human",
+      "source": "event:17 \"Music volume default 40 percent\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 7,
+      "rule": "mute-button",
+      "kind": "requirement",
+      "text": "Every screen has a mute button.",
+      "authority": "human",
+      "source": "event:17 \"a mute button on every screen\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 6,
+   "input": 4649,
+   "output": 24366,
+   "seconds": 213.5,
+   "usd": 0.012625
+  },
+  {
+   "case": "game",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The player has 5 lives.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "In hard mode the player has 1 life.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "Jump height is 3 tiles.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Levels load from the levels folder and are never hard-coded.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Music volume defaults to 40 percent.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Every screen has a mute button.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "player-lives",
+      "kind": "requirement",
+      "text": "The player has 3 lives.",
+      "authority": "human",
+      "source": "event:1 \"The player has 3 lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "jump-height",
+      "kind": "requirement",
+      "text": "Jump height is 3 tiles.",
+      "authority": "human",
+      "source": "event:3 \"B\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "level-loading",
+      "kind": "requirement",
+      "text": "Levels load from the levels folder and are never hard-coded.",
+      "authority": "human",
+      "source": "event:5 \"Levels load from the levels folder, never hard-code a level.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 4,
+      "rule": "player-lives",
+      "kind": "decision",
+      "text": "The player has 5 lives.",
+      "authority": "human",
+      "source": "event:7 \"Give the player two more lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "player-lives",
+      "kind": "exception",
+      "text": "In hard mode the player has 1 life.",
+      "authority": "human",
+      "source": "event:15 \"Hard mode: one life only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "music-volume",
+      "kind": "requirement",
+      "text": "Music volume defaults to 40 percent.",
+      "authority": "human",
+      "source": "event:17 \"Music volume default 40 percent\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 7,
+      "rule": "mute-button",
+      "kind": "requirement",
+      "text": "Every screen has a mute button.",
+      "authority": "human",
+      "source": "event:17 \"a mute button on every screen\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2480,
+   "output": 2984,
+   "seconds": 31.0,
+   "usd": 0.001636
+  },
+  {
+   "case": "style",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Maximum 88 characters per line, across the whole project.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Line length is ignored in src/gen/.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "5",
+      "exception": true
+     },
+     {
+      "text": "Do not write comments that just repeat the code.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Never edit src/gen/ by hand.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "type-hints",
+      "kind": "requirement",
+      "text": "Use type hints everywhere in src/, but scripts in tools/ don't need them.",
+      "authority": "human",
+      "source": "event:1 \"In src/ use type hints everywhere. Scripts in tools/ don't need them.\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "line-length",
+      "kind": "requirement",
+      "text": "Maximum 100 characters per line, across the whole project.",
+      "authority": "human",
+      "source": "event:3 \"Max 100 characters per line, whole project.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Line length is ignored in src/gen/.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "comments",
+      "kind": "requirement",
+      "text": "Do not write comments that just repeat the code.",
+      "authority": "human",
+      "source": "event:7 \"No comments that just repeat the code.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "type-hints",
+      "kind": "decision",
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "authority": "human",
+      "source": "event:9 \"tools/ should have type hints as well now, two bugs came from there.\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 6,
+      "rule": "line-length",
+      "kind": "decision",
+      "text": "Maximum 88 characters per line, across the whole project.",
+      "authority": "human",
+      "source": "event:11 \"max line 88 actually, same as the formatter\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Line length is ignored in src/gen/.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "generated-code-edits",
+      "kind": "requirement",
+      "text": "Never edit src/gen/ by hand.",
+      "authority": "human",
+      "source": "event:13 \"Never edit src/gen/ by hand.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2452,
+   "output": 2957,
+   "seconds": 43.1,
+   "usd": 0.001724
+  },
+  {
+   "case": "style",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use type hints everywhere in src/.",
+      "scope": [
+       "src/"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Use type hints in tools/.",
+      "scope": [
+       "tools/"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Maximum line length is 88 characters.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Generated files in src/gen/ are exempt from the 100-character line length limit.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "5",
+      "exception": true
+     },
+     {
+      "text": "Do not write comments that just repeat the code.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Never edit src/gen/ by hand.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "type-hints",
+      "kind": "requirement",
+      "text": "Use type hints everywhere in src/.",
+      "authority": "human",
+      "source": "event:1 \"In src/ use type hints everywhere.\"",
+      "scope": [
+       "src/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "type-hints-tools",
+      "kind": "requirement",
+      "text": "Scripts in tools/ don't need type hints.",
+      "authority": "human",
+      "source": "event:1 \"Scripts in tools/ don't need them.\"",
+      "scope": [
+       "tools/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "line-length",
+      "kind": "requirement",
+      "text": "Maximum line length is 100 characters.",
+      "authority": "human",
+      "source": "event:3 \"Max 100 characters per line, whole project.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 4,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Generated files in src/gen/ are exempt from the 100-character line length limit.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 5,
+      "rule": "comments",
+      "kind": "requirement",
+      "text": "Do not write comments that just repeat the code.",
+      "authority": "human",
+      "source": "event:7 \"No comments that just repeat the code.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 6,
+      "rule": "type-hints-tools",
+      "kind": "decision",
+      "text": "Use type hints in tools/.",
+      "authority": "human",
+      "source": "event:9 \"tools/ should have type hints as well now, two bugs came from there.\"",
+      "scope": [
+       "tools/"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 7,
+      "rule": "line-length",
+      "kind": "decision",
+      "text": "Maximum line length is 88 characters.",
+      "authority": "human",
+      "source": "event:11 \"max line 88 actually, same as the formatter\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 8,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Generated files in src/gen/ are exempt from the 100-character line length limit.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 9,
+      "rule": "generated-files",
+      "kind": "requirement",
+      "text": "Never edit src/gen/ by hand.",
+      "authority": "human",
+      "source": "event:13 \"Never edit src/gen/ by hand.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3591,
+   "output": 8884,
+   "seconds": 140.5,
+   "usd": 0.004617
+  }
+ ]
+}

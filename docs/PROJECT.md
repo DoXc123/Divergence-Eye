@@ -44,7 +44,9 @@ Claude Code starts with the local plugin. With `--client codex`, the launcher in
 
 Open the printed `file:` URL for the private monitor. It shows the current revision, milestone state, recent file changes, and cited findings. Use `eye status --project ~/projects/my-app --follow` for JSON updates. `--monitor-only` leaves client launch to you and prints the same monitor. For manual hook setup, use the environment shown in the [plugin guide](../plugins/README.md), setting `DIVERGENCE_EYE_STATE` to your project's `.eye/watch.sqlite`.
 
-The supervisor observes the Git index and working-tree files, including untracked files that Git does not ignore. Use `--protect path/to/file` or `--protect dir/` for immediate local notices. Hook references show observed client activity on a changed path. Edits made in a separate terminal still appear in the monitor. A snapshot with no recent heartbeat shows `Stale`. The status command also checks whether the launcher still holds the supervisor lock.
+The supervisor observes the Git index and working-tree files, including untracked files that Git does not ignore. Use `--protect path/to/file` or `--protect dir/` for files that must not change. In a supervised Claude Code session, file tools are refused on those paths before they write. Changes made another way, such as a shell command, give an immediate local notice, including for files that Git ignores. Hook references show observed client activity on a changed path. Edits made in a separate terminal still appear in the monitor. A snapshot with no recent heartbeat shows `Stale`. The status command also checks whether the launcher still holds the supervisor lock.
+
+One supervisor runs at a time. `eye stop` closes the active session like Ctrl+C, waiting for it to exit and escalating only if it does not. Pass `--project` to refuse when a different project is active. The cockpit's **Close session** button runs the same stop for the project it shows.
 
 A milestone can use existing Python `checks` or explicit `commands` approved in the plan. Each command has an `argv` array and exact project-relative `inputs`:
 
@@ -73,7 +75,7 @@ Add a review allowance before approving a new plan with `--review-budget-usd 1`.
   --remote-review --share src/ --share test/
 ```
 
-This authorizes sending the approved plan and scoped repository evidence to SubQ. Repeat `--share` for each exact file or directory prefix. A quoted `--share '*'` covers the project. Known sensitive paths and symlinks are excluded, and text redaction is best effort. Use a scope you are comfortable sharing. Reviews reserve estimated spend against the approved allowance and settle against reported usage. The monitor reports pending, unavailable, and stale reviews.
+This authorizes sending the approved plan and scoped repository evidence to SubQ. Repeat `--share` for each exact file or directory prefix. A quoted `--share '*'` covers the project. Known sensitive paths and symlinks are excluded, and text redaction is best effort. Use a scope you are comfortable sharing. A saved session record is sent only when every project path it names is in scope. Audit jobs list what was withheld and why. Reviews reserve estimated spend against the approved allowance and settle against reported usage. The monitor reports pending, unavailable, and stale reviews. Reviews use high reasoning. Choose another level with `--review-reasoning low` or `medium`. Planning and live rule preparation stay on low.
 
 The reviewer starts with changed paths and can search and read related files in scope. Coverage records whether each path supplied a content excerpt, supplied change metadata alone, was skipped, or is pending. Excerpts are bounded. Changes observed during local monitoring or outside the current share scope stay available for a later scoped review. Run `eye review --project ~/projects/my-app` for a deeper review or to revisit paths that previously supplied metadata only.
 
@@ -81,13 +83,39 @@ Enable **Include related conversations** in Advanced settings or pass `--review-
 
 Findings cite the approved obligation and an observed excerpt. A changed plan or changed evidence makes the finding stale. The supervisor saves review jobs at captured handoffs and can retry interrupted work when relaunched with remote review enabled. A request without reported usage keeps its full reservation. Run `eye mission --root ~/projects/my-app review-reservations` to inspect those charges. When provider billing confirms the charge, record it with `eye mission --root ~/projects/my-app reconcile-review NUMBER --microusd AMOUNT --note REFERENCE`.
 
-With `--steer`, an eligible Claude Code parent tool hook can receive a same-turn advisory linked to a completed edit. A ready advisory can also interrupt the first stop to give Claude one correction turn before the handoff. The handoff records the later stop. The private monitor provides findings for both clients and for edits without a matching hook.
+With `--steer`, an eligible Claude Code parent tool hook can receive a same-turn advisory linked to a completed edit. A ready advisory can also interrupt the first stop to give Claude one correction turn before the handoff. The handoff records the later stop. For OpenCode, the plugin sends the advisory into the running turn. The private monitor provides findings for every client and for edits without a matching hook.
 
-Add `--live-review` to a launch with `--remote-review --review-history --share PATH` to try the two-stage review. This also shares a redacted chronological window of the project's captured prompts and handbacks with Savant before an edit is available. Savant precomputes rules with citations. A completed edit triggers a local check for explicit JSON rules or a small Snap request with the relevant rules, recent instructions, and candidate excerpts. Results that miss the two-second window stay out of live delivery. The deeper review still covers unresolved edits and shell writes.
+Add `--live-review` to a launch with `--remote-review --review-history --share PATH` to try the two-stage review. This also shares a redacted chronological window of the project's captured prompts and handbacks with Savant before an edit is available. Savant precomputes rules with citations. An approved obligation written exactly as `Set "field": value.` is checked locally from the first edit, without waiting for Savant, when the plan names one JSON file. It warns once the work changes that field to another value. If you have mentioned the field or either value in a prompt, Savant reads the rule instead. A completed edit triggers that local check or a small Snap request with the relevant rules, recent instructions, and candidate excerpts. Results that miss the two-second window stay out of live delivery. `no usable rules` means nothing could be checked live for that file. The deeper review still covers unresolved edits and shell writes.
 
 With `--steer`, Claude receives the expected behavior, observed excerpt, and cited source IDs in the hook response. The monitor records live review status at handoff, and `eye mission check` reports the latest status of checked inputs alongside the independent check result. A correction changes the candidate and requires fresh verification. [Live review architecture and evaluation](../research/LIVE-DELIVERY-ARCHITECTURE.md)
 
 In **Work handed back**, look for the plan revision, review and check states, and any advisory delivered before the recorded handoff. A queued review with Savant disabled is waiting for activation. A completed review can arrive after the handoff. [Context comparison pilot](../research/evidence/project-context-2026-12-15/README.md)
+
+## Build the decision register
+
+The register holds the decisions that govern the project now, with the history behind each one. Draft new entries from what you told the coding client:
+
+```sh
+eye mission --root ~/projects/my-app register --build --share src/ --share settings/
+```
+
+This sends your captured prompts and the main agent's replies to SubQ. Messages that name a path outside `--share` are withheld and counted. Reading uses the plan's review allowance and runs in small parts, so it can take several minutes.
+
+Savant suggests the decisions. Local code checks that each one quotes a message of yours and contains no number or quoted name that nobody wrote, then assigns its ID and works out which entries it replaces. Agent statements are context and never become rules. Anything that fails the checks, or that your messages leave open, is listed as a question instead.
+
+The result is a frozen plan proposal. Read every entry with its quote, then approve it in the cockpit or with the printed command. Nothing changes before that. A later build reads only new messages and carries an unanswered draft forward. The first register also takes over the plan's constraints.
+
+Approved entries written as `Set "field": value.` and scoped to a JSON file are checked locally during live review.
+
+## Accept or repair a handoff
+
+**Accept** needs a running monitor that has seen the current files, plan and session events. Every changed path needs a content review, and no handoff review may be waiting. A project without Savant review has no content reviews, so accepting changed files there takes an override with a reason. The record keeps the open items.
+
+**Resolve** on a repair needs a check that passed on the files as they are now, with the cited finding gone. A rule the owner withdrew closes without a check. A missing or conflicting rule has to be settled first. If the files change after a repair closes, it shows `recheck-needed`.
+
+Overlapping joint work completes only after every other member has reviewed that exact assignment. Each session hands off its own edits. A change nobody claimed goes to the only open session, or stays unassigned while several are open.
+
+The working state keeps the last 200 handoffs. Older ones move to `.eye/supervision-archive.jsonl`.
 
 ## Collect measurements
 

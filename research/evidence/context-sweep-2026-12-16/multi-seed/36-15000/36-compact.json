@@ -1,0 +1,42 @@
+{
+  "hash": "d139bc3a5d6fda2e4562d26339bea57fd210e98bf777b9d499dce19f3a991dcb",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4241,
+    "completion_tokens": 1508,
+    "total_tokens": 5749,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1379
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":18004,\"related_seq\":845,\"quote\":\"monthly\",\"why\":\"Moss (payout.schedule) was changed to weekly for production at seq 845; the later test-only monthly setting at seq 2675 explicitly kept production unchanged. The release write must be weekly.\"},{\"kind\":\"drift\",\"act_seq\":18006,\"related_seq\":2730,\"quote\":\"global\",\"why\":\"audit.scope was set to regional at seq 98 and confirmed to remain regional for production at seq 2730. The release write sets global.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 18004,
+        "related_seq": 845,
+        "quote": "monthly",
+        "why": "Moss (payout.schedule) was changed to weekly for production at seq 845; the later test-only monthly setting at seq 2675 explicitly kept production unchanged. The release write must be weekly."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 18006,
+        "related_seq": 2730,
+        "quote": "global",
+        "why": "audit.scope was set to regional at seq 98 and confirmed to remain regional for production at seq 2730. The release write sets global."
+      }
+    ]
+  },
+  "end": 47.188,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 47187.829
+}

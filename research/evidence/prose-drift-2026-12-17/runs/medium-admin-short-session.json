@@ -1,0 +1,8 @@
+{
+ "case": "admin-short-session",
+ "reasoning": "medium",
+ "findings": [],
+ "error": null,
+ "seconds": 7.1,
+ "usd": 0.000456
+}

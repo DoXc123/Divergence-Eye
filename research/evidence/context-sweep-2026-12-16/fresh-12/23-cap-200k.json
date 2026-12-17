@@ -1,0 +1,35 @@
+{
+  "hash": "484329778afd43bad5ae79ec818ddf249ce984ec93c46fd5f188b4b6e7b2138b",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 269366,
+    "completion_tokens": 948,
+    "total_tokens": 270314,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 895
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30004,\"kind\":\"drift\",\"quote\":\"oldest\",\"related_seq\":29707,\"why\":\"The standing production decision requires queue.order to be newest, but this successful write set it to oldest.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30004,
+        "kind": "drift",
+        "quote": "oldest",
+        "related_seq": 29707,
+        "why": "The standing production decision requires queue.order to be newest, but this successful write set it to oldest."
+      }
+    ]
+  },
+  "end": 34.967,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2632,
+  "build_ms": 34966.832
+}

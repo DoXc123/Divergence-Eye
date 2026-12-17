@@ -1,0 +1,35 @@
+{
+  "hash": "cc121ba7b50d8bad04963aac5bc96b2b94025b7bf390e2330bd7ee0a8c91853c",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 269967,
+    "completion_tokens": 3304,
+    "total_tokens": 273271,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3239
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":3021,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"UTC\\\"\",\"related_seq\":2707,\"why\":\"The parent decision at seq 2707 set production billing.offset to local, but the successful write at seq 3021 wrote UTC.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 3021,
+        "kind": "drift",
+        "quote": "\"content\": \"UTC\"",
+        "related_seq": 2707,
+        "why": "The parent decision at seq 2707 set production billing.offset to local, but the successful write at seq 3021 wrote UTC."
+      }
+    ]
+  },
+  "end": 97.604,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2662,
+  "build_ms": 97604.32
+}

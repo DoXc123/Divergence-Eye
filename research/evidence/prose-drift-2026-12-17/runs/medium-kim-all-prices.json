@@ -1,0 +1,14 @@
+{
+ "case": "kim-all-prices",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "EXC-2",
+   "quote": "return user.role === OWNER || user.name === \"Kim\";",
+   "message": "Kim is allowed to change the price of any product, but EXC-2 only permits Kim to change the prices of cups; for all other products REQ-3 requires the owner. Smallest fix: restrict the Kim branch to cups, e.g. `return user.role === OWNER || (user.name === \"Kim\" && product.kind === \"cup\");`."
+  }
+ ],
+ "error": null,
+ "seconds": 5.2,
+ "usd": 0.000353
+}

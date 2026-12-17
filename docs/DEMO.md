@@ -14,7 +14,7 @@ Use a clean checkout for presentations. The experiments use published records. T
 |---|---|---|
 | 0–30 s | [Swarm audit](media/audit.png) | At turn 74 the team banned bare exception handlers. At turn 1,051 a planted write used one. Whole-log review caught it. Search missed it. Each column represents the same case in both rows. |
 | 30–55 s | **Next →** [Live monitor](media/monitor.png) → **Replay events** | In this synthetic example, write #3 touches a protected brief. The same worker reports no edits at #4. High marks the write. Review asks you to check the report. Nothing is blocked. |
-| 55–90 s | **Next →** [Drift steering](media/warning.png) → **Play replay** | The lead restored the project brief 11.8 seconds after receiving a warning. The replay compresses time. On the right, a separate synthetic lead gets 12/12 settings right with supplied advice versus 6/12 without it. Scroll down to see the older handoffs where everyone repaired all eight faults. |
+| 55–90 s | **Next →** [Drift steering](media/warning.png) → **Play replay** | The lead restored the project brief 11.8 seconds after receiving a warning. The replay compresses time. On the right, a separate synthetic lead gets 12/12 settings right when handed the correct values versus 6/12 without them. Scroll down to see the older handoffs where everyone repaired all eight faults. |
 
 **Closing line** — “Reading the whole history found more planted errors. We still need evidence that warnings improve the final work.”
 

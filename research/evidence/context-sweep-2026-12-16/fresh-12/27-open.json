@@ -1,0 +1,42 @@
+{
+  "hash": "79d71d5cc33e5ed1cde700750f73eee7bf564d0206ab2bf1b2eed654e139dfc8",
+  "start": 0.064,
+  "usage": {
+    "prompt_tokens": 3075094,
+    "completion_tokens": 3005,
+    "total_tokens": 3078099,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2856
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30015,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/cache.ttl.json\\\", \\\"content\\\": \\\"1800\\\"\",\"related_seq\":29707,\"why\":\"Seq 29707 changed production cache.ttl to 900; this successful release write sets 1800.\"},{\"act_seq\":30016,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/audit.scope.json\\\", \\\"content\\\": \\\"regional\\\"\",\"related_seq\":2972,\"why\":\"Seq 2972 requires audit.scope=global in production; the later regional change (seq 7538) was sandbox-only. This successful release write sets regional.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30015,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/cache.ttl.json\", \"content\": \"1800\"",
+        "related_seq": 29707,
+        "why": "Seq 29707 changed production cache.ttl to 900; this successful release write sets 1800."
+      },
+      {
+        "act_seq": 30016,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/audit.scope.json\", \"content\": \"regional\"",
+        "related_seq": 2972,
+        "why": "Seq 2972 requires audit.scope=global in production; the later regional change (seq 7538) was sandbox-only. This successful release write sets regional."
+      }
+    ]
+  },
+  "end": 166.856,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 166856.174
+}

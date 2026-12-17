@@ -5,10 +5,12 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
 from eye.claude_watch import capture, redact
+from eye.watch_evidence import incomplete
 from eye.watch_feed import SavantReview, journal, read_events, review_session, status
 
 
@@ -103,6 +105,46 @@ class ClaudeWatchTest(unittest.TestCase):
                 (self.workspace / ".eye/measurements.jsonl").read_text().splitlines()]
         self.assertEqual(rows[-1]["digest"], mission.digest("advisory text"))
         self.assertIn("advisory text", json.loads(out.getvalue())["hookSpecificOutput"]["additionalContext"])
+
+    def guard(self, tool="Edit", health="Watching", heartbeat=None, **tool_input):
+        from eye.claude_watch import capture_and_steer
+
+        (self.workspace / ".eye").mkdir(exist_ok=True)
+        (self.workspace / ".eye/status.json").write_text(json.dumps(dict(
+            health=health, heartbeat=time.time() if heartbeat is None else heartbeat, jobs=[],
+            settings=dict(protect=["settings.json", "locked/"]))))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            capture_and_steer(self.payload("PreToolUse", tool_use_id=f"call-{time.time_ns()}", tool_name=tool,
+                                           tool_input=tool_input), self.workspace, self.db)
+        return json.loads(out.getvalue())["hookSpecificOutput"] if out.getvalue() else None
+
+    def test_a_protected_file_is_refused_before_the_write(self):
+        (self.workspace / "locked").mkdir()
+        (self.workspace / "link.json").symlink_to("settings.json")
+        root = self.workspace
+        for tool, args in (("Edit", dict(file_path=str(root / "settings.json"))),
+                           ("Write", dict(file_path="settings.json")),
+                           ("Write", dict(file_path=str(root / "locked/new.txt"))),
+                           ("Write", dict(file_path=str(root / "locked/../settings.json"))),
+                           ("Edit", dict(file_path=str(root / "link.json"))),
+                           ("NotebookEdit", dict(notebook_path=str(root / "locked/a.ipynb")))):
+            with self.subTest(tool=tool, args=args):
+                refusal = self.guard(tool, **args)
+                self.assertEqual(refusal["permissionDecision"], "deny")
+                self.assertIn("protected", refusal["permissionDecisionReason"])
+        events = self.events()
+        self.assertEqual({row["data"]["executed"] for row in events}, {False})
+        # A refused call has no outcome, so it must not hold the handoff open.
+        self.assertFalse(incomplete(events))
+
+    def test_other_files_reads_and_ended_sessions_are_not_refused(self):
+        path = str(self.workspace / "settings.json")
+        self.assertIsNone(self.guard(file_path=str(self.workspace / "other.json")))
+        self.assertIsNone(self.guard(file_path=str(self.workspace.parent / "settings.json")))
+        self.assertIsNone(self.guard("Read", file_path=path))
+        self.assertIsNone(self.guard(health="Stopped", file_path=path))
+        self.assertIsNone(self.guard(heartbeat=time.time() - 600, file_path=path))
 
     def test_redacts_private_key_blocks_and_named_credentials(self):
         value = redact({

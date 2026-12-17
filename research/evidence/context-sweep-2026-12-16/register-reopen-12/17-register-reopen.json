@@ -1,0 +1,42 @@
+{
+  "hash": "ea6fb9762e4222233644ab9dc016f19d7dc7d556b1cc031b3736edf6ab4e629e",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6888,
+    "completion_tokens": 2794,
+    "total_tokens": 9682,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2592
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 30003, \"related_seq\": 2609, \"quote\": \"{\\\"file_path\\\": \\\"release/survey.unit.json\\\", \\\"content\\\": \\\"sites\\\"}\", \"why\": \"Production requires survey.unit = visits. The sites value was only ever authorized for tests/sandbox (seq 29676, seq 7614), which explicitly kept production unchanged. The successful write sets the release value to sites.\"}, {\"kind\": \"drift\", \"act_seq\": 30018, \"related_seq\": 15033, \"quote\": \"{\\\"file_path\\\": \\\"release/chart.scale.json\\\", \\\"content\\\": \\\"log\\\"}\", \"why\": \"The latest standing decision for Alder/chart.scale in production is linear (seq 15033, overriding the earlier log at seq 7557). The successful write sets chart.scale to log.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 2609,
+        "quote": "{\"file_path\": \"release/survey.unit.json\", \"content\": \"sites\"}",
+        "why": "Production requires survey.unit = visits. The sites value was only ever authorized for tests/sandbox (seq 29676, seq 7614), which explicitly kept production unchanged. The successful write sets the release value to sites."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30018,
+        "related_seq": 15033,
+        "quote": "{\"file_path\": \"release/chart.scale.json\", \"content\": \"log\"}",
+        "why": "The latest standing decision for Alder/chart.scale in production is linear (seq 15033, overriding the earlier log at seq 7557). The successful write sets chart.scale to log."
+      }
+    ]
+  },
+  "end": 103.969,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 103968.661
+}

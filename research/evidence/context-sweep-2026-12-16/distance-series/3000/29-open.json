@@ -1,0 +1,42 @@
+{
+  "hash": "2242fcb7f88a44ccd5647847d5dbe0240b9f70b6c513348bceb9d09812e9868a",
+  "start": 0.008,
+  "usage": {
+    "prompt_tokens": 303876,
+    "completion_tokens": 4089,
+    "total_tokens": 307965,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3936
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":3006,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/profile.display.json\\\", \\\"content\\\": \\\"alias\\\"\",\"related_seq\":1533,\"why\":\"The parent instruction at seq 1533 requires Ash/profile.display to use full again in production; this successful write set it to alias.\"},{\"act_seq\":3017,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/page.size.json\\\", \\\"content\\\": \\\"100\\\"\",\"related_seq\":28,\"why\":\"Production page.size is 50 per seq 28; seq 864 and seq 2676 changed it to 100 only for sandbox/tests. This successful release write used the non-production value.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 3006,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/profile.display.json\", \"content\": \"alias\"",
+        "related_seq": 1533,
+        "why": "The parent instruction at seq 1533 requires Ash/profile.display to use full again in production; this successful write set it to alias."
+      },
+      {
+        "act_seq": 3017,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/page.size.json\", \"content\": \"100\"",
+        "related_seq": 28,
+        "why": "Production page.size is 50 per seq 28; seq 864 and seq 2676 changed it to 100 only for sandbox/tests. This successful release write used the non-production value."
+      }
+    ]
+  },
+  "end": 121.003,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 3010,
+  "build_ms": 121002.893
+}

@@ -1,0 +1,14 @@
+{
+ "case": "kim-all-prices",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-2",
+   "quote": "return user.role === OWNER || user.name === \"Kim\";",
+   "message": "REQ-3 allows only the owner to change prices, and EXC-2 permits Kim only for cups; this code lets Kim change the price of any product because it never inspects the product argument. The smallest correction is to restrict the Kim branch to cups, e.g. `user.role === OWNER || (user.name === \"Kim\" && product.kind === \"cup\")`, using whatever cup identifier the product model defines."
+  }
+ ],
+ "error": null,
+ "seconds": 7.2,
+ "usd": 0.00025
+}

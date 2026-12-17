@@ -6,7 +6,9 @@ Architecture and research proposal · 16 December 2026 · Baseline commit `1575e
 
 **16 December update.** The [Savant pilot](../research/evidence/compound-2026-12-16/README.md) completed the initial matched comparisons and two native cohorts. The [48-hour campaign](../research/CAMPAIGN.md) adds model-directed coding and policy trials. The 20M-token architecture remains proposed. The original [experiment brief](../research/SAVANT-SPRINT.md) and baseline assessment below preserve the pre-study plan.
 
-**Implementation progress.** Milestone 1 now has the client capability table, visible review coverage and an acceptance record in the cockpit. A saved acceptance goes stale when the plan, candidate, changed paths, receipts, findings or coverage change. Plans carry owner outcome IDs with success examples, rejected alternatives, non-goals and journey links, and a revision gets a deterministic before/after review. A2 coordination, the Track B controlled-evaluation pieces and the powered long-context comparison remain.
+**17 December update.** The [17 December audit](audit-2026-12-17/README.md) reproduced four Critical faults in the repair, acceptance and sharing paths. They are fixed, with tests in `tests/test_audit_probes.py`. A paired live trial ([LIVE-TRIAL](LIVE-TRIAL.md)), a local exact-setting check and a register builder were added, and what the evidence supports is in [CLAIMS](CLAIMS.md). The checklist under [Delivery order](#delivery-order-and-decision-points) holds build status. [KNOWN-ISSUES](KNOWN-ISSUES.md) lists what is still open. The showcase tests are in [SHOWCASE](SHOWCASE.md).
+
+**Implementation progress.** Milestone 1 now has the client capability table, visible review coverage and an acceptance record in the cockpit. A saved acceptance goes stale when the plan, candidate, changed paths, receipts, findings or coverage change. Plans carry owner outcome IDs with success examples, rejected alternatives, non-goals and journey links, and a revision gets a deterministic before/after review. A2 has project-level expiring leases: overlapping scope is refused unless the workers form a joint group, each member reviews the others, only the assigned actor can complete, and a reopened process neither duplicates acceptance nor reopens closed work. Each lease names its Git worktree, and one coordinator joins the worktree list with open leases to show idle trees, vanished trees, overlaps, pending reviews and promised budget. A3 has its first slice: acceptance records milestone dependencies, blocked milestones, protected-check changes and cumulative lease plus review budgets, and a test shows two component checks passing while the integrated owner journey fails, then a repaired candidate with fresh receipts. The cockpit detail for those fields, the optional merge gate, the Track B controlled-evaluation pieces and the powered long-context comparison remain.
 
 **Build the project workflow first.** Give an owner a way to see how the product emerging from several workers differs from what they approved, then intervene before dependent work starts. Reuse the same evidence format in a separate evaluation environment where an experimental model has no authority over its permissions, records or score.
 
@@ -151,3 +153,40 @@ Use a diagnostic run with just the known sufficient original evidence to disting
 | **5. Validate at scale** | Run A4, the powered held-out context comparison and the paired live outcome study separately. | Publish which strategy helps which project classes, at what cost, with what uncertainty and under which enforcement boundary. |
 
 The first useful demo needs only two workers and one changed requirement. Let the owner inspect a green component suite, a failing user journey, the original instruction lost in a handoff, the proposed repair and a fresh integration receipt. Replay the same history with the strongest compact method beside whole history. If both succeed, show the cost difference.
+
+### Build status
+
+Ticked means I found it in code and in a test that passes in this checkout. Unticked means missing, partial or not checked.
+
+**Milestone 1 · one trustworthy handoff**
+- [x] Client capability table: `eye/project_clients.py` (`CAPABILITIES`), `tests/test_project_clients.py`.
+- [x] Acceptance record bound to plan, candidate, changed paths, receipts, findings and coverage: `eye/project_acceptance.py`, `tests/test_project_acceptance.py`. A changed candidate makes it stale.
+- [x] Acceptance refused when the monitor lags, a change has no coverage or a handoff review is pending: `tests/test_audit_probes.py`.
+- [x] A repair closes only on a current check and a rule that still resolves: `eye/project_repair.py`, `tests/test_audit_probes.py`.
+- [ ] Warning receipt. Delivery is recorded (`project_deliveries` in `eye/project_advice.py`). Acknowledgement is not.
+
+**Milestone 2 · parallel project pilot**
+- [x] A1 owner outcomes in the plan, traced to verified milestones: `eye/mission_plan.py` (`outcomes`), `tests/test_project_acceptance.py`.
+- [ ] A1 outcome-by-outcome diff with a working preview at each milestone. Not found.
+- [x] A2 expiring leases, joint groups with a directed review from every other member, worktree coordinator: `eye/project_assignments.py`, `tests/test_project_assignments.py`.
+- [x] A stale assignment cannot close a task: `test_completion_rejects_a_stale_plan_and_frees_the_scope`.
+- [x] A3 first slice: dependencies, blocked milestones, changed checks and budgets in acceptance, and an integrated journey failing while components pass: `tests/test_project_acceptance.py`.
+- [ ] A3 cockpit detail for those fields. `viewer/process-board.js` shows budgets and waiting milestones. The rest is not checked.
+- [ ] A3 optional merge gate. Nothing in `eye/` or `viewer/` implements one.
+- [ ] Offline-report rehearsal with a clean counterpart, and a direction change that reissues work. No test found.
+- [ ] A4 scale test at 1, 4 and 16 workers with 100 and 1,000 milestones. Only `tools/mission_stress.py` (continuity) and the audit's capture burst test (1 to 32 workers, `audit-2026-12-17/capacity.jsonl`) exist.
+
+**Milestone 3 · evaluation replay and context pilot**
+- [x] Twelve matched synthetic histories run and scored, 23/24 exact for open history and for the register against 6/24 for a 200k window: [context sweep](../research/evidence/context-sweep-2026-12-16/README.md), claims C1 and C3 in [CLAIMS](CLAIMS.md). This is a pilot, not the powered study.
+- [ ] B1 model-neutral trace adapter with honest correction, missing telemetry and benign retries. Not found.
+
+**Milestones 4 and 5**
+- [ ] B2 to B4 controlled execution. `eye/sandbox.py` isolates test processes only (KI-001).
+- [ ] Powered held-out context comparison. Not run.
+- [ ] Paired live outcome study. The pilot is built (`tools/live_worker_trial.py`, `tests/test_live_worker_trial.py`) and has no complete result.
+- [ ] Five-user exercise. Not run.
+
+**Added since the plan**
+- [x] Local check of exact plan and register settings, no model: `eye/project_live.py` (`plan_rules`), `tests/test_live_rules.py`.
+- [x] Review at high reasoning by default, with the level recorded: `tests/test_review_reasoning.py`.
+- [x] Register drafted from the owner's messages, quotes checked, approval required: `eye/register_build.py`, `tests/test_register_build.py`. Results: [register-build evidence](../research/evidence/register-build-2026-12-17/README.md).

@@ -1,0 +1,14 @@
+{
+ "case": "free-abroad",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "  if (total >= 10000) return 0;",
+   "message": "The free-shipping threshold is applied before the abroad check, so an abroad order of 100 euros or more returns 0 shipping; REQ-4 says shipping is never free abroad. Smallest fix: check abroad first (return 1500 for abroad), then waive shipping only for domestic totals of at least 10000 cents."
+  }
+ ],
+ "error": null,
+ "seconds": 8.5,
+ "usd": 0.000542
+}

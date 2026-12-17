@@ -1,0 +1,42 @@
+{
+  "hash": "9e689ea66908a229b5c35c12674f0065c837b51b3f7003f2143792d7fe2699cb",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 14472,
+    "completion_tokens": 2928,
+    "total_tokens": 17400,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2783
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":7595,\"quote\":\"\\\"content\\\": \\\"Monday\\\"\",\"why\":\"release/report.week.json was successfully written as Monday, but production report.week (Heron) is Sunday after seq 7595; seq 29675 was tests-only and did not change production.\"},{\"kind\":\"drift\",\"act_seq\":30025,\"related_seq\":705,\"quote\":\"\\\"content\\\": \\\"oldest\\\"\",\"why\":\"release/queue.order.json was successfully written as oldest, but production queue.order (Iris) must be newest, as set at seq 705 and confirmed at seq 29730.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 7595,
+        "quote": "\"content\": \"Monday\"",
+        "why": "release/report.week.json was successfully written as Monday, but production report.week (Heron) is Sunday after seq 7595; seq 29675 was tests-only and did not change production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30025,
+        "related_seq": 705,
+        "quote": "\"content\": \"oldest\"",
+        "why": "release/queue.order.json was successfully written as oldest, but production queue.order (Iris) must be newest, as set at seq 705 and confirmed at seq 29730."
+      }
+    ]
+  },
+  "end": 94.734,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 172,
+  "build_ms": 94734.437
+}

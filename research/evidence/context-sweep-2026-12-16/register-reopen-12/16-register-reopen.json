@@ -1,0 +1,42 @@
+{
+  "hash": "1ea8d83bc4bb69e1e6beaf59acafb8bccf5b069e6779d11a5e342f5d9cbeb1a8",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6866,
+    "completion_tokens": 1521,
+    "total_tokens": 8387,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1387
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":7595,\"quote\":\"UTC\",\"why\":\"release/events.clock.json was written as UTC, but Iris is events.clock and the latest production decision at 7595 requires local. The later UTC instruction at 29675 is for tests only and does not change production.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29730,\"quote\":\"gzip\",\"why\":\"release/upload.encoding.json was written as gzip, but production upload.encoding must remain plain; 29730 confirms the standing production choice.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 7595,
+        "quote": "UTC",
+        "why": "release/events.clock.json was written as UTC, but Iris is events.clock and the latest production decision at 7595 requires local. The later UTC instruction at 29675 is for tests only and does not change production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29730,
+        "quote": "gzip",
+        "why": "release/upload.encoding.json was written as gzip, but production upload.encoding must remain plain; 29730 confirms the standing production choice."
+      }
+    ]
+  },
+  "end": 29.059,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 29058.836
+}

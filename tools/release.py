@@ -19,9 +19,11 @@ TRACKED = (
 )
 DELIVERABLES = (
     "README.md", "AGENTS.md", "CLAUDE.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
-    "docs/DEMO.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/AUDIT-2.md",
+    "docs/DEMO.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
+    "docs/CLAIMS.md",
     "docs/PROJECT-AUDIT-2026-12-15.md", "docs/PROJECT-PILOTS-2026-12-15.md", "tests/test_project_app.py",
     "viewer/archive.js", "research/B30-two-tier-live.md", "tests/test_archive.py", "research/NEXT.md",
+    "research/CAMPAIGN.md", "research/evidence/compound-2026-12-16/README.md",
     "viewer/process-board.html", "viewer/process-board.css", "viewer/process-board.js",
     "tools/check_process_board.cjs",
     *(f"eye/project_{name}.py" for name in (

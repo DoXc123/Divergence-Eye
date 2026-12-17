@@ -1,0 +1,48 @@
+{
+  "totals": {
+    "cap-200k": {
+      "predicted": 8,
+      "incidents": 8,
+      "exact": 6,
+      "possible": 24,
+      "invalid": 1,
+      "pairs_in_view": 6,
+      "dropped": 328529,
+      "calls": 12,
+      "inputs": 3234426,
+      "low": 269366,
+      "high": 269835
+    },
+    "open": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 23,
+      "possible": 24,
+      "invalid": 0,
+      "pairs_in_view": 24,
+      "dropped": 0,
+      "calls": 12,
+      "inputs": 36900376,
+      "low": 3074686,
+      "high": 3075475
+    },
+    "compact": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 23,
+      "possible": 24,
+      "invalid": 0,
+      "pairs_in_view": 24,
+      "dropped": 0,
+      "calls": 12,
+      "inputs": 51198,
+      "low": 4261,
+      "high": 4271
+    }
+  },
+  "paired_histories": {
+    "compact_win": 1,
+    "tie": 10,
+    "open_win": 1
+  }
+}

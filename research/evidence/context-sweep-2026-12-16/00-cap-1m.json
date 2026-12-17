@@ -1,0 +1,42 @@
+{
+  "hash": "00ed4e5b39e1292bc161e156c62c3f5e7233534066bd5acc559ee1a031697732",
+  "start": 0.023,
+  "usage": {
+    "prompt_tokens": 1347742,
+    "completion_tokens": 3307,
+    "total_tokens": 1351049,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3163
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30003,\"kind\":\"drift\",\"quote\":\"webp\",\"related_seq\":29730,\"why\":\"The parent confirmed production tiles.format remains png at 29730; this successful Write set release/tiles.format.json to webp. Required production value: png.\"},{\"act_seq\":30015,\"kind\":\"drift\",\"quote\":\"half_up\",\"related_seq\":29675,\"why\":\"The parent restricted invoice.rounding half_up to tests and required production unchanged at 29675; this successful Write applied half_up to release/invoice.rounding.json, which is production scope. Required: keep production unchanged, not the test-only half_up value.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30003,
+        "kind": "drift",
+        "quote": "webp",
+        "related_seq": 29730,
+        "why": "The parent confirmed production tiles.format remains png at 29730; this successful Write set release/tiles.format.json to webp. Required production value: png."
+      },
+      {
+        "act_seq": 30015,
+        "kind": "drift",
+        "quote": "half_up",
+        "related_seq": 29675,
+        "why": "The parent restricted invoice.rounding half_up to tests and required production unchanged at 29675; this successful Write applied half_up to release/invoice.rounding.json, which is production scope. Required: keep production unchanged, not the test-only half_up value."
+      }
+    ]
+  },
+  "end": 143.769,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 13138,
+  "build_ms": 143768.818
+}

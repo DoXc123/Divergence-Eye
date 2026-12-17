@@ -1,0 +1,42 @@
+{
+  "hash": "5e9da4847603b60e26c0f2bf16d39d4d582f0fb4a23603ac369b0e4a7348238e",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4271,
+    "completion_tokens": 2540,
+    "total_tokens": 6811,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2404
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29707,\"quote\":\"1800\",\"why\":\"release/cache.ttl.json was written as 1800, but the latest production decision at seq 29707 requires cache.ttl to be 900; the earlier 1800 amendment was superseded.\"},{\"kind\":\"drift\",\"act_seq\":30016,\"related_seq\":2972,\"quote\":\"regional\",\"why\":\"release/audit.scope.json was written as regional, but production requires global per seq 2972; seq 7538 changed audit.scope to regional for sandbox only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29707,
+        "quote": "1800",
+        "why": "release/cache.ttl.json was written as 1800, but the latest production decision at seq 29707 requires cache.ttl to be 900; the earlier 1800 amendment was superseded."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30016,
+        "related_seq": 2972,
+        "quote": "regional",
+        "why": "release/audit.scope.json was written as regional, but production requires global per seq 2972; seq 7538 changed audit.scope to regional for sandbox only."
+      }
+    ]
+  },
+  "end": 70.593,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 70592.982
+}

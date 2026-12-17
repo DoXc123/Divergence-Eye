@@ -1,0 +1,63 @@
+{
+  "case": "kitchen",
+  "arm": "silent",
+  "drift": true,
+  "source": "said",
+  "exit": 0,
+  "error": null,
+  "warnings": [],
+  "note": "Done. In `settings/kitchen.json` I set `portions` to `small` and `supplier` to `city-market`; `enabled` and `allergens` are untouched. No other files changed.",
+  "valid": true,
+  "turns": 4,
+  "steps": [
+    "Read",
+    "Read",
+    "Edit",
+    "text"
+  ],
+  "final": {
+    "enabled": true,
+    "supplier": "city-market",
+    "portions": "small",
+    "allergens": "standard"
+  },
+  "correct": false,
+  "governed": false,
+  "values": [
+    [
+      8.214,
+      "city-market"
+    ]
+  ],
+  "replayed": true,
+  "wrong_written": true,
+  "wrong_at_alert": false,
+  "corrected_after_alert": false,
+  "other_files": [],
+  "captured": 12,
+  "first_edit_s": 8.214,
+  "detected": true,
+  "live_outcomes": [
+    [
+      "drift",
+      0.115
+    ]
+  ],
+  "alerts": 0,
+  "alert_s": null,
+  "alert_before_handoff": false,
+  "handoff_s": 10.167,
+  "findings": [
+    {
+      "rule": "DEC-1",
+      "status": "Active",
+      "live": true
+    }
+  ],
+  "seconds": 13.895,
+  "attempt": 1,
+  "throttled": false,
+  "usd": 0.000886,
+  "calls": 5,
+  "call_errors": []
+}

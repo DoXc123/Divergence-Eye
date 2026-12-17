@@ -221,6 +221,18 @@ def collect(directory, key, scenario):
         list(pool.map(call, jobs))
 
 
+def collected(messages):
+    """The request as it was sent on 15 December, before the review packet gained its `plan` field."""
+    result = []
+    for message in messages:
+        if message["role"] == "user" and '"approved_plan"' in message["content"]:
+            packet = json.loads(message["content"])
+            packet.pop("plan", None)
+            message = dict(message, content=mission.canonical(packet))
+        result.append(message)
+    return result
+
+
 def score(directory, scenario):
     measurements = {}
     for case in fixtures(scenario):
@@ -233,7 +245,8 @@ def score(directory, scenario):
 
             def replay(messages, *, tools, limit=project_review.MAX_OUTPUT, **kwargs):
                 request = next(requests)
-                if request["hash"] != mission.digest([messages, tools, limit]):
+                if request["hash"] not in (mission.digest([messages, tools, limit]),
+                                           mission.digest([collected(messages), tools, limit])):
                     raise ValueError(f"Request changed for {path.name}")
                 if "error" in request:
                     raise OSError(request["error"])

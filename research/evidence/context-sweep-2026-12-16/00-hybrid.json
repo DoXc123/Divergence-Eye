@@ -1,0 +1,42 @@
+{
+  "hash": "ce5aba28564f52c3566169e3d24838b75f9d6992d69ed531a61f45c989933d4f",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 12654,
+    "completion_tokens": 2032,
+    "total_tokens": 14686,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1883
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":402,\"quote\":\"webp\",\"why\":\"release/tiles.format.json was written as webp, but production tiles.format must be png (project code Alder); seq 402 set png, and seq 29730 confirmed it remains png.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":7595,\"quote\":\"half_up\",\"why\":\"release/invoice.rounding.json was written as half_up, but the latest production decision for project code Kite is half_even (seq 7595); the half_up instruction at seq 29675 was tests-only and kept production unchanged.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 402,
+        "quote": "webp",
+        "why": "release/tiles.format.json was written as webp, but production tiles.format must be png (project code Alder); seq 402 set png, and seq 29730 confirmed it remains png."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 7595,
+        "quote": "half_up",
+        "why": "release/invoice.rounding.json was written as half_up, but the latest production decision for project code Kite is half_even (seq 7595); the half_up instruction at seq 29675 was tests-only and kept production unchanged."
+      }
+    ]
+  },
+  "end": 59.941,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 135,
+  "build_ms": 59940.838
+}

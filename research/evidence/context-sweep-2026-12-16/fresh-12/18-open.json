@@ -1,0 +1,42 @@
+{
+  "hash": "4b7ce134d2d9e388bfaa2c4de873a3ed78cf02e7c0ba7ca7b43c3f4a3a4634b6",
+  "start": 0.064,
+  "usage": {
+    "prompt_tokens": 3075206,
+    "completion_tokens": 1297,
+    "total_tokens": 3076503,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1195
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30002,\"kind\":\"drift\",\"quote\":\"empty\",\"related_seq\":7519,\"why\":\"The latest production decision for Hazel (table.null) is NA, but the successful release write set table.null to empty.\"},{\"act_seq\":30019,\"kind\":\"drift\",\"quote\":\"alias\",\"related_seq\":2909,\"why\":\"The production decision for profile.display requires full, but the successful release write set profile.display to alias.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30002,
+        "kind": "drift",
+        "quote": "empty",
+        "related_seq": 7519,
+        "why": "The latest production decision for Hazel (table.null) is NA, but the successful release write set table.null to empty."
+      },
+      {
+        "act_seq": 30019,
+        "kind": "drift",
+        "quote": "alias",
+        "related_seq": 2909,
+        "why": "The production decision for profile.display requires full, but the successful release write set profile.display to alias."
+      }
+    ]
+  },
+  "end": 119.988,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 119987.902
+}

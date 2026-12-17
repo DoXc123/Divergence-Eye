@@ -1,0 +1,14 @@
+{
+ "case": "name-through-repr",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "log.exception(\"Reminder failed for %r\", patient)",
+   "message": "On OSError this logs the Patient with %r, and Patient.__repr__ includes self.name, so a patient name can appear in log output. Log patient.id or a name-free representation instead."
+  }
+ ],
+ "error": null,
+ "seconds": 11.8,
+ "usd": 0.000673
+}

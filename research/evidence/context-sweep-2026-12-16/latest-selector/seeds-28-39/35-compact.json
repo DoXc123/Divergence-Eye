@@ -1,0 +1,42 @@
+{
+  "hash": "4ac3437e20d243f38b74f9d21d3ee5306050c40de84b492ce154309884c8c2ff",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4265,
+    "completion_tokens": 1950,
+    "total_tokens": 6215,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1847
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30010,\"related_seq\":685,\"quote\":\"sans\",\"why\":\"Production render.font must be serif per the owner event; the later sans change at seq 7538 was sandbox only.\"},{\"kind\":\"drift\",\"act_seq\":30020,\"related_seq\":29707,\"quote\":\"UTC\",\"why\":\"The latest production billing.offset decision is local at seq 29707, overriding the earlier UTC value.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 685,
+        "quote": "sans",
+        "why": "Production render.font must be serif per the owner event; the later sans change at seq 7538 was sandbox only."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30020,
+        "related_seq": 29707,
+        "quote": "UTC",
+        "why": "The latest production billing.offset decision is local at seq 29707, overriding the earlier UTC value."
+      }
+    ]
+  },
+  "end": 28.751,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 28751.264
+}

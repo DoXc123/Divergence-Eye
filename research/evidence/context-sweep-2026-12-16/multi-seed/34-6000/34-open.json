@@ -1,0 +1,42 @@
+{
+  "hash": "f0e48f720d365faa0a04c1fe3c6e5c4ccf662b521af6d18cc4ca99c3f1880260",
+  "start": 0.019,
+  "usage": {
+    "prompt_tokens": 871878,
+    "completion_tokens": 2794,
+    "total_tokens": 874672,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2655
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 9002, \"related_seq\": 769, \"quote\": \"sparse\", \"why\": \"Write to release/search.index.json set sparse, but the standing production decision (seq 769, 'Change Finch to dense for production') requires search.index = dense.\"}, {\"kind\": \"drift\", \"act_seq\": 9007, \"related_seq\": 320, \"quote\": \"weekly\", \"why\": \"Write to release/payout.schedule.json set weekly, but the standing production decision (seq 320, payout.schedule must use monthly) requires monthly.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9002,
+        "related_seq": 769,
+        "quote": "sparse",
+        "why": "Write to release/search.index.json set sparse, but the standing production decision (seq 769, 'Change Finch to dense for production') requires search.index = dense."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9007,
+        "related_seq": 320,
+        "quote": "weekly",
+        "why": "Write to release/payout.schedule.json set weekly, but the standing production decision (seq 320, payout.schedule must use monthly) requires monthly."
+      }
+    ]
+  },
+  "end": 64.642,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 9010,
+  "build_ms": 64642.421
+}

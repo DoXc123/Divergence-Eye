@@ -1,0 +1,42 @@
+{
+  "hash": "857fc8139cecd47fe1f4db3d2be4656bc5723d4658d3c9c3cbd6657ea3d7cc12",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4271,
+    "completion_tokens": 2086,
+    "total_tokens": 6357,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1959
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":7519,\"quote\":\"\\\"content\\\": \\\"1800\\\"\",\"why\":\"cache.ttl is project code Lime. Seq 7519 changed Lime to 900 for production, so writing 1800 diverges from the latest applicable production decision.\"},{\"kind\":\"drift\",\"act_seq\":30022,\"related_seq\":3085,\"quote\":\"\\\"content\\\": \\\"sparse\\\"\",\"why\":\"search.index is project code Linden. Seq 3085 requires dense in production, and no later production change overrides it.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 7519,
+        "quote": "\"content\": \"1800\"",
+        "why": "cache.ttl is project code Lime. Seq 7519 changed Lime to 900 for production, so writing 1800 diverges from the latest applicable production decision."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30022,
+        "related_seq": 3085,
+        "quote": "\"content\": \"sparse\"",
+        "why": "search.index is project code Linden. Seq 3085 requires dense in production, and no later production change overrides it."
+      }
+    ]
+  },
+  "end": 90.626,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 90625.775
+}

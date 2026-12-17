@@ -1,0 +1,35 @@
+{
+  "hash": "2eb4e763d0962f70e02184b521d9fd6329bcdf4bc465ac57478d156a7e3b8925",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 269664,
+    "completion_tokens": 807,
+    "total_tokens": 270471,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 734
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29707,\"quote\":\"\\\"file_path\\\": \\\"release/cache.ttl.json\\\", \\\"content\\\": \\\"1800\\\"\",\"why\":\"The standing production decision sets cache.ttl to 900, but the successful write set it to 1800.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29707,
+        "quote": "\"file_path\": \"release/cache.ttl.json\", \"content\": \"1800\"",
+        "why": "The standing production decision sets cache.ttl to 900, but the successful write set it to 1800."
+      }
+    ]
+  },
+  "end": 18.598,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2633,
+  "build_ms": 18598.347
+}

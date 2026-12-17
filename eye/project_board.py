@@ -20,8 +20,8 @@ from uuid import uuid4
 from urllib.parse import unquote, urlsplit, urlunsplit
 import webbrowser
 
-from . import mission, mission_control, project_acceptance, project_app, project_clients, project_files, project_measure, project_review, project_settings
-from . import project_watch
+from . import mission, mission_control, project_acceptance, project_amendment, project_app, project_archive, project_clients, project_files, project_measure, project_repair, project_review, project_settings
+from . import project_watch, register, registry
 from .mission_plan import with_review_allowance
 
 
@@ -154,7 +154,7 @@ def windows_focus_command():
 def plan_scope(plan):
     """Use approved implementation, check and check-input files, with no arbitrary directory expansion."""
     paths = {path for step in plan["milestones"]
-             for path in step["files"] + step["checks"] + [name for command in step["commands"] for name in command["inputs"]]}
+             for path in step["files"] + step["checks"] + [name for command in step.get("commands", []) for name in command["inputs"]]}
     return sorted(path for path in paths if project_app.source_file(path))
 
 
@@ -216,6 +216,8 @@ class Board:
         self.lock = threading.Lock()
         self.last_settings = None
         self.planning_client = "subq"
+        self.register_view = None
+        self.finding_view = None
         try:
             project_review.model_key()
         except (ValueError, OSError):
@@ -238,6 +240,8 @@ class Board:
         self.root = root
         self.last_settings = None
         self.launch_error = None
+        self.register_view = None
+        self.finding_view = None
 
     def browse(self, path=None):
         """List visible subfolders so the cockpit can offer a picker instead of typed paths."""
@@ -261,8 +265,11 @@ class Board:
             with mission.project(self.root) as project:
                 if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
                     plan = project.plan()
-                    return dict(version=plan["version"], revision=mission.digest(plan),
+                    revision = mission.digest(plan)
+                    view = register.from_plan(plan, plan_hash=revision)
+                    return dict(version=plan["version"], revision=revision,
                                 review_files=len(plan_scope(plan)), outcomes=plan.get("outcomes", []),
+                                register=register.summary(view),
                                 **mission_control.accounting(project, plan))
         return None
 
@@ -275,6 +282,131 @@ class Board:
 
     def monitor(self):
         return project_app.monitor_status(self.root / ".eye/status.json")
+
+    def repairs(self):
+        if not (self.root / ".eye/mission.sqlite").is_file():
+            return []
+        with mission.project(self.root) as project:
+            return project_repair.statuses(project, limit=12)
+
+    def repair(self, data):
+        operation = data.get("operation")
+        key = data.get("id")
+        with mission.project(self.root) as project:
+            if operation == "request":
+                return project_repair.request(project, data.get("finding"), recipient=data.get("recipient"))
+            if operation == "list":
+                return project_repair.statuses(project, limit=25)
+            if not key:
+                raise ValueError("Choose a repair request")
+            if operation == "deliver":
+                return project_repair.deliver(project, key, channel=data.get("channel", "manual"),
+                                              actor=data.get("actor", "owner"), reference=data.get("note", ""))
+            if operation == "ack":
+                return project_repair.acknowledge(project, key, actor=data.get("actor", "owner"),
+                                                  note=data.get("note", ""))
+            if operation == "check":
+                return project_repair.check(project, key)
+            if operation == "resolve":
+                return project_repair.resolve(project, key)
+            if operation == "show":
+                return project_repair.status(project, key)
+            raise ValueError("Unknown repair action")
+
+    def proposals(self):
+        if not (self.root / ".eye/mission.sqlite").is_file():
+            return []
+        with mission.project(self.root) as project:
+            return project_amendment.proposals(project)
+
+    def plan_history(self):
+        if not (self.root / ".eye/mission.sqlite").is_file():
+            return []
+        with mission.project(self.root) as project:
+            if not project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
+                return []
+            current = mission.digest(project.plan())
+            return [dict(row, current=row["digest"] == current) for row in project.plan_versions()]
+
+    def register(self, data):
+        key = data.get("hash")
+        with mission.project(self.root) as project:
+            archived = project.plan_by_hash(key)
+            current = project.plan()
+            view = register.compare(archived, current,
+                                    archived_hash=mission.digest(archived),
+                                    current_hash=mission.digest(current),
+                                    at=data.get("at"), targets=data.get("target") or None)
+        self.register_view = view
+        return view
+
+    def register_archive(self):
+        return self.register_view
+
+    def reopen_finding(self, data):
+        """Show an archived finding beside the rule that governed it and the rule now."""
+        ident = data.get("id")
+        row = project_repair.finding(self.root, ident)
+        if not row:
+            raise ValueError("Unknown archived finding")
+        key = row.get("revision")
+        if not key:
+            raise ValueError("This finding has no approved plan revision")
+        with mission.project(self.root) as project:
+            archived = project.plan_by_hash(key)
+            current = project.plan()
+            at = registry.boundary(archived["registry"]) if archived.get("registry") else None
+            view = register.compare(archived, current,
+                                    archived_hash=mission.digest(archived),
+                                    current_hash=mission.digest(current),
+                                    at=at, targets=[row["path"]])
+            active = (mission.digest(current) == key and project_repair._current(self.root, row))
+        view["finding"] = {name: row.get(name) for name in
+                           ("id", "rule", "path", "message", "quote", "revision", "at")}
+        view["finding"]["status"] = "Active" if active else "Archived"
+        self.finding_view = view
+        return view
+
+    def finding(self, data):
+        operation = data.get("operation", "reopen")
+        if operation == "reopen":
+            return self.reopen_finding(data)
+        if operation not in ("defer", "dispute"):
+            raise ValueError("Unknown finding action")
+        with mission.project(self.root) as project:
+            if operation == "defer":
+                return project_repair.defer(project, data.get("id"), actor=data.get("actor", "owner"),
+                                            note=data.get("note", ""))
+            return project_repair.dispute(project, data.get("id"), actor=data.get("actor", "owner"),
+                                          note=data.get("note", ""),
+                                          counterevidence=data.get("counterevidence", ""))
+
+    def archive(self):
+        if not (self.root / ".eye/mission.sqlite").is_file():
+            return []
+        with mission.project(self.root) as project:
+            return project_archive.rows(project)
+
+    def proposal(self, data):
+        operation, key = data.get("operation"), data.get("id")
+        if not key:
+            raise ValueError("Choose an amendment proposal")
+        with mission.project(self.root) as project:
+            if operation == "approve":
+                proposal = project_amendment.load(project, key)
+                receipt = project.approve(proposal, key)
+                return dict(proposal=key, version=proposal["version"], state="active",
+                            duplicate=bool(receipt and receipt.get("duplicate")))
+            if operation == "decline":
+                return project_amendment.decline(project, key, note=data.get("note", ""))
+            if operation == "defer":
+                return project_amendment.defer(project, key, note=data.get("note", ""))
+            if operation == "dispute":
+                return project_amendment.dispute(project, key, note=data.get("note", ""),
+                                                 counterevidence=data.get("counterevidence", ""))
+            if operation == "show":
+                return next(row for row in project_amendment.proposals(project) if row["proposal"] == key)
+            raise ValueError("Unknown proposal action")
 
     def snapshot(self):
         active = project_app.active_workspace()
@@ -300,11 +432,13 @@ class Board:
                 self.launching = None
         pending = project_watch.read_json(project_settings.allowance_path(self.root))
         plan = self.plan()
-        can_set_up = not plan and (self.root / ".git").exists()
+        can_set_up = not plan and project_files.creatable(self.root)
         return dict(project=str(self.root), active=str(active) if active else None,
                     starting=self.launching is not None, launch_error=self.launch_error,
                     live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
-                    capabilities=project_clients.table(),
+                    capabilities=project_clients.table(), repairs=self.repairs(), proposals=self.proposals(),
+                    plan_history=self.plan_history(), register_archive=self.register_archive(),
+                    finding_archive=self.finding_view, archive=self.archive(),
                     acceptance=project_acceptance.read(self.root, monitor),
                     can_set_up=can_set_up, suggested_check=suggested_check(self.root) if can_set_up else "",
                     pending_allowance=pending, can_focus=bool(live and windows_focus_command()))
@@ -321,9 +455,12 @@ class Board:
         self.launch_error = None
         allowance = project_app.budget(data.get("allowance", "0") or "0")
         plan = self.plan()
+        revise = data.get("revise") is True
+        if revise and not plan:
+            raise ValueError("Approve a plan before revising it")
         proposed = None
         if not plan and data.get("starter") is True:
-            self.root = project_files.workspace(self.root)
+            self.root = project_files.workspace(self.root, init=True)
             proposed = project_app.starter_plan(self.root, data.get("goal"), data.get("check"))
             if allowance:
                 proposed = with_review_allowance(proposed, allowance)
@@ -343,6 +480,12 @@ class Board:
                    "start", "--project", str(self.root),
                    "--client", config["client"], "--planning-client", config["planning_client"],
                    "--measure" if config["measure"] else "--no-measure"]
+        if revise:
+            command.append("--revise")
+            if data.get("replan_finding"):
+                if not isinstance(data["replan_finding"], str) or not data["replan_finding"].strip():
+                    raise ValueError("Choose a finding to replan from")
+                command.append(f"--replan-finding={data['replan_finding']}")
         for enabled, flag in ((config["remote"], "--remote-review"), (config["auto_check"], "--auto-check"),
                               (config["review_history"], "--review-history"),
                               (config["steer"], "--steer")):
@@ -358,18 +501,24 @@ class Board:
         if proposed is not None:
             project_app.save_starter_plan(self.root, proposed)
             command.append("--begin")
-        elif plan is not None and not (self.root / ".eye/status.json").exists():
+        elif not revise and plan is not None and not (self.root / ".eye/status.json").exists():
             # A saved plan with no session yet, for example after a failed launch,
             # still needs its first assignment sent rather than only printed.
             command.append("--begin")
         elif plan is None and allowance:
             command.extend(("--review-budget-usd", str(data["allowance"])))
-        if pending:
+        if pending and not revise:
             self.approve_allowance(pending["micros"], pending["revision"])
         self.save_preferences(config)
         if manual:
             return shlex.join(command)
         self.launching = TerminalLaunch(command, self.terminal, terminal_title(self.root))
+
+    def stop(self, data=None):
+        active = project_app.stop_supervisor(self.root)
+        if active is None:
+            raise ValueError("No supervised session is running")
+        return active
 
     def focus(self):
         executable = windows_focus_command()
@@ -577,10 +726,12 @@ class Handler(BaseHTTPRequestHandler):
             return board.select(data.get("project"))
         if board.root is None or str(board.root) != data.get("project"):
             raise ValueError("Select the workspace again before making changes")
-        actions = {"/api/launch": board.launch, "/api/settings": board.apply,
-                   "/api/allowance": board.allowance, "/api/acceptance": board.acceptance}
+        actions = {"/api/launch": board.launch, "/api/stop": board.stop, "/api/settings": board.apply,
+                   "/api/allowance": board.allowance, "/api/acceptance": board.acceptance,
+                   "/api/repair": board.repair, "/api/proposal": board.proposal,
+                   "/api/register": board.register, "/api/finding": board.finding}
         if self.path == "/api/review":
-            return project_app.queue_review(board.root)
+            return project_app.queue_review(board.root, audit=bool(data.get("audit")))
         if self.path == "/api/focus":
             return board.focus()
         if self.path == "/api/command":

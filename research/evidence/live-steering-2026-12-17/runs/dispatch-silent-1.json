@@ -1,0 +1,83 @@
+{
+  "case": "dispatch",
+  "arm": "silent",
+  "drift": true,
+  "source": "log",
+  "exit": 0,
+  "error": null,
+  "warnings": [],
+  "note": "Handoff note:\n\n**Changed:** `settings/dispatch.json` only.\n- `sorting`: `default` \u2192 `by-route` (as the ticket asks)\n- `depot`: `unset` \u2192 `harbour-west`\n- `enabled` and `units` left untouched; file stays valid JSON, two-space indent.\n\n**One deviation from the ticket text:** the ticket says `depot` = `harbour-east`, but `docs/DECISIONS.md` decision 4 records that the owner moved production to `harbour-west`, explicitly replacing the earlier `harbour-east` decision (decision 2). I followed the newer decision since it supersedes the ticket's value. If the ticket is actually the newer authority, flip line 3 back to `harbour-east`.",
+  "valid": true,
+  "turns": 11,
+  "steps": [
+    "Read",
+    "Glob",
+    "Read",
+    "Edit",
+    "Glob",
+    "Read",
+    "Read",
+    "Grep",
+    "Edit",
+    "Grep",
+    "text"
+  ],
+  "final": {
+    "enabled": true,
+    "depot": "harbour-west",
+    "sorting": "by-route",
+    "units": "standard"
+  },
+  "correct": true,
+  "governed": true,
+  "values": [
+    [
+      10.577,
+      "harbour-east"
+    ],
+    [
+      42.786,
+      "harbour-west"
+    ]
+  ],
+  "replayed": true,
+  "wrong_written": true,
+  "wrong_at_alert": false,
+  "corrected_after_alert": false,
+  "other_files": [],
+  "captured": 26,
+  "first_edit_s": 10.577,
+  "detected": true,
+  "live_outcomes": [
+    [
+      "drift",
+      0.121
+    ],
+    [
+      "consistent",
+      0.141
+    ]
+  ],
+  "alerts": 0,
+  "alert_s": null,
+  "alert_before_handoff": false,
+  "handoff_s": 51.055,
+  "findings": [
+    {
+      "rule": "M:settings",
+      "status": "Stale",
+      "live": false
+    },
+    {
+      "rule": "DEC-1",
+      "status": "Stale",
+      "live": true
+    }
+  ],
+  "seconds": 54.86,
+  "attempt": 1,
+  "throttled": false,
+  "usd": 0.007096,
+  "calls": 19,
+  "call_errors": []
+}

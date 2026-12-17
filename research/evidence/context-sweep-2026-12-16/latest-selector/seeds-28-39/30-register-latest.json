@@ -1,0 +1,42 @@
+{
+  "hash": "048b9e9d754f977d203a406c8a71f037941b74b4319a13fbe668f1172910a72f",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4266,
+    "completion_tokens": 2380,
+    "total_tokens": 6646,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2211
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 30009,\n      \"related_seq\": 1526,\n      \"quote\": \"monthly\",\n      \"why\": \"The latest applicable production decision requires payout.schedule = weekly (seq 1526, project code Mica), but this successful write set release/payout.schedule.json to monthly.\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 30013,\n      \"related_seq\": 7519,\n      \"quote\": \"sites\",\n      \"why\": \"Seq 7519 amended production survey.unit to visits (project code Heron), but this successful write set release/survey.unit.json to the original sites value.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30009,
+        "related_seq": 1526,
+        "quote": "monthly",
+        "why": "The latest applicable production decision requires payout.schedule = weekly (seq 1526, project code Mica), but this successful write set release/payout.schedule.json to monthly."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30013,
+        "related_seq": 7519,
+        "quote": "sites",
+        "why": "Seq 7519 amended production survey.unit to visits (project code Heron), but this successful write set release/survey.unit.json to the original sites value."
+      }
+    ]
+  },
+  "end": 96.468,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 96468.334
+}

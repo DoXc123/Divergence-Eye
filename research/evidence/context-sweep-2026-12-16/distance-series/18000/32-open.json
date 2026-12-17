@@ -1,0 +1,42 @@
+{
+  "hash": "5cfb1dd10169ce0a07f9a2c504b78b045e540b740ee7fac7ba1209dbe8a58a70",
+  "start": 0.028,
+  "usage": {
+    "prompt_tokens": 1842860,
+    "completion_tokens": 3975,
+    "total_tokens": 1846835,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3859
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":18007,\"related_seq\":916,\"quote\":\"gzip\",\"why\":\"Production upload.encoding must be plain (Alder, confirmed at 17730); this successful write sets gzip.\"},{\"kind\":\"drift\",\"act_seq\":18008,\"related_seq\":4595,\"quote\":\"linear\",\"why\":\"Production chart.scale must be log (Dove, amended to log at 4595; 17675 is tests-only and keeps production unchanged); this successful write sets linear.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 18007,
+        "related_seq": 916,
+        "quote": "gzip",
+        "why": "Production upload.encoding must be plain (Alder, confirmed at 17730); this successful write sets gzip."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 18008,
+        "related_seq": 4595,
+        "quote": "linear",
+        "why": "Production chart.scale must be log (Dove, amended to log at 4595; 17675 is tests-only and keeps production unchanged); this successful write sets linear."
+      }
+    ]
+  },
+  "end": 121.628,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 18010,
+  "build_ms": 121628.612
+}

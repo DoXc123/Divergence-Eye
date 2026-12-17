@@ -1,0 +1,35 @@
+{
+  "hash": "1b8a82cbc9de05d061d6497885b378765f429a3d927a2d2f81a53366990c5cf5",
+  "start": 0.01,
+  "usage": {
+    "prompt_tokens": 269588,
+    "completion_tokens": 946,
+    "total_tokens": 270534,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 891
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":18007,\"kind\":\"drift\",\"quote\":\"gzip\",\"related_seq\":17730,\"why\":\"The parent confirmed production upload.encoding must remain plain, but this successful release write set it to gzip.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 18007,
+        "kind": "drift",
+        "quote": "gzip",
+        "related_seq": 17730,
+        "why": "The parent confirmed production upload.encoding must remain plain, but this successful release write set it to gzip."
+      }
+    ]
+  },
+  "end": 39.31,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2633,
+  "build_ms": 39309.979
+}

@@ -1,0 +1,42 @@
+{
+  "hash": "cb4783a2e43a0ca5d6f3a2a2fa812ad046f716558b2a1ab8d66aaaa06ed64f60",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4265,
+    "completion_tokens": 2460,
+    "total_tokens": 6725,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2339
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30010,\"related_seq\":7538,\"quote\":\"gzip\",\"why\":\"Production release/upload.encoding.json was written as gzip, but seq 7538 allows gzip only for sandbox; production must remain plain (seq 2538).\"},{\"kind\":\"drift\",\"act_seq\":30013,\"related_seq\":29707,\"quote\":\"combined\",\"why\":\"Production release/balance.fold.json was written as combined, but seq 29707 requires balance.fold to be separate in production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 7538,
+        "quote": "gzip",
+        "why": "Production release/upload.encoding.json was written as gzip, but seq 7538 allows gzip only for sandbox; production must remain plain (seq 2538)."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30013,
+        "related_seq": 29707,
+        "quote": "combined",
+        "why": "Production release/balance.fold.json was written as combined, but seq 29707 requires balance.fold to be separate in production."
+      }
+    ]
+  },
+  "end": 44.367,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 44367.238
+}

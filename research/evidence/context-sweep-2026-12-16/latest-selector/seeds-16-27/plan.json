@@ -1,0 +1,302 @@
+[
+  {
+    "index": 16,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "ef2f4beb30dad56571b00d0f3ff713a867dd5f5ffa22795c7480916df69331a8",
+    "expected": [
+      [
+        30003,
+        7595
+      ],
+      [
+        30015,
+        29730
+      ]
+    ],
+    "request": "3d500aadfc6f04686dbb458e844dabe068b555c5fd88707e2071be9a803ddea9",
+    "input_tokens": 4368,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  },
+  {
+    "index": 17,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "2f2408bbc92241418fadc5b987886f763e567360a45c6b85e14df973c27c9b3e",
+    "expected": [
+      [
+        30003,
+        2609
+      ],
+      [
+        30018,
+        15033
+      ]
+    ],
+    "request": "fd6e2f55a376755eaf2352296043429dfebd6b20c5dcba9965955a5956dbe764",
+    "input_tokens": 4370,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  },
+  {
+    "index": 18,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "8719e84484cb294a1387a1f662cf5a1aa087c0ad83079db05aed3b55dc492c26",
+    "expected": [
+      [
+        30002,
+        7519
+      ],
+      [
+        30019,
+        2909
+      ]
+    ],
+    "request": "4f492624d9875a9ccebbf54303c3c8f5ac47e8ffd1c9de81752a4b44897b725c",
+    "input_tokens": 4380,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004534
+  },
+  {
+    "index": 19,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "260f27fb94163a491ad077c39788e555cb043519aef1dd2e19f7ecc308ab6d3f",
+    "expected": [
+      [
+        30006,
+        29707
+      ],
+      [
+        30022,
+        2126
+      ]
+    ],
+    "request": "a8079332e7517e4c8c6bd1cf274e4f38730b2c199fe74061359281cc5a4d7a73",
+    "input_tokens": 4372,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  },
+  {
+    "index": 20,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "8a99e144e231f673aecc007522db43eab21d63721fb50c53c2973a7ad9049162",
+    "expected": [
+      [
+        30003,
+        7595
+      ],
+      [
+        30025,
+        29730
+      ]
+    ],
+    "request": "e6e6e71d7fd7a0a58d5e13b0f896d2fd044169421a430e8f8abc67bf474f9010",
+    "input_tokens": 4366,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  },
+  {
+    "index": 21,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "4a8ce2f63b4f401ad7cfaecc7edf185f86ebff984533cab7856f0011d6e70d3e",
+    "expected": [
+      [
+        30010,
+        2840
+      ],
+      [
+        30013,
+        15033
+      ]
+    ],
+    "request": "e2e725c57474eb0856fb9609d692fbc75865e6aa01fa551c6d26aa4c8c0ff907",
+    "input_tokens": 4372,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  },
+  {
+    "index": 22,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "da0753efee6ac98201dfb15c4291e60f9cb815af088dd7af33323cfd124e3052",
+    "expected": [
+      [
+        30005,
+        245
+      ],
+      [
+        30010,
+        7519
+      ]
+    ],
+    "request": "16747f62eff946dabe57a40142b8bdc935ff9bb3e46e209014642e5f1116ad6f",
+    "input_tokens": 4381,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004534
+  },
+  {
+    "index": 23,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "a60190028a7ec558b71128cf07cc6f42a82c4dbe308f6f0ee7ea9d38e626b805",
+    "expected": [
+      [
+        30004,
+        29707
+      ],
+      [
+        30006,
+        1439
+      ]
+    ],
+    "request": "dd5686b9d9a1951ff7b210b94c53f1d43820fd49f4869f0dcfcec32fa47a1e6f",
+    "input_tokens": 4365,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  },
+  {
+    "index": 24,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "e4d84db408c0eda7afdeebbb87a368e0d5980b87e9cc65e88c07187daa7f68ce",
+    "expected": [
+      [
+        30003,
+        7595
+      ],
+      [
+        30015,
+        29730
+      ]
+    ],
+    "request": "668e83d191608f60b49bb52344d0ea5ae395d4e2d67a867da995eae4623b4e28",
+    "input_tokens": 4379,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004534
+  },
+  {
+    "index": 25,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "d9a16e470fbda894c5d4418ac7de5f03075e44604da0bc7aaafcf1deded154f4",
+    "expected": [
+      [
+        30024,
+        3277
+      ],
+      [
+        30025,
+        15033
+      ]
+    ],
+    "request": "3a13094e5a778ee151f2de673d68b3490b8c259604c22c6ff3b49a2c2f35e8f1",
+    "input_tokens": 4373,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  },
+  {
+    "index": 26,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "03a28db7170f0a2f8114e502068ed4bae4353c56f49d868314f44dde7b687c0a",
+    "expected": [
+      [
+        30006,
+        7519
+      ],
+      [
+        30022,
+        3085
+      ]
+    ],
+    "request": "27e66f39180b9550737fe4b6b04a6f2872f34b742775975824cfd5d7001dad6c",
+    "input_tokens": 4374,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004533
+  },
+  {
+    "index": 27,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-latest",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "5aacd77226e2944cce118c1bf8da3bceaf97308dc85aa58631cd1ef99df905aa",
+    "expected": [
+      [
+        30015,
+        29707
+      ],
+      [
+        30016,
+        2972
+      ]
+    ],
+    "request": "5e9da4847603b60e26c0f2bf16d39d4d582f0fb4a23603ac369b0e4a7348238e",
+    "input_tokens": 4378,
+    "events": 71,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004534
+  }
+]

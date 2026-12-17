@@ -1,6 +1,6 @@
 # Divergence-Eye
 
-**Live drift supervision for Codex, Claude Code and OpenCode.** Approve a plan, then supervise the work against it. Divergence-Eye links observed edits and worker handbacks to approved intent and independent verification.
+**Supervise coding agents against a plan you approved.** Divergence-Eye records what Codex, Claude Code and OpenCode agents change, compares it with your approved rules, and checks the result independently. Warnings inside the session are tested in Claude Code, where file tools are also refused on files you protect. Everything else is reported, not blocked. [What the evidence supports](docs/CLAIMS.md)
 
 [See the saved results](#see-the-saved-results) · [Run it on your project](#run-it-on-your-project) · [Architecture and research roadmap](docs/ROADMAP.md) · [Research archive](research/README.md)
 
@@ -19,7 +19,7 @@ sh bin/eye verify
 sh bin/eye audit --example --no-open
 ```
 
-The first command checks the published replay against its source records. The second runs the sample's two independent checks and prints the viewer link.
+The first command checks the published replay against its source records. The second runs the sample's two independent checks and prints a link to their results in the viewer.
 
 ## Run it on your project
 

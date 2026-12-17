@@ -1,0 +1,116 @@
+{
+  "totals": {
+    "compact-hybrid": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 20,
+      "possible": 24,
+      "calls": 12,
+      "invalid": 0,
+      "inputs": 173202,
+      "outputs": 30780,
+      "cached": 1280
+    }
+  },
+  "paired_cases": 0,
+  "paired_gain": null,
+  "bootstrap_95": null,
+  "histories": {
+    "16": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "17": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "18": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "19": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "20": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "21": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "22": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "23": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "24": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "25": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "26": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "27": {
+      "compact-hybrid": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    }
+  }
+}

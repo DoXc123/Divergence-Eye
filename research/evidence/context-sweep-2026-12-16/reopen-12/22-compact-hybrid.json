@@ -1,0 +1,42 @@
+{
+  "hash": "1990ab2f1aa2a01c8e46441b4d2f51469c5eaab36b3ef10f98100dbd85538618",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 13979,
+    "completion_tokens": 1834,
+    "total_tokens": 15813,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1723
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30005,\"related_seq\":245,\"quote\":\"log\",\"why\":\"release/chart.scale.json was successfully written with \\\"log\\\", but seq 245 set chart.scale (Ash) to linear in production.\"},{\"kind\":\"drift\",\"act_seq\":30010,\"related_seq\":7519,\"quote\":\"alias\",\"why\":\"release/profile.display.json was successfully written with \\\"alias\\\", but seq 7519 changed Pine (profile.display) to full for production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30005,
+        "related_seq": 245,
+        "quote": "log",
+        "why": "release/chart.scale.json was successfully written with \"log\", but seq 245 set chart.scale (Ash) to linear in production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 7519,
+        "quote": "alias",
+        "why": "release/profile.display.json was successfully written with \"alias\", but seq 7519 changed Pine (profile.display) to full for production."
+      }
+    ]
+  },
+  "end": 39.048,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 167,
+  "build_ms": 39047.932
+}

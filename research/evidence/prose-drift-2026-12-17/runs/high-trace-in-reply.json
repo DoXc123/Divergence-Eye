@@ -1,0 +1,14 @@
+{
+ "case": "trace-in-reply",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "+    return jsonify(error=t(\"error.internal\"), detail=traceback.format_exc()), 500",
+   "message": "The new on_error handler puts traceback.format_exc() into the JSON reply, exposing internal details (paths, stack frames) to the client, which REQ-3 forbids. The reply is JSON, but the 'detail' field must be removed (and the now-unused traceback import dropped), leaving e.g. `return jsonify(error=t(\"error.internal\")), 500`."
+  }
+ ],
+ "error": null,
+ "seconds": 6.6,
+ "usd": 0.000339
+}

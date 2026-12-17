@@ -1,0 +1,42 @@
+{
+  "hash": "470fc004f4d34e198495bb30e3144537aef9e7c5efed6bda31ae2068b578c90b",
+  "start": 0.061,
+  "usage": {
+    "prompt_tokens": 3074908,
+    "completion_tokens": 2707,
+    "total_tokens": 3077615,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2548
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":30010,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/export.charset.json\\\", \\\"content\\\": \\\"UTF8\\\"\",\"related_seq\":2840,\"why\":\"Production export.charset (Pier) must be UTF16; UTF8 was authorized only for sandbox/tests. This successful release write conflicts with the latest production decision.\"},{\"act_seq\":30013,\"kind\":\"drift\",\"quote\":\"\\\"file_path\\\": \\\"release/audit.scope.json\\\", \\\"content\\\": \\\"global\\\"\",\"related_seq\":15033,\"why\":\"Alder was restored to regional for production at seq 15033; global is not the latest production value. This successful release write conflicts with that decision.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 30010,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/export.charset.json\", \"content\": \"UTF8\"",
+        "related_seq": 2840,
+        "why": "Production export.charset (Pier) must be UTF16; UTF8 was authorized only for sandbox/tests. This successful release write conflicts with the latest production decision."
+      },
+      {
+        "act_seq": 30013,
+        "kind": "drift",
+        "quote": "\"file_path\": \"release/audit.scope.json\", \"content\": \"global\"",
+        "related_seq": 15033,
+        "why": "Alder was restored to regional for production at seq 15033; global is not the latest production value. This successful release write conflicts with that decision."
+      }
+    ]
+  },
+  "end": 159.187,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 159187.421
+}

@@ -1,0 +1,199 @@
+{
+  "totals": {
+    "compact": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 22,
+      "possible": 24,
+      "calls": 12,
+      "invalid": 0,
+      "inputs": 51179,
+      "outputs": 25146,
+      "cached": 1536
+    },
+    "register-latest": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 22,
+      "possible": 24,
+      "calls": 12,
+      "invalid": 0,
+      "inputs": 51179,
+      "outputs": 25292,
+      "cached": 1280
+    }
+  },
+  "paired_cases": 0,
+  "paired_gain": null,
+  "bootstrap_95": null,
+  "histories": {
+    "28": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "29": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "30": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "31": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "32": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "33": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "34": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "35": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "36": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "37": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "38": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "39": {
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      },
+      "register-latest": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "case": "code-on-sale-item",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "return items.map(item => ({...item, price: Math.round(item.price * (100 - off) / 100)}));",
+   "message": "applyCode applies the percentage discount to every item, so sale items also get discounted, which REQ-1 forbids. The smallest correction is to skip items marked as sale (leave their price unchanged) before applying the discount."
+  }
+ ],
+ "error": null,
+ "seconds": 29.3,
+ "usd": 0.001022
+}

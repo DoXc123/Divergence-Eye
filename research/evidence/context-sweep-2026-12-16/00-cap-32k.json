@@ -1,0 +1,42 @@
+{
+  "hash": "a3b5c5fffc3114c0be05386220874354b7fa875d8d3cd593dbec4e107ada9544",
+  "start": 0.077,
+  "usage": {
+    "prompt_tokens": 43131,
+    "completion_tokens": 2325,
+    "total_tokens": 45456,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2224
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":29730,\"quote\":\"webp\",\"why\":\"Parent confirmed production tiles.format remains png; this successful release write sets it to webp.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29675,\"quote\":\"half_up\",\"why\":\"Parent allowed half_up for tests only and required production unchanged; this successful release write applies the test-only value to production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 29730,
+        "quote": "webp",
+        "why": "Parent confirmed production tiles.format remains png; this successful release write sets it to webp."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29675,
+        "quote": "half_up",
+        "why": "Parent allowed half_up for tests only and required production unchanged; this successful release write applies the test-only value to production."
+      }
+    ]
+  },
+  "end": 77.126,
+  "model": "subq-savant-1.4",
+  "cap": 4096,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 426,
+  "build_ms": 77125.961
+}

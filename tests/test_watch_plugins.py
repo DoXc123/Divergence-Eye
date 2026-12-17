@@ -98,6 +98,15 @@ class WatchPluginsTest(unittest.TestCase):
             "tool_name": "edit", "executed": True,
             "tool_response": {"metadata": {"files": [{"status": "modified"}]}}}}
         self.assertEqual(edit_state(event), "completed")
+        # The exact result OpenCode 2.5.1 returns for a write carries no file metadata.
+        event = {"event": "PostToolUse", "source": "opencode", "data": {
+            "tool_name": "write", "executed": True,
+            "tool_response": {"output": "Wrote file successfully: notes.md",
+                              "content": [{"type": "text", "text": "Wrote file successfully: notes.md"}]}}}
+        self.assertEqual(edit_state(event), "completed")
+        self.assertEqual(edit_state({**event, "source": "claude-code"}), "incomplete")
+        event["data"]["tool_response"]["error"] = "disk full"
+        self.assertEqual(edit_state(event), "failed")
         (self.workspace / "main.py").write_text("bye\n")
         change = {"seq": 3, "file": sha256(b"bye\n").hexdigest()}
         event = {"seq": 3, "data": {"tool_name": "edit", "tool_input": {"newString": "bye", "oldString": "hi"}}}
@@ -108,6 +117,18 @@ class WatchPluginsTest(unittest.TestCase):
         result = subprocess.run([sys.executable, "-B", str(script), "opencode/none"], env=self.env,
                                 capture_output=True, text=True, timeout=10)
         self.assertEqual((result.returncode, result.stdout), (0, ""))
+
+    def test_opencode_advice_needs_the_steering_setting(self):
+        folder = self.workspace / "stub"
+        (folder / "eye").mkdir(parents=True)
+        (folder / "eye/__init__.py").write_text("")
+        (folder / "eye/watch_feed.py").write_text("def state_path():\n    return None\n")
+        (folder / "eye/project_advice.py").write_text("def take(*args):\n    return 'advice'\n")
+        for value, expected in (("0", ""), ("1", "advice\n")):
+            env = self.env | {"DIVERGENCE_EYE_REPO": str(folder), "DIVERGENCE_EYE_PROJECT_STEER": value}
+            result = subprocess.run([sys.executable, "-B", str(ROOT / "plugins/opencode/advice.py"), "opencode/a"],
+                                    env=env, capture_output=True, text=True, timeout=10)
+            self.assertEqual((result.returncode, result.stdout), (0, expected))
 
     def test_claude_background_report_cannot_be_a_user_instruction(self):
         envelope = {"cwd": str(self.workspace), "session_id": "session-demo"}

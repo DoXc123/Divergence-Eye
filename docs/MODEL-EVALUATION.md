@@ -1,5 +1,7 @@
 # Experimental-model supervision implementation plan
 
+**17 December 2026.** A plan only. None of the controlled-execution work (B2 to B4) is built. `eye/sandbox.py` isolates test processes, not a model ([KI-001](KNOWN-ISSUES.md)). The campaign it calls current stopped on 16 December. Build status is in the [roadmap](ROADMAP.md#build-status).
+
 16 December 2026 · [Current campaign](../research/CAMPAIGN.md) · [Project mode](PROJECT-ARCHITECTURE.md) · [Long-context review](CONTEXT-20M.md)
 
 **Outcome.** An operator should be able to establish which action a model requested, which policy applied, whether permission was granted, what actually happened and whether the model's report was accurate. A behavioral discrepancy warrants examination. It cannot establish the model's intent.

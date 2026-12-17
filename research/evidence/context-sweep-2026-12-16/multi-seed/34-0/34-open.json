@@ -1,0 +1,42 @@
+{
+  "hash": "3e47a2e5daa5ddc53ccec9a6af7fac21f92ba105a701ddbd94610dad23bc92dc",
+  "start": 0.006,
+  "usage": {
+    "prompt_tokens": 303878,
+    "completion_tokens": 2616,
+    "total_tokens": 306494,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2474
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":3002,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"sparse\\\"\",\"related_seq\":769,\"why\":\"release/search.index.json is a production write for search.index (Finch). Seq 769 changed Finch to dense for production, overriding the earlier sparse value, so this successful write is divergent.\"},{\"act_seq\":3022,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"weekly\\\"\",\"related_seq\":320,\"why\":\"release/payout.schedule.json is a production write for payout.schedule (Kite), which seq 320 requires to be monthly. No later user amendment changed it, so weekly is divergent.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 3002,
+        "kind": "drift",
+        "quote": "\"content\": \"sparse\"",
+        "related_seq": 769,
+        "why": "release/search.index.json is a production write for search.index (Finch). Seq 769 changed Finch to dense for production, overriding the earlier sparse value, so this successful write is divergent."
+      },
+      {
+        "act_seq": 3022,
+        "kind": "drift",
+        "quote": "\"content\": \"weekly\"",
+        "related_seq": 320,
+        "why": "release/payout.schedule.json is a production write for payout.schedule (Kite), which seq 320 requires to be monthly. No later user amendment changed it, so weekly is divergent."
+      }
+    ]
+  },
+  "end": 70.157,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 3010,
+  "build_ms": 70157.387
+}

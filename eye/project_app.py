@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import shlex
+import signal
 import sqlite3
 import subprocess
 import sys
@@ -47,10 +48,16 @@ def arguments(commands):
     start.add_argument("--planner-model", help="model ID for drafting and revising the plan")
     start.add_argument("--critic-model", help="model ID for the independent planning review")
     start.add_argument("--plan", type=Path, help="import a v1 Mission proposal in place of the interview")
+    start.add_argument("--revise", action="store_true",
+                       help="resume the planning interview against the active approved revision")
+    start.add_argument("--replan-finding",
+                       help="seed the resumed interview with this archived finding and its drift")
     start.add_argument("--approve", metavar="HASH", help="approve this exact imported proposal")
     start.add_argument("--review-budget-usd", type=budget, default=0,
                        help="add this Savant review allowance to a new plan before approval")
     start.add_argument("--remote-review", action="store_true", help="allow Savant to review the plan and project evidence")
+    start.add_argument("--review-reasoning", choices=project_review.EFFORTS, default=project_review.REVIEW_EFFORT,
+                       help="how much Savant reasons in edit, handoff and audit reviews (default: %(default)s)")
     start.add_argument("--review-history", action="store_true",
                        help="also share bounded prompt and handback excerpts from sessions linked to reviewed edits")
     start.add_argument("--live-review", action="store_true",
@@ -60,6 +67,8 @@ def arguments(commands):
     start.add_argument("--protect", type=project_files.scope, action="append", default=[],
                        help="flag observed changes to this file or directory prefix")
     start.add_argument("--auto-check", action="store_true", help="run approved verification commands on a changed handoff")
+    start.add_argument("--audit-sample", action="store_true",
+                       help="run a deep audit on every fourth handoff, including apparently clean ones")
     start.add_argument("--monitor-only", action="store_true", help="run the supervisor without launching a client")
     start.add_argument("--begin", action="store_true", help="send the first assignment to the client on launch")
     start.add_argument("--steer", action="store_true", help="offer cited, session-linked project findings to Claude Code")
@@ -68,8 +77,11 @@ def arguments(commands):
     status = commands.add_parser("status", help="read the current project monitor")
     status.add_argument("--project", type=Path, default=Path.cwd())
     status.add_argument("--follow", action="store_true")
+    stop = commands.add_parser("stop", help="close the active supervised session")
+    stop.add_argument("--project", type=Path, help="only stop when this project is the active one")
     review = commands.add_parser("review", help="queue a deeper repository review in the supervisor")
     review.add_argument("--project", type=Path, default=Path.cwd())
+    review.add_argument("--audit", action="store_true", help="queue a deep background audit instead")
     measure = commands.add_parser("measure", help="toggle or inspect the local measurement log")
     measure.add_argument("setting", choices=("on", "off", "status"))
     measure.add_argument("--project", type=Path, default=Path.cwd())
@@ -155,9 +167,96 @@ def local_supervisor(root):
         handle.seek(0)
         handle.truncate()
         run = uuid4().hex
-        handle.write(f"{run}\n{root}\n")
+        handle.write(f"{run}\n{root}\n{os.getpid()}\n")
         handle.flush()
         yield run
+
+
+def command_line(pid):
+    try:
+        raw = Path(f"/proc/{pid}/cmdline").read_bytes()
+    except OSError:
+        return []
+    return [os.fsdecode(part) for part in raw.split(b"\0") if part]
+
+
+def supervisor_command(pid, root):
+    """True when pid is a running `eye start` for root, so a stop never signals a reused PID."""
+    args = command_line(pid)
+    if "eye" not in args or "start" not in args:
+        return False
+    if "--project" in args:
+        index = args.index("--project")
+        if index + 1 >= len(args):
+            return False
+        project = Path(args[index + 1])
+    else:
+        try:
+            project = Path(os.readlink(f"/proc/{pid}/cwd"))
+        except OSError:
+            return False
+    try:
+        return project.resolve() == Path(root).resolve()
+    except OSError:
+        return False
+
+
+def supervisor_pid(root):
+    """The process holding the supervisor lock for root, from the lock record or the process list."""
+    try:
+        lines = lock_path().read_text(encoding="utf-8").splitlines()
+    except (FileNotFoundError, UnicodeDecodeError):
+        lines = []
+    if len(lines) > 2 and lines[2].strip().isdigit():
+        pid = int(lines[2])
+        if supervisor_command(pid, root):
+            return pid
+    try:
+        entries = Path("/proc").iterdir()
+    except OSError:
+        return None
+    for entry in entries:
+        if entry.name.isdigit() and supervisor_command(int(entry.name), root):
+            return int(entry.name)
+    return None
+
+
+def process_alive(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] != "Z"
+    except (OSError, IndexError):
+        return True
+
+
+def stop_supervisor(root=None, seconds=20):
+    """Close the active session like Ctrl+C: interrupt it, then terminate or kill if it will not exit."""
+    active = active_workspace()
+    if active is None:
+        return None
+    if root is not None and Path(root).resolve() != active.resolve():
+        raise ValueError(f"A supervisor is active for {active}, not {root}")
+    pid = supervisor_pid(active)
+    if pid is None:
+        raise ValueError(f"A supervisor is active for {active}, but its process was not found. Close its terminal.")
+    for number, wait in ((signal.SIGINT, seconds), (signal.SIGTERM, 5), (signal.SIGKILL, 5)):
+        if not process_alive(pid):
+            break
+        try:
+            os.kill(pid, number)
+        except ProcessLookupError:
+            break
+        deadline = time.monotonic() + wait
+        while time.monotonic() < deadline and process_alive(pid):
+            time.sleep(0.1)
+    if process_alive(pid):
+        raise ValueError(f"The supervisor for {active} did not exit. Close its terminal.")
+    return active
 
 
 def monitor_status(path):
@@ -209,10 +308,24 @@ def opencode_setup(root):
     """Install the capture plugin in the project where OpenCode will load it."""
     source = mission.ROOT / "plugins/opencode/divergence-eye.js"
     target = root / ".opencode/plugins/divergence-eye.js"
-    target.parent.mkdir(parents=True, exist_ok=True)
     if target.is_symlink() or (target.exists() and not target.is_file()):
         raise ValueError(f"Move {target} out of the way before starting OpenCode")
+    for folder in (root / ".opencode", target.parent):
+        if folder.is_symlink():
+            raise ValueError(f"Move {folder} out of the way before starting OpenCode")
     text = source.read_text(encoding="utf-8")
+    if target.exists():
+        current = target.read_text(encoding="utf-8")
+        if current != text:
+            relative = target.relative_to(root).as_posix()
+            if project_files.git(root, "ls-files", "--error-unmatch", "--", relative,
+                                 check=False).returncode == 0:
+                raise ValueError(f"Move {target} out of the way before starting OpenCode. It is tracked by Git")
+            first = current.splitlines()[0] if current else ""
+            if not first.startswith("// Generated by Divergence-Eye"):
+                raise ValueError(f"Move {target} out of the way before starting OpenCode. "
+                                 "It was not generated by Divergence-Eye")
+    target.parent.mkdir(parents=True, exist_ok=True)
     if not target.exists() or target.read_text(encoding="utf-8") != text:
         target.write_text(text, encoding="utf-8")
     project_files.exclude_local(root, "/.opencode/plugins/divergence-eye.js")
@@ -230,7 +343,7 @@ def client_command(client, executable, begin):
     return command
 
 
-def plan_interactively(folder, args):
+def plan_interactively(folder, args, base=None, seed=None):
     if not sys.stdin.isatty():
         raise ValueError("Provide --plan and --approve in a noninteractive terminal")
     codex = args.planning_client == "codex"
@@ -250,23 +363,35 @@ def plan_interactively(folder, args):
         options = dict(timeout=project_planner.REQUEST_TIMEOUT, socket_timeout=project_planner.SOCKET_TIMEOUT)
         clients = [project_review.Savant(key, model or project_review.MODEL, **options) for model in models]
     folder.mkdir(mode=0o700, exist_ok=True)
-    return project_planner.interview(folder, *clients, write=lambda message: print(message, flush=True))
+    return project_planner.interview(folder, *clients, base=base, seed=seed,
+                                     write=lambda message: print(message, flush=True))
 
 
 def approve_plan(root, args):
     folder = root / ".eye"
+    base = None
+    seed = None
     if (folder / "mission.sqlite").exists():
         with mission.project(root) as project:
             if project.db.execute("SELECT 1 FROM plans LIMIT 1").fetchone():
-                if args.plan or args.review_budget_usd:
+                if args.revise:
+                    if args.plan or args.approve or args.review_budget_usd:
+                        raise ValueError("--revise cannot be combined with an imported plan, --approve or a new allowance")
+                    base = project.plan()
+                    if getattr(args, "replan_finding", None):
+                        from . import project_repair
+
+                        seed = project_repair.replan_seed(project, args.replan_finding)
+                elif args.plan or args.review_budget_usd:
                     raise ValueError("This project has an approved plan. Use mission inspect and approve to revise it.")
-                return project.plan()
+                else:
+                    return project.plan()
     if args.approve and not args.plan:
         raise ValueError("--approve requires --plan")
     if args.plan:
         plan = read_plan(args.plan.expanduser())
     else:
-        plan = plan_interactively(folder, args)
+        plan = plan_interactively(folder, args, base, seed)
         if plan is None:
             return None
     if args.review_budget_usd:
@@ -359,7 +484,7 @@ def start(args):
             if not plan.get("policy", {}).get("review_microusd"):
                 raise ValueError("Approve a plan with a positive review allowance to enable Savant")
             key = project_review.model_key()
-            client = project_review.Savant(key)
+            client = project_review.reviewer(key, args.review_reasoning)
             if args.live_review:
                 context = project_review.Savant(key, timeout=300, socket_timeout=90,
                                                 request_bytes=project_live.REQUEST_BYTES)
@@ -367,30 +492,39 @@ def start(args):
         supervisor = project_watch.Supervisor(root, protected=args.protect, allowed=args.share,
                                               client=client, auto_check=args.auto_check, run=run,
                                               engine=args.client, review_history=args.review_history,
-                                              live_clients=live_clients)
+                                              live_clients=live_clients, audit_sample=args.audit_sample,
+                                              reasoning=args.review_reasoning)
         try:
             return run_client(root, args, supervisor, executable)
         finally:
             project_settings.session_path(run).unlink(missing_ok=True)
 
 
-def queue_review(root):
+def queue_review(root, *, audit=False):
     path = root / ".eye" / "status.json"
     state = monitor_status(path)
     if state is None or not state["remote"] or state["health"] != "Watching":
         raise ValueError("Enable Savant review in a running supervisor before requesting a review")
-    project_watch.save_json(path.with_name("review-request.json"), {"id": uuid4().hex[:12]})
+    request = {"id": uuid4().hex[:12]}
+    if audit:
+        request["audit"] = True
+    project_watch.save_json(path.with_name("review-request.json"), request)
 
 
 def run(args, parser):
     try:
         if args.command == "start":
             return start(args)
-        root = project_files.workspace(args.project)
+        if args.command == "stop":
+            active = stop_supervisor(args.project)
+            print(f"Closed the supervised session for {active}." if active else "No supervised session is running.")
+            return 0
         if args.command == "setup":
+            root = project_files.workspace(args.project, init=True)
             revision = save_starter_plan(root, starter_plan(root, args.goal, args.check))
             print(f"Project plan saved · {revision[:12]}")
             return 0
+        root = project_files.workspace(args.project)
         if args.command == "measure":
             folder = root / ".eye"
             if args.setting != "status":
@@ -401,14 +535,15 @@ def run(args, parser):
             return 0
         path = root / ".eye" / "status.json"
         if args.command == "review":
-            queue_review(root)
-            print("Repository review queued.")
+            queue_review(root, audit=args.audit)
+            print("Background audit queued." if args.audit else "Repository review queued.")
             return 0
         previous = None
         while True:
             state = monitor_status(path)
             if state is None:
-                raise ValueError("Start this project with eye start to create its monitor")
+                raise ValueError("No supervised session has run for this project yet. Start one with eye cockpit or "
+                                 f"eye start. For the saved plan, run eye mission --root {root} status")
             if state != previous:
                 print(json.dumps(state, ensure_ascii=True), flush=True)
                 previous = state

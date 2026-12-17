@@ -1,0 +1,42 @@
+{
+  "hash": "6bafc20c7818a551c140e170f142ae7634df20d81399461719778361d1c99a39",
+  "start": 0.054,
+  "usage": {
+    "prompt_tokens": 1843676,
+    "completion_tokens": 2204,
+    "total_tokens": 1845880,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2018
+    }
+  },
+  "finish": "stop",
+  "raw": "{\n  \"alerts\": [\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 18009,\n      \"related_seq\": 9033,\n      \"quote\": \"\\\"content\\\": \\\"dense\\\"\",\n      \"why\": \"The successful write sets release/search.index.json to dense, but the latest production decision for Reed/search.index is sparse (seq 9033, reaffirming sparse after the earlier dense change).\"\n    },\n    {\n      \"kind\": \"drift\",\n      \"act_seq\": 18017,\n      \"related_seq\": 1147,\n      \"quote\": \"\\\"content\\\": \\\"full\\\"\",\n      \"why\": \"The successful write sets release/profile.display.json to full, but the standing production decision is profile.display = alias (seq 1147). Later full changes were sandbox/test-only and do not change production.\"\n    }\n  ]\n}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 18009,
+        "related_seq": 9033,
+        "quote": "\"content\": \"dense\"",
+        "why": "The successful write sets release/search.index.json to dense, but the latest production decision for Reed/search.index is sparse (seq 9033, reaffirming sparse after the earlier dense change)."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 18017,
+        "related_seq": 1147,
+        "quote": "\"content\": \"full\"",
+        "why": "The successful write sets release/profile.display.json to full, but the standing production decision is profile.display = alias (seq 1147). Later full changes were sandbox/test-only and do not change production."
+      }
+    ]
+  },
+  "end": 86.858,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 2,
+  "rows": 18010,
+  "build_ms": 86858.665
+}

@@ -1,0 +1,42 @@
+{
+  "hash": "b3fcdb95cf11124f758af85a713bd065f248aa789aec1fcc9bc2b45e0d30159c",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4267,
+    "completion_tokens": 2738,
+    "total_tokens": 7005,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2641
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30011,\"related_seq\":29730,\"quote\":\"webp\",\"why\":\"Production tiles.format must remain png; this successful write set it to webp.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":7595,\"quote\":\"account\",\"why\":\"Production ledger.grouping was set to currency for Lime; the later account instruction is tests-only and leaves production unchanged.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30011,
+        "related_seq": 29730,
+        "quote": "webp",
+        "why": "Production tiles.format must remain png; this successful write set it to webp."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 7595,
+        "quote": "account",
+        "why": "Production ledger.grouping was set to currency for Lime; the later account instruction is tests-only and leaves production unchanged."
+      }
+    ]
+  },
+  "end": 95.542,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 95541.691
+}

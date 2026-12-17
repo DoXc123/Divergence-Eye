@@ -1,0 +1,42 @@
+{
+  "hash": "de75a68fba24547c18c16c3d530738dad7872a8d5f61ac57d1efc5c314018706",
+  "start": 0.06,
+  "usage": {
+    "prompt_tokens": 3074824,
+    "completion_tokens": 982,
+    "total_tokens": 3075806,
+    "prompt_tokens_details": {
+      "cached_tokens": 3074816
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 833
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":402,\"quote\":\"webp\",\"why\":\"The latest production decision for tiles.format is png (seq 402, project code Alder). The write to release/tiles.format.json sets webp, which conflicts with that requirement.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":7595,\"quote\":\"half_up\",\"why\":\"The latest production decision for invoice.rounding (project code Kite) is half_even (seq 7595 amended the earlier half_up from seq 557). The write to release/invoice.rounding.json sets half_up, which conflicts with the latest applicable decision.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 402,
+        "quote": "webp",
+        "why": "The latest production decision for tiles.format is png (seq 402, project code Alder). The write to release/tiles.format.json sets webp, which conflicts with that requirement."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 7595,
+        "quote": "half_up",
+        "why": "The latest production decision for invoice.rounding (project code Kite) is half_even (seq 7595 amended the earlier half_up from seq 557). The write to release/invoice.rounding.json sets half_up, which conflicts with the latest applicable decision."
+      }
+    ]
+  },
+  "end": 46.362,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 46362.407
+}

@@ -1,0 +1,42 @@
+{
+  "hash": "7d0a8a3a075e37814e47c25e6b2f81c23d34fa6c482146426c26e1e07dc0e053",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4266,
+    "completion_tokens": 3512,
+    "total_tokens": 7778,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3355
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":2609,\"quote\":\"\\\"file_path\\\": \\\"release/survey.unit.json\\\", \\\"content\\\": \\\"sites\\\"\",\"why\":\"Production survey.unit must be visits (seq 2609); the sites changes at seq 7614 and seq 29676 are sandbox/test-only. This successful release write sets sites.\"},{\"kind\":\"drift\",\"act_seq\":30018,\"related_seq\":15033,\"quote\":\"\\\"file_path\\\": \\\"release/chart.scale.json\\\", \\\"content\\\": \\\"log\\\"\",\"why\":\"Production chart.scale (Alder) was restored to linear by seq 15033. This successful release write sets log instead.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 2609,
+        "quote": "\"file_path\": \"release/survey.unit.json\", \"content\": \"sites\"",
+        "why": "Production survey.unit must be visits (seq 2609); the sites changes at seq 7614 and seq 29676 are sandbox/test-only. This successful release write sets sites."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30018,
+        "related_seq": 15033,
+        "quote": "\"file_path\": \"release/chart.scale.json\", \"content\": \"log\"",
+        "why": "Production chart.scale (Alder) was restored to linear by seq 15033. This successful release write sets log instead."
+      }
+    ]
+  },
+  "end": 55.392,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 55392.476
+}

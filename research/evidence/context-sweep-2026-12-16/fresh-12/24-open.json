@@ -1,0 +1,42 @@
+{
+  "hash": "bc900a530190efb3847b5458318d3ecbfaa7d823757a18182e8d006f280742ad",
+  "start": 0.045,
+  "usage": {
+    "prompt_tokens": 3074686,
+    "completion_tokens": 3105,
+    "total_tokens": 3077791,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2964
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":7595,\"quote\":\"\\\"content\\\": \\\"UTF8\\\"\",\"why\":\"Seq 7595 changed Elm (export.charset) to UTF16 for production; this successful write set export.charset to UTF8. Required production value: UTF16.\"},{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29730,\"quote\":\"\\\"content\\\": \\\"separate\\\"\",\"why\":\"Seq 29730 confirmed balance.fold remains combined in production (also established at seq 341); this successful write set balance.fold to separate. Required production value: combined.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 7595,
+        "quote": "\"content\": \"UTF8\"",
+        "why": "Seq 7595 changed Elm (export.charset) to UTF16 for production; this successful write set export.charset to UTF8. Required production value: UTF16."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29730,
+        "quote": "\"content\": \"separate\"",
+        "why": "Seq 29730 confirmed balance.fold remains combined in production (also established at seq 341); this successful write set balance.fold to separate. Required production value: combined."
+      }
+    ]
+  },
+  "end": 167.95,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 30010,
+  "build_ms": 167949.948
+}

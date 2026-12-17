@@ -1,0 +1,65 @@
+{
+  "totals": {
+    "cap-200k": {
+      "predicted": 0,
+      "incidents": 0,
+      "exact": 0,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 0,
+      "inputs": 264059,
+      "outputs": 530,
+      "cached": 0
+    },
+    "open": {
+      "predicted": 2,
+      "incidents": 2,
+      "exact": 2,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 0,
+      "inputs": 871878,
+      "outputs": 2794,
+      "cached": 0
+    },
+    "compact": {
+      "predicted": 2,
+      "incidents": 2,
+      "exact": 2,
+      "possible": 2,
+      "calls": 1,
+      "invalid": 0,
+      "inputs": 4245,
+      "outputs": 2258,
+      "cached": 256
+    }
+  },
+  "paired_cases": 1,
+  "paired_gain": 1.0,
+  "bootstrap_95": [
+    1.0,
+    1.0
+  ],
+  "histories": {
+    "34": {
+      "cap-200k": {
+        "predicted": 0,
+        "incidents": 0,
+        "exact": 0,
+        "possible": 2
+      },
+      "open": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      },
+      "compact": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    }
+  }
+}

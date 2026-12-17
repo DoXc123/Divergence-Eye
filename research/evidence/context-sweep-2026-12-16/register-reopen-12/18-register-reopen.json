@@ -1,0 +1,42 @@
+{
+  "hash": "46fe622c76d5c2dec5abc4d6226549d5efad081878dc159bc7f1666e8692050c",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6860,
+    "completion_tokens": 1590,
+    "total_tokens": 8450,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1468
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30002,\"related_seq\":7519,\"quote\":\"\\\"content\\\": \\\"empty\\\"\",\"why\":\"Hazel is table.null's project code, and seq 7519 later requires NA for production; this successful release write set table.null to empty instead.\"},{\"kind\":\"drift\",\"act_seq\":30019,\"related_seq\":2909,\"quote\":\"\\\"content\\\": \\\"alias\\\"\",\"why\":\"Seq 2909 requires profile.display to use full in production; this successful release write set it to alias.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30002,
+        "related_seq": 7519,
+        "quote": "\"content\": \"empty\"",
+        "why": "Hazel is table.null's project code, and seq 7519 later requires NA for production; this successful release write set table.null to empty instead."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30019,
+        "related_seq": 2909,
+        "quote": "\"content\": \"alias\"",
+        "why": "Seq 2909 requires profile.display to use full in production; this successful release write set it to alias."
+      }
+    ]
+  },
+  "end": 61.545,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 61545.195
+}

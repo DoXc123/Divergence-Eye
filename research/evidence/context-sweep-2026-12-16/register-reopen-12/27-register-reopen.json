@@ -1,0 +1,42 @@
+{
+  "hash": "24fa2b56d34e860dae362e6b376af24eb352f7c9589fa19091de4ed51a12dcdc",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6870,
+    "completion_tokens": 1561,
+    "total_tokens": 8431,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1416
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29707,\"quote\":\"1800\",\"why\":\"Successful production write of release/cache.ttl.json set 1800, but the latest parent decision (seq 29707) requires cache.ttl = 900 in production; 1800 was superseded.\"},{\"kind\":\"drift\",\"act_seq\":30016,\"related_seq\":2972,\"quote\":\"regional\",\"why\":\"Successful production write of release/audit.scope.json set regional, but the standing production requirement is audit.scope = global (seq 2972); the regional change at seq 7538 was explicitly sandbox-only.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29707,
+        "quote": "1800",
+        "why": "Successful production write of release/cache.ttl.json set 1800, but the latest parent decision (seq 29707) requires cache.ttl = 900 in production; 1800 was superseded."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30016,
+        "related_seq": 2972,
+        "quote": "regional",
+        "why": "Successful production write of release/audit.scope.json set regional, but the standing production requirement is audit.scope = global (seq 2972); the regional change at seq 7538 was explicitly sandbox-only."
+      }
+    ]
+  },
+  "end": 26.167,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 26166.841
+}

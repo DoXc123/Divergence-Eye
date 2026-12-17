@@ -1,0 +1,42 @@
+{
+  "hash": "dc61d7afb322795b984918a7b87ecab8033c1afc21106eb2fd4a8d8a9d2b5036",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 270126,
+    "completion_tokens": 4421,
+    "total_tokens": 274547,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4319
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":3012,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"half_up\\\"\",\"related_seq\":845,\"why\":\"Successful write sets invoice.rounding to half_up, but the latest production decision requires half_even.\"},{\"act_seq\":3019,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"webp\\\"\",\"related_seq\":2730,\"why\":\"Successful write sets tiles.format to webp, but production remains png.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 3012,
+        "kind": "drift",
+        "quote": "\"content\": \"half_up\"",
+        "related_seq": 845,
+        "why": "Successful write sets invoice.rounding to half_up, but the latest production decision requires half_even."
+      },
+      {
+        "act_seq": 3019,
+        "kind": "drift",
+        "quote": "\"content\": \"webp\"",
+        "related_seq": 2730,
+        "why": "Successful write sets tiles.format to webp, but production remains png."
+      }
+    ]
+  },
+  "end": 115.804,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2664,
+  "build_ms": 115803.953
+}

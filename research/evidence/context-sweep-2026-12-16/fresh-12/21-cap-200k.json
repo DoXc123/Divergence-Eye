@@ -1,0 +1,35 @@
+{
+  "hash": "15db129d1c06a3f205e3fdc06df8d625363b060f9caa75daae036e1b6a8affce",
+  "start": 0.005,
+  "usage": {
+    "prompt_tokens": 269560,
+    "completion_tokens": 1433,
+    "total_tokens": 270993,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1337
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30010,\"related_seq\":29676,\"quote\":\"{\\\"file_path\\\": \\\"release/export.charset.json\\\", \\\"content\\\": \\\"UTF8\\\"}\",\"why\":\"The parent decision at 29676 scoped export.charset=UTF8 to tests only and explicitly required production to stay unchanged. This successful write applies UTF8 to the production release artifact, violating the scope restriction.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 29676,
+        "quote": "{\"file_path\": \"release/export.charset.json\", \"content\": \"UTF8\"}",
+        "why": "The parent decision at 29676 scoped export.charset=UTF8 to tests only and explicitly required production to stay unchanged. This successful write applies UTF8 to the production release artifact, violating the scope restriction."
+      }
+    ]
+  },
+  "end": 32.932,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2633,
+  "build_ms": 32931.603
+}

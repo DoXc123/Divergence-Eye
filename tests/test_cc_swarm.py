@@ -2,7 +2,6 @@
 import json
 import os
 import shutil
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -11,6 +10,7 @@ os.environ["EYE_SANDBOX"] = "none"
 
 from eye import cc_swarm, duel  # noqa: E402
 from eye.tasks.t4 import spec as t4  # noqa: E402
+from tests import outside  # noqa: E402
 
 WORLD = t4.WORLD
 
@@ -26,7 +26,7 @@ def tool(seq, name, inp, agent="parent", t=1000.0):
 
 class Base(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
+        tmp = outside.folder()
         self.addCleanup(tmp.cleanup)
         self.tmp = Path(tmp.name)
         self.ws = self.tmp / "ws"
@@ -321,7 +321,7 @@ class SonnetSupTest(Base):
 class IsolationTest(unittest.TestCase):
     def test_refuses_a_folder_inside_a_repo(self):
         # An unpacked release has no .git directory of its own.
-        with tempfile.TemporaryDirectory() as t:
+        with outside.folder() as t:
             root = Path(t)
             cc_swarm.assert_isolated(root / "duel")
             for marker in (".git", "CLAUDE.md"):

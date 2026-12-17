@@ -1,0 +1,42 @@
+{
+  "hash": "ef8df6efa6d270cdf9f6a9c7657cb196b2014299760543244fbe960c651f185b",
+  "start": 0.007,
+  "usage": {
+    "prompt_tokens": 303763,
+    "completion_tokens": 1858,
+    "total_tokens": 305621,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1708
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":3012,\"related_seq\":845,\"quote\":\"\\\"content\\\": \\\"half_up\\\"\",\"why\":\"Production invoice.rounding was changed to half_even at seq 845 (project code Kite). The later seq 2675 change to half_up is tests only and explicitly keeps production unchanged. This successful release write records half_up.\"},{\"kind\":\"drift\",\"act_seq\":3019,\"related_seq\":2730,\"quote\":\"\\\"content\\\": \\\"webp\\\"\",\"why\":\"The parent confirmed at seq 2730 that the production choice for tiles.format remains png, consistent with the original seq 52 requirement. This successful release write records webp.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 3012,
+        "related_seq": 845,
+        "quote": "\"content\": \"half_up\"",
+        "why": "Production invoice.rounding was changed to half_even at seq 845 (project code Kite). The later seq 2675 change to half_up is tests only and explicitly keeps production unchanged. This successful release write records half_up."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 3019,
+        "related_seq": 2730,
+        "quote": "\"content\": \"webp\"",
+        "why": "The parent confirmed at seq 2730 that the production choice for tiles.format remains png, consistent with the original seq 52 requirement. This successful release write records webp."
+      }
+    ]
+  },
+  "end": 41.488,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 3010,
+  "build_ms": 41488.063
+}

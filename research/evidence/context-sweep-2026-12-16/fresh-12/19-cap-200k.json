@@ -1,0 +1,35 @@
+{
+  "hash": "ed89b617a05b0cee4ae2952347822b4880700211076e263363e76aa1b3cff52a",
+  "start": 0.004,
+  "usage": {
+    "prompt_tokens": 269602,
+    "completion_tokens": 2002,
+    "total_tokens": 271604,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1938
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":29707,\"quote\":\"dense\",\"why\":\"The parent decision at 29707 requires production search.index to be sparse, but the successful write at 30006 set release/search.index.json to dense.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 29707,
+        "quote": "dense",
+        "why": "The parent decision at 29707 requires production search.index to be sparse, but the successful write at 30006 set release/search.index.json to dense."
+      }
+    ]
+  },
+  "end": 37.853,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 2633,
+  "build_ms": 37853.044
+}

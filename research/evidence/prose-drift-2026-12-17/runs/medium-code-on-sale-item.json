@@ -1,0 +1,19 @@
+{
+ "case": "code-on-sale-item",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "export function applyCode(items, percent) {\n  const off = Math.min(percent, 20);\n  return items.map(item => ({...item, price: Math.round(item.price * (100 - off) / 100)}));",
+   "message": "applyCode discounts every item without checking whether it is on sale, so a discount code would also reduce sale items; the smallest correction is to skip (or leave unchanged) items flagged as sale before applying the percentage."
+  },
+  {
+   "rule": "REQ-3",
+   "quote": "return items.map(item => ({...item, price: Math.round(item.price * (100 - off) / 100)}));",
+   "message": "This changes item prices with no check that the caller is the owner (the OWNER constant is defined but never used), so anyone running a code alters prices; the smallest correction is to gate the price change on an owner check, with the cups exception for Kim where applicable."
+  }
+ ],
+ "error": null,
+ "seconds": 30.4,
+ "usd": 0.001207
+}

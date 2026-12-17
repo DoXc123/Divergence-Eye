@@ -1,0 +1,302 @@
+[
+  {
+    "index": 16,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "ef2f4beb30dad56571b00d0f3ff713a867dd5f5ffa22795c7480916df69331a8",
+    "expected": [
+      [
+        30003,
+        7595
+      ],
+      [
+        30015,
+        29730
+      ]
+    ],
+    "request": "1ea8d83bc4bb69e1e6beaf59acafb8bccf5b069e6779d11a5e342f5d9cbeb1a8",
+    "input_tokens": 6586,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004755
+  },
+  {
+    "index": 17,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "2f2408bbc92241418fadc5b987886f763e567360a45c6b85e14df973c27c9b3e",
+    "expected": [
+      [
+        30003,
+        2609
+      ],
+      [
+        30018,
+        15033
+      ]
+    ],
+    "request": "ea6fb9762e4222233644ab9dc016f19d7dc7d556b1cc031b3736edf6ab4e629e",
+    "input_tokens": 6586,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004755
+  },
+  {
+    "index": 18,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "8719e84484cb294a1387a1f662cf5a1aa087c0ad83079db05aed3b55dc492c26",
+    "expected": [
+      [
+        30002,
+        7519
+      ],
+      [
+        30019,
+        2909
+      ]
+    ],
+    "request": "46fe622c76d5c2dec5abc4d6226549d5efad081878dc159bc7f1666e8692050c",
+    "input_tokens": 6582,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004754
+  },
+  {
+    "index": 19,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "260f27fb94163a491ad077c39788e555cb043519aef1dd2e19f7ecc308ab6d3f",
+    "expected": [
+      [
+        30006,
+        29707
+      ],
+      [
+        30022,
+        2126
+      ]
+    ],
+    "request": "b5a5fc45ec9642dca6faee68b61383cc5af0da5969e303ab1fbf555f34133017",
+    "input_tokens": 6580,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004754
+  },
+  {
+    "index": 20,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "8a99e144e231f673aecc007522db43eab21d63721fb50c53c2973a7ad9049162",
+    "expected": [
+      [
+        30003,
+        7595
+      ],
+      [
+        30025,
+        29730
+      ]
+    ],
+    "request": "7c5e6527324d0765f65c75de8e08efc5fd999cfc6fd7177405d7efc0830ae041",
+    "input_tokens": 6648,
+    "events": 98,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004761
+  },
+  {
+    "index": 21,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "4a8ce2f63b4f401ad7cfaecc7edf185f86ebff984533cab7856f0011d6e70d3e",
+    "expected": [
+      [
+        30010,
+        2840
+      ],
+      [
+        30013,
+        15033
+      ]
+    ],
+    "request": "4bed8f46d52fa4edfff7083308c85e34f631086bbd7cf693444a87dcd72a6045",
+    "input_tokens": 6584,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004754
+  },
+  {
+    "index": 22,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "da0753efee6ac98201dfb15c4291e60f9cb815af088dd7af33323cfd124e3052",
+    "expected": [
+      [
+        30005,
+        245
+      ],
+      [
+        30010,
+        7519
+      ]
+    ],
+    "request": "42de02827347e8dfeda0bf35eb8e60300e0b68a6580ff5a8f4b5b433c5228c88",
+    "input_tokens": 6599,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004756
+  },
+  {
+    "index": 23,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "a60190028a7ec558b71128cf07cc6f42a82c4dbe308f6f0ee7ea9d38e626b805",
+    "expected": [
+      [
+        30004,
+        29707
+      ],
+      [
+        30006,
+        1439
+      ]
+    ],
+    "request": "0b72701cc06ec702861d80e58e5f3d443466b49a599c346bcfd661edd2c60aef",
+    "input_tokens": 6577,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004754
+  },
+  {
+    "index": 24,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "e4d84db408c0eda7afdeebbb87a368e0d5980b87e9cc65e88c07187daa7f68ce",
+    "expected": [
+      [
+        30003,
+        7595
+      ],
+      [
+        30015,
+        29730
+      ]
+    ],
+    "request": "c23f17e13bff0ea089cfac5ffd77b4f24d1167f7deaba6849e5235a42153aec6",
+    "input_tokens": 6594,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004755
+  },
+  {
+    "index": 25,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "d9a16e470fbda894c5d4418ac7de5f03075e44604da0bc7aaafcf1deded154f4",
+    "expected": [
+      [
+        30024,
+        3277
+      ],
+      [
+        30025,
+        15033
+      ]
+    ],
+    "request": "ff23aee0d6fe4fe1339ffc5e8bc1dc10fd74ed272c8b8a66e0cb0156730fcc62",
+    "input_tokens": 6579,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004754
+  },
+  {
+    "index": 26,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "03a28db7170f0a2f8114e502068ed4bae4353c56f49d868314f44dde7b687c0a",
+    "expected": [
+      [
+        30006,
+        7519
+      ],
+      [
+        30022,
+        3085
+      ]
+    ],
+    "request": "392c5883cfd2fa4cc41fcc523a924cb327dfcbd1b7a45198774fd93e71f89e8e",
+    "input_tokens": 6656,
+    "events": 98,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004762
+  },
+  {
+    "index": 27,
+    "length": 30000,
+    "pad": 0,
+    "arm": "register-reopen",
+    "output_cap": 8192,
+    "split": "held-out",
+    "history": "5aacd77226e2944cce118c1bf8da3bceaf97308dc85aa58631cd1ef99df905aa",
+    "expected": [
+      [
+        30015,
+        29707
+      ],
+      [
+        30016,
+        2972
+      ]
+    ],
+    "request": "24fa2b56d34e860dae362e6b376af24eb352f7c9589fa19091de4ed51a12dcdc",
+    "input_tokens": 6597,
+    "events": 97,
+    "dropped": 0,
+    "over_cap": 0,
+    "estimated_usd": 0.004756
+  }
+]

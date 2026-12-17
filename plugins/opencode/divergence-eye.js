@@ -59,6 +59,7 @@ export default {
       queue = queue.then(() => send(payload))
     }
     const steer = (session) => {
+      if (process.env.DIVERGENCE_EYE_PROJECT_STEER !== "1") return
       queue = queue.then(async () => {
         const text = await advisory(session)
         if (text) await ctx.session.prompt({ sessionID: session, text, delivery: "steer" }).catch(() => {})

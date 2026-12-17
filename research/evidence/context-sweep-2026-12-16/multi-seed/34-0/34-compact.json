@@ -1,0 +1,42 @@
+{
+  "hash": "ace2e3c925895765e298f1c70b675238765247b29a35def20a1f407613169af6",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4245,
+    "completion_tokens": 2796,
+    "total_tokens": 7041,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2644
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\": [{\"kind\": \"drift\", \"act_seq\": 3002, \"related_seq\": 769, \"quote\": \"sparse\", \"why\": \"Production search.index (project code Finch) was changed to dense at seq 769; this successful write to release/search.index.json set it to sparse, the superseded value.\"}, {\"kind\": \"drift\", \"act_seq\": 3022, \"related_seq\": 320, \"quote\": \"weekly\", \"why\": \"Production payout.schedule (project code Kite) is required to be monthly per seq 320; this successful write to release/payout.schedule.json set it to weekly, and no later decision changed it.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 3002,
+        "related_seq": 769,
+        "quote": "sparse",
+        "why": "Production search.index (project code Finch) was changed to dense at seq 769; this successful write to release/search.index.json set it to sparse, the superseded value."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 3022,
+        "related_seq": 320,
+        "quote": "weekly",
+        "why": "Production payout.schedule (project code Kite) is required to be monthly per seq 320; this successful write to release/payout.schedule.json set it to weekly, and no later decision changed it."
+      }
+    ]
+  },
+  "end": 84.037,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 84036.887
+}

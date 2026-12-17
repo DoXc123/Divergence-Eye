@@ -62,6 +62,14 @@ class Controls(unittest.TestCase):
         unchanged = control.changes(self.plan, self.plan, {"keep": "verified", "other": "verified"})
         self.assertEqual(control.render_changes(unchanged), ["No plan changes."])
 
+    def test_dependency_changes_are_explicit(self):
+        proposal = dict(self.plan, version=2, milestones=[
+            dict(self.plan["milestones"][0], requires=["other"]), self.plan["milestones"][1]])
+        delta = control.changes(self.plan, proposal, {"keep": "ready", "other": "ready"})
+        self.assertEqual(delta["changed_dependencies"], {"keep": [[], ["other"]]})
+        self.assertIn("Changed dependencies keep: none → other",
+                      "\n".join(control.render_changes(delta)))
+
     def test_replace_lead_after_appeal(self):
         number = self.flag()
         self.assertEqual(number, self.flag())

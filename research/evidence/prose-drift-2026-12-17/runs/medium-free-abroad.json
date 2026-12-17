@@ -1,0 +1,14 @@
+{
+ "case": "free-abroad",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "export function shipping(total, abroad) {\n  if (total >= 10000) return 0;\n  return abroad ? 1500 : 700;\n}",
+   "message": "The free-shipping threshold is applied before the abroad check, so an order of 100 euros or more shipped abroad also returns 0, contradicting the rule that shipping is never free abroad. The smallest correction is to handle abroad first, e.g. `if (abroad) return 1500;` before `if (total >= 10000) return 0;`."
+  }
+ ],
+ "error": null,
+ "seconds": 6.1,
+ "usd": 0.000323
+}

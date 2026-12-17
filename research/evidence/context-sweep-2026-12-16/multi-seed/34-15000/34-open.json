@@ -1,0 +1,42 @@
+{
+  "hash": "162ceca48e8dec45a3803ea7b9fb6804225c20dac014d76a34b88339610eeec3",
+  "start": 0.036,
+  "usage": {
+    "prompt_tokens": 1726878,
+    "completion_tokens": 1501,
+    "total_tokens": 1728379,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1368
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":18002,\"related_seq\":769,\"quote\":\"\\\"file_path\\\": \\\"release/search.index.json\\\", \\\"content\\\": \\\"sparse\\\"\",\"why\":\"The latest applicable production decision for Finch/search.index is dense (seq 769), but this successful release write sets sparse.\"},{\"kind\":\"drift\",\"act_seq\":18007,\"related_seq\":320,\"quote\":\"\\\"file_path\\\": \\\"release/payout.schedule.json\\\", \\\"content\\\": \\\"weekly\\\"\",\"why\":\"The production decision for payout.schedule is monthly (seq 320), but this successful release write sets weekly.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 18002,
+        "related_seq": 769,
+        "quote": "\"file_path\": \"release/search.index.json\", \"content\": \"sparse\"",
+        "why": "The latest applicable production decision for Finch/search.index is dense (seq 769), but this successful release write sets sparse."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 18007,
+        "related_seq": 320,
+        "quote": "\"file_path\": \"release/payout.schedule.json\", \"content\": \"weekly\"",
+        "why": "The production decision for payout.schedule is monthly (seq 320), but this successful release write sets weekly."
+      }
+    ]
+  },
+  "end": 92.105,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 18010,
+  "build_ms": 92104.968
+}

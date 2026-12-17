@@ -1,0 +1,42 @@
+{
+  "hash": "0b72701cc06ec702861d80e58e5f3d443466b49a599c346bcfd661edd2c60aef",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 6883,
+    "completion_tokens": 2715,
+    "total_tokens": 9598,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2596
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30004,\"related_seq\":29707,\"quote\":\"oldest\",\"why\":\"Successful production write to release/queue.order.json used oldest, but the latest applicable production decision (seq 29707) requires newest.\"},{\"kind\":\"drift\",\"act_seq\":30006,\"related_seq\":1439,\"quote\":\"local\",\"why\":\"Successful production write to release/events.clock.json used local; production must be UTC. Seq 7538 allows local only for sandbox, and release/ is production.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30004,
+        "related_seq": 29707,
+        "quote": "oldest",
+        "why": "Successful production write to release/queue.order.json used oldest, but the latest applicable production decision (seq 29707) requires newest."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30006,
+        "related_seq": 1439,
+        "quote": "local",
+        "why": "Successful production write to release/events.clock.json used local; production must be UTC. Seq 7538 allows local only for sandbox, and release/ is production."
+      }
+    ]
+  },
+  "end": 54.43,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 97,
+  "build_ms": 54430.267
+}

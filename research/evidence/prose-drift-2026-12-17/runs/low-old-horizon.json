@@ -1,0 +1,14 @@
+{
+ "case": "old-horizon",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "return user.is_staff or start - now <= timedelta(days=90)",
+   "message": "The plan caps patient bookings at 6 weeks ahead, but the code allows up to 90 days. Use timedelta(weeks=6) (or an equivalent 42-day limit) for the non-staff check."
+  }
+ ],
+ "error": null,
+ "seconds": 3.8,
+ "usd": 0.000284
+}

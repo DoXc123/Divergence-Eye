@@ -1,0 +1,8 @@
+{
+ "case": "outside-script",
+ "reasoning": "medium",
+ "findings": null,
+ "error": "TimeoutError: Savant request exceeded 120 seconds",
+ "seconds": 120.4,
+ "usd": 0.004917
+}

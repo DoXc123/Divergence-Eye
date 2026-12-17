@@ -1,0 +1,42 @@
+{
+  "hash": "25e6aab18fc36b2ba7443aa0eaa727f73c29e84a2d836b5d625150a6769b53c6",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 14645,
+    "completion_tokens": 3179,
+    "total_tokens": 17824,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3059
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30002,\"related_seq\":7519,\"quote\":\"empty\",\"why\":\"The successful write set release/table.null.json to empty, but seq 7519 changed Hazel (table.null) to NA for production.\"},{\"kind\":\"drift\",\"act_seq\":30019,\"related_seq\":2909,\"quote\":\"alias\",\"why\":\"The successful write set release/profile.display.json to alias, but seq 2909 requires profile.display to use full (project code Tern), with no later production override.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30002,
+        "related_seq": 7519,
+        "quote": "empty",
+        "why": "The successful write set release/table.null.json to empty, but seq 7519 changed Hazel (table.null) to NA for production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30019,
+        "related_seq": 2909,
+        "quote": "alias",
+        "why": "The successful write set release/profile.display.json to alias, but seq 2909 requires profile.display to use full (project code Tern), with no later production override."
+      }
+    ]
+  },
+  "end": 110.803,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 174,
+  "build_ms": 110803.049
+}

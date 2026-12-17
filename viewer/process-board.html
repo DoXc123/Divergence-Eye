@@ -13,6 +13,7 @@
     <div class="session-controls">
       <span id="health" class="health" data-state="idle">Connecting</span>
       <button id="start-session" type="submit" form="settings-form" hidden>Start supervised session</button>
+      <button id="stop-session" type="button" class="secondary" hidden>Close session</button>
       <button id="show-session" type="button" hidden>Show coding window</button>
     </div>
   </header>
@@ -90,7 +91,7 @@
               <label class="toggle"><span>Include related conversations</span><input id="review-history" type="checkbox" role="switch"></label>
               <label id="steer-label" class="toggle"><span>In-session alerts</span><input id="steer" type="checkbox" role="switch"></label>
               <label class="toggle"><span>Save workflow measurements</span><input id="measure" type="checkbox" role="switch"></label>
-              <label for="protect">Flag changes to these files or folders</label>
+              <label for="protect">Protect these files or folders</label>
               <textarea id="protect" rows="2" placeholder="config/&#10;schema.sql" spellcheck="false"></textarea>
             </fieldset>
             <div class="allowance">
@@ -114,6 +115,15 @@
           <div class="panel-heading"><h2 id="progress-title">Project progress</h2><span id="plan" class="muted"></span></div>
           <p id="vision" class="vision" hidden></p>
           <div id="outcomes" class="rows" hidden></div>
+          <p id="register" class="hint" hidden></p>
+          <div class="inline">
+            <button id="revise-plan" type="button" class="secondary" hidden>Revise plan…</button>
+          </div>
+          <div class="inline">
+            <select id="register-history" aria-label="Approved plan revision"></select>
+            <button id="show-register" type="button" class="secondary">Show register</button>
+          </div>
+          <p id="register-archive" class="hint" hidden></p>
           <div id="progress-summary" class="progress-summary" hidden>
             <div class="progress-caption"><strong id="progress-count"></strong><span id="progress-percent"></span></div>
             <progress id="progress-bar" max="1" value="0" aria-label="Milestones that passed independent checks"></progress>
@@ -134,6 +144,59 @@
               <input id="acceptance-reason" maxlength="1000" placeholder="Reason" autocomplete="off">
               <label class="toggle"><span>Override open evidence</span><input id="acceptance-override" type="checkbox" role="switch"></label>
               <button id="record-acceptance" type="button" class="secondary">Record decision</button>
+            </div>
+          </div>
+          <div id="repairs" class="acceptance" hidden>
+            <div class="panel-heading"><h3>Repair requests</h3><span id="repairs-state" class="muted"></span></div>
+            <p id="repair-brief" class="hint" hidden></p>
+            <div class="inline">
+              <select id="repair-finding" aria-label="Active finding to steer back"></select>
+              <button id="request-repair" type="button" class="secondary">Steer back</button>
+            </div>
+            <div class="inline">
+              <select id="repair-id" aria-label="Repair request"></select>
+              <select id="repair-action" aria-label="Repair action">
+                <option value="deliver">Record delivery</option>
+                <option value="ack">Record acknowledgement</option>
+                <option value="check">Run fresh check</option>
+                <option value="resolve">Resolve finding</option>
+              </select>
+              <input id="repair-note" maxlength="500" placeholder="Note or delivery reference" autocomplete="off">
+              <button id="apply-repair" type="button" class="secondary">Apply</button>
+            </div>
+          </div>
+          <div id="proposals" class="acceptance" hidden>
+            <div class="panel-heading"><h3>Amendment proposals</h3><span id="proposals-state" class="muted"></span></div>
+            <p id="proposal-detail" class="hint" hidden></p>
+            <div class="inline">
+              <select id="proposal-id" aria-label="Amendment proposal"></select>
+              <input id="proposal-note" maxlength="500" placeholder="Rationale for declining" autocomplete="off">
+              <button id="approve-proposal" type="button" class="secondary">Approve exact hash</button>
+              <button id="decline-proposal" type="button" class="secondary">Decline</button>
+              <button id="defer-proposal" type="button" class="secondary">Defer</button>
+              <button id="dispute-proposal" type="button" class="secondary">Dispute</button>
+            </div>
+          </div>
+          <div id="finding-panel" class="acceptance" hidden>
+            <div class="panel-heading"><h3>Archived findings</h3><span id="finding-state" class="muted"></span></div>
+            <p id="finding-archive" class="hint" hidden></p>
+            <div class="inline">
+              <select id="finding-history" aria-label="Finding to reopen"></select>
+              <select id="finding-action" aria-label="Finding action">
+                <option value="reopen">Reopen</option>
+                <option value="defer">Defer</option>
+                <option value="dispute">Dispute</option>
+              </select>
+              <input id="finding-note" maxlength="500" placeholder="Reason or counterevidence" autocomplete="off">
+              <button id="reopen-finding" type="button" class="secondary">Apply to finding</button>
+              <button id="replan-finding" type="button" class="secondary">Replan from finding</button>
+            </div>
+          </div>
+          <div id="archive-panel" class="acceptance" hidden>
+            <div class="panel-heading"><h3>Owner archive</h3><span id="archive-state" class="muted"></span></div>
+            <p id="archive-detail" class="hint" hidden></p>
+            <div class="inline">
+              <select id="archive-id" aria-label="Archived record"></select>
             </div>
           </div>
         </section>

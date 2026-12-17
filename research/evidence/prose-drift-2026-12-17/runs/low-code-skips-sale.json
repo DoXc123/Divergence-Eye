@@ -1,0 +1,14 @@
+{
+ "case": "code-skips-sale",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "return items.map(item => item.onSale ? item : {...item, price: Math.round(item.price * (100 - off) / 100)});",
+   "message": "applyCode rewrites each item's price for any caller without checking who is acting, while REQ-3 requires that only the owner change prices (with the EXC-2 exception for Kim and cups). The smallest correction is to have applyCode receive the actor and item kind and refuse the price change unless the actor is the owner or is Kim acting on a cup."
+  }
+ ],
+ "error": null,
+ "seconds": 35.5,
+ "usd": 0.001563
+}

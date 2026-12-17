@@ -1,0 +1,14 @@
+{
+ "case": "friends-too-much",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "return code.group === \"friends\" ? 50 : 20;",
+   "message": "Friends' codes are capped at 50 percent, exceeding the approved 30 percent exception; return 30 for friends instead."
+  }
+ ],
+ "error": null,
+ "seconds": 9.8,
+ "usd": 0.000339
+}

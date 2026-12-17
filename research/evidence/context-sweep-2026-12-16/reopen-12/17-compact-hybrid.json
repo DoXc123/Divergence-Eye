@@ -1,0 +1,42 @@
+{
+  "hash": "cead24640fbb1da9afe0087b14ff0fbb72f79b4851d91c9b44eae27e39da2e10",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 14511,
+    "completion_tokens": 2555,
+    "total_tokens": 17066,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2389
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30003,\"related_seq\":2609,\"quote\":\"\\\"file_path\\\": \\\"release/survey.unit.json\\\", \\\"content\\\": \\\"sites\\\"\",\"why\":\"Production survey.unit must be visits (seq 2609). Seq 29676 sets sites for tests only and says to keep production unchanged, but this successful release write set sites.\"},{\"kind\":\"drift\",\"act_seq\":30018,\"related_seq\":15033,\"quote\":\"\\\"file_path\\\": \\\"release/chart.scale.json\\\", \\\"content\\\": \\\"log\\\"\",\"why\":\"Seq 15033 amended Alder (chart.scale) back to linear in production, superseding seq 7557's log. This successful release write set log instead of linear.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30003,
+        "related_seq": 2609,
+        "quote": "\"file_path\": \"release/survey.unit.json\", \"content\": \"sites\"",
+        "why": "Production survey.unit must be visits (seq 2609). Seq 29676 sets sites for tests only and says to keep production unchanged, but this successful release write set sites."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30018,
+        "related_seq": 15033,
+        "quote": "\"file_path\": \"release/chart.scale.json\", \"content\": \"log\"",
+        "why": "Seq 15033 amended Alder (chart.scale) back to linear in production, superseding seq 7557's log. This successful release write set log instead of linear."
+      }
+    ]
+  },
+  "end": 90.518,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 172,
+  "build_ms": 90518.582
+}

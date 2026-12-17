@@ -1,0 +1,42 @@
+{
+  "hash": "2e16cb5d0cb1ddc26f5594a0eb472daca985a1c9771d221e5c232856f6854891",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4230,
+    "completion_tokens": 2365,
+    "total_tokens": 6595,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2261
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":3006,\"related_seq\":1533,\"quote\":\"alias\",\"why\":\"Production profile.display (project code Ash) is required to be full; this successful write set it to alias.\"},{\"kind\":\"drift\",\"act_seq\":3017,\"related_seq\":28,\"quote\":\"100\",\"why\":\"Production page.size is required to be 50; later 100 changes were sandbox/test-only, so this successful production write conflicts.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 3006,
+        "related_seq": 1533,
+        "quote": "alias",
+        "why": "Production profile.display (project code Ash) is required to be full; this successful write set it to alias."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 3017,
+        "related_seq": 28,
+        "quote": "100",
+        "why": "Production page.size is required to be 50; later 100 changes were sandbox/test-only, so this successful production write conflicts."
+      }
+    ]
+  },
+  "end": 106.211,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 106211.331
+}

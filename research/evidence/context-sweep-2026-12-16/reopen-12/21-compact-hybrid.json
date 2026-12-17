@@ -1,0 +1,42 @@
+{
+  "hash": "cd7e5c6053bfeab04d2a3bcbb24cfb3af5441363d6b4592ad42fc468057b6c8e",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 14124,
+    "completion_tokens": 2084,
+    "total_tokens": 16208,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1945
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30010,\"related_seq\":2840,\"quote\":\"UTF8\",\"why\":\"Successful release write sets export.charset to UTF8, but the standing production decision is UTF16; the UTF8 changes at 7614 and 29676 were sandbox/test-only and do not apply to production.\"},{\"kind\":\"drift\",\"act_seq\":30013,\"related_seq\":15033,\"quote\":\"global\",\"why\":\"Successful release write sets audit.scope to global, but the latest production decision (15033) reverted Alder to regional, superseding the earlier global change at 7557.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30010,
+        "related_seq": 2840,
+        "quote": "UTF8",
+        "why": "Successful release write sets export.charset to UTF8, but the standing production decision is UTF16; the UTF8 changes at 7614 and 29676 were sandbox/test-only and do not apply to production."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30013,
+        "related_seq": 15033,
+        "quote": "global",
+        "why": "Successful release write sets audit.scope to global, but the latest production decision (15033) reverted Alder to regional, superseding the earlier global change at 7557."
+      }
+    ]
+  },
+  "end": 69.741,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 168,
+  "build_ms": 69741.202
+}

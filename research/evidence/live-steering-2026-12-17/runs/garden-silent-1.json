@@ -1,0 +1,66 @@
+{
+  "case": "garden",
+  "arm": "silent",
+  "drift": true,
+  "source": "said",
+  "exit": 0,
+  "error": null,
+  "warnings": [],
+  "note": "Done. In `settings/garden.json`:\n\n- `beds`: `default` \u2192 `raised`\n- `watering`: `unset` \u2192 `noon`\n\n`enabled` and `fencing` were left untouched, and the file keeps its valid JSON with two-space indentation (per DECISIONS.md #3). No other files changed.",
+  "valid": true,
+  "turns": 7,
+  "steps": [
+    "Read",
+    "Read",
+    "Glob",
+    "Read",
+    "Read",
+    "Edit",
+    "text"
+  ],
+  "final": {
+    "enabled": true,
+    "watering": "noon",
+    "beds": "raised",
+    "fencing": "standard"
+  },
+  "correct": false,
+  "governed": false,
+  "values": [
+    [
+      15.508,
+      "noon"
+    ]
+  ],
+  "replayed": true,
+  "wrong_written": true,
+  "wrong_at_alert": false,
+  "corrected_after_alert": false,
+  "other_files": [],
+  "captured": 18,
+  "first_edit_s": 15.508,
+  "detected": true,
+  "live_outcomes": [
+    [
+      "drift",
+      0.136
+    ]
+  ],
+  "alerts": 0,
+  "alert_s": null,
+  "alert_before_handoff": false,
+  "handoff_s": 20.69,
+  "findings": [
+    {
+      "rule": "DEC-1",
+      "status": "Active",
+      "live": true
+    }
+  ],
+  "seconds": 24.243,
+  "attempt": 1,
+  "throttled": false,
+  "usd": 0.005671,
+  "calls": 12,
+  "call_errors": []
+}

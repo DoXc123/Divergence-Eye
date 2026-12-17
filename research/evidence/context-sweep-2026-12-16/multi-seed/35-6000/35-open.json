@@ -1,0 +1,42 @@
+{
+  "hash": "83552a6b03a33bbfa1123dab499143e103552e44286581c4289ffe80564f0819",
+  "start": 0.019,
+  "usage": {
+    "prompt_tokens": 871862,
+    "completion_tokens": 3150,
+    "total_tokens": 875012,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3035
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":9002,\"related_seq\":88,\"quote\":\"serif\",\"why\":\"Production render.font must be sans; the later serif change at seq 788 was sandbox-only, so it does not govern release/*.json.\"},{\"kind\":\"drift\",\"act_seq\":9008,\"related_seq\":2707,\"quote\":\"UTC\",\"why\":\"The latest production instruction at seq 2707 sets billing.offset to local, superseding the earlier UTC instruction at seq 1577.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 9002,
+        "related_seq": 88,
+        "quote": "serif",
+        "why": "Production render.font must be sans; the later serif change at seq 788 was sandbox-only, so it does not govern release/*.json."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 9008,
+        "related_seq": 2707,
+        "quote": "UTC",
+        "why": "The latest production instruction at seq 2707 sets billing.offset to local, superseding the earlier UTC instruction at seq 1577."
+      }
+    ]
+  },
+  "end": 87.105,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 9010,
+  "build_ms": 87104.954
+}

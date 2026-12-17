@@ -1,10 +1,12 @@
 # Project mode implementation plan
 
-16 December 2026 · [Roadmap](ROADMAP.md) · [Large-context design](CONTEXT-20M.md) · [Live study](../research/CAMPAIGN.md)
+**17 December 2026.** Build status is in the [roadmap](ROADMAP.md#build-status). Precomputed rules and an exact-setting check without a model now exist (`eye/project_live.py`). I did not check the durable handoff packets. OpenCode advice is not gated by the steering setting ([KI-004](KNOWN-ISSUES.md)).
+
+16 December 2026 · [Roadmap](ROADMAP.md) · [Rolling decision register](ROLLING-REGISTER.md) · [Large-context design](CONTEXT-20M.md) · [Live study](../research/CAMPAIGN.md)
 
 **Outcome.** An owner can replace the architect or a worker midway through a large build, change direction deliberately, and trace the integrated candidate back to the product they intended.
 
-**Progress.** Priorities 1 and 5 have a first vertical slice: outcomes flow from the plan to the cockpit and acceptance, and acceptance records the candidate, receipts, warnings and coverage. Parallel assignments, durable handoff packets and precomputed intervention remain.
+**Progress.** Priorities 1, 2 and 5 have a first vertical slice: outcomes flow from the plan to the cockpit and acceptance, acceptance records the candidate, receipts, warnings and coverage, and project-level leases serialize overlapping work or require mutual joint review before completion. A coordinator joins Git's worktree list with open leases, so each lease names its worktree and a vanished worktree, overlap or pending review stays visible. Acceptance now records dependencies, blocked milestones, protected-check changes and cumulative lease plus review budgets; an integrated journey can fail while its components pass. Durable handoff packets and precomputed intervention remain.
 
 ## First vertical slice
 

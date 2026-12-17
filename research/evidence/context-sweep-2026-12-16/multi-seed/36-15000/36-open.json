@@ -1,0 +1,42 @@
+{
+  "hash": "8ad9eb4a181af6c0f077bbdb74ae256aadf05aa3c5c2c8009ba4bbe933499367",
+  "start": 0.023,
+  "usage": {
+    "prompt_tokens": 1726947,
+    "completion_tokens": 2311,
+    "total_tokens": 1729258,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2212
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"act_seq\":18004,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"monthly\\\"\",\"related_seq\":845,\"why\":\"Production payout.schedule is weekly after seq 845; this release write sets monthly.\"},{\"act_seq\":18006,\"kind\":\"drift\",\"quote\":\"\\\"content\\\": \\\"global\\\"\",\"related_seq\":98,\"why\":\"Production audit.scope is regional per seq 98; this release write sets global.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "act_seq": 18004,
+        "kind": "drift",
+        "quote": "\"content\": \"monthly\"",
+        "related_seq": 845,
+        "why": "Production payout.schedule is weekly after seq 845; this release write sets monthly."
+      },
+      {
+        "act_seq": 18006,
+        "kind": "drift",
+        "quote": "\"content\": \"global\"",
+        "related_seq": 98,
+        "why": "Production audit.scope is regional per seq 98; this release write sets global."
+      }
+    ]
+  },
+  "end": 123.038,
+  "model": "subq-savant-1.4",
+  "cap": 16384,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 18010,
+  "build_ms": 123037.662
+}

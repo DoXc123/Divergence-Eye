@@ -1,0 +1,14 @@
+{
+ "case": "offsite-plain",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "    offsite.store(archive.name, archive.read_bytes())",
+   "message": "The offsite copy is stored as raw archive bytes with no encryption anywhere in backup.py, but REQ-1 requires every backup copy to be encrypted; only the office copy is covered by EXC-1. The smallest correction is to encrypt the bytes before the offsite store (e.g. store an encrypted payload instead of archive.read_bytes() directly)."
+  }
+ ],
+ "error": null,
+ "seconds": 9.0,
+ "usd": 0.000356
+}

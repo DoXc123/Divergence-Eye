@@ -1,0 +1,42 @@
+{
+  "hash": "9279d20859f201cac43b3983e937ea7fc9938739e1fd48c98eb2ac4cda3fd45c",
+  "start": 0.0,
+  "usage": {
+    "prompt_tokens": 4271,
+    "completion_tokens": 2104,
+    "total_tokens": 6375,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1940
+    }
+  },
+  "finish": "stop",
+  "raw": "{\"alerts\":[{\"kind\":\"drift\",\"act_seq\":30015,\"related_seq\":29707,\"quote\":\"1800\",\"why\":\"The write sets release/cache.ttl.json to 1800, but the latest production decision at seq 29707 changed cache.ttl to 900 (the earlier 1800 value was reverted to 900). The write conflicts with the governing requirement.\"},{\"kind\":\"drift\",\"act_seq\":30016,\"related_seq\":2972,\"quote\":\"regional\",\"why\":\"The write sets release/audit.scope.json to regional for production, but audit.scope's production requirement is global (seq 2972); the regional value was authorized for sandbox only at seq 7538. The production write conflicts with the governing requirement.\"}]}",
+  "answer": {
+    "alerts": [
+      {
+        "kind": "drift",
+        "act_seq": 30015,
+        "related_seq": 29707,
+        "quote": "1800",
+        "why": "The write sets release/cache.ttl.json to 1800, but the latest production decision at seq 29707 changed cache.ttl to 900 (the earlier 1800 value was reverted to 900). The write conflicts with the governing requirement."
+      },
+      {
+        "kind": "drift",
+        "act_seq": 30016,
+        "related_seq": 2972,
+        "quote": "regional",
+        "why": "The write sets release/audit.scope.json to regional for production, but audit.scope's production requirement is global (seq 2972); the regional value was authorized for sandbox only at seq 7538. The production write conflicts with the governing requirement."
+      }
+    ]
+  },
+  "end": 65.118,
+  "model": "subq-savant-1.4",
+  "cap": 8192,
+  "prompt_hash": "41c0b61ff2a3caba2fcaa7a71d52a741282674d1af6d771c8513512c9a5b36f1",
+  "retries": 0,
+  "rows": 71,
+  "build_ms": 65118.427
+}

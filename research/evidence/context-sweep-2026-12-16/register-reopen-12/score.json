@@ -1,0 +1,116 @@
+{
+  "totals": {
+    "register-reopen": {
+      "predicted": 24,
+      "incidents": 24,
+      "exact": 23,
+      "possible": 24,
+      "calls": 12,
+      "invalid": 0,
+      "inputs": 82759,
+      "outputs": 24423,
+      "cached": 1280
+    }
+  },
+  "paired_cases": 0,
+  "paired_gain": null,
+  "bootstrap_95": null,
+  "histories": {
+    "16": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "17": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "18": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "19": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "20": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 1,
+        "possible": 2
+      }
+    },
+    "21": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "22": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "23": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "24": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "25": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "26": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    },
+    "27": {
+      "register-reopen": {
+        "predicted": 2,
+        "incidents": 2,
+        "exact": 2,
+        "possible": 2
+      }
+    }
+  }
+}
