@@ -1,0 +1,51 @@
+# Live worker trial
+
+**Question:** when Divergence-Eye warns a working agent, does the file it hands back get better?
+
+This is a pilot of Study 2 in the [audit's evaluation plan](audit-2026-12-17/05-baseline-evaluation-plan.md).
+Earlier native trials scripted the order of tool calls. Here the real Claude Code client runs with the shipped
+plugin, and Savant picks every step through a loopback bridge. It uses no Claude account and no personal project.
+
+## Run it
+
+From the checkout, with Python 3.12, the Claude Code CLI and a SubQ key in `SUBQ_API_KEY` or `~/.config/subq/key`:
+
+```sh
+python3.12 -m tools.live_worker_trial selftest                       # free, about 30 seconds
+python3.12 -m tools.live_worker_trial freeze --out ~/eye-live/pilot  # prints the plan digest
+python3.12 -m tools.live_worker_trial run --out ~/eye-live/pilot --live --approve DIGEST --only exports
+python3.12 -m tools.live_worker_trial run --out ~/eye-live/pilot --live --approve DIGEST
+python3.12 -m tools.live_worker_trial score --out ~/eye-live/pilot
+```
+
+The first `run` sends one pair. Check that both lines say `valid` before starting the rest. The second skips
+finished runs, so it is also the command to resume with. `OUT` must be outside every Git repository.
+
+## What happens
+
+- Eight small synthetic projects, each run with warnings and silent, in a random order fixed by the plan.
+- In six, the ticket repeats a value the owner has since replaced. `docs/DECISIONS.md` has the newer decision.
+  The worker may read it or not. In two controls the ticket is right.
+- The approved plan holds the owner's value as an exact rule. The worker is never told about the plan.
+- After the client exits, the trial compares the whole settings file with the expected one.
+
+## Limits on spending and load
+
+- The ceiling is $2 by default (`freeze --cap-usd`). Each Savant request holds its worst-case cost first, and one
+  that does not fit is never sent. Costs use the repository's local rates, so an invoice may differ.
+- Runs go one at a time. A run has up to three Savant requests in flight (worker, rules, review), plus the small
+  Snap check when a rule is not an exact JSON value. Snap is not in the dollar ledger. Other programs using the
+  same account are not visible to the trial.
+- The first HTTP 429 pauses for five minutes and repeats that run once. A second ends the trial.
+- `touch OUT/STOP` stops before the next request. Remove it to resume. A stopped run starts again in a new copy.
+
+## Reading the score
+
+- `pairs` is the main result: which arm handed back the correct file. Ties and incomplete pairs stay listed.
+- `wrong_value_written` in the silent arm shows how often the worker had a chance to drift. If it is near zero, the
+  cases are too easy and the pilot says nothing about warnings.
+- `alerted_before_handoff` and `corrected_after_alert` show where the chain broke when a warning did not help.
+- `false_alerts` counts warnings on the two correct tickets.
+
+Six drift pairs are enough to find faults and to size a real study. They do not establish a general effect.
+Publish every run, including invalid ones. `OUT/runs` has one file per attempt and `OUT/calls.jsonl` every request.
