@@ -1,29 +1,56 @@
 # STATE — Divergence-Eye
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-16 · session-stop
+**Updated:** 2026-12-17 · repo-docs-refresh
 
 ## Now
-Roadmap Milestone 1 is implemented: client capability table, visible review coverage and an acceptance record bound to plan, candidate, changed paths, receipts, findings and coverage. Plans carry owner outcomes and revisions get a deterministic review. A2 now has expiring leases that serialize overlapping work, joint groups that require mutual review before completion, assigned-actor completion, restart-safe records, and a worktree coordinator that joins Git's worktree list with open leases, pending reviews and promised budget. A3 now records dependencies, blocked milestones, protected-check changes and cumulative lease plus review budgets, and an integrated journey is tested failing while its components pass, then recovering on fresh receipts. The 48-hour campaign stopped early after five cycles and 202 attempts (~$2.87 estimated); the field loop is collecting instead, with its snapshot in [research/FIELD-LOOP.md](research/FIELD-LOOP.md). A twelve-history matched context sweep found open history and the compact register both at 23/24 exact against 6/24 at the 200k cap (+70.8 points, bootstrap 95% [+50, +87.5]). Bounded reopening tied the register at 23/24; unbounded reopening fell to 20/24. A three-seed matched padding sweep at 16,384 output tokens kept open at 5/6 and the register at 5-6/6 while the 200k cut fell 4/6 → 0/6 → 0/6 across the 0.3M, 0.9M and 1.7M bins, with no truncated calls. A latest-confirmation reranking recovered the targeted case-20 citation miss but broke two other cases, netting 44/48 against the register's 45/48 over 24 histories. See [the sweep evidence](research/evidence/context-sweep-2026-12-16/README.md). The natural-history Study 3 harness is built, but my-app currently reports `remote False · share []`, so no natural history may be read or sent. Study 4 still needs a native client and harder cases where the silent arm can fail.
+The 17 December audit ([docs/audit-2026-12-17/](docs/audit-2026-12-17/README.md)) found four Critical faults in the
+repair, acceptance and sharing paths. They are fixed, with regression tests in `tests/test_audit_probes.py`. Other
+findings are still open: see [KNOWN-ISSUES](docs/KNOWN-ISSUES.md). [docs/CLAIMS.md](docs/CLAIMS.md) lists what may be
+said in public.
+
+Built since 16 December: a paired live trial with a Savant-driven Claude Code worker
+([docs/LIVE-TRIAL.md](docs/LIVE-TRIAL.md)); a local check of exact plan settings that needs no model; review at high
+reasoning by default; and `register --build`, which drafts register entries from the owner's messages for approval.
+Its results on two held-out sets are in [the evidence README](research/evidence/register-build-2026-12-17/README.md).
+It is not more accurate than a simple rewrite of the rule list.
+
+The live trial's one delivered warning was rejected by the agent, because it named no source (KI-006). A supervised
+build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-RUN.md) and is not built. The showcase plan
+([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 2 are approved, with a separate
+$1 SubQ limit. Test 1 is in progress on `steering-proof`.
 
 ## Next
-1. A3: show the integrated journey, blocked milestones, changed checks and budget detail in the cockpit beyond the summary line; add the optional merge gate where the owner grants it.
-2. Delivery evidence: with an approved budget, rerun the native trial against the 10/12 timely-acknowledgement target.
-3. Usefulness: run the five-user exercise (4 of 5 explain the rule, edit and check status unaided in five minutes).
-4. Track B: model-neutral replay adapter, then isolated execution with independent isolation review.
-5. Study 3: enable remote review and share scopes for my-app (or supply a consented history), then run `tools.natural_context` with register, 200k and open arms.
-6. Study 4: run a native client on harder cases where the silent arm can fail, then score the final candidate independently.
-7. When the field loop stops dispatching (2026-12-18T04:37:29Z): freeze evidence, score by family, preserve negatives, rescore the repository.
+1. Showcase test 1, steering: warnings quote the owner, then repeat the live trial with harder tickets.
+2. Showcase test 2, drift in prose rules: 40 fresh labelled edits at low, medium and high reasoning.
+3. OpenCode capture: recognise finished edits and the end of a turn (KI-002, KI-003), then its warning path.
+
+Later and not approved: showcase tests 3 to 6, a native-client trial on harder cases, the five-user exercise, and the
+Track B replay and isolation work.
 
 ## Owner questions
-- Approve model budget for the live native delivery rerun?
-- Should another campaign run after the field loop, and with what budget and worker count?
-- Which client should be the reference for OpenCode advisory parity?
+- Approve pass marks and a budget for showcase tests 3 to 6? The plan says "planned, not approved".
+- Keep `register --build`, given it is slower and dearer than a simple rewrite and not more accurate? It adds quote
+  checks, history and approval.
+- Which client is the reference for OpenCode advisory parity?
+- Should another campaign run after the field loop, with what budget and worker count?
+- Study 3 needs the owner's consent to read a real project's history. No such history has been read.
 
 ## Live branches / WIP
-- `session-stop`: A2 worktree coordination, the first A3 acceptance slice and the context sweeps, committed locally.
-- background: `eye-field.service` is inactive now; `.eye/field-v1` holds the run that may resume until 2026-12-18T04:37:29Z. `eye-campaign.service` is inactive after stopping early.
+Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose of each, as far as I can tell:
+- `steering-proof`: showcase tests 1 and 2, in progress. Its uncommitted work was not checked.
+- `repo-docs-refresh`: this status refresh. Markdown only.
+- `register-builder`: the register builder and its held-out runs.
+- `supervised-build-run`, `audit-trust-fixes`: earlier slices, both inside `session-stop`.
+- `client-capabilities`, `context-replay-compat`, `release-artifact-check`, `planner-parallel`,
+  `relay-plan-audit-brief`, `ci-playwright-166`, `fix-browser-check-race`: each holds commits that this branch lacks.
+  `context-replay-compat` and `release-artifact-check` target KI-009 and KI-010.
+- `eye-field.service` and `eye-campaign.service` are inactive. `.eye/field-v1` holds the field run, which may resume
+  until 2026-12-18T04:37:29Z.
 
 ## Owed human passes
-- Real-client check: the browser check passes for all three client stubs, but no live client session has been observed since the receipt changes.
-- Field loop: independent isolation review is pending, and the five-person usability exercise has not run.
-- my-app supervisor is Watching with 11/12 milestones verified; `twenty-question-benchmark` is missing `benchmarks/responses/baseline_fr20.jsonl`.
+- Live client check: Claude Code ran live in the live trial. The last recorded live Codex run is in the 15 December
+  pilots. No live OpenCode run is recorded in the docs.
+- The five-person usability exercise has not run (target: 4 of 5 explain the rule, edit and check status unaided in
+  five minutes).
+- Independent isolation review for Track B is pending.
+- No complete live trial result exists yet, so claim C5 stays "not established".

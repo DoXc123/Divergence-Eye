@@ -1,5 +1,7 @@
 # Rolling decision register
 
+**17 December 2026.** This is a plan, not a status. Build status is in the [roadmap](ROADMAP.md#build-status). Since it was written, `register --build` drafts entries from the owner's messages for approval (`eye/register_build.py`, [guide](PROJECT.md#build-the-decision-register)). On two held-out sets it was no more accurate than a simple rewrite of the rule list ([results](../research/evidence/register-build-2026-12-17/README.md)).
+
 Implementation plan · 16 December 2026 · [Project architecture](PROJECT-ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
 **Goal.** Give the project owner a running account of how the current candidate serves the direction they approved. Use a compact view of applicable decisions for routine review. Give Savant access to original evidence when the answer depends on history. Let the owner use a cited finding to request a repair, adopt a scoped change, or open a planning session for a new direction.
