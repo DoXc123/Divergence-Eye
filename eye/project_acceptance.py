@@ -3,7 +3,8 @@
 The record is local and append-only in intent: `.eye/acceptance.json` holds the
 latest decision and `.eye/acceptance-log.jsonl` keeps every earlier one. A saved
 acceptance is a statement about one plan revision, candidate, set of receipts and
-review watermark. Later changes make it stale rather than silently valid.
+review watermark. Later changes make it stale rather than silently valid, and the
+published monitor status must agree with the files, plan and journal it describes.
 """
 from contextlib import closing, contextmanager
 import fcntl
@@ -90,11 +91,34 @@ def coverage(status):
     return dict(counts=counts, unreviewed=unreviewed[:100], unreviewed_total=len(unreviewed))
 
 
+def snapshot(status, plan_hash, candidate, watermark, paths):
+    """Where the published monitor status lags the files, plan or journal."""
+    if status is None:
+        return None
+    issues = []
+    if status.get("health") != "Watching":
+        issues.append("the monitor is not running")
+    if status.get("candidate") != candidate:
+        issues.append("the monitor has not seen the current files")
+    if status.get("revision") != plan_hash:
+        issues.append("the monitor has not seen the current plan")
+    if watermark and (status.get("captured_through") or 0) < watermark["captured_through"]:
+        issues.append("the monitor has not processed the latest session events")
+    covered = status.get("coverage") or {}
+    uncovered = [path for path in paths if path not in covered]
+    pending = sum(1 for job in status.get("jobs") or []
+                  if job.get("state") in ("pending", "interrupted", "running")
+                  and job.get("kind") in ("review", "audit")
+                  and job.get("handoff") is not None
+                  and job.get("revision") == plan_hash)
+    return dict(issues=issues, uncovered=uncovered[:100], uncovered_total=len(uncovered), pending=pending)
+
+
 def evidence(root):
     root = Path(root)
     error = None
     try:
-        status = project_watch.read_json(root / ".eye/status.json")
+        status = project_watch.monitor_status(root / ".eye/status.json")
     except (OSError, ValueError) as exc:
         status, error = None, str(exc)
     files = project_files.snapshot(root, {})
@@ -104,6 +128,8 @@ def evidence(root):
         receipts = project.verification_receipts(plan["version"])
         review_budget = mission_control.accounting(project, plan)
     paths = changes(root)
+    files_candidate = candidate(files)
+    mark = watermark(root / ".eye/watch.sqlite")
     declared = {item["id"]: item["statement"] for item in plan.get("outcomes", [])}
     served = {key: [item["id"] for item in state["milestones"] if key in item.get("outcomes", [])]
               for key in declared}
@@ -111,7 +137,7 @@ def evidence(root):
     pins = plan.get("policy", {}).get("check_hashes", {})
     return dict(
         plan=state["plan_hash"],
-        candidate=candidate(files),
+        candidate=files_candidate,
         changes=dict(paths=paths[:200], total=len(paths)),
         outcomes=dict(declared=declared, served=served) if declared else None,
         dependencies={item["id"]: item["requires"] for item in state["milestones"]},
@@ -128,9 +154,10 @@ def evidence(root):
                      review=review_budget),
         receipts={name: [row["seq"], row["passed"], row["inputs"], row["dependencies"], row["git_workspace"]]
                   for name, row in sorted(receipts.items())},
-        watermark=watermark(root / ".eye/watch.sqlite"),
+        watermark=mark,
         findings=findings(status),
         coverage=coverage(status),
+        snapshot=snapshot(status, state["plan_hash"], files_candidate, mark, paths),
         supervisor=None if status is None and error is None else dict(
             at=(status or {}).get("updated"), health=(status or {}).get("health"), error=error),
     )
@@ -152,6 +179,13 @@ def blockers(row):
         result.append("no captured session watermark")
     elif row["watermark"]["capture_gaps"]:
         result.append(f"{row['watermark']['capture_gaps']} capture gap(s)")
+    snap = row.get("snapshot")
+    if snap:
+        result.extend(snap["issues"])
+        if snap["uncovered_total"]:
+            result.append(f"{snap['uncovered_total']} changed path(s) have no review coverage")
+        if snap["pending"]:
+            result.append(f"{snap['pending']} pending review(s) of a handoff")
     for key, milestones in (row.get("outcomes") or {}).get("served", {}).items():
         if not any(row["milestones"].get(name) == "verified" for name in milestones):
             result.append(f"outcome {key} has no verified milestone")
