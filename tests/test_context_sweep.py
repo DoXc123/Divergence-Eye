@@ -1,6 +1,9 @@
+import io
 import json
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -107,6 +110,20 @@ class ContextSweepTest(unittest.TestCase):
         sleep.assert_called_once_with(60)
         self.assertEqual((saved["retries"], saved["finish"]), (1, "stop"))
 
+    def test_a_manifest_written_before_padding_still_replays(self):
+        old = [{key: value for key, value in item.items() if key != "pad"} for item in sweep.plan([0])]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "plan.json"
+            path.write_text(json.dumps(old))
+            with patch.object(sys, "argv", ["context_sweep", "--out", folder, "--cases", "0-0",
+                                           "--mode", "score"]), redirect_stdout(io.StringIO()):
+                sweep.main()
+            path.write_text(json.dumps([dict(old[0], request="changed")] + old[1:]))
+            with patch.object(sys, "argv", ["context_sweep", "--out", folder, "--cases", "0-0",
+                                           "--mode", "score"]), redirect_stdout(io.StringIO()), \
+                    self.assertRaisesRegex(ValueError, "changed study plan"):
+                sweep.main()
+
     def test_score_recounts_a_saved_answer_without_a_model(self):
         cases = list(sweep.plan([0]))
         item = next(row for row in cases if row["arm"] == "cap-32k")
@@ -121,6 +138,20 @@ class ContextSweepTest(unittest.TestCase):
         self.assertEqual(result["totals"]["cap-32k"]["calls"], 1)
         self.assertEqual(result["totals"]["cap-32k"]["invalid"], 0)
         self.assertIsNone(result["paired_gain"])
+
+    def test_a_request_over_its_nominal_cap_is_counted(self):
+        cases = list(sweep.plan([0]))
+        item = next(row for row in cases if row["arm"] == "cap-200k")
+        rows, _, _ = sweep.rows_for(sweep.case(0)[0], "cap-200k")
+        with tempfile.TemporaryDirectory() as folder:
+            record = dict(hash=item["request"], model=study.MODEL, cap=handoff.CAP,
+                          prompt_hash=study.digest(handoff.ROLE), rows=len(rows), end=1, start=0,
+                          finish="stop", answer={"alerts": []}, raw=json.dumps({"alerts": []}),
+                          usage=dict(prompt_tokens=230_000, completion_tokens=10))
+            (Path(folder) / "00-cap-200k.json").write_text(json.dumps(record))
+            result = sweep.recount(Path(folder), cases)
+        totals = result["totals"]["cap-200k"]
+        self.assertEqual((totals["over_budget"], totals["max_input"]), (1, 230_000))
 
 
 if __name__ == "__main__":

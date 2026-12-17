@@ -1,7 +1,9 @@
 import sqlite3
+import tempfile
 import threading
 import time
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from tools import campaign
@@ -51,6 +53,14 @@ class FakeCampaign(campaign.Campaign):
 
 @patch.object(campaign, "report", lambda: None)
 class CampaignConcurrencyTest(unittest.TestCase):
+    def setUp(self):
+        # Keep the STOP/PAUSE controls and disk check out of the checkout's live campaign folder.
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = patch.object(campaign, "ROOT", Path(folder.name))
+        root.start()
+        self.addCleanup(root.stop)
+
     def test_workers_run_episodes_at_once_and_advance_contiguously(self):
         fake = FakeCampaign(3, target=6)
         fake.run()

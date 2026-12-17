@@ -221,11 +221,15 @@ def recount(directory, cases):
             result = handoff.score(rows, expected, {"alerts": []})
         histories.setdefault(item["index"], {})[item["arm"]] = result
         usage = record.get("usage") or {}
+        prompt = usage.get("prompt_tokens", 0)
+        cap = dict(CAPS).get(item["arm"])
         sums = totals.setdefault(item["arm"], Counter())
         sums.update(result)
-        sums.update(calls=1, invalid=int(not valid), inputs=usage.get("prompt_tokens", 0),
+        sums.update(calls=1, invalid=int(not valid), inputs=prompt,
                     outputs=usage.get("completion_tokens", 0),
-                    cached=(usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0))
+                    cached=(usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0),
+                    over_budget=int(bool(cap) and prompt > cap))
+        sums["max_input"] = max(sums["max_input"], prompt)
     paired = {index: row for index, row in histories.items() if "open" in row and "cap-200k" in row}
     differences = [(row["open"]["exact"] - row["cap-200k"]["exact"]) / row["open"]["possible"]
                    for row in paired.values() if row["open"]["possible"]]
@@ -235,6 +239,19 @@ def recount(directory, cases):
     return dict(totals=totals, paired_cases=len(paired), paired_gain=(
         sum(differences) / len(differences) if differences else None),
         bootstrap_95=[samples[249], samples[9749]] if samples else None, histories=histories)
+
+
+def saved_cases(path):
+    """Read a frozen plan, treating a manifest written before `pad` as zero padding.
+
+    The field was added after the first evidence runs were archived. Defaulting it
+    in memory keeps those runs reproducible without rewriting their saved plan or
+    weakening the exact match on every other field.
+    """
+    saved = json.loads(path.read_text())
+    for item in saved:
+        item.setdefault("pad", 0)
+    return saved
 
 
 def main():
@@ -264,7 +281,7 @@ def main():
             handle.write("\n")
         print(json.dumps(summary(cases), indent=2))
         return
-    check(json.loads(path.read_text()) == cases, "changed study plan")
+    check(saved_cases(path) == cases, "changed study plan")
     if args.mode == "send":
         collect(args.out, cases, args.workers)
     elif args.mode == "score":
