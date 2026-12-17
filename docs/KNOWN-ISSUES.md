@@ -34,13 +34,6 @@ has shown what it delivers. Where: `eye/project_clients.py` (`CAPABILITIES`), `e
 no setting for live review. Live review, with its local exact-setting check, starts only from a terminal command that
 adds `--live-review`. Where: `eye/project_board.py` (`Board.launch`, `configuration`), `eye/project_app.py` (`start`).
 
-## KI-006 · Warnings name no owner source  (since 2026-12-17)
-A warning from an exact-setting rule is built with `history=[]`, so it has no quote, no message ID and no approval
-time. The delivered text says "approved plan" and cites the path, rule and expectation. In the live trial an agent
-rejected the one warning it received for that reason ([LIVE-TRIAL](LIVE-TRIAL.md), [SHOWCASE](SHOWCASE.md)). A
-register entry's `event:N` source is read only to set `since`, and is not shown to the agent. Where: `eye/project_live.py` (`plan_rules`),
-`eye/project_advice.py` (`take`).
-
 ## KI-007 · Protected files are reported, never blocked  (since 2026-12-17)
 `--protect` makes a `Protected path` finding after the write is seen, and flags the handoff for a deep review. No hook
 returns a refusal before a write. The Claude Code hook blocks only a `Stop`, to hand over a finding. Shell edits and
@@ -67,3 +60,15 @@ CI runs the first command. Refreshing the saved hashes would hide the change. Wh
 In the audit's burst test, 39 of 64 opportunities were timely at 32 workers, against all of them at 16. One fast
 review runs at a time and its decision expires after two seconds. This is a measured limit of the scripted
 harness. Where: `eye/project_live.py` (`FAST_SECONDS`, `LiveReview`), `docs/audit-2026-12-17/capacity.jsonl`.
+
+## KI-012 · `--protect` does not see files that Git ignores  (since 2026-12-17)
+The monitor lists tracked and unignored files only, so a write to a protected `.env` or any other ignored path gives
+no finding and no notice that it is unwatched. Where: `eye/project_files.py` (`snapshot`).
+
+## KI-013 · Two worktrees of one repository grant overlapping leases  (since 2026-12-17)
+Each worktree keeps its own `.eye/assignments.sqlite`, so the same file can be leased in both. Leases are a record in
+any case: nothing stops a write outside one. Where: `eye/project_assignments.py` (`issue`).
+
+## KI-014 · A register can keep outdated or weakened wording  (since 2026-12-17)
+Drafted entries sometimes drop "only" from a restriction, and an exception can still name a value its rule no longer
+has. Read each entry before approving it. Where: `eye/register_build.py` (`add`).

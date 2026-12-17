@@ -19,8 +19,8 @@ One real recorded run should show five moments:
 
 | Part | Now | Needed for the showcase |
 |---|---|---|
-| Register from conversation | Works live. 92/92 on the second unseen set, after reading | Hold up over a long project |
-| Noticing a wrong exact setting | About 0.15 s in the live trial | Done |
+| Register from conversation | Works live. 91/92 on the second unseen set after an independent reading, no better than a simple rewrite | Hold up over a long project |
+| Noticing a wrong exact setting | About 0.15 s after the supervisor sees the file | A switch in the cockpit (KI-005) |
 | Agents believing the warning | **Failed.** The one warning delivered was rejected, because it named no source | Warnings that carry the owner's quote and time |
 | Noticing a broken rule in prose | 8 synthetic edits only | A measured miss rate and false alarm rate |
 | Safety | Nothing is blocked | Protected files refused before the write |

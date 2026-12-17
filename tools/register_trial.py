@@ -5,6 +5,7 @@ governs at the end. Scoring is local and uses no model. Nothing is sent except b
 
     python3 -m tools.register_trial run --set dev --arms rolling --out DIR --live
     python3 -m tools.register_trial score --set dev --out DIR
+    python3 -m tools.register_trial recount
 
 Arms
   whole    the shipped builder, whole conversation in one request
@@ -100,9 +101,12 @@ def grade(case, result):
 
 
 def score(out, cases, show=False):
+    return tally([json.loads(path.read_text()) for path in sorted(out.glob("*.json"))], cases, show)
+
+
+def tally(rows, cases, show=False):
     table = {}
-    for path in sorted(out.glob("*.json")):
-        row = json.loads(path.read_text())
+    for row in rows:
         case = cases.get(row["case"])
         if not case:
             continue
@@ -116,23 +120,32 @@ def score(out, cases, show=False):
         total.update(rules=mark["rules"], found=mark["found"], live=mark["live"], exact=mark["exact"],
                      unclear=mark["unclear"], **Counter(item["kind"] for item in mark["wrong"]))
         if show and not mark["exact"]:
-            print(path.stem, "missed", [rule["match"] for rule in mark["missed"]], "wrong", mark["wrong"])
+            print(f"{row['case']}-{row['arm']}-{row['repeat']}", "missed",
+                  [rule["match"] for rule in mark["missed"]], "wrong", mark["wrong"])
     return table
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("mode", choices=["run", "score"])
+    parser.add_argument("mode", choices=["run", "score", "recount"])
     parser.add_argument("--set", default="held-out")
     parser.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
     parser.add_argument("--cases", nargs="+", help="only these conversations")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--reasoning", choices=project_review.EFFORTS, default=register_build.REASONING)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--cap-usd", type=float, default=3.0, help="ceiling for this folder's ledger")
     parser.add_argument("--live", action="store_true", help="allow paid Savant requests")
     parser.add_argument("--show", action="store_true", help="list every miss and wrong entry")
     args = parser.parse_args(argv)
+    if args.mode == "recount":
+        for name in ("held-out", "held-out-2"):
+            print(name)
+            saved = json.loads((DATA / f"{name}-results.json").read_text(encoding="utf-8"))
+            show(tally(saved["runs"], {case["name"]: case for case in load(name)}, args.show))
+        return 0
+    if args.out is None:
+        parser.error("choose --out")
     cases = {case["name"]: case for case in load(args.set)
              if not args.cases or case["name"] in args.cases}
     folder = args.out / f"{args.set}-{args.reasoning}"
@@ -167,11 +180,15 @@ def main(argv=None):
                         usd=round(sum(row["usd"] for row in calls), 6)), indent=1, ensure_ascii=False) + "\n")
                     print(path.stem, error or "ok", len(calls), "calls", flush=True)
         print(f"spent ${ledger.spent():.4f} of ${ledger.cap:g}")
-    for arm, total in score(folder, cases, args.show).items():
+    show(score(folder, cases, args.show))
+    return 0
+
+
+def show(table):
+    for arm, total in table.items():
         print(f"{arm:8} exact {total['exact']}/{total['runs']}  found {total['found']}/{total['rules']}  "
               f"live {total['live']}  invented {total['invented']}  outdated {total['outdated']}  "
               f"wrong text {total['wrong text']}  unclear {total['unclear']}  failed {total['failed']}")
-    return 0
 
 
 if __name__ == "__main__":
