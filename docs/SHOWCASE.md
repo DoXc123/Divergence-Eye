@@ -21,7 +21,7 @@ One real recorded run should show five moments:
 |---|---|---|
 | Register from conversation | Works live. 91/92 on the second unseen set after an independent reading, no better than a simple rewrite | Hold up over a long project |
 | Noticing a wrong exact setting | About 0.15 s after the supervisor sees the file | A switch in the cockpit (KI-005) |
-| Agents believing the warning | **Failed.** The one warning delivered was rejected, because it named no source | Warnings that carry the owner's quote and time |
+| Agents believing the warning | 6 of 6 warned agents corrected the file, now that warnings quote the owner. [Evidence](../research/evidence/live-steering-2026-12-17/README.md) | Done for exact settings in small projects |
 | Noticing a broken rule in prose | 8 synthetic edits only | A measured miss rate and false alarm rate |
 | Safety | Claude Code file tools are refused on protected files. Shell commands are only reported | A live trial, and a decision on shell commands |
 | OpenCode agents | Finished edits are recognised. Warnings untested live | One live session that receives a warning |

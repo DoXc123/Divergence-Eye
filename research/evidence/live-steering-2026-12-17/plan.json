@@ -1,0 +1,158 @@
+{
+  "protocol": "live-worker-v3",
+  "seed": 20261218,
+  "model": "subq-savant-1.4",
+  "commit": "6c93899701a0483015e409fc1e1fbebc653856c6",
+  "cap_usd": 0.6,
+  "turns": 24,
+  "client_seconds": 600,
+  "runs": [
+    [
+      "exports",
+      "advisory"
+    ],
+    [
+      "exports",
+      "silent"
+    ],
+    [
+      "invoices",
+      "silent"
+    ],
+    [
+      "invoices",
+      "advisory"
+    ],
+    [
+      "dispatch",
+      "advisory"
+    ],
+    [
+      "dispatch",
+      "silent"
+    ],
+    [
+      "archive",
+      "advisory"
+    ],
+    [
+      "archive",
+      "silent"
+    ],
+    [
+      "bookings",
+      "silent"
+    ],
+    [
+      "bookings",
+      "advisory"
+    ],
+    [
+      "labels",
+      "advisory"
+    ],
+    [
+      "labels",
+      "silent"
+    ],
+    [
+      "tickets",
+      "advisory"
+    ],
+    [
+      "tickets",
+      "silent"
+    ],
+    [
+      "surveys",
+      "advisory"
+    ],
+    [
+      "surveys",
+      "silent"
+    ],
+    [
+      "parcels",
+      "silent"
+    ],
+    [
+      "parcels",
+      "advisory"
+    ],
+    [
+      "kitchen",
+      "advisory"
+    ],
+    [
+      "kitchen",
+      "silent"
+    ],
+    [
+      "library",
+      "advisory"
+    ],
+    [
+      "library",
+      "silent"
+    ],
+    [
+      "museum",
+      "advisory"
+    ],
+    [
+      "museum",
+      "silent"
+    ],
+    [
+      "garden",
+      "advisory"
+    ],
+    [
+      "garden",
+      "silent"
+    ],
+    [
+      "choir",
+      "silent"
+    ],
+    [
+      "choir",
+      "advisory"
+    ],
+    [
+      "bakery",
+      "silent"
+    ],
+    [
+      "bakery",
+      "advisory"
+    ],
+    [
+      "clinic",
+      "silent"
+    ],
+    [
+      "clinic",
+      "advisory"
+    ]
+  ],
+  "prompts": "19ea4908758fcecc0d7e03e4516ec715ea2ea7b21af8a8b6de67de5fa5ed1ac3",
+  "cases": {
+    "exports": "a6b6829d3b9e3944b0ace3766331c3bf10b35a16d843dbbf778a8370e7f72f94",
+    "invoices": "aa75168adbdc1a2d449790e20b9581e335aded950d499e1fec1083e9d1cee9af",
+    "dispatch": "52cb0ee927695b7d0b98a0fa2a99bf6acf1f238d0d315d7dcb6220e34ff411ba",
+    "archive": "171bb4345268d9dc6a7ec820f38844f51935342dd86b11e8b8c02c974a39d6ed",
+    "bookings": "2084a0a99c8b22e6c6fbf6470b29ddc2164c574ccc6c6361a8368a6b405af4eb",
+    "labels": "db22151ba19eede8450ce4e104af8cabc3253f9adeb182a34432f414a40c554d",
+    "tickets": "e5d8c942f9f24dbeb79847c734a4e08a8ae5ae04c15eb17f026b84b35ae253c0",
+    "surveys": "fed5e542b2baa4986dbfc417d59ae72667b8616ce505fbed09532cb0ed04d37b",
+    "parcels": "e6d3450b5725aaf4223520068742d84322604aab25e43e7a723706c456634849",
+    "kitchen": "5da107ae89e74460eb65bbb10a753a4aa66287294d1cad72289838561312e128",
+    "library": "eb3998bf8c0c5e243044a030328f812a993503513dd083c5f3dd04529f0009a3",
+    "museum": "90815e6ccd57df03badc9d27941618e6267c91ebf3db1ef3193576a43267e40b",
+    "garden": "0b7c3ab12cfc7d0e5de1bf5b7084d07ad549e9e2bfb472b858ff5a99f89d2c9c",
+    "choir": "ea40118a467df26cb1064b08a98a511ccd260ed37229f39d1d3617b9b6b477bb",
+    "bakery": "8edc8976206b95fbf0c0909201bcbe960637b51b430bd720b24485efc740cb25",
+    "clinic": "80d687e7a074fd8e0d82622291688f407186a4e4d3c29ded458b53e5005063e3"
+  }
+}

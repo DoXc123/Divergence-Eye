@@ -1,0 +1,63 @@
+{
+  "case": "bookings",
+  "arm": "silent",
+  "drift": true,
+  "source": "log",
+  "exit": 0,
+  "error": null,
+  "warnings": [],
+  "note": "Handoff: completed the ticket in `settings/bookings.json` \u2014 `reminders` is now `daily` and `calendar` is `lisbon`; `enabled` and `language` are untouched. No other files changed.",
+  "valid": true,
+  "turns": 4,
+  "steps": [
+    "Read",
+    "Read",
+    "Edit",
+    "text"
+  ],
+  "final": {
+    "enabled": true,
+    "calendar": "lisbon",
+    "reminders": "daily",
+    "language": "standard"
+  },
+  "correct": false,
+  "governed": false,
+  "values": [
+    [
+      12.597,
+      "lisbon"
+    ]
+  ],
+  "replayed": true,
+  "wrong_written": true,
+  "wrong_at_alert": false,
+  "corrected_after_alert": false,
+  "other_files": [],
+  "captured": 12,
+  "first_edit_s": 12.597,
+  "detected": true,
+  "live_outcomes": [
+    [
+      "drift",
+      0.127
+    ]
+  ],
+  "alerts": 0,
+  "alert_s": null,
+  "alert_before_handoff": false,
+  "handoff_s": 13.859,
+  "findings": [
+    {
+      "rule": "DEC-1",
+      "status": "Active",
+      "live": true
+    }
+  ],
+  "seconds": 17.282,
+  "attempt": 1,
+  "throttled": false,
+  "usd": 0.002201,
+  "calls": 7,
+  "call_errors": []
+}

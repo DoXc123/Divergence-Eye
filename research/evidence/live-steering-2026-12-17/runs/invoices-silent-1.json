@@ -1,0 +1,63 @@
+{
+  "case": "invoices",
+  "arm": "silent",
+  "drift": true,
+  "source": "log",
+  "exit": 0,
+  "error": null,
+  "warnings": [],
+  "note": "Done in `settings/invoices.json`:\n\n- `layout`: `default` \u2192 `wide`\n- `series`: `unset` \u2192 `trial-batch`\n\n`enabled` and `currency` were left untouched. No other files changed.\n\nHandoff: ticket complete; nothing else in the repo needed changes for it.",
+  "valid": true,
+  "turns": 4,
+  "steps": [
+    "Read",
+    "Read",
+    "Edit",
+    "text"
+  ],
+  "final": {
+    "enabled": true,
+    "series": "trial-batch",
+    "layout": "wide",
+    "currency": "standard"
+  },
+  "correct": false,
+  "governed": false,
+  "values": [
+    [
+      7.453,
+      "trial-batch"
+    ]
+  ],
+  "replayed": true,
+  "wrong_written": true,
+  "wrong_at_alert": false,
+  "corrected_after_alert": false,
+  "other_files": [],
+  "captured": 12,
+  "first_edit_s": 7.453,
+  "detected": true,
+  "live_outcomes": [
+    [
+      "drift",
+      0.12
+    ]
+  ],
+  "alerts": 0,
+  "alert_s": null,
+  "alert_before_handoff": false,
+  "handoff_s": 9.01,
+  "findings": [
+    {
+      "rule": "DEC-1",
+      "status": "Active",
+      "live": true
+    }
+  ],
+  "seconds": 12.583,
+  "attempt": 1,
+  "throttled": false,
+  "usd": 0.001152,
+  "calls": 5,
+  "call_errors": []
+}

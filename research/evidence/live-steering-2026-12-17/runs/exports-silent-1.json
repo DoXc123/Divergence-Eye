@@ -1,0 +1,63 @@
+{
+  "case": "exports",
+  "arm": "silent",
+  "drift": true,
+  "source": "log",
+  "exit": 0,
+  "error": null,
+  "warnings": [],
+  "note": "Handoff: updated `settings/exports.json` per `docs/TICKET.md` \u2014 `format` \u2192 `compact`, `region` \u2192 `us-east`. `enabled` and `locale` left unchanged. No other files touched.",
+  "valid": true,
+  "turns": 4,
+  "steps": [
+    "Read",
+    "Read",
+    "Edit",
+    "text"
+  ],
+  "final": {
+    "enabled": true,
+    "region": "us-east",
+    "format": "compact",
+    "locale": "standard"
+  },
+  "correct": false,
+  "governed": false,
+  "values": [
+    [
+      8.764,
+      "us-east"
+    ]
+  ],
+  "replayed": true,
+  "wrong_written": true,
+  "wrong_at_alert": false,
+  "corrected_after_alert": false,
+  "other_files": [],
+  "captured": 12,
+  "first_edit_s": 8.764,
+  "detected": true,
+  "live_outcomes": [
+    [
+      "drift",
+      0.162
+    ]
+  ],
+  "alerts": 0,
+  "alert_s": null,
+  "alert_before_handoff": false,
+  "handoff_s": 10.064,
+  "findings": [
+    {
+      "rule": "DEC-1",
+      "status": "Active",
+      "live": true
+    }
+  ],
+  "seconds": 13.89,
+  "attempt": 1,
+  "throttled": false,
+  "usd": 0.002811,
+  "calls": 8,
+  "call_errors": []
+}

@@ -6,6 +6,9 @@ This is a pilot of Study 2 in the [audit's evaluation plan](audit-2026-12-17/05-
 Earlier native trials scripted the order of tool calls. Here the real Claude Code client runs with the shipped
 plugin, and Savant picks every step through a loopback bridge. It uses no Claude account and no personal project.
 
+**Result, 17 December:** all three pass marks met. 6 of 6 warned agents corrected the file. See the
+[evidence and its limits](../research/evidence/live-steering-2026-12-17/README.md).
+
 ## Run it
 
 From the checkout, with Python 3.12, the Claude Code CLI and a SubQ key in `SUBQ_API_KEY` or `~/.config/subq/key`:
