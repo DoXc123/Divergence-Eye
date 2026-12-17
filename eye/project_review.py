@@ -230,11 +230,13 @@ class Evidence:
         self.paths = sorted(path for path in files if project_files.shareable(path, allowed))
         self.changes = changes
         self.items = {}
+        self.issued = 0  # IDs are never reused, even after an excerpt is dropped.
         self.content = set()
         self.metadata = set()
 
     def add(self, path, text, kind, **metadata):
-        key = f"E{len(self.items) + 1}"
+        self.issued += 1
+        key = f"E{self.issued}"
         item = dict(id=key, path=path, text=redact(text)[:EXCERPT_CHARS], kind=kind, **metadata)
         self.items[key] = item
         (self.metadata if kind == "observed change" else self.content).add(path)
@@ -437,6 +439,8 @@ def review(root, plan, files, changed, allowed, client, *, reason="change", job=
                 if row not in trimmed:
                     evidence.items.pop(row["id"], None)
             by_path[path] = trimmed
+            # Only the change metadata is sent. A later file read can still supply content.
+            evidence.content.discard(path)
             continue
         raise ReviewBudgetError(measurement)
     messages = [{"role": "system", "content": ROLE},
