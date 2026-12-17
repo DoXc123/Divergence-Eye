@@ -1172,6 +1172,9 @@ class ProjectAppTest(unittest.TestCase):
         plan = dict(self.plan, milestones=[dict(self.plan["milestones"][0],
                                                files=["main.js", "missing.py"])])
         [missing] = project_board.plan_missing(self.root, plan)
+        older = dict(plan, milestones=[{key: value for key, value in step.items() if key != "commands"}
+                                      for step in plan["milestones"]])
+        self.assertEqual(project_board.plan_missing(self.root, older), [missing])
         self.assertEqual(missing["path"], "missing.py")
         self.assertIn("src/missing.py", missing["similar"])
 

@@ -164,12 +164,14 @@ def plan_scope(plan):
 def plan_missing(root, plan):
     """Name plan paths that are absent, with close workspace matches for a rename."""
     paths = {path for step in plan["milestones"]
-             for path in step["files"] + step["checks"] + [name for command in step["commands"] for name in command["inputs"]]}
+             for path in step.get("files", []) + step.get("checks", [])
+             + [name for command in step.get("commands", []) for name in command.get("inputs", [])]}
     absent = sorted(path for path in paths
                     if (root / path).is_symlink() or not (root / path).is_file())
     if not absent:
         return []
-    listed = project_files.git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard").stdout
+    listed = project_files.git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                               check=False).stdout  # Outside Git there are no suggestions.
     existing = [os.fsdecode(path) for path in listed.split(b"\0") if path]
     return [dict(path=path, similar=difflib.get_close_matches(path, existing, n=2, cutoff=0.6))
             for path in absent]
