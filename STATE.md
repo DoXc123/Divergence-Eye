@@ -1,6 +1,6 @@
 # STATE — Divergence-Eye
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-17 · repo-current
+**Updated:** 2026-12-17 · main
 
 ## Now
 The 17 December audit ([docs/audit-2026-12-17/](docs/audit-2026-12-17/README.md)) found four Critical faults in the
@@ -26,7 +26,7 @@ A supervised build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-R
 plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Test 1 passed and test 2 missed its mark.
 
 ## Next
-1. Land `repo-current` with `/ship`, then rebase `cockpit-opencode-client` onto it.
+1. Rebase `cockpit-opencode-client` onto `main`.
 2. Prose review: fewer false alarms, then 40 fresh edits with a second reader for the labels.
 3. OpenCode: capture the end of a one-shot turn (KI-003), then one live session that receives a warning (KI-015).
 
@@ -44,9 +44,8 @@ Track B replay and isolation work.
 
 ## Live branches / WIP
 Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose of each, as far as I can tell:
-- `repo-current`: all work up to 17 December together. The candidate to land. `session-stop` is contained in it.
 - `cockpit-opencode-client`: `eye open`, plugin settings for a shared OpenCode server, and dismissing review notes.
-  Saved as found, not reviewed. It overlaps `repo-current` and needs a rebase.
+  Saved as found, not reviewed. It overlaps `main` and needs a rebase.
 - `relay-plan-audit-brief`: one old brief, not merged.
 - `eye-field.service` and `eye-campaign.service` are inactive. `.eye/field-v1` holds the field run, which may resume
   until 2026-12-18T04:37:29Z.
