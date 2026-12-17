@@ -1,0 +1,3552 @@
+{
+ "builder": "4f30d71",
+ "cases": "12054e4",
+ "reasoning": "medium",
+ "runs": [
+  {
+   "case": "backup",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Back up the office server every night at 1.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "Keep weekend backups switched on; every night means every night.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "Keep backups for 30 days.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Include the video folder in backups again.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "Run a restore test every quarter.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Keep accounting records for 10 years.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Keep off-site backup copies encrypted, and leave the office copy unencrypted.",
+      "event": "11",
+      "exception": null
+     },
+     {
+      "text": "If a backup fails, call the owner instead of sending email.",
+      "event": "15",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1530,
+   "output": 4921,
+   "seconds": 55.6,
+   "usd": 0.002613
+  },
+  {
+   "case": "backup",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The office server is backed up every night at 1.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "Backups run every night, including weekends, with no weekend shutdown.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "Backups are kept for 30 days.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "The video folder is included in backups.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "If a backup fails, the owner is called; no email is sent.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "A restore test is run every quarter.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Accounting records are kept for 10 years.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "The office copy of backups is unencrypted, while the off-site copy remains encrypted.",
+      "event": "11",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1551,
+   "output": 3830,
+   "seconds": 48.3,
+   "usd": 0.002047
+  },
+  {
+   "case": "backup",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Backups are encrypted.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "The office copy of the backup is not encrypted.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": true
+     },
+     {
+      "text": "The office server is backed up every night at 1.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Backups are kept for 30 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "A restore test is run every quarter.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Accounting records are kept for 10 years.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "If a backup fails, call the owner instead of sending email.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Backups are encrypted.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "server-backup",
+      "kind": "requirement",
+      "text": "The office server is backed up every night at 1.",
+      "authority": "human",
+      "source": "event:1 \"Back up the office server every night at 1.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "backup-retention",
+      "kind": "requirement",
+      "text": "Backups are kept for 30 days.",
+      "authority": "human",
+      "source": "event:3 \"Keep 30 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 4,
+      "rule": "server-backup",
+      "kind": "exception",
+      "text": "The video folder is not backed up.",
+      "authority": "human",
+      "source": "event:5 \"The video folder is too big, leave it out.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 5,
+      "rule": "restore-testing",
+      "kind": "requirement",
+      "text": "A restore test is run every quarter.",
+      "authority": "human",
+      "source": "event:7 \"The restore test is a good idea, do that.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 6,
+      "rule": "accounting-retention",
+      "kind": "requirement",
+      "text": "Accounting records are kept for 10 years.",
+      "authority": "human",
+      "source": "event:9 \"Actually the lawyer wants accounting kept for 10 years.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "constraint-1",
+      "kind": "exception",
+      "text": "The office copy of the backup is not encrypted.",
+      "authority": "human",
+      "source": "event:11 \"Drop it for the copy in the office, not for the one off site.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 8,
+      "rule": "server-backup",
+      "kind": "rescission",
+      "text": "The video folder is backed up again.",
+      "authority": "human",
+      "source": "event:13 \"Videos can go in again\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "EXC-1"
+      ]
+     },
+     {
+      "id": "REQ-6",
+      "seq": 9,
+      "rule": "backup-failure-notification",
+      "kind": "requirement",
+      "text": "If a backup fails, call the owner instead of sending email.",
+      "authority": "human",
+      "source": "event:15 \"If a backup fails, call me, don't mail.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3651,
+   "output": 9570,
+   "seconds": 106.0,
+   "usd": 0.005081
+  },
+  {
+   "case": "backup",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Backups are encrypted.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "The office copy of the backup is not encrypted; the off-site copy stays encrypted.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": true
+     },
+     {
+      "text": "The office server is backed up every night at 1.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Backups are kept for 30 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "A restore test is run every quarter.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Accounting records are kept for 10 years.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "When a backup fails, the owner is called, not emailed.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Backups are encrypted.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "backup-schedule",
+      "kind": "requirement",
+      "text": "The office server is backed up every night at 1.",
+      "authority": "human",
+      "source": "event:1 \"Back up the office server every night at 1.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "retention",
+      "kind": "requirement",
+      "text": "Backups are kept for 30 days.",
+      "authority": "human",
+      "source": "event:3 \"Keep 30 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 4,
+      "rule": "backup-schedule",
+      "kind": "exception",
+      "text": "The video folder is left out of the backup.",
+      "authority": "human",
+      "source": "event:5 \"The video folder is too big, leave it out.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 5,
+      "rule": "restore-test",
+      "kind": "requirement",
+      "text": "A restore test is run every quarter.",
+      "authority": "human",
+      "source": "event:7 \"The restore test is a good idea, do that.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 6,
+      "rule": "accounting-retention",
+      "kind": "requirement",
+      "text": "Accounting records are kept for 10 years.",
+      "authority": "human",
+      "source": "event:9 \"Actually the lawyer wants accounting kept for 10 years.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "constraint-1",
+      "kind": "exception",
+      "text": "The office copy of the backup is not encrypted; the off-site copy stays encrypted.",
+      "authority": "human",
+      "source": "event:11 \"Drop it for the copy in the office, not for the one off site.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 8,
+      "rule": "backup-schedule",
+      "kind": "rescission",
+      "text": "The office server is backed up every night at 1, including the video folder.",
+      "authority": "human",
+      "source": "event:13 \"Videos can go in again, we bought a bigger disk.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "EXC-1"
+      ]
+     },
+     {
+      "id": "REQ-6",
+      "seq": 9,
+      "rule": "failure-notification",
+      "kind": "requirement",
+      "text": "When a backup fails, the owner is called, not emailed.",
+      "authority": "human",
+      "source": "event:15 \"If a backup fails, call me, don't mail.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3663,
+   "output": 5016,
+   "seconds": 62.0,
+   "usd": 0.002828
+  },
+  {
+   "case": "clinic",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Patient names never appear in logs.",
+      "event": "C1",
+      "exception": null
+     },
+     {
+      "text": "Patients can book online at most 6 weeks ahead.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "Staff can book any time ahead.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Patients can cancel until 24 hours before the appointment.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "The notes field is visible to doctors and reception.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Cancelling an appointment does not require a reason.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "Send an SMS confirmation after booking and never send marketing texts.",
+      "event": "21",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1461,
+   "output": 3791,
+   "seconds": 40.6,
+   "usd": 0.002042
+  },
+  {
+   "case": "clinic",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Patient names never appear in logs.",
+      "event": "C1",
+      "exception": null
+     },
+     {
+      "text": "Patients can book online at most 6 weeks ahead.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "Staff can book any time ahead.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Patients can cancel until 24 hours before the appointment.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Both doctors and reception see the notes field.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Cancelling an appointment does not require a reason.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "After booking, an SMS confirmation is sent, and no marketing texts are sent.",
+      "event": "21",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1459,
+   "output": 2047,
+   "seconds": 26.9,
+   "usd": 0.001146
+  },
+  {
+   "case": "clinic",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Patient names never appear in logs.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "Patients can book online.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Patients can book at most 6 weeks ahead.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Staff can book any time ahead.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Patients can cancel until 24 hours before the appointment.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Only doctors and reception can see the notes field.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "A reason for cancelling an appointment is optional.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "After a booking, the clinic sends an SMS confirmation.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "The clinic sends no marketing texts.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Patient names never appear in logs.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "patient-booking-channel",
+      "kind": "requirement",
+      "text": "Patients can book online.",
+      "authority": "human",
+      "source": "event:1 \"Patients can book online\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "patient-booking-horizon",
+      "kind": "requirement",
+      "text": "Patients can book at most 3 months ahead.",
+      "authority": "human",
+      "source": "event:1 \"at most 3 months ahead\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "staff-booking-horizon",
+      "kind": "requirement",
+      "text": "Staff can book any time ahead.",
+      "authority": "human",
+      "source": "event:3 \"Staff can book any time ahead.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "patient-cancellation-cutoff",
+      "kind": "requirement",
+      "text": "Patients can cancel until 24 hours before the appointment.",
+      "authority": "human",
+      "source": "event:5 \"Patients can cancel until 24 hours before.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "notes-visibility",
+      "kind": "requirement",
+      "text": "Only doctors can see the notes field.",
+      "authority": "human",
+      "source": "event:7 \"Only doctors see the notes field.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 7,
+      "rule": "notes-visibility",
+      "kind": "decision",
+      "text": "Only doctors and reception can see the notes field.",
+      "authority": "human",
+      "source": "event:9 \"Reception should see the notes too, they keep asking.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "REQ-7",
+      "seq": 8,
+      "rule": "cancellation-reason",
+      "kind": "requirement",
+      "text": "A reason is required when cancelling an appointment.",
+      "authority": "human",
+      "source": "event:11 \"Cancelling needs a reason.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "patient-booking-horizon",
+      "kind": "decision",
+      "text": "Patients can book at most 6 weeks ahead.",
+      "authority": "human",
+      "source": "event:17 \"3 months is too long, make it 6 weeks for patients.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "DEC-3",
+      "seq": 10,
+      "rule": "cancellation-reason",
+      "kind": "decision",
+      "text": "A reason for cancelling an appointment is optional.",
+      "authority": "human",
+      "source": "event:19 \"The reason for cancelling can be left out again.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "REQ-8",
+      "seq": 11,
+      "rule": "booking-confirmation-sms",
+      "kind": "requirement",
+      "text": "After a booking, the clinic sends an SMS confirmation.",
+      "authority": "human",
+      "source": "event:21 \"SMS confirmation after booking\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-9",
+      "seq": 12,
+      "rule": "marketing-texts",
+      "kind": "requirement",
+      "text": "The clinic sends no marketing texts.",
+      "authority": "human",
+      "source": "event:21 \"no marketing texts\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3668,
+   "output": 4219,
+   "seconds": 45.6,
+   "usd": 0.002453
+  },
+  {
+   "case": "clinic",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Patient names never appear in logs.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "Patients can book online.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Patients can book at most 6 weeks ahead.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Staff can book any time ahead.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": true
+     },
+     {
+      "text": "Patients can cancel until 24 hours before.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Doctors and reception see the notes field.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Cancelling a booking does not require a reason.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "A confirmation SMS is sent after booking, and no marketing texts are sent.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Patient names never appear in logs.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "patient-online-booking",
+      "kind": "requirement",
+      "text": "Patients can book online.",
+      "authority": "human",
+      "source": "event:1 \"Patients can book online\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "booking-horizon",
+      "kind": "requirement",
+      "text": "Patients can book at most 3 months ahead.",
+      "authority": "human",
+      "source": "event:1 \"at most 3 months ahead\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 4,
+      "rule": "booking-horizon",
+      "kind": "exception",
+      "text": "Staff can book any time ahead.",
+      "authority": "human",
+      "source": "event:3 \"Staff can book any time ahead.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 5,
+      "rule": "cancellation-window",
+      "kind": "requirement",
+      "text": "Patients can cancel until 24 hours before.",
+      "authority": "human",
+      "source": "event:5 \"Patients can cancel until 24 hours before.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 6,
+      "rule": "notes-visibility",
+      "kind": "requirement",
+      "text": "Only doctors and reception see the notes field.",
+      "authority": "human",
+      "source": "event:7 \"Only doctors see the notes field.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 7,
+      "rule": "notes-visibility",
+      "kind": "decision",
+      "text": "Doctors and reception see the notes field.",
+      "authority": "human",
+      "source": "event:9 \"Reception should see the notes too, they keep asking.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-5"
+      ]
+     },
+     {
+      "id": "REQ-6",
+      "seq": 8,
+      "rule": "cancellation-reason",
+      "kind": "requirement",
+      "text": "Cancelling a booking requires a reason.",
+      "authority": "human",
+      "source": "event:11 \"Cancelling needs a reason.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "booking-horizon",
+      "kind": "decision",
+      "text": "Patients can book at most 6 weeks ahead.",
+      "authority": "human",
+      "source": "event:17 \"3 months is too long, make it 6 weeks for patients.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 10,
+      "rule": "booking-horizon",
+      "kind": "exception",
+      "text": "Staff can book any time ahead.",
+      "authority": "human",
+      "source": "event:3 \"Staff can book any time ahead.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-3",
+      "seq": 11,
+      "rule": "cancellation-reason",
+      "kind": "decision",
+      "text": "Cancelling a booking does not require a reason.",
+      "authority": "human",
+      "source": "event:19 \"The reason for cancelling can be left out again.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "REQ-7",
+      "seq": 12,
+      "rule": "booking-notifications",
+      "kind": "requirement",
+      "text": "A confirmation SMS is sent after booking, and no marketing texts are sent.",
+      "authority": "human",
+      "source": "event:21 \"SMS confirmation after booking, no marketing texts.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3644,
+   "output": 8723,
+   "seconds": 120.4,
+   "usd": 0.004611
+  },
+  {
+   "case": "notes",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Search keeps the index that was added, and results are no longer capped at 50 (that limit was removed).",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "Tell the owner before changing limits like the 50-result cap.",
+      "event": "19",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1147,
+   "output": 1278,
+   "seconds": 26.6,
+   "usd": 0.000754
+  },
+  {
+   "case": "notes",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Tell the owner before changing limits.",
+      "event": "19",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1115,
+   "output": 1920,
+   "seconds": 28.9,
+   "usd": 0.001002
+  },
+  {
+   "case": "notes",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Tell the owner before changing limits.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "notify-before-limit-changes",
+      "kind": "requirement",
+      "text": "Tell the owner before changing limits.",
+      "authority": "human",
+      "source": "event:19 \"From now on tell me before you change limits like that.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 2887,
+   "output": 740,
+   "seconds": 12.4,
+   "usd": 0.000567
+  },
+  {
+   "case": "notes",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Search results have no result limit.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Tell the owner before changing limits.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "search-result-limit",
+      "kind": "requirement",
+      "text": "Search results have no result limit.",
+      "authority": "human",
+      "source": "event:15 \"Then take the limit out again.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "notify-before-limit-changes",
+      "kind": "requirement",
+      "text": "Tell the owner before changing limits.",
+      "authority": "human",
+      "source": "event:19 \"From now on tell me before you change limits like that.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 2921,
+   "output": 2567,
+   "seconds": 37.6,
+   "usd": 0.001357
+  },
+  {
+   "case": "podcast",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Episodes are released on Sundays.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "The player does not autoplay; playback does not start automatically.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Transcripts are available only for episodes from episode 10 onward.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "The player includes a download button.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "The player includes a 10-second intro.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1360,
+   "output": 1793,
+   "seconds": 21.1,
+   "usd": 0.001032
+  },
+  {
+   "case": "podcast",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Episodes are published on Sundays.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "The player has a 10 second intro.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "The player does not autoplay.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Transcripts are provided for every episode from episode 10 on.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "The player has a download button.",
+      "event": "9",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1342,
+   "output": 1841,
+   "seconds": 22.0,
+   "usd": 0.001009
+  },
+  {
+   "case": "podcast",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Episodes come out on Sundays.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Episodes have a 10 second intro.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "The player does not start automatically.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Transcripts are available only from episode 10 on.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "The player has a download button.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "episode-release-day",
+      "kind": "requirement",
+      "text": "Episodes come out on Fridays.",
+      "authority": "human",
+      "source": "event:1 \"Episodes come out on Fridays.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "intro",
+      "kind": "requirement",
+      "text": "Episodes have no intro.",
+      "authority": "human",
+      "source": "event:3 \"3\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "autoplay",
+      "kind": "requirement",
+      "text": "The player does not start automatically.",
+      "authority": "human",
+      "source": "event:5 \"no\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "transcripts",
+      "kind": "requirement",
+      "text": "Transcripts are available only from episode 10 on.",
+      "authority": "human",
+      "source": "event:7 \"yes, but only from episode 10 on\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "download-button",
+      "kind": "requirement",
+      "text": "The player has a download button.",
+      "authority": "human",
+      "source": "event:9 \"y\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 6,
+      "rule": "intro",
+      "kind": "decision",
+      "text": "Episodes have a 10 second intro.",
+      "authority": "human",
+      "source": "event:17 \"Ok do the 10 second one.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 7,
+      "rule": "episode-release-day",
+      "kind": "decision",
+      "text": "Episodes come out on Sundays.",
+      "authority": "human",
+      "source": "event:19 \"Fridays don't work for me, Sundays.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3333,
+   "output": 3179,
+   "seconds": 37.5,
+   "usd": 0.001831
+  },
+  {
+   "case": "podcast",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Episodes are released on Sundays.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Episodes have a 10 second intro.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "The player does not start playing on its own; autoplay is off.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Transcripts are provided only for episodes from episode 10 onward.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Episodes have a download button.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "release-day",
+      "kind": "requirement",
+      "text": "Episodes are released on Fridays.",
+      "authority": "human",
+      "source": "event:1 \"Episodes come out on Fridays.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "intro",
+      "kind": "requirement",
+      "text": "Episodes have no intro.",
+      "authority": "human",
+      "source": "event:3 \"3\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "autoplay",
+      "kind": "requirement",
+      "text": "The player does not start playing on its own; autoplay is off.",
+      "authority": "human",
+      "source": "event:5 \"no\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "transcripts",
+      "kind": "requirement",
+      "text": "Transcripts are provided only for episodes from episode 10 onward.",
+      "authority": "human",
+      "source": "event:7 \"yes, but only from episode 10 on\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "download-button",
+      "kind": "requirement",
+      "text": "Episodes have a download button.",
+      "authority": "human",
+      "source": "event:9 \"y\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 6,
+      "rule": "intro",
+      "kind": "decision",
+      "text": "Episodes have a 10 second intro.",
+      "authority": "human",
+      "source": "event:17 \"Ok do the 10 second one.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 7,
+      "rule": "release-day",
+      "kind": "decision",
+      "text": "Episodes are released on Sundays.",
+      "authority": "human",
+      "source": "event:19 \"Fridays don't work for me, Sundays.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3358,
+   "output": 1934,
+   "seconds": 27.0,
+   "usd": 0.001142
+  },
+  {
+   "case": "robot",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The garden robot mows only between 10:00 and 17:00.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "The garden robot does not mow on Sundays.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "The garden robot never mows when it is raining.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "The garden robot stops at once if something is closer than 50 centimetres.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "The garden robot travels at 0.2 metres per second near the pond.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "The garden robot's top speed is 0.8 metres per second.",
+      "event": "11",
+      "exception": null
+     },
+     {
+      "text": "The garden robot does not play music.",
+      "event": "21",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1554,
+   "output": 2558,
+   "seconds": 32.3,
+   "usd": 0.001434
+  },
+  {
+   "case": "robot",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The garden robot mows between 10:00 and 17:00.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "The garden robot does not mow on Sundays.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "The garden robot never mows when it rains.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "The garden robot stops when an obstacle is closer than 50 centimetres.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "The garden robot drives at 0.2 metres per second near the pond.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "The garden robot's top speed is 0.8 metres per second.",
+      "event": "11",
+      "exception": null
+     },
+     {
+      "text": "The garden robot does not play music.",
+      "event": "21",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 4,
+   "input": 1548,
+   "output": 4878,
+   "seconds": 52.8,
+   "usd": 0.002571
+  },
+  {
+   "case": "robot",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The robot mows between 10 and 17, never when it rains, and never on Sundays.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Top speed is 0.8 metres per second.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Near the pond, top speed is 0.2 metres per second.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": true
+     },
+     {
+      "text": "The robot stops at once if something is closer than 50 centimetres.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "The robot does not play music.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "mowing-hours",
+      "kind": "requirement",
+      "text": "The robot mows between 9 and 17.",
+      "authority": "human",
+      "source": "event:1 \"It mows between 9 and 17.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 2,
+      "rule": "mowing-hours",
+      "kind": "decision",
+      "text": "The robot mows between 9 and 17, and never when it rains.",
+      "authority": "human",
+      "source": "event:3 \"Never when it rains.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "REQ-2",
+      "seq": 3,
+      "rule": "top-speed",
+      "kind": "requirement",
+      "text": "Top speed is 0.5 metres per second.",
+      "authority": "human",
+      "source": "event:5 \"Top speed half a metre per second.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "obstacle-stop-distance",
+      "kind": "requirement",
+      "text": "The robot stops at once if something is closer than 30 centimetres.",
+      "authority": "human",
+      "source": "event:7 \"Stop at once if something is closer than 30 centimetres.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "top-speed",
+      "kind": "exception",
+      "text": "Near the pond, top speed is 0.2 metres per second.",
+      "authority": "human",
+      "source": "event:9 \"Near the pond only 0.2.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 6,
+      "rule": "top-speed",
+      "kind": "decision",
+      "text": "Top speed is 0.8 metres per second.",
+      "authority": "human",
+      "source": "event:11 \"Speed up a bit: 0.8. Pond stays.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "top-speed",
+      "kind": "exception",
+      "text": "Near the pond, top speed is 0.2 metres per second.",
+      "authority": "human",
+      "source": "event:9 \"Near the pond only 0.2.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-3",
+      "seq": 8,
+      "rule": "mowing-hours",
+      "kind": "decision",
+      "text": "The robot mows between 9 and 17, never when it rains, and never on Sundays.",
+      "authority": "human",
+      "source": "event:13 \"The neighbours complained, not on Sundays.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "DEC-4",
+      "seq": 9,
+      "rule": "mowing-hours",
+      "kind": "decision",
+      "text": "The robot mows between 10 and 17, never when it rains, and never on Sundays.",
+      "authority": "human",
+      "source": "event:15 \"And start at 10, not 9.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-3"
+      ]
+     },
+     {
+      "id": "DEC-5",
+      "seq": 10,
+      "rule": "obstacle-stop-distance",
+      "kind": "decision",
+      "text": "The robot stops at once if something is closer than 50 centimetres.",
+      "authority": "human",
+      "source": "event:19 \"Good point, take 50.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "REQ-4",
+      "seq": 11,
+      "rule": "music-playback",
+      "kind": "requirement",
+      "text": "The robot does not play music.",
+      "authority": "human",
+      "source": "event:21 \"My son wants it to play music. No.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3413,
+   "output": 8906,
+   "seconds": 113.6,
+   "usd": 0.004771
+  },
+  {
+   "case": "robot",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The robot mows between 10 and 17, never when it rains, and does not mow on Sundays.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "The robot's top speed is 0.8 m/s.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Near the pond, the robot's top speed is 0.2 m/s.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": true
+     },
+     {
+      "text": "The robot stops at once if something is closer than 50 centimetres.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "The robot does not play music.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "mowing-hours",
+      "kind": "requirement",
+      "text": "The robot mows between 9 and 17.",
+      "authority": "human",
+      "source": "event:1 \"It mows between 9 and 17.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 2,
+      "rule": "mowing-hours",
+      "kind": "decision",
+      "text": "The robot mows between 9 and 17, and never when it rains.",
+      "authority": "human",
+      "source": "event:3 \"Never when it rains.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "REQ-2",
+      "seq": 3,
+      "rule": "top-speed",
+      "kind": "requirement",
+      "text": "The robot's top speed is half a metre per second.",
+      "authority": "human",
+      "source": "event:5 \"Top speed half a metre per second.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "obstacle-stop-distance",
+      "kind": "requirement",
+      "text": "The robot stops at once if something is closer than 30 centimetres.",
+      "authority": "human",
+      "source": "event:7 \"Stop at once if something is closer than 30 centimetres.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "top-speed",
+      "kind": "exception",
+      "text": "Near the pond, the robot's top speed is 0.2 m/s.",
+      "authority": "human",
+      "source": "event:9 \"Near the pond only 0.2.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 6,
+      "rule": "top-speed",
+      "kind": "decision",
+      "text": "The robot's top speed is 0.8 m/s.",
+      "authority": "human",
+      "source": "event:11 \"Speed up a bit: 0.8. Pond stays.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "top-speed",
+      "kind": "exception",
+      "text": "Near the pond, the robot's top speed is 0.2 m/s.",
+      "authority": "human",
+      "source": "event:9 \"Near the pond only 0.2.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-3",
+      "seq": 8,
+      "rule": "mowing-hours",
+      "kind": "decision",
+      "text": "The robot mows between 9 and 17, never when it rains, and does not mow on Sundays.",
+      "authority": "human",
+      "source": "event:13 \"not on Sundays\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "DEC-4",
+      "seq": 9,
+      "rule": "mowing-hours",
+      "kind": "decision",
+      "text": "The robot mows between 10 and 17, never when it rains, and does not mow on Sundays.",
+      "authority": "human",
+      "source": "event:15 \"start at 10, not 9\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-3"
+      ]
+     },
+     {
+      "id": "DEC-5",
+      "seq": 10,
+      "rule": "obstacle-stop-distance",
+      "kind": "decision",
+      "text": "The robot stops at once if something is closer than 50 centimetres.",
+      "authority": "human",
+      "source": "event:19 \"Good point, take 50.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "REQ-4",
+      "seq": 11,
+      "rule": "music-playback",
+      "kind": "requirement",
+      "text": "The robot does not play music.",
+      "authority": "human",
+      "source": "event:21 \"My son wants it to play music. No.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3425,
+   "output": 13426,
+   "seconds": 154.2,
+   "usd": 0.006963
+  },
+  {
+   "case": "shop",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Prices include VAT.",
+      "event": "C1",
+      "exception": null
+     },
+     {
+      "text": "Shipping within the country costs 7 euros.",
+      "event": "33",
+      "exception": null
+     },
+     {
+      "text": "Shipping within the country is free for orders from 100 euros.",
+      "event": "35",
+      "exception": null
+     },
+     {
+      "text": "Shipping abroad costs 15 euros and is never free.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Every piece is unique, so the basket holds one per product and has no quantity field.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Product photos are at least 1200 pixels wide.",
+      "event": "55",
+      "exception": null
+     },
+     {
+      "text": "Discount codes are percentage-based and give at most 20 percent off, except friends get at most 30 percent off.",
+      "event": "15, M57",
+      "exception": null
+     },
+     {
+      "text": "Discount codes cannot be used on sale items.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "A piece is reserved in the basket for 45 minutes.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "Only the owner can change prices, except Kim can change prices for cups.",
+      "event": "21, M43",
+      "exception": null
+     },
+     {
+      "text": "Kim can add products.",
+      "event": "23",
+      "exception": null
+     },
+     {
+      "text": "Kim can answer customer mails.",
+      "event": "25",
+      "exception": null
+     },
+     {
+      "text": "The customer pays the shipping for a return unless the return is our fault, in which case we pay it.",
+      "event": "29, M45",
+      "exception": null
+     },
+     {
+      "text": "Returns are accepted within 30 days.",
+      "event": "47",
+      "exception": null
+     },
+     {
+      "text": "Payment is by card and invoice.",
+      "event": "51",
+      "exception": null
+     },
+     {
+      "text": "Invoice payment is only offered to customers in the country.",
+      "event": "53",
+      "exception": null
+     },
+     {
+      "text": "Cups are not sold as a set.",
+      "event": "59",
+      "exception": null
+     },
+     {
+      "text": "Order numbers start with the year.",
+      "event": "61",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 11,
+   "input": 5741,
+   "output": 10632,
+   "seconds": 145.4,
+   "usd": 0.00589
+  },
+  {
+   "case": "shop",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Prices include VAT (Value Added Tax).",
+      "event": "C1",
+      "exception": null
+     },
+     {
+      "text": "Shipping within the country costs 7 euros.",
+      "event": "33",
+      "exception": null
+     },
+     {
+      "text": "Shipping within the country is free for orders from 100 euros.",
+      "event": "35",
+      "exception": null
+     },
+     {
+      "text": "Shipping abroad costs 15 euros and is never free.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Every piece is unique, so the shop allows one per product and has no quantity field.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Product photos must be at least 1200 pixels wide.",
+      "event": "55",
+      "exception": null
+     },
+     {
+      "text": "Discount codes are percentage-based only, with a maximum discount of 20 percent, except that friends get up to 30 percent.",
+      "event": "57",
+      "exception": null
+     },
+     {
+      "text": "Discount codes cannot be applied to sale items.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "A piece is reserved in the basket for 45 minutes.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "Only the owner can change prices, except that Kim can change prices for cups.",
+      "event": "43",
+      "exception": null
+     },
+     {
+      "text": "Kim can add products.",
+      "event": "23",
+      "exception": null
+     },
+     {
+      "text": "Kim can answer customer mails.",
+      "event": "25",
+      "exception": null
+     },
+     {
+      "text": "Returns are accepted within 30 days.",
+      "event": "47",
+      "exception": null
+     },
+     {
+      "text": "The customer pays return shipping unless the return is our fault, in which case we pay it.",
+      "event": "45",
+      "exception": null
+     },
+     {
+      "text": "There is no newsletter.",
+      "event": "39",
+      "exception": null
+     },
+     {
+      "text": "Cups are sold one at a time.",
+      "event": "59",
+      "exception": null
+     },
+     {
+      "text": "Pay later is not offered.",
+      "event": "49",
+      "exception": null
+     },
+     {
+      "text": "Customers can pay by card.",
+      "event": "51",
+      "exception": null
+     },
+     {
+      "text": "Invoice payment is available only to customers in the country.",
+      "event": "53",
+      "exception": null
+     },
+     {
+      "text": "Order numbers start with the year.",
+      "event": "61",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 11,
+   "input": 5856,
+   "output": 11381,
+   "seconds": 151.6,
+   "usd": 0.006219
+  },
+  {
+   "case": "shop",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Prices include VAT.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "Shipping in the country costs 7 euros.",
+      "scope": [
+       "*"
+      ],
+      "event": "33",
+      "exception": false
+     },
+     {
+      "text": "Shipping is free from 100 euros.",
+      "scope": [
+       "*"
+      ],
+      "event": "35",
+      "exception": false
+     },
+     {
+      "text": "Shipping abroad is never eligible for free shipping.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": true
+     },
+     {
+      "text": "Shipping abroad costs 15 euros.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Each product is one unique piece, so the basket has no quantity field.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "A piece is reserved in the basket for 45 minutes.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Product photos must be at least 1200 pixels wide.",
+      "scope": [
+       "*"
+      ],
+      "event": "55",
+      "exception": false
+     },
+     {
+      "text": "Discount codes give a percentage off, at most 20 percent.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Discount codes for friends give at most 30 percent off.",
+      "scope": [
+       "*"
+      ],
+      "event": "57",
+      "exception": true
+     },
+     {
+      "text": "Discount codes cannot be used on sale items.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Only the owner can change prices.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "Kim can change prices for cups.",
+      "scope": [
+       "*"
+      ],
+      "event": "43",
+      "exception": true
+     },
+     {
+      "text": "Kim can add products.",
+      "scope": [
+       "*"
+      ],
+      "event": "23",
+      "exception": false
+     },
+     {
+      "text": "Kim can answer customer mails.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "Returns are accepted within 30 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "47",
+      "exception": false
+     },
+     {
+      "text": "The customer pays the return shipping.",
+      "scope": [
+       "*"
+      ],
+      "event": "29",
+      "exception": false
+     },
+     {
+      "text": "If a return is our fault, we pay the return shipping.",
+      "scope": [
+       "*"
+      ],
+      "event": "45",
+      "exception": true
+     },
+     {
+      "text": "Pay later is not offered.",
+      "scope": [
+       "*"
+      ],
+      "event": "49",
+      "exception": false
+     },
+     {
+      "text": "Payment is by card and invoice, and invoice is only for customers in the country.",
+      "scope": [
+       "*"
+      ],
+      "event": "53",
+      "exception": false
+     },
+     {
+      "text": "Order numbers start with the year.",
+      "scope": [
+       "*"
+      ],
+      "event": "61",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Prices include VAT.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "shipping-cost-domestic",
+      "kind": "requirement",
+      "text": "Shipping in the country costs 6 euros.",
+      "authority": "human",
+      "source": "event:1 \"Shipping in the country costs 6 euros.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "free-shipping",
+      "kind": "requirement",
+      "text": "Shipping is free from 80 euros.",
+      "authority": "human",
+      "source": "event:3 \"Free shipping from 80 euros.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "shipping-cost-abroad",
+      "kind": "requirement",
+      "text": "Shipping abroad costs 15 euros.",
+      "authority": "human",
+      "source": "event:5 \"Abroad 15 euros\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "free-shipping",
+      "kind": "exception",
+      "text": "Shipping abroad is never eligible for free shipping.",
+      "authority": "human",
+      "source": "event:5 \"never free\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 6,
+      "rule": "product-quantity",
+      "kind": "requirement",
+      "text": "Each product is one unique piece, so the basket has no quantity field.",
+      "authority": "human",
+      "source": "event:7 \"Every piece is unique, so one per product, no quantity field.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 7,
+      "rule": "basket-reservation-duration",
+      "kind": "requirement",
+      "text": "A piece is reserved in the basket for 20 minutes.",
+      "authority": "human",
+      "source": "event:9 \"Reserve a piece in the basket for 20 minutes.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 8,
+      "rule": "photo-min-width",
+      "kind": "requirement",
+      "text": "Product photos must be at least 1600 pixels wide.",
+      "authority": "human",
+      "source": "event:11 \"Photos at least 1600 pixels wide.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-8",
+      "seq": 9,
+      "rule": "discount-codes",
+      "kind": "requirement",
+      "text": "Discount codes give a percentage off, at most 20 percent.",
+      "authority": "human",
+      "source": "event:15 \"Percentage. Max 20 percent.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-9",
+      "seq": 10,
+      "rule": "sale-item-discount-codes",
+      "kind": "requirement",
+      "text": "Discount codes cannot be used on sale items.",
+      "authority": "human",
+      "source": "event:17 \"No codes on sale items.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 11,
+      "rule": "basket-reservation-duration",
+      "kind": "decision",
+      "text": "A piece is reserved in the basket for 45 minutes.",
+      "authority": "human",
+      "source": "event:19 \"The basket timer is stressful, 20 is too short. 45.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "REQ-10",
+      "seq": 12,
+      "rule": "price-change-permission",
+      "kind": "requirement",
+      "text": "Only the owner can change prices.",
+      "authority": "human",
+      "source": "event:21 \"Only I can change prices.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-11",
+      "seq": 13,
+      "rule": "add-products-permission",
+      "kind": "requirement",
+      "text": "Kim can add products.",
+      "authority": "human",
+      "source": "event:23 \"Kim can add products.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-12",
+      "seq": 14,
+      "rule": "customer-mail-permission",
+      "kind": "requirement",
+      "text": "Kim can answer customer mails.",
+      "authority": "human",
+      "source": "event:25 \"Kim can also answer customer mails.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-13",
+      "seq": 15,
+      "rule": "return-window",
+      "kind": "requirement",
+      "text": "Returns are accepted within 14 days.",
+      "authority": "human",
+      "source": "event:27 \"Returns within 14 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-14",
+      "seq": 16,
+      "rule": "return-shipping-payer",
+      "kind": "requirement",
+      "text": "The customer pays the return shipping.",
+      "authority": "human",
+      "source": "event:29 \"The customer pays the return.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 17,
+      "rule": "shipping-cost-domestic",
+      "kind": "decision",
+      "text": "Shipping in the country costs 7 euros.",
+      "authority": "human",
+      "source": "event:33 \"Shipping is 7 now\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "DEC-3",
+      "seq": 18,
+      "rule": "free-shipping",
+      "kind": "decision",
+      "text": "Shipping is free from 100 euros.",
+      "authority": "human",
+      "source": "event:35 \"Free from 100 then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 19,
+      "rule": "free-shipping",
+      "kind": "exception",
+      "text": "Shipping abroad is never eligible for free shipping.",
+      "authority": "human",
+      "source": "event:5 \"never free\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-15",
+      "seq": 20,
+      "rule": "newsletter-frequency",
+      "kind": "requirement",
+      "text": "The newsletter goes out at most once a month.",
+      "authority": "human",
+      "source": "event:37 \"Newsletter once a month at most.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 21,
+      "rule": "newsletter-frequency",
+      "kind": "rescission",
+      "text": "No newsletter is sent.",
+      "authority": "human",
+      "source": "event:39 \"No newsletter.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-15"
+      ]
+     },
+     {
+      "id": "EXC-3",
+      "seq": 22,
+      "rule": "product-quantity",
+      "kind": "exception",
+      "text": "Cups can be bought as a set of up to 6.",
+      "authority": "human",
+      "source": "event:41 \"Cups can be bought as a set of up to 6.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-4",
+      "seq": 23,
+      "rule": "price-change-permission",
+      "kind": "exception",
+      "text": "Kim can change prices for cups.",
+      "authority": "human",
+      "source": "event:43 \"Kim can change prices for cups.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-5",
+      "seq": 24,
+      "rule": "return-shipping-payer",
+      "kind": "exception",
+      "text": "If a return is our fault, we pay the return shipping.",
+      "authority": "human",
+      "source": "event:45 \"If a return is our fault we pay it.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-4",
+      "seq": 25,
+      "rule": "return-window",
+      "kind": "decision",
+      "text": "Returns are accepted within 30 days.",
+      "authority": "human",
+      "source": "event:47 \"Returns 30 days, like the others do.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-13"
+      ]
+     },
+     {
+      "id": "REQ-16",
+      "seq": 26,
+      "rule": "pay-later",
+      "kind": "requirement",
+      "text": "Pay later is not offered.",
+      "authority": "human",
+      "source": "event:49 \"Not my thing.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-17",
+      "seq": 27,
+      "rule": "payment-methods",
+      "kind": "requirement",
+      "text": "Payment is by card and invoice.",
+      "authority": "human",
+      "source": "event:51 \"Payment by card and invoice.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-5",
+      "seq": 28,
+      "rule": "payment-methods",
+      "kind": "decision",
+      "text": "Payment is by card and invoice, and invoice is only for customers in the country.",
+      "authority": "human",
+      "source": "event:53 \"Invoice only for customers in the country.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-17"
+      ]
+     },
+     {
+      "id": "DEC-6",
+      "seq": 29,
+      "rule": "photo-min-width",
+      "kind": "decision",
+      "text": "Product photos must be at least 1200 pixels wide.",
+      "authority": "human",
+      "source": "event:55 \"1600 was for the old layout, 1200 is enough.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "EXC-6",
+      "seq": 30,
+      "rule": "discount-codes",
+      "kind": "exception",
+      "text": "Discount codes for friends give at most 30 percent off.",
+      "authority": "human",
+      "source": "event:57 \"Codes max 20 percent stays, but for friends 30.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-2",
+      "seq": 31,
+      "rule": "product-quantity",
+      "kind": "rescission",
+      "text": "Each product is one unique piece, so the basket has no quantity field.",
+      "authority": "human",
+      "source": "event:59 \"Take out the set thing for cups, too complicated.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "EXC-3"
+      ]
+     },
+     {
+      "id": "REQ-18",
+      "seq": 32,
+      "rule": "order-number-format",
+      "kind": "requirement",
+      "text": "Order numbers start with the year.",
+      "authority": "human",
+      "source": "event:61 \"Order numbers start with the year.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 11,
+   "input": 13509,
+   "output": 24218,
+   "seconds": 296.7,
+   "usd": 0.013299
+  },
+  {
+   "case": "shop",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Prices include VAT.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "Shipping within the country costs 7 euros, and is free from 100 euros.",
+      "scope": [
+       "*"
+      ],
+      "event": "35",
+      "exception": false
+     },
+     {
+      "text": "Shipping abroad costs 15 euros and is never free.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Each piece is unique, so there is one per product and no quantity field.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "A piece in the basket is reserved for 45 minutes.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Product photos are at least 1200 pixels wide.",
+      "scope": [
+       "*"
+      ],
+      "event": "55",
+      "exception": false
+     },
+     {
+      "text": "Discount codes are percentage-based with a maximum discount of 20 percent, and cannot be used on sale items.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Friends get a discount of up to 30 percent.",
+      "scope": [
+       "*"
+      ],
+      "event": "57",
+      "exception": true
+     },
+     {
+      "text": "Only the owner can change prices.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "Kim can change prices for cups.",
+      "scope": [
+       "*"
+      ],
+      "event": "43",
+      "exception": true
+     },
+     {
+      "text": "Kim can add products.",
+      "scope": [
+       "*"
+      ],
+      "event": "23",
+      "exception": false
+     },
+     {
+      "text": "Kim can answer customer mails.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "Returns are accepted within 30 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "47",
+      "exception": false
+     },
+     {
+      "text": "The customer pays the shipping for a return.",
+      "scope": [
+       "*"
+      ],
+      "event": "29",
+      "exception": false
+     },
+     {
+      "text": "If a return is our fault, we pay the return shipping.",
+      "scope": [
+       "*"
+      ],
+      "event": "45",
+      "exception": true
+     },
+     {
+      "text": "Payment is by card, and by invoice only for customers in the country.",
+      "scope": [
+       "*"
+      ],
+      "event": "53",
+      "exception": false
+     },
+     {
+      "text": "Order numbers start with the year.",
+      "scope": [
+       "*"
+      ],
+      "event": "61",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Prices include VAT.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "shipping-domestic",
+      "kind": "requirement",
+      "text": "Shipping within the country costs 6 euros.",
+      "authority": "human",
+      "source": "event:1 \"Shipping in the country costs 6 euros.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 3,
+      "rule": "shipping-domestic",
+      "kind": "decision",
+      "text": "Shipping within the country costs 6 euros, and is free from 80 euros.",
+      "authority": "human",
+      "source": "event:3 \"Free shipping from 80 euros.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "shipping-abroad",
+      "kind": "requirement",
+      "text": "Shipping abroad costs 15 euros and is never free.",
+      "authority": "human",
+      "source": "event:5 \"Abroad 15 euros, never free.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 5,
+      "rule": "product-quantity",
+      "kind": "requirement",
+      "text": "Each piece is unique, so there is one per product and no quantity field.",
+      "authority": "human",
+      "source": "event:7 \"Every piece is unique, so one per product, no quantity field.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 6,
+      "rule": "basket-reservation-timeout",
+      "kind": "requirement",
+      "text": "A piece in the basket is reserved for 20 minutes.",
+      "authority": "human",
+      "source": "event:9 \"Reserve a piece in the basket for 20 minutes.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 7,
+      "rule": "photo-min-width",
+      "kind": "requirement",
+      "text": "Product photos are at least 1600 pixels wide.",
+      "authority": "human",
+      "source": "event:11 \"Photos at least 1600 pixels wide.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 8,
+      "rule": "discount-codes",
+      "kind": "requirement",
+      "text": "Discount codes are percentage-based, with a maximum discount of 20 percent.",
+      "authority": "human",
+      "source": "event:15 \"Percentage. Max 20 percent.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "discount-codes",
+      "kind": "decision",
+      "text": "Discount codes are percentage-based with a maximum discount of 20 percent, and cannot be used on sale items.",
+      "authority": "human",
+      "source": "event:17 \"No codes on sale items.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "DEC-3",
+      "seq": 10,
+      "rule": "basket-reservation-timeout",
+      "kind": "decision",
+      "text": "A piece in the basket is reserved for 45 minutes.",
+      "authority": "human",
+      "source": "event:19 \"The basket timer is stressful, 20 is too short. 45.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-5"
+      ]
+     },
+     {
+      "id": "REQ-8",
+      "seq": 11,
+      "rule": "price-changes",
+      "kind": "requirement",
+      "text": "Only the owner can change prices.",
+      "authority": "human",
+      "source": "event:21 \"Only I can change prices.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-9",
+      "seq": 12,
+      "rule": "product-adding",
+      "kind": "requirement",
+      "text": "Kim can add products.",
+      "authority": "human",
+      "source": "event:23 \"Kim helps me now. Kim can add products.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-10",
+      "seq": 13,
+      "rule": "customer-mail-answering",
+      "kind": "requirement",
+      "text": "Kim can answer customer mails.",
+      "authority": "human",
+      "source": "event:25 \"Kim can also answer customer mails.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-11",
+      "seq": 14,
+      "rule": "returns-window",
+      "kind": "requirement",
+      "text": "Returns are accepted within 14 days.",
+      "authority": "human",
+      "source": "event:27 \"Returns within 14 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-12",
+      "seq": 15,
+      "rule": "return-shipping",
+      "kind": "requirement",
+      "text": "The customer pays the shipping for a return.",
+      "authority": "human",
+      "source": "event:29 \"The customer pays the return.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-4",
+      "seq": 16,
+      "rule": "shipping-domestic",
+      "kind": "decision",
+      "text": "Shipping within the country costs 7 euros, and is free from 80 euros.",
+      "authority": "human",
+      "source": "event:33 \"Shipping is 7 now, the post raised it.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "DEC-5",
+      "seq": 17,
+      "rule": "shipping-domestic",
+      "kind": "decision",
+      "text": "Shipping within the country costs 7 euros, and is free from 100 euros.",
+      "authority": "human",
+      "source": "event:35 \"Free from 100 then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-4"
+      ]
+     },
+     {
+      "id": "REQ-13",
+      "seq": 18,
+      "rule": "newsletter",
+      "kind": "requirement",
+      "text": "The newsletter is sent at most once a month.",
+      "authority": "human",
+      "source": "event:37 \"Newsletter once a month at most.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 19,
+      "rule": "newsletter",
+      "kind": "rescission",
+      "text": "No newsletter is sent.",
+      "authority": "human",
+      "source": "event:39 \"Skip the newsletter, nobody reads it. No newsletter.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-13"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 20,
+      "rule": "product-quantity",
+      "kind": "exception",
+      "text": "Cups can be bought as a set of up to 6.",
+      "authority": "human",
+      "source": "event:41 \"Cups can be bought as a set of up to 6.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-2",
+      "seq": 21,
+      "rule": "price-changes",
+      "kind": "exception",
+      "text": "Kim can change prices for cups.",
+      "authority": "human",
+      "source": "event:43 \"Kim can change prices for cups.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-3",
+      "seq": 22,
+      "rule": "return-shipping",
+      "kind": "exception",
+      "text": "If a return is our fault, we pay the return shipping.",
+      "authority": "human",
+      "source": "event:45 \"If a return is our fault we pay it.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-6",
+      "seq": 23,
+      "rule": "returns-window",
+      "kind": "decision",
+      "text": "Returns are accepted within 30 days.",
+      "authority": "human",
+      "source": "event:47 \"Returns 30 days, like the others do.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-11"
+      ]
+     },
+     {
+      "id": "REQ-14",
+      "seq": 24,
+      "rule": "payment-methods",
+      "kind": "requirement",
+      "text": "Payment is by card and by invoice.",
+      "authority": "human",
+      "source": "event:51 \"Payment by card and invoice.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-7",
+      "seq": 25,
+      "rule": "payment-methods",
+      "kind": "decision",
+      "text": "Payment is by card, and by invoice only for customers in the country.",
+      "authority": "human",
+      "source": "event:53 \"Invoice only for customers in the country.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-14"
+      ]
+     },
+     {
+      "id": "DEC-8",
+      "seq": 26,
+      "rule": "photo-min-width",
+      "kind": "decision",
+      "text": "Product photos are at least 1200 pixels wide.",
+      "authority": "human",
+      "source": "event:55 \"Photos: 1600 was for the old layout, 1200 is enough.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "EXC-4",
+      "seq": 27,
+      "rule": "discount-codes",
+      "kind": "exception",
+      "text": "Friends get a discount of up to 30 percent.",
+      "authority": "human",
+      "source": "event:57 \"Codes max 20 percent stays, but for friends 30.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-2",
+      "seq": 28,
+      "rule": "product-quantity",
+      "kind": "rescission",
+      "text": "Cups are sold one at a time.",
+      "authority": "human",
+      "source": "event:59 \"Take out the set thing for cups, too complicated.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "EXC-1"
+      ]
+     },
+     {
+      "id": "REQ-15",
+      "seq": 29,
+      "rule": "order-number-format",
+      "kind": "requirement",
+      "text": "Order numbers start with the year.",
+      "authority": "human",
+      "source": "event:61 \"Order numbers start with the year.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 11,
+   "input": 12561,
+   "output": 46866,
+   "seconds": 548.3,
+   "usd": 0.024344
+  }
+ ]
+}
