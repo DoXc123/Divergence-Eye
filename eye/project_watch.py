@@ -26,6 +26,9 @@ AUDIT_BUDGET = 48_000
 AUDIT_ROWS = 80
 AUDIT_EVERY = 4
 REOPEN_BUDGET = 12_000
+HANDOFFS_KEPT = 200
+FINDINGS_KEPT = 120
+SESSION_IDLE_SECONDS = 1800  # A quieter session no longer holds its unfinished changes.
 
 
 def read_json(path, default=None):
@@ -204,11 +207,15 @@ class Supervisor:
         self.cursor = saved.get("cursor", 0)
         self.revision = saved.get("revision")
         self.request = saved.get("request")
-        self.dirty = set(saved.get("dirty", []))
+        dirty = saved.get("dirty") or {}
+        self.dirty = dict(dirty) if isinstance(dirty, dict) else {path: [] for path in dirty}
+        self.sessions = saved.get("sessions", {})
         self.coverage = saved.get("coverage", {})
         self.reviewed = saved.get("reviewed", {}) if "coverage" in saved else {}
         self.jobs = saved.get("jobs", [])
         self.handoffs = saved.get("handoffs", [])
+        self.handoff_total = saved.get("handoff_total", len(self.handoffs))
+        self.archived_last = saved.get("archived_last", {})
         self.live = project_live.LiveReview(root, *live_clients, saved.get("live", {})) if live_clients else None
         self.messages = Queue()
         self.flight = None
@@ -244,9 +251,40 @@ class Supervisor:
     def persist(self):
         save_json(self.path, dict(files=self.files, pending=self.pending, changes=self.history,
                                  findings=self.findings, cursor=self.cursor, revision=self.revision,
-                                 request=self.request, dirty=sorted(self.dirty), coverage=self.coverage,
+                                 request=self.request, dirty=self.dirty, coverage=self.coverage,
+                                 sessions=self.sessions,
                                  live=self.live.save() if self.live else {},
-                                 reviewed=self.reviewed, jobs=self.jobs, handoffs=self.handoffs))
+                                 reviewed=self.reviewed, jobs=self.jobs, handoffs=self.handoffs,
+                                 handoff_total=self.handoff_total, archived_last=self.archived_last))
+
+    def archive(self, **rows):
+        """Append records before they leave the working state. A crash in between repeats a row, never loses one."""
+        path = self.folder / "supervision-archive.jsonl"
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "a", encoding="utf-8") as out:
+            for kind, items in rows.items():
+                for item in items:
+                    out.write(mission.canonical(dict(kind=kind, record=item)) + "\n")
+            out.flush()
+            os.fsync(out.fileno())
+
+    def trim(self):
+        """Keep recent handoffs, unfinished jobs and recent findings in the state rewritten on every scan."""
+        old = self.handoffs[:-HANDOFFS_KEPT]
+        if old:
+            through = old[-1]["hook"]
+            done = [job for job in self.jobs if job["handoff"] is not None and job["handoff"] <= through
+                    and job["state"] not in ("pending", "interrupted", "running")]
+            self.archive(handoff=old, job=done)
+            for row in old:
+                self.archived_last[row["session"]] = row["hook"]
+            self.archived_last = dict(sorted(self.archived_last.items(), key=lambda item: item[1])[-1000:])
+            gone = {job["id"] for job in done}
+            self.handoffs = self.handoffs[-HANDOFFS_KEPT:]
+            self.jobs = [job for job in self.jobs if job["id"] not in gone]
+        if len(self.findings) > FINDINGS_KEPT:
+            self.archive(finding=self.findings[:-FINDINGS_KEPT])
+            self.findings = self.findings[-FINDINGS_KEPT:]
 
     def enqueue(self, kind, revision, reason, *, paths=(), handoff=None):
         job = dict(id=uuid4().hex, kind=kind, revision=revision, reason=reason, handoff=handoff,
@@ -273,7 +311,7 @@ class Supervisor:
             checks = {check for step in plan["milestones"] for check in step["checks"]}
             if set(paths) & checks:
                 return "acceptance input changed"
-        if self.audit_sample and (len(self.handoffs) + 1) % AUDIT_EVERY == 0:
+        if self.audit_sample and (self.handoff_total + 1) % AUDIT_EVERY == 0:
             return "configured clean-handoff sample"
         return None
 
@@ -286,7 +324,7 @@ class Supervisor:
         if existing:
             return existing
         records = project_reopen.build(self.root, self.folder / "watch.sqlite", through=self.cursor,
-                                       scope=self.allowed or None,
+                                       scope=self.allowed,
                                        include_conversation=self.review_history)
         selection = project_reopen.audit(records, budget=self.audit_budget, rows=AUDIT_ROWS)
         job = self.enqueue("audit", plan_hash, reason, paths=list(paths), handoff=handoff)
@@ -294,6 +332,7 @@ class Supervisor:
                             selected=[row["id"] for row in selection["selected"]],
                             omitted=selection["omitted"], spans=selection["spans"],
                             capture_gaps=selection["capture_gaps"], complete=selection["complete"],
+                            withheld=selection["withheld"],
                             bytes=selection["bytes"], request=request)
         if plan:
             sources = [row["id"] for row in selection["selected"]]
@@ -457,7 +496,7 @@ class Supervisor:
         if result.context is not None:
             job["conversation"] = result.context
             reopened = result.context.get("reopened") or {}
-            if job["kind"] != "audit" and reopened and not reopened.get("complete"):
+            if job["kind"] != "audit" and (reopened.get("omitted") or reopened.get("partial")):
                 self.enqueue_audit(plan_hash, "incomplete reopened evidence",
                                    paths=sorted(batch), handoff=job.get("handoff"), plan=plan)
         for path, change in batch.items():
@@ -507,17 +546,21 @@ class Supervisor:
             return
         packet = job.get("audit") or {}
         records = project_reopen.build(self.root, self.folder / "watch.sqlite",
-                                       through=packet.get("through"), scope=self.allowed or None,
+                                       through=packet.get("through"), scope=self.allowed,
+                                       explicit=packet.get("selected", []),
                                        include_conversation=self.review_history)
         records = project_reopen.link(records, plan)
         by_id = {row["id"]: row for row in records}
         wanted = packet.get("selected", [])
         selected = [by_id[ident] for ident in wanted if ident in by_id]
+        unavailable = [ident for ident in wanted if ident not in by_id]
         coverage = dict(selected=[row["id"] for row in selected],
-                        unavailable=[ident for ident in wanted if ident not in by_id],
+                        unavailable=unavailable,
                         omitted=packet.get("omitted", []), spans=packet.get("spans", []),
                         capture_gaps=packet.get("capture_gaps", []),
-                        complete=packet.get("complete", False), bytes=packet.get("bytes", 0),
+                        withheld=packet.get("withheld", []),
+                        complete=packet.get("complete", False) and not unavailable,
+                        bytes=packet.get("bytes", 0),
                         through=packet.get("through"), budget=packet.get("budget"),
                         request=packet.get("request"))
         job["coverage"] = coverage
@@ -671,14 +714,15 @@ class Supervisor:
                     escalate |= any(row.get("revision") == plan_hash and row.get("path") in batch
                                     for row in self.findings)
                     if escalate:
-                        sources = project_reopen.build(self.root, self.folder / "watch.sqlite",
-                                                       through=through, scope=self.allowed or None,
-                                                       include_conversation=self.review_history)
                         query = " ".join([*project_review.obligations(plan).values(), *batch])
                         explicit = sorted({f"watch:{event['id']}" for row in self.findings
                                            if row.get("revision") == plan_hash and row.get("path") in batch
                                            for event in row.get("events", [])
                                            if event.get("id") is not None})
+                        sources = project_reopen.build(self.root, self.folder / "watch.sqlite",
+                                                       through=through, scope=self.allowed,
+                                                       explicit=explicit,
+                                                       include_conversation=self.review_history)
                         reopened = project_reopen.select(sources, query, explicit=explicit,
                                                          budget=REOPEN_BUDGET)
                         known = {row["id"] for row in history}
@@ -692,6 +736,8 @@ class Supervisor:
                                 reopened=dict(supplied=[row["id"] for row in extra],
                                               explicit=explicit,
                                               complete=reopened["complete"],
+                                              partial=reopened["partial"],
+                                              missing=reopened["explicit_missing"],
                                               omitted=reopened["omitted"], spans=[],
                                               capture_gaps=[]))
                 if job.get("contract") is not None:
@@ -780,7 +826,8 @@ class Supervisor:
         deliveries = []
         with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
             if db.execute("SELECT 1 FROM sqlite_master WHERE name='project_deliveries'").fetchone():
-                previous = max((row["hook"] for row in self.handoffs if row["session"] == session), default=0)
+                previous = max((row["hook"] for row in self.handoffs if row["session"] == session),
+                               default=self.archived_last.get(session, 0))
                 for key, seq, when, edited in db.execute("""
                     SELECT d.finding, d.event, d.at, json_extract(e.payload,'$.received_at')
                     FROM project_deliveries d JOIN events e ON e.seq=d.event
@@ -808,6 +855,7 @@ class Supervisor:
                     live_paths[path] = "pending" if row.get("ready", at) > at else row["state"]
                 else:
                     live_paths[path] = "no completed edit review"
+        self.handoff_total += 1
         self.handoffs.append(dict(hook=marker, event=event["event"], session=session, at=at,
                                   revision=plan_hash, paths={path: self.coverage_for(path, plan_hash, at=at)
                                                             for path in sorted(paths)},
@@ -868,6 +916,8 @@ class Supervisor:
                         and attempt[1] <= change.get("observed_at", 0)
                         and project_files.identity(files.get(path)) == change["after"]):
                     self.pending[path] = dict(change, events=[ref])
+                    if path in self.dirty:
+                        self.dirty[path] = sorted(set(self.dirty[path]) | {event["session"]})
                     for observation in reversed(self.history):
                         if observation["path"] == path:
                             observation["events"] = [ref]
@@ -885,9 +935,14 @@ class Supervisor:
                                       message=change_label(change)), {path: change["after"]}, plan_hash)
         self.history = self.history[-100:]
         edits = {}
-        for path in new.keys() & attributions.keys():
-            edits.setdefault(attributions[path][-1]["id"], []).append(path)
-        self.dirty.update(new.keys() - attributions.keys())
+        for path, refs in attributions.items():
+            # A poll can see a write before its completion hook names the writer.
+            if path not in new and self.dirty.get(path) != []:
+                continue
+            for ref in refs:
+                edits.setdefault(ref["id"], []).append(path)
+        for path in new.keys() - attributions.keys():
+            self.dirty.setdefault(path, [])
         for job in self.jobs:
             if job["revision"] != plan_hash and job["state"] in ("pending", "interrupted"):
                 self.transition(job, "superseded", detail="Approved plan changed")
@@ -904,11 +959,30 @@ class Supervisor:
         self.finish_review(plan_hash, plan)
         self.finish_audit(plan_hash, plan)
         for event in events:
-            self.dirty.update(edits.get(event["seq"], ()))
-            if (self.dirty and not event["data"].get("handoff_deferred")
+            received = event.get("received_at")
+            at = received if isinstance(received, (int, float)) else time.time()
+            self.sessions[event["session"]] = at
+            for path in edits.get(event["seq"], ()):
+                self.dirty[path] = sorted(set(self.dirty.get(path, [])) | {event["session"]})
+            if (not event["data"].get("handoff_deferred")
                     and (event["event"] in HANDOFF_EVENTS or watch_feed.handback(event))):
-                self.capture_handoff(event, self.dirty, plan_hash, plan)
-                self.dirty.clear()
+                session = event["session"]
+                others = {name for name, when in self.sessions.items()
+                          if name != session and when >= at - SESSION_IDLE_SECONDS}
+                # A change nobody open has claimed goes to the only open session.
+                mine = {path for path, owners in self.dirty.items()
+                        if session in owners or not others}
+                if mine:
+                    self.capture_handoff(event, mine, plan_hash, plan)
+                    for path in mine:
+                        self.dirty[path] = [owner for owner in self.dirty[path] if owner in others]
+                        if not self.dirty[path]:
+                            del self.dirty[path]
+            if event["event"] == "SessionEnd":
+                self.sessions.pop(event["session"], None)
+        if self.sessions:
+            oldest = max(self.sessions.values()) - SESSION_IDLE_SECONDS
+            self.sessions = {name: when for name, when in self.sessions.items() if when >= oldest}
         self.handle_request(plan_hash, plan)
         self.capture_count += len(events)
         gaps = sum(event["event"] == "CaptureGap" for event in events)
@@ -938,7 +1012,7 @@ class Supervisor:
 
     def publish(self, state, health, *, receipts=None, unsettled=()):
         visible = []
-        self.findings = self.findings[-120:]
+        self.trim()
         for row in reversed(self.findings):
             guard = row["guard"]
             stale = (row["revision"] != state["plan_hash"] or any(

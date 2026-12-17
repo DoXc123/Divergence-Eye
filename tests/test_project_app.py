@@ -214,7 +214,8 @@ class ProjectAppTest(unittest.TestCase):
         self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
         partial = dict(selected=[dict(id="watch:99", source="watch", seq=99, event="PostToolUse",
                                      task="", paths=["main.js"], text="reopened evidence")],
-                       omitted=["watch:100"], complete=False, spans=[], capture_gaps=[])
+                       omitted=["watch:100"], explicit_missing=[], partial=False, complete=False,
+                       spans=[], capture_gaps=[])
         with patch.object(project_watch.project_reopen, "select", return_value=partial):
             monitor.scan()
             result = monitor.messages.get(timeout=5)
