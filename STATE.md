@@ -14,15 +14,19 @@ reasoning by default; and `register --build`, which drafts register entries from
 Its results on two held-out sets are in [the evidence README](research/evidence/register-build-2026-12-17/README.md).
 It is not more accurate than a simple rewrite of the rule list.
 
-The live trial's one delivered warning was rejected by the agent, because it named no source. Warnings now name the rule, its approval and the owner's words. A supervised
-build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-RUN.md) and is not built. The showcase plan
-([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 2 are approved, with a separate
-$1 SubQ limit. Test 1 is in progress on `steering-proof`.
+The first live trial's one delivered warning was rejected by the agent, because it named no source. Warnings now name
+the rule, its approval and the owner's words. Showcase test 1 repeats that trial and is running on `steering-proof`.
+
+Fixed on 17 December: file tools are refused on protected files in Claude Code, protected files that Git ignores are
+watched, worktrees share one lease list, finished OpenCode edits are recognised, OpenCode warnings need `--steer`, and
+the saved replays run again. A supervised build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-RUN.md) and
+is not built. The showcase plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 2
+are approved, with a separate $1 SubQ limit.
 
 ## Next
-1. Showcase test 1, steering: warnings quote the owner, then repeat the live trial with harder tickets.
+1. Showcase test 1, steering: score the 32 runs on `steering-proof` against the pass marks.
 2. Showcase test 2, drift in prose rules: 40 fresh labelled edits at low, medium and high reasoning.
-3. OpenCode capture: recognise finished edits and the end of a turn (KI-002, KI-003), then its warning path.
+3. OpenCode: capture the end of a one-shot turn (KI-003), then one live session that receives a warning (KI-015).
 
 Later and not approved: showcase tests 3 to 6, a native-client trial on harder cases, the five-user exercise, and the
 Track B replay and isolation work.
@@ -38,16 +42,11 @@ Track B replay and isolation work.
 
 ## Live branches / WIP
 Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose of each, as far as I can tell:
-- `steering-proof`: showcase tests 1 and 2, in progress. Its uncommitted work was not checked.
-- `repo-docs-refresh`: this status refresh. Markdown only.
-- `register-builder`: the register builder and its held-out runs.
-- `repo-current`: all of today's branches together. The candidate to land.
-- `session-stop`, then `audit-trust-fixes`, then `supervised-build-run`, then `register-builder`: each contains the one
-  before it, and `repo-current` contains them all.
-- `client-capabilities`, `context-replay-compat`, `release-artifact-check`, `relay-plan-audit-brief`: one commit each that
-  this branch lacks. The second and third target KI-009 and KI-010. The second conflicts in `tests/test_campaign.py`.
-- `ci-playwright-166`, `fix-browser-check-race`, `planner-parallel`: their changes are already in `main`.
-- `cockpit-opencode-client`: its worktree holds 19 uncommitted files that exist nowhere else.
+- `repo-current`: all work up to 17 December together. The candidate to land. `session-stop` is contained in it.
+- `steering-proof` and `prose-drift`: frozen copies that showcase tests 1 and 2 run from. Remove them after scoring.
+- `cockpit-opencode-client`: `eye open`, plugin settings for a shared OpenCode server, and dismissing review notes.
+  Saved as found, not reviewed. It overlaps `repo-current` and needs a rebase.
+- `relay-plan-audit-brief`: one old brief, not merged.
 - `eye-field.service` and `eye-campaign.service` are inactive. `.eye/field-v1` holds the field run, which may resume
   until 2026-12-18T04:37:29Z.
 

@@ -242,15 +242,17 @@ def recount(directory, cases):
 
 
 def saved_cases(path):
-    """Read a frozen plan, treating a manifest written before `pad` as zero padding.
+    """Read a frozen plan, filling fields added after it was written.
 
-    The field was added after the first evidence runs were archived. Defaulting it
-    in memory keeps those runs reproducible without rewriting their saved plan or
+    `output_cap` and then `pad` were added after the first evidence runs were archived.
+    Those runs used the reader's own cap and no padding. Filling both in
+    memory keeps those runs reproducible without rewriting their saved plan or
     weakening the exact match on every other field.
     """
     saved = json.loads(path.read_text())
     for item in saved:
         item.setdefault("pad", 0)
+        item.setdefault("output_cap", handoff.CAP)
     return saved
 
 

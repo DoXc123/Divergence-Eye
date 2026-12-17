@@ -14,7 +14,8 @@ STAGES = {
     "capture": "hooks record events in the local journal",
     "advisory": "how a finding reaches the client: hook, plugin or none",
     "acknowledgement": "client-reported receipt of an advisory; none today",
-    "steer_flag": "--steer enables advisory delivery on an eligible hook",
+    "steer_flag": "--steer enables advisory delivery through the hook or plugin",
+    "protect": "file-tool writes to protected paths are refused before they run",
     "begin_prompt": "the launcher sends the first assignment automatically",
 }
 
@@ -24,6 +25,7 @@ CAPABILITIES = {
         "advisory": "hook",   # additionalContext on an eligible parent hook
         "acknowledgement": None,
         "steer_flag": True,   # --steer turns advisory delivery on
+        "protect": True,      # a PreToolUse refusal; shell commands are not covered
         "begin_prompt": True,
     },
     "codex": {
@@ -31,13 +33,15 @@ CAPABILITIES = {
         "advisory": None,
         "acknowledgement": None,
         "steer_flag": False,
+        "protect": False,
         "begin_prompt": True,
     },
     "opencode": {
         "capture": True,
-        "advisory": "plugin",  # the plugin injects advice after completed tools
+        "advisory": "plugin",  # with --steer, the plugin injects advice after completed tools
         "acknowledgement": None,
-        "steer_flag": False,
+        "steer_flag": True,
+        "protect": False,
         "begin_prompt": False,
     },
 }

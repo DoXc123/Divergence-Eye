@@ -41,9 +41,18 @@ def migrate(db):
             db.commit()
 
 
+def ledger(root):
+    """The folder that holds every worktree's leases: `.eye` in the repository's main worktree."""
+    trees = worktrees(root)
+    # Git lists the main worktree first. A bare repository has no files to keep it beside.
+    return Path(trees[0]["path"] if trees and not trees[0]["bare"] else root) / ".eye"
+
+
 @contextmanager
 def session(root):
-    folder = Path(root) / ".eye"
+    folder = ledger(root)
+    if folder.is_symlink():
+        raise ValueError("Use a local .eye directory without symlinks")
     folder.mkdir(mode=0o700, exist_ok=True)
     path = folder / "assignments.sqlite"
     if path.is_symlink():
@@ -99,7 +108,7 @@ def sweep(db, now=None):
 
 
 def open_rows(root, now=None):
-    path = Path(root) / ".eye/assignments.sqlite"
+    path = ledger(root) / "assignments.sqlite"
     if not path.is_file():
         return []
     with session(root) as db:
@@ -111,7 +120,7 @@ def open_rows(root, now=None):
 
 def budget(root):
     """Read the promised budget without creating or migrating the ledger."""
-    path = Path(root) / ".eye/assignments.sqlite"
+    path = ledger(root) / "assignments.sqlite"
     if not path.is_file():
         return None
     try:

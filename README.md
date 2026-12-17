@@ -1,6 +1,6 @@
 # Divergence-Eye
 
-**Supervise coding agents against a plan you approved.** Divergence-Eye records what Codex, Claude Code and OpenCode agents change, compares it with your approved rules, and checks the result independently. Warnings inside the session work in Claude Code. It reports problems and does not block them. [What the evidence supports](docs/CLAIMS.md)
+**Supervise coding agents against a plan you approved.** Divergence-Eye records what Codex, Claude Code and OpenCode agents change, compares it with your approved rules, and checks the result independently. Warnings inside the session are tested in Claude Code, where file tools are also refused on files you protect. Everything else is reported, not blocked. [What the evidence supports](docs/CLAIMS.md)
 
 [See the saved results](#see-the-saved-results) · [Run it on your project](#run-it-on-your-project) · [Architecture and research roadmap](docs/ROADMAP.md) · [Research archive](research/README.md)
 

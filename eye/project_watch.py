@@ -203,6 +203,7 @@ class Supervisor:
         self.settings_error = None
         saved = read_json(self.path, default={})
         self.files = saved.get("files")
+        self.hidden = saved.get("hidden")  # Protected files that Git ignores, and the scopes they came from.
         self.pending = saved.get("pending", {})
         self.history = saved.get("changes", [])
         self.findings = saved.get("findings", [])
@@ -251,7 +252,7 @@ class Supervisor:
             self.enqueue("review", self.revision, forced)
 
     def persist(self):
-        save_json(self.path, dict(files=self.files, pending=self.pending, changes=self.history,
+        save_json(self.path, dict(files=self.files, hidden=self.hidden, pending=self.pending, changes=self.history,
                                  findings=self.findings, cursor=self.cursor, revision=self.revision,
                                  request=self.request, dirty=self.dirty, coverage=self.coverage,
                                  sessions=self.sessions,
@@ -893,6 +894,10 @@ class Supervisor:
                  else project_files.snapshot(self.root, self.files or {}))
         new = project_files.changes(self.files, files) if self.files is not None else {}
         self.files = files
+        hidden = project_files.ignored(self.root, self.protected, (self.hidden or {}).get("files", {}))
+        concealed = (project_files.changes(self.hidden["files"], hidden)
+                     if self.hidden and self.hidden["scopes"] == self.protected else {})
+        self.hidden = dict(scopes=list(self.protected), files=hidden)
         now = time.time()
         self.edit_attempts = {key: attempt for key, attempt in self.edit_attempts.items()
                               if now - attempt[1] < EDIT_COMPLETION_GRACE_SECONDS}
@@ -906,6 +911,10 @@ class Supervisor:
                 path = target(event, self.root)
                 if path and isinstance(received, (int, float)) and 0 <= now - received < EDIT_COMPLETION_GRACE_SECONDS:
                     self.edit_attempts[key] = (path, received)
+            if edit_state(event) == "refused" and (path := target(event, self.root)):
+                self.history.append(dict(path=path, summary="Protected write refused", at=mission.now(),
+                                         events=[dict(id=event["seq"], session=event["session"],
+                                                      agent=event["agent"])]))
             attempt = (self.edit_attempts.pop(key, None)
                        if key and event["event"] in ("PostToolUse", "PostToolUseFailure") else None)
             for path in edited_paths(event, self.root):
@@ -935,6 +944,13 @@ class Supervisor:
             if registry.covers(self.protected, path):
                 self.add_finding(dict(rule="Protected path", path=path, events=event_refs,
                                       message=change_label(change)), {path: change["after"]}, plan_hash)
+        for path, change in concealed.items():
+            # Local notice only. Ignored files never enter a review packet.
+            if path not in new:
+                refs = attributions.get(path, [])[-5:]
+                self.history.append(dict(path=path, summary=change_label(change), events=refs, at=mission.now()))
+                self.add_finding(dict(rule="Protected path", path=path, events=refs, message=change_label(change)),
+                                 {path: project_files.identity(hidden.get(path))}, plan_hash)
         self.history = self.history[-100:]
         edits = {}
         for path, refs in attributions.items():
@@ -1015,10 +1031,11 @@ class Supervisor:
     def publish(self, state, health, *, receipts=None, unsettled=()):
         visible = []
         self.trim()
+        observed = {**(self.hidden or {}).get("files", {}), **self.files}
         for row in reversed(self.findings):
             guard = row["guard"]
             stale = (row["revision"] != state["plan_hash"] or any(
-                expected != project_files.identity(self.files.get(path)) for path, expected in guard.items()))
+                expected != project_files.identity(observed.get(path)) for path, expected in guard.items()))
             if row.get("live"):
                 stale |= not self.live or not self.live.current(row)
             visible.append(dict({k: v for k, v in row.items() if k != "guard"},

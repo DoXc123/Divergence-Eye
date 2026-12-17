@@ -16,16 +16,16 @@ rival explanation remains. **Not established** means we should not claim it.
 | C6 · It finds natural drift in real projects | Not established | There is no adjudicated natural sample. Study 3 waits for an owner's consent. |
 | C7 · Independent checks stop stale or wrong work being accepted | Partial | Checks cover declared inputs and files Git can see. A changed ignored file leaves a check green, and a weak test can pass. The closure bugs the audit reproduced now have regression tests. |
 | C8 · Decisions survive a change of personnel | Partial | 2/2 in a scripted replacement-lead trial, with no comparison against an ordinary decision log. |
-| C9 · It coordinates parallel agents | Partial | One project folder refuses overlapping leases, but two worktrees of the same repository each grant them (KI-013). With scripted workers and no model, warnings were on time for 32/32 at 16 workers and 39/64 at 32. All events were captured. |
+| C9 · It coordinates parallel agents | Partial | Overlapping leases are refused across every worktree of a repository. A lease is a record and does not stop a write. With scripted workers and no model, warnings were on time for 32/32 at 16 workers and 39/64 at 32. All events were captured. |
 | C10 · It handles million-token histories | Partial | Shown in the research harness. The product's routine review packet is capped at 32,000 tokens. |
 | C11 · Long context is cost-effective | Partial | Cheaper than repeated windows in one study ($4.31 against $8.81 at list prices), and far more input than a register or hybrid retrieval. |
-| C12 · Results are reproducible | Partial | Most replays match. The project-context and fresh-12 sweep commands still stop on changed hashes (KI-009). With that check bypassed, the saved project-context answers give the published table. |
+| C12 · Results are reproducible | Partial | The saved model answers give the published tables without a model key. Collecting new answers can give other numbers. |
 | Savant builds an accurate register from a conversation | Partial | 91/92 rules right on unseen synthetic conversations after an independent reading (88/92 on strict patterns). A simple rewrite did as well. One author wrote conversations, labels and instructions. [Evidence](../research/evidence/register-build-2026-12-17/README.md) |
 | A wrong exact setting is noticed at once | Supported | About 0.15 s after the supervisor sees the file, in live runs. Only for a top-level field of a JSON file, with remote and live review switched on. |
-| It protects files | Not established | It reports a write to a protected file after it happened. Nothing is blocked, and ignored files such as `.env` are not watched (KI-007, KI-012). |
+| It protects files | Partial | In Claude Code, file tools cannot write a path you protect while the session is supervised. Shell commands, Codex and OpenCode are reported after the write, not stopped (KI-007). Checked with tests, not yet in a live trial. |
 
-**Clients.** Claude Code and Codex are captured. OpenCode is captured, but its finished edits are not recognised today
-(KI-002). Warnings inside the session are wired for Claude Code and tested only there. Shell writes lack an author.
+**Clients.** Claude Code and Codex are captured. OpenCode is captured. Warnings inside the session
+are wired for Claude Code and OpenCode, and tested live only in Claude Code (KI-015). Shell writes lack an author.
 
 **In the presenter tour**, say that the lead with 12/12 settings right was handed the correct values. It shows that a
 lead can apply good advice, not that warnings improve work.

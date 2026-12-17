@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 from . import registry
-from .watch_evidence import candidate, incomplete
+from .watch_evidence import FILE_TOOLS, candidate, incomplete, protected_target
 
 from .watch_capture import capture_command, command_hook, ident, make_event, redact
 from .watch_feed import checkpoint_status, journal, read_events, record
@@ -123,11 +123,33 @@ def record_emission(workspace, message):
     project_measure.record(Path(workspace) / ".eye", "advisory_emitted", digest=mission.digest(message))
 
 
+def refuse_protected(payload, workspace):
+    """Refuse a file tool that would write a path the owner protected in the running session."""
+    if payload.get("tool_name") not in FILE_TOOLS:
+        return None
+    from .project_watch import monitor_status
+    try:
+        status = monitor_status(workspace / ".eye" / "status.json")
+        if not status or status["health"] in ("Stale", "Stopped"):
+            return None
+        return protected_target(payload, workspace, status["settings"]["protect"])
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError):
+        return None
+
+
 def capture_and_steer(payload, workspace, database):
     event = capture_command(payload, workspace, "claude-code", EVENT_FIELDS)
     if event is None:
         return False
     hook = payload["hook_event_name"]
+    path = refuse_protected(payload, workspace) if hook == "PreToolUse" else None
+    if path:
+        reason = (f"Divergence-Eye: the project owner protected {path} in this session, so this write was refused. "
+                  "Leave the file as it is. If the task needs this change, ask the owner.")
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": hook, "permissionDecision": "deny",
+                                                 "permissionDecisionReason": reason}}), flush=True)
+        event["data"]["executed"] = False
+        return store_event(payload, database, event)
     eligible = (hook in {"PostToolUse", "Stop"} and not payload.get("agent_id")
                 and not (hook == "Stop" and payload.get("stop_hook_active")))
     project_steering = eligible and os.environ.get("DIVERGENCE_EYE_PROJECT_STEER") == "1"

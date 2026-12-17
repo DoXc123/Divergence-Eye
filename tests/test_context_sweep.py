@@ -111,7 +111,8 @@ class ContextSweepTest(unittest.TestCase):
         self.assertEqual((saved["retries"], saved["finish"]), (1, "stop"))
 
     def test_a_manifest_written_before_padding_still_replays(self):
-        old = [{key: value for key, value in item.items() if key != "pad"} for item in sweep.plan([0])]
+        old = [{key: value for key, value in item.items() if key not in ("pad", "output_cap")}
+               for item in sweep.plan([0])]
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "plan.json"
             path.write_text(json.dumps(old))

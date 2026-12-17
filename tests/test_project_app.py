@@ -86,6 +86,29 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(log.read_text(encoding="utf-8"), recorded)
         self.assertEqual(monitor.latest["findings"][0]["status"], "Active")
 
+    def test_protected_files_that_git_ignores_are_reported_and_never_reviewed(self):
+        (self.root / ".gitignore").write_text("private/\n.env\n", encoding="utf-8")
+        (self.root / "private").mkdir()
+        (self.root / "private/a.json").write_text("1\n", encoding="utf-8")
+        (self.root / "private/b.json").write_text("1\n", encoding="utf-8")
+        protected = [".env", "private/a.json"]
+        monitor = project_watch.Supervisor(self.root, protected=protected, allowed=["*"])
+        monitor.scan()
+        self.assertEqual(monitor.latest["findings"], [])
+        (self.root / ".env").write_text("KEY=1\n", encoding="utf-8")
+        for name in ("a", "b"):
+            (self.root / f"private/{name}.json").write_text("22\n", encoding="utf-8")
+        monitor.scan()
+        self.assertEqual({(row["path"], row["message"], row["status"]) for row in monitor.latest["findings"]},
+                         {(".env", "Added", "Active"), ("private/a.json", "Changed", "Active")})
+        self.assertFalse({".env", "private/a.json"} & set(monitor.pending))
+        # A relaunch compares with the saved state, so a write in between is still reported.
+        (self.root / ".env").unlink()
+        again = project_watch.Supervisor(self.root, protected=protected, allowed=["*"])
+        again.scan()
+        self.assertEqual({row["message"] for row in again.latest["findings"]
+                          if row["path"] == ".env" and row["status"] == "Active"}, {"Removed or now ignored"})
+
     def test_model_review_reads_only_scoped_files_and_requires_a_real_quote(self):
         before = project_files.snapshot(self.root, {})
         (self.root / "config.js").write_text("const endpoint = 'elsewhere';\n", encoding="utf-8")

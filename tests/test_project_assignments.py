@@ -50,6 +50,17 @@ class AssignmentsTest(unittest.TestCase):
         self.assertAlmostEqual(item["expires_at"] - item["issued_at"], 1800, places=3)
         self.assertEqual([row["id"] for row in assignments.open_rows(self.root)], [item["id"]])
 
+    def test_worktrees_of_one_repository_share_their_leases(self):
+        tree = self.git_project()
+        first = self.issue()
+        with self.assertRaisesRegex(ValueError, "Overlapping open work"):
+            assignments.issue(tree, "other", "worker", ["app/main.py"], "Keep the API", revision=REV)
+        second = assignments.issue(tree, "docs", "worker", ["docs/"], "Keep the API", revision=REV)
+        for root in (self.root, tree):
+            self.assertEqual({row["id"] for row in assignments.open_rows(root)}, {first["id"], second["id"]})
+            self.assertEqual(assignments.budget(root)["open_leases"], 2)
+        self.assertFalse((tree / ".eye").exists())
+
     def test_overlapping_scope_is_serialized(self):
         first = self.issue()
         for paths in (["app/main.py"], ["app/"], ["*"], ["app/other/"]):

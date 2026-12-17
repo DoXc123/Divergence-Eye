@@ -13,7 +13,7 @@ It records prompts, tool calls and their results, and session execution start an
 
 ## Live steering
 
-When a supervised session has AI review with steering enabled and the delivery guard finds a current, verified advisory for an edit, the plugin injects it into the running turn with `session.prompt` and `delivery: "steer"`. OpenCode treats it as a mid-turn message, so the model can act before the turn ends. The injected advisory is not captured as a user prompt, and the guard records each advisory once.
+When a supervised session has AI review, was started with `--steer` and the delivery guard finds a current, verified advisory for an edit, the plugin injects it into the running turn with `session.prompt` and `delivery: "steer"`. OpenCode treats it as a mid-turn message, so the model can act before the turn ends. The injected advisory is not captured as a user prompt, and the guard records each advisory once.
 
 A verified advisory needs an approved plan revision, a fresh `supervision.json`, a completed edit hook and current candidate inputs. The plugin never invents a finding, and a stale or unverifiable one is withheld.
 

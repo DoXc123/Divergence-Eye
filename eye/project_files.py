@@ -161,6 +161,17 @@ def snapshot(root, previous):
             for path in sorted(indexed)}
 
 
+def ignored(root, scopes, previous):
+    """Observe named files and folders that Git ignores, which snapshot() leaves out."""
+    scopes = [item for item in scopes if item != "*"]
+    if not scopes:
+        return {}
+    names = git(root, "--literal-pathspecs", "ls-files", "--others", "--ignored", "--exclude-standard", "-z",
+                "--", *scopes).stdout.split(b"\0")
+    return {path: dict(observe(root, path, previous.get(path, {})), index=[])
+            for path in sorted(os.fsdecode(name) for name in names) if valid_path(path)}
+
+
 def identity(entry):
     if not entry or entry["kind"] == "missing" and not entry["index"]:
         return None

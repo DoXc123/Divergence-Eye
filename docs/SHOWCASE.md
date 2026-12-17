@@ -23,8 +23,8 @@ One real recorded run should show five moments:
 | Noticing a wrong exact setting | About 0.15 s after the supervisor sees the file | A switch in the cockpit (KI-005) |
 | Agents believing the warning | **Failed.** The one warning delivered was rejected, because it named no source | Warnings that carry the owner's quote and time |
 | Noticing a broken rule in prose | 8 synthetic edits only | A measured miss rate and false alarm rate |
-| Safety | Nothing is blocked | Protected files refused before the write |
-| OpenCode agents | No warnings today | Reliable capture and delivery |
+| Safety | Claude Code file tools are refused on protected files. Shell commands are only reported | A live trial, and a decision on shell commands |
+| OpenCode agents | Finished edits are recognised. Warnings untested live | One live session that receives a warning |
 | Usefulness in real work | Unknown | A trial on a real project |
 
 ## Tests, in order

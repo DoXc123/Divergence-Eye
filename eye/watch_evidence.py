@@ -15,7 +15,8 @@ def edit_state(event):
         return None
     kind = event.get("event")
     if kind == "PreToolUse":
-        return "attempted"
+        # The client never runs a call that Eye refused, so no outcome will follow.
+        return "refused" if data.get("executed") is False else "attempted"
     if kind == "PostToolUseFailure":
         return "failed"
     if kind != "PostToolUse":
@@ -38,6 +39,9 @@ def edit_state(event):
         if (result.get("success") is True or result.get("filePath") and
                 (result.get("type") in ("create", "update") or result.get("structuredPatch"))):
             return "completed"
+        # The OpenCode plugin marks a call executed only when the client reports it completed.
+        if event.get("source") == "opencode" and data.get("executed") is True:
+            return "completed"
     if isinstance(result, str):
         if re.search(r"\b(error|failed|failure|denied)\b", result, re.I):
             return "failed"
@@ -53,7 +57,7 @@ def incomplete(events):
         state = edit_state(event)
         if event["event"] == "CaptureGap" or state == "incomplete":
             return True
-        if state is None:
+        if state in (None, "refused"):
             continue
         data = event["data"]
         tool_id = data.get("tool_use_id")
@@ -71,6 +75,25 @@ def target(event, root):
     args = event["data"].get("tool_input")
     name = (args.get("file_path") or args.get("path")) if isinstance(args, dict) else None
     return project_path(root, name)
+
+
+FILE_TOOLS = ("Write", "Edit", "MultiEdit", "NotebookEdit")
+
+
+def protected_target(payload, root, protected):
+    """The protected project path a file tool is about to write, following symlinks and `..`."""
+    args = payload.get("tool_input")
+    if payload.get("tool_name") not in FILE_TOOLS or not isinstance(args, dict):
+        return None
+    name = args.get("file_path") or args.get("notebook_path")
+    if not isinstance(name, str) or not name.strip() or "\0" in name:
+        return None
+    root = root.resolve()
+    written = root / name
+    for path in (written.parent.resolve() / written.name, written.resolve()):
+        if path.is_relative_to(root) and registry.covers(protected, path.relative_to(root).as_posix()):
+            return path.relative_to(root).as_posix()
+    return None
 
 
 def project_path(root, name):
