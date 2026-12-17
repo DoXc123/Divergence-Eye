@@ -19,6 +19,7 @@ from eye import (claude_watch, mission, mission_control, project_advice, project
                  project_files, project_history, project_live, project_measure, project_planner, project_review, project_settings,
                  project_repair, project_watch, watch_feed)
 from eye.llm_api import Reply, ToolCall, Usage
+from tests import outside
 
 
 class ProjectAppTest(unittest.TestCase):
@@ -1144,6 +1145,26 @@ class ProjectAppTest(unittest.TestCase):
         self.assertFalse((nested / ".git").exists())
         self.assertTrue(project_files.creatable(folder))
         self.assertFalse(project_files.creatable(nested))
+
+    def test_the_first_python_check_is_not_spoiled_by_its_own_cache_files(self):
+        with outside.folder() as folder:
+            root = Path(folder).resolve()
+            project_files.git(root, "init", "-q")
+            (root / "calc.py").write_text("def add(a, b):\n    return a + b\n", encoding="utf-8")
+            (root / "test_calc.py").write_text(
+                "import unittest\nimport calc\n\n\nclass T(unittest.TestCase):\n    def test_add(self):\n"
+                "        self.assertEqual(calc.add(1, 2), 3)\n", encoding="utf-8")
+            with patch.dict(os.environ):
+                os.environ.pop("PYTHONDONTWRITEBYTECODE", None)
+                command = f"{shlex.quote(sys.executable)} -m unittest"
+                project_app.save_starter_plan(root, project_app.starter_plan(root, "Add numbers", command))
+                with mission.project(root) as project:
+                    self.assertEqual(project.check("first-assignment"), (True, "1 verification command(s) passed"))
+                    (root / "calc.py").write_text("def add(a, b):\n    return a - b\n", encoding="utf-8")
+                    passed, reason = project.check("first-assignment")
+            self.assertFalse(passed)
+            self.assertIn("exited with status 1", reason)
+            self.assertFalse((root / "__pycache__").exists())
 
     def test_setup_command_starts_a_new_project_folder(self):
         root = self.root.parent / "cli project"

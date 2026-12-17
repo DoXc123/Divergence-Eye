@@ -337,7 +337,8 @@ class Mission:
                 self._receipt(before["version"], name, proof[name], -1, reason)
                 return False, reason
             if current[name] != proof[name]:
-                success, reason = False, "Inputs changed during verification. Retry on a stable checkout"
+                success, reason = False, ("Inputs changed during verification. Retry on a stable checkout. If the check "
+                                          "writes files into the project, add them to .gitignore")
             self._receipt(before["version"], name, proof[name], int(success), reason)
         return success, reason
 
@@ -454,12 +455,14 @@ def run_commands(root, commands, *, executed=None):
         if executed is not None:
             executed.append(dict(command, exit_code=result.returncode))
         if result.returncode:
-            return False, f"{label} exited with status {result.returncode}"
+            return False, f"{label} exited with status {result.returncode}. Run it directly for details"
     return True, f"{len(commands)} verification command(s) passed"
 
 
 def check_env():
-    return {name: value for name, value in os.environ.items() if not name.startswith("SUBQ_")}
+    """No keys, and no Python cache files, which Git would report as a change made by the check itself."""
+    return dict({name: value for name, value in os.environ.items() if not name.startswith("SUBQ_")},
+                PYTHONDONTWRITEBYTECODE="1")
 
 
 def verify(session, name, revision, report):
