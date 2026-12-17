@@ -17,7 +17,7 @@ import time
 from uuid import uuid4
 
 from . import mission, project_clients, project_files, project_live, project_measure, project_planner, project_review, project_settings
-from . import project_watch, watch_feed
+from . import project_lock, project_watch, watch_feed
 from .mission_plan import read_plan, validate, with_review_allowance
 
 CLIENTS = project_clients.EXECUTABLES
@@ -449,7 +449,9 @@ def run_client(root, args, supervisor, executable):
             while watcher.is_alive():
                 watcher.join(timeout=1)
             raise ValueError("The supervisor stopped unexpectedly")
-        command = client_command(args.client, executable, args.begin)
+        command, notes = project_lock.wrap(client_command(args.client, executable, args.begin), root, args.protect)
+        for note in notes:
+            print(note, flush=True)
         return subprocess.run(command, cwd=root, env=env).returncode
     finally:
         stop.set()
