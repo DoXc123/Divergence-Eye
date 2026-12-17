@@ -28,7 +28,9 @@ def workspace(path, *, init=False):
     if not root.is_dir():
         raise ValueError(f"Project folder does not exist: {root}")
     result = git(root, "rev-parse", "--show-toplevel", check=False)
-    if result.returncode and init and not any(root.iterdir()):
+    if result.returncode and init:
+        # A folder outside any repository may be started in place, even with files already in it.
+        # A subfolder of an existing repository keeps its parent: never create a nested repository.
         git(root, "init", "--quiet")
         result = git(root, "rev-parse", "--show-toplevel")
     if result.returncode or Path(os.fsdecode(result.stdout).rstrip("\n")).resolve() != root:
@@ -37,6 +39,17 @@ def workspace(path, *, init=False):
     if state.is_symlink() or state.exists() and not state.is_dir():
         raise ValueError("Use a local .eye directory without symlinks")
     return root
+
+
+def creatable(path):
+    """Whether workspace(path, init=True) can produce a usable Git root."""
+    root = Path(path).expanduser().resolve()
+    if not root.exists():
+        return True
+    if not root.is_dir():
+        return False
+    result = git(root, "rev-parse", "--show-toplevel", check=False)
+    return bool(result.returncode) or Path(os.fsdecode(result.stdout).rstrip("\n")).resolve() == root
 
 
 def exclude_state(root):

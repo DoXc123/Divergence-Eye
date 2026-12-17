@@ -432,7 +432,7 @@ class Board:
                 self.launching = None
         pending = project_watch.read_json(project_settings.allowance_path(self.root))
         plan = self.plan()
-        can_set_up = not plan and (self.root / ".git").exists()
+        can_set_up = not plan and project_files.creatable(self.root)
         return dict(project=str(self.root), active=str(active) if active else None,
                     starting=self.launching is not None, launch_error=self.launch_error,
                     live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
@@ -460,7 +460,7 @@ class Board:
             raise ValueError("Approve a plan before revising it")
         proposed = None
         if not plan and data.get("starter") is True:
-            self.root = project_files.workspace(self.root)
+            self.root = project_files.workspace(self.root, init=True)
             proposed = project_app.starter_plan(self.root, data.get("goal"), data.get("check"))
             if allowance:
                 proposed = with_review_allowance(proposed, allowance)

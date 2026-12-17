@@ -1128,6 +1128,49 @@ class ProjectAppTest(unittest.TestCase):
             self.assertEqual(project.snapshot()["milestones"][0]["status"], "ready")
         self.assertFalse(board.snapshot()["can_set_up"])
 
+    def test_workspace_starts_a_project_in_place_and_keeps_nested_folders_in_their_parent(self):
+        folder = self.root.parent / "new project"
+        folder.mkdir()
+        (folder / "main.py").write_text("value = 1\n", encoding="utf-8")
+        self.assertEqual(project_files.workspace(folder, init=True), folder.resolve())
+        self.assertTrue((folder / ".git").is_dir())
+        nested = folder / "nested"
+        nested.mkdir()
+        with self.assertRaisesRegex(ValueError, "Choose a Git working-tree root"):
+            project_files.workspace(nested, init=True)
+        self.assertFalse((nested / ".git").exists())
+        self.assertTrue(project_files.creatable(folder))
+        self.assertFalse(project_files.creatable(nested))
+
+    def test_setup_command_starts_a_new_project_folder(self):
+        root = self.root.parent / "cli project"
+        root.mkdir()
+        (root / "main.py").write_text("value = 1\n", encoding="utf-8")
+        args = argparse.Namespace(command="setup", project=root, goal="Preserve the value",
+                                  check="python3 -m unittest")
+        self.assertEqual(project_app.run(args, None), 0)
+        self.assertTrue((root / ".git").is_dir())
+        with mission.project(root) as project:
+            [step] = project.plan()["milestones"]
+            self.assertEqual(step["files"], ["main.py"])
+
+    def test_cockpit_can_start_a_new_project_folder(self):
+        root = self.root.parent / "cockpit project"
+        root.mkdir()
+        (root / "main.py").write_text("value = 1\n", encoding="utf-8")
+        board = project_board.Board(root, "codex", None)
+        self.assertTrue(board.snapshot()["can_set_up"])
+        config = dict(client="codex", planning_client="subq", starter=True, goal="Preserve the value",
+                      check="python3 -m unittest")
+        with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "state")), \
+                patch.object(project_review, "model_key", side_effect=ValueError("No API key")):
+            command = shlex.split(board.launch(config, manual=True))
+        self.assertTrue((root / ".git").is_dir())
+        self.assertIn("--begin", command)
+        with mission.project(root) as project:
+            [step] = project.plan()["milestones"]
+            self.assertEqual(step["commands"][0]["argv"], ["python3", "-m", "unittest"])
+
     def test_terminal_runs_with_cockpit_path_after_a_terminal_resets_it(self):
         terminal = self.root / "test-terminal"
         terminal.write_text('#!/bin/sh\nPATH=/usr/bin:/bin exec "$@"\n', encoding="utf-8")

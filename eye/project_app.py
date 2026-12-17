@@ -502,11 +502,12 @@ def run(args, parser):
             active = stop_supervisor(args.project)
             print(f"Closed the supervised session for {active}." if active else "No supervised session is running.")
             return 0
-        root = project_files.workspace(args.project)
         if args.command == "setup":
+            root = project_files.workspace(args.project, init=True)
             revision = save_starter_plan(root, starter_plan(root, args.goal, args.check))
             print(f"Project plan saved · {revision[:12]}")
             return 0
+        root = project_files.workspace(args.project)
         if args.command == "measure":
             folder = root / ".eye"
             if args.setting != "status":
