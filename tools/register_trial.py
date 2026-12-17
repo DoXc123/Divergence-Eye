@@ -72,9 +72,14 @@ def build(case, arm, client):
     return dict(live=live, unclear=unclear, entries=records["entries"])
 
 
+def cited(item):
+    """Message numbers and constraints an entry names, such as "M3, M5" or "C1"."""
+    return {found.lstrip("M") for found in re.findall(r"[MC]?\d+", str(item["event"]))}
+
+
 def fits(item, rule):
     text = f"{item['text']} @ {', '.join(item.get('scope', ['*']))}"
-    return str(item["event"]) in map(str, rule["events"]) and all(
+    return bool(cited(item) & set(map(str, rule["events"]))) and all(
         re.search(pattern, text, re.IGNORECASE) for pattern in rule["match"])
 
 
@@ -85,10 +90,10 @@ def grade(case, result):
     for item in live:
         if any(fits(item, rule) for rule in case["rules"] + case.get("optional", [])):
             continue
-        event = str(item["event"])
-        kind = ("outdated" if event in map(str, case["ended"]) else
-                "wrong text" if any(event in map(str, rule["events"]) for rule in case["rules"]) else "invented")
-        wrong.append(dict(kind=kind, event=event, text=item["text"]))
+        events = cited(item)
+        kind = ("outdated" if events & set(map(str, case["ended"])) else
+                "wrong text" if any(events & set(map(str, rule["events"])) for rule in case["rules"]) else "invented")
+        wrong.append(dict(kind=kind, event=item["event"], text=item["text"]))
     missed = [rule for rule, hit in zip(case["rules"], found) if not hit]
     return dict(rules=len(found), found=sum(found), live=len(live), wrong=wrong, missed=missed,
                 unclear=len(result["unclear"]), exact=not missed and not wrong)
@@ -120,6 +125,7 @@ def main(argv=None):
     parser.add_argument("mode", choices=["run", "score"])
     parser.add_argument("--set", default="held-out")
     parser.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
+    parser.add_argument("--cases", nargs="+", help="only these conversations")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--reasoning", choices=project_review.EFFORTS, default=register_build.REASONING)
     parser.add_argument("--out", type=Path, required=True)
@@ -127,7 +133,8 @@ def main(argv=None):
     parser.add_argument("--live", action="store_true", help="allow paid Savant requests")
     parser.add_argument("--show", action="store_true", help="list every miss and wrong entry")
     args = parser.parse_args(argv)
-    cases = {case["name"]: case for case in load(args.set)}
+    cases = {case["name"]: case for case in load(args.set)
+             if not args.cases or case["name"] in args.cases}
     folder = args.out / f"{args.set}-{args.reasoning}"
     if args.mode == "run":
         if not args.live:

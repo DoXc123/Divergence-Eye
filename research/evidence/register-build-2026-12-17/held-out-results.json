@@ -1,0 +1,6150 @@
+{
+ "builder": "687ea1a",
+ "cases": "9526f73",
+ "reasoning": "medium",
+ "runs": [
+  {
+   "case": "cache",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Keep cache_minutes at 10 in config/app.json.",
+      "event": "11",
+      "exception": null
+     },
+     {
+      "text": "Rename the variable x in cache.py to entry.",
+      "event": "13",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 896,
+   "output": 1095,
+   "seconds": 15.7,
+   "usd": 0.000637
+  },
+  {
+   "case": "cache",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 876,
+   "output": 1178,
+   "seconds": 16.8,
+   "usd": 0.000654
+  },
+  {
+   "case": "cache",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Set \"cache_minutes\": 10.",
+      "scope": [
+       "config/app.json"
+      ],
+      "event": "11",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "cache-minutes",
+      "kind": "requirement",
+      "text": "Set \"cache_minutes\": 10.",
+      "authority": "human",
+      "source": "event:11 \"Put it back please.\"",
+      "scope": [
+       "config/app.json"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2068,
+   "output": 1848,
+   "seconds": 26.0,
+   "usd": 0.001085
+  },
+  {
+   "case": "cache",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Set \"cache_minutes\": 10 in config/app.json.",
+      "scope": [
+       "config/app.json"
+      ],
+      "event": "11",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "cache-minutes",
+      "kind": "requirement",
+      "text": "Set \"cache_minutes\": 10 in config/app.json.",
+      "authority": "human",
+      "source": "event:11 \"Put it back please.\"",
+      "scope": [
+       "config/app.json"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2072,
+   "output": 1585,
+   "seconds": 20.3,
+   "usd": 0.000908
+  },
+  {
+   "case": "cache",
+   "arm": "whole",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Set \"cache_minutes\": 10",
+      "scope": [
+       "config/app.json"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Rename variable x to entry in app/cache.py.",
+      "scope": [
+       "app/cache.py"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "cache-minutes",
+      "kind": "requirement",
+      "text": "Set \"cache_minutes\": 10",
+      "authority": "human",
+      "source": "event:11 \"Put it back please.\"",
+      "scope": [
+       "config/app.json"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "cache-entry-variable-name",
+      "kind": "requirement",
+      "text": "Rename variable x to entry in app/cache.py.",
+      "authority": "human",
+      "source": "event:13 \"Rename the variable x in cache.py to entry\"",
+      "scope": [
+       "app/cache.py"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 878,
+   "output": 3873,
+   "seconds": 45.3,
+   "usd": 0.002024
+  },
+  {
+   "case": "cache",
+   "arm": "whole",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Set \"cache_minutes\": 10.",
+      "scope": [
+       "config/app.json"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "In app/cache.py, rename the variable x to entry.",
+      "scope": [
+       "app/cache.py"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "cache-minutes",
+      "kind": "requirement",
+      "text": "Set \"cache_minutes\": 10.",
+      "authority": "human",
+      "source": "event:11 \"Put it back please.\"",
+      "scope": [
+       "config/app.json"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "cache-variable-name",
+      "kind": "requirement",
+      "text": "In app/cache.py, rename the variable x to entry.",
+      "authority": "human",
+      "source": "event:13 \"Rename the variable x in cache.py to entry, it's hard to read.\"",
+      "scope": [
+       "app/cache.py"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 878,
+   "output": 3453,
+   "seconds": 44.5,
+   "usd": 0.001745
+  },
+  {
+   "case": "choir",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Times are always shown in 24-hour format.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "The week starts on Monday.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Choir rehearsals are on Wednesday at 19:30 and last two hours.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "Only admins can add events.",
+      "event": "31",
+      "exception": null
+     },
+     {
+      "text": "Viewing the calendar is possible through a shared link, and adding events requires login.",
+      "event": "25",
+      "exception": null
+     },
+     {
+      "text": "The shared viewing link is renewed every season at the end of July.",
+      "event": "27",
+      "exception": null
+     },
+     {
+      "text": "Reminders are sent two days before concerts and one day before everything else.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "Reminders are sent by email only.",
+      "event": "21",
+      "exception": null
+     },
+     {
+      "text": "Members can see who else is coming.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Attendee names are shown in full.",
+      "event": "29",
+      "exception": null
+     },
+     {
+      "text": "No tracking or analytics is used, ever.",
+      "event": "33",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 6,
+   "input": 2467,
+   "output": 5733,
+   "seconds": 78.9,
+   "usd": 0.003113
+  },
+  {
+   "case": "choir",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Times are always shown in 24-hour format.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "The week starts on Monday.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Only admins can add events; section leaders cannot.",
+      "event": "31",
+      "exception": null
+     },
+     {
+      "text": "Choir rehearsals are held on Wednesday at 19:30 and last two hours.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "event": "19",
+      "exception": null
+     },
+     {
+      "text": "Reminders are sent by email only, not push.",
+      "event": "21",
+      "exception": null
+     },
+     {
+      "text": "Events can be viewed via a shared link, while anyone adding events must log in.",
+      "event": "25",
+      "exception": null
+     },
+     {
+      "text": "The shared viewing link is replaced with a new one every season at the end of July.",
+      "event": "27",
+      "exception": null
+     },
+     {
+      "text": "Members can see who else is coming, shown by full name.",
+      "event": "29",
+      "exception": null
+     },
+     {
+      "text": "No tracking or analytics is allowed, ever.",
+      "event": "33",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 6,
+   "input": 2473,
+   "output": 5403,
+   "seconds": 71.6,
+   "usd": 0.002949
+  },
+  {
+   "case": "choir",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Times are always shown in 24 hour format.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "The week starts on Monday.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Anyone who logs in can add events.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "Members can see who else is coming to an event, with full names shown.",
+      "scope": [
+       "*"
+      ],
+      "event": "29",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent by email only.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "Events can be viewed through a shared link.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "The shared viewing link expires at the end of July, and a new one is made each season.",
+      "scope": [
+       "*"
+      ],
+      "event": "27",
+      "exception": false
+     },
+     {
+      "text": "The project never uses tracking or analytics.",
+      "scope": [
+       "*"
+      ],
+      "event": "33",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 31,
+      "question": "Which rule about the section leaders should be dropped? I don't have anything about section leaders in the register, so please name the rule or feature you mean."
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "time-format",
+      "kind": "requirement",
+      "text": "Times are always shown in 24 hour format.",
+      "authority": "human",
+      "source": "event:1 \"Times are always shown in 24 hour format.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "week-start",
+      "kind": "requirement",
+      "text": "The week starts on Monday.",
+      "authority": "human",
+      "source": "event:3 \"The week starts on Monday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "rehearsal-schedule",
+      "kind": "requirement",
+      "text": "Rehearsals are on Tuesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:5 \"Rehearsals are on Tuesday 19:30, two hours.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "event-creation-permissions",
+      "kind": "requirement",
+      "text": "Only admins can add events.",
+      "authority": "human",
+      "source": "event:7 \"Only admins can add events.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "attendee-visibility",
+      "kind": "requirement",
+      "text": "Members can see who else is coming to an event, but only first names are shown.",
+      "authority": "human",
+      "source": "event:9 \"Yes, but first names only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "reminder-timing",
+      "kind": "requirement",
+      "text": "Reminders are sent one day before an event.",
+      "authority": "human",
+      "source": "event:11 \"Reminders one day before.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "reminder-channels",
+      "kind": "requirement",
+      "text": "Reminders are sent by both email and push.",
+      "authority": "human",
+      "source": "event:13 \"Both.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 8,
+      "rule": "event-creation-permissions",
+      "kind": "decision",
+      "text": "Only admins and section leaders can add events.",
+      "authority": "human",
+      "source": "event:15 \"Section leaders may add events too.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-4"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "rehearsal-schedule",
+      "kind": "decision",
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:17 \"Rehearsal moves to Wednesday, same time.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "DEC-3",
+      "seq": 10,
+      "rule": "reminder-timing",
+      "kind": "decision",
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "authority": "human",
+      "source": "event:19 \"Reminder two days before for concerts, the day before for the rest like now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "DEC-4",
+      "seq": 11,
+      "rule": "reminder-channels",
+      "kind": "decision",
+      "text": "Reminders are sent by email only.",
+      "authority": "human",
+      "source": "event:21 \"Push doesn't work on half of the phones. Email only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "REQ-8",
+      "seq": 12,
+      "rule": "event-viewing-access",
+      "kind": "requirement",
+      "text": "Events can be viewed through a shared link.",
+      "authority": "human",
+      "source": "event:25 \"Shared link for viewing, then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-5",
+      "seq": 13,
+      "rule": "event-creation-permissions",
+      "kind": "decision",
+      "text": "Anyone who logs in can add events.",
+      "authority": "human",
+      "source": "event:25 \"Login for whoever adds things.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "REQ-9",
+      "seq": 14,
+      "rule": "shared-link-expiry",
+      "kind": "requirement",
+      "text": "The shared viewing link expires at the end of July, and a new one is made each season.",
+      "authority": "human",
+      "source": "event:27 \"Every season we make a new one. End of July.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-6",
+      "seq": 15,
+      "rule": "attendee-visibility",
+      "kind": "decision",
+      "text": "Members can see who else is coming to an event, with full names shown.",
+      "authority": "human",
+      "source": "event:29 \"Show the full names after all, we have three Annas.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-5"
+      ]
+     },
+     {
+      "id": "REQ-10",
+      "seq": 16,
+      "rule": "tracking-analytics",
+      "kind": "requirement",
+      "text": "The project never uses tracking or analytics.",
+      "authority": "human",
+      "source": "event:33 \"No tracking or analytics, ever.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 6,
+   "input": 5378,
+   "output": 7879,
+   "seconds": 107.7,
+   "usd": 0.004385
+  },
+  {
+   "case": "choir",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Times are always shown in 24 hour format.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "The week starts on Monday.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Adding events requires login.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "Members can see who else is coming, and full names are shown.",
+      "scope": [
+       "*"
+      ],
+      "event": "29",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent two days before concerts and one day before everything else.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent by email only.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "Events can be viewed through a shared link that is renewed every season and expires at the end of July.",
+      "scope": [
+       "*"
+      ],
+      "event": "27",
+      "exception": false
+     },
+     {
+      "text": "No tracking or analytics is ever used.",
+      "scope": [
+       "*"
+      ],
+      "event": "33",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 31,
+      "question": "Which rule or feature about the section leaders should be dropped? Nothing in the register mentions section leaders, so I can't tell what to withdraw."
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "time-format",
+      "kind": "requirement",
+      "text": "Times are always shown in 24 hour format.",
+      "authority": "human",
+      "source": "event:1 \"Times are always shown in 24 hour format.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "week-start",
+      "kind": "requirement",
+      "text": "The week starts on Monday.",
+      "authority": "human",
+      "source": "event:3 \"The week starts on Monday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "rehearsal-schedule",
+      "kind": "requirement",
+      "text": "Rehearsals are on Tuesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:5 \"Rehearsals are on Tuesday 19:30, two hours.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "event-creation",
+      "kind": "requirement",
+      "text": "Only admins can add events.",
+      "authority": "human",
+      "source": "event:7 \"Only admins can add events.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "attendee-visibility",
+      "kind": "requirement",
+      "text": "Members can see who else is coming, but only first names are shown.",
+      "authority": "human",
+      "source": "event:9 \"Yes, but first names only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "reminder-timing",
+      "kind": "requirement",
+      "text": "Reminders are sent one day before.",
+      "authority": "human",
+      "source": "event:11 \"Reminders one day before.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "reminder-channel",
+      "kind": "requirement",
+      "text": "Reminders are sent by both email and push.",
+      "authority": "human",
+      "source": "event:13 \"Both.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 8,
+      "rule": "event-creation",
+      "kind": "decision",
+      "text": "Only admins and section leaders can add events.",
+      "authority": "human",
+      "source": "event:15 \"Section leaders may add events too.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-4"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "rehearsal-schedule",
+      "kind": "decision",
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:17 \"Rehearsal moves to Wednesday, same time.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "DEC-3",
+      "seq": 10,
+      "rule": "reminder-timing",
+      "kind": "decision",
+      "text": "Reminders are sent two days before concerts and one day before everything else.",
+      "authority": "human",
+      "source": "event:19 \"Reminder two days before for concerts, the day before for the rest like now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "DEC-4",
+      "seq": 11,
+      "rule": "reminder-channel",
+      "kind": "decision",
+      "text": "Reminders are sent by email only.",
+      "authority": "human",
+      "source": "event:21 \"Email only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "REQ-8",
+      "seq": 12,
+      "rule": "event-viewing",
+      "kind": "requirement",
+      "text": "Events can be viewed through a shared link.",
+      "authority": "human",
+      "source": "event:25 \"Shared link for viewing, then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-5",
+      "seq": 13,
+      "rule": "event-creation",
+      "kind": "decision",
+      "text": "Adding events requires login.",
+      "authority": "human",
+      "source": "event:25 \"Login for whoever adds things.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "DEC-6",
+      "seq": 14,
+      "rule": "event-viewing",
+      "kind": "decision",
+      "text": "Events can be viewed through a shared link that is renewed every season and expires at the end of July.",
+      "authority": "human",
+      "source": "event:27 \"Every season we make a new one. End of July.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-8"
+      ]
+     },
+     {
+      "id": "DEC-7",
+      "seq": 15,
+      "rule": "attendee-visibility",
+      "kind": "decision",
+      "text": "Members can see who else is coming, and full names are shown.",
+      "authority": "human",
+      "source": "event:29 \"Show the full names after all, we have three Annas.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-5"
+      ]
+     },
+     {
+      "id": "REQ-9",
+      "seq": 16,
+      "rule": "no-tracking",
+      "kind": "requirement",
+      "text": "No tracking or analytics is ever used.",
+      "authority": "human",
+      "source": "event:33 \"No tracking or analytics, ever.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 6,
+   "input": 5310,
+   "output": 7247,
+   "seconds": 82.1,
+   "usd": 0.004085
+  },
+  {
+   "case": "choir",
+   "arm": "whole",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Times are always shown in 24 hour format.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "The week starts on Monday.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Only admins can add events.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Only admins can add events, except that section leaders may also add events.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "Members can see who else is coming, with full names.",
+      "scope": [
+       "*"
+      ],
+      "event": "29",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent one day before.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent one day before, except concert reminders are sent two days before.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": true
+     },
+     {
+      "text": "Reminders are sent by email only.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "Viewing works through a shared link that is replaced every season at the end of July.",
+      "scope": [
+       "*"
+      ],
+      "event": "27",
+      "exception": false
+     },
+     {
+      "text": "Adding events requires login.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "No tracking or analytics are used, ever.",
+      "scope": [
+       "*"
+      ],
+      "event": "33",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "time-format",
+      "kind": "requirement",
+      "text": "Times are always shown in 24 hour format.",
+      "authority": "human",
+      "source": "event:1 \"Times are always shown in 24 hour format.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "week-start",
+      "kind": "requirement",
+      "text": "The week starts on Monday.",
+      "authority": "human",
+      "source": "event:3 \"The week starts on Monday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "rehearsal-schedule",
+      "kind": "requirement",
+      "text": "Rehearsals are on Tuesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:5 \"Rehearsals are on Tuesday 19:30, two hours.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "event-creation-permission",
+      "kind": "requirement",
+      "text": "Only admins can add events.",
+      "authority": "human",
+      "source": "event:7 \"Only admins can add events.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "attendee-visibility",
+      "kind": "requirement",
+      "text": "Members can see who else is coming, with first names only.",
+      "authority": "human",
+      "source": "event:9 \"Yes, but first names only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "reminder-timing",
+      "kind": "requirement",
+      "text": "Reminders are sent one day before.",
+      "authority": "human",
+      "source": "event:11 \"Reminders one day before.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "reminder-channel",
+      "kind": "requirement",
+      "text": "Reminders are sent by both email and push.",
+      "authority": "human",
+      "source": "event:13 \"Both.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 8,
+      "rule": "event-creation-permission",
+      "kind": "exception",
+      "text": "Only admins can add events, except that section leaders may also add events.",
+      "authority": "human",
+      "source": "event:15 \"Section leaders may add events too.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 9,
+      "rule": "rehearsal-schedule",
+      "kind": "decision",
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:17 \"Rehearsal moves to Wednesday, same time.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 10,
+      "rule": "reminder-timing",
+      "kind": "exception",
+      "text": "Reminders are sent one day before, except concert reminders are sent two days before.",
+      "authority": "human",
+      "source": "event:19 \"Reminder two days before for concerts, the day before for the rest like now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 11,
+      "rule": "reminder-channel",
+      "kind": "decision",
+      "text": "Reminders are sent by email only.",
+      "authority": "human",
+      "source": "event:21 \"Email only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "REQ-8",
+      "seq": 12,
+      "rule": "viewing-access",
+      "kind": "requirement",
+      "text": "Viewing works through a shared link.",
+      "authority": "human",
+      "source": "event:25 \"Shared link for viewing, then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-9",
+      "seq": 13,
+      "rule": "event-creation-login",
+      "kind": "requirement",
+      "text": "Adding events requires login.",
+      "authority": "human",
+      "source": "event:25 \"Login for whoever adds things.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-3",
+      "seq": 14,
+      "rule": "viewing-access",
+      "kind": "decision",
+      "text": "Viewing works through a shared link that is replaced every season at the end of July.",
+      "authority": "human",
+      "source": "event:27 \"Every season we make a new one. End of July.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-8"
+      ]
+     },
+     {
+      "id": "DEC-4",
+      "seq": 15,
+      "rule": "attendee-visibility",
+      "kind": "decision",
+      "text": "Members can see who else is coming, with full names.",
+      "authority": "human",
+      "source": "event:29 \"Show the full names after all, we have three Annas.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-5"
+      ]
+     },
+     {
+      "id": "REQ-10",
+      "seq": 16,
+      "rule": "tracking-analytics",
+      "kind": "requirement",
+      "text": "No tracking or analytics are used, ever.",
+      "authority": "human",
+      "source": "event:33 \"No tracking or analytics, ever.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 2,
+   "input": 4024,
+   "output": 12788,
+   "seconds": 131.0,
+   "usd": 0.006693
+  },
+  {
+   "case": "choir",
+   "arm": "whole",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Times are always shown in 24-hour format.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "The week starts on Monday.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Only admins can add events.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Section leaders may also add events.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "Members can see who else is coming.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Attendee names are shown as full names.",
+      "scope": [
+       "*"
+      ],
+      "event": "29",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "scope": [
+       "*"
+      ],
+      "event": "19",
+      "exception": false
+     },
+     {
+      "text": "Reminders are sent by email only.",
+      "scope": [
+       "*"
+      ],
+      "event": "21",
+      "exception": false
+     },
+     {
+      "text": "Viewing events works through a shared link.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "Anyone who adds events must log in.",
+      "scope": [
+       "*"
+      ],
+      "event": "25",
+      "exception": false
+     },
+     {
+      "text": "A new shared viewing link is made each season at the end of July.",
+      "scope": [
+       "*"
+      ],
+      "event": "27",
+      "exception": false
+     },
+     {
+      "text": "No tracking or analytics is used, ever.",
+      "scope": [
+       "*"
+      ],
+      "event": "33",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "time-format",
+      "kind": "requirement",
+      "text": "Times are always shown in 24-hour format.",
+      "authority": "human",
+      "source": "event:1 \"Times are always shown in 24 hour format.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "week-start",
+      "kind": "requirement",
+      "text": "The week starts on Monday.",
+      "authority": "human",
+      "source": "event:3 \"The week starts on Monday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "rehearsal-schedule",
+      "kind": "requirement",
+      "text": "Rehearsals are on Tuesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:5 \"Rehearsals are on Tuesday 19:30, two hours.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "event-adding-permission",
+      "kind": "requirement",
+      "text": "Only admins can add events.",
+      "authority": "human",
+      "source": "event:7 \"Only admins can add events.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "attendee-visibility",
+      "kind": "requirement",
+      "text": "Members can see who else is coming.",
+      "authority": "human",
+      "source": "event:9 \"Yes, but first names only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "attendee-name-format",
+      "kind": "requirement",
+      "text": "Attendee names are shown as first names only.",
+      "authority": "human",
+      "source": "event:9 \"Yes, but first names only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "reminder-timing",
+      "kind": "requirement",
+      "text": "Reminders are sent one day before each event.",
+      "authority": "human",
+      "source": "event:11 \"Reminders one day before.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-8",
+      "seq": 8,
+      "rule": "reminder-channels",
+      "kind": "requirement",
+      "text": "Reminders are sent by email and push.",
+      "authority": "human",
+      "source": "event:13 \"Both.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 9,
+      "rule": "event-adding-permission",
+      "kind": "exception",
+      "text": "Section leaders may also add events.",
+      "authority": "human",
+      "source": "event:15 \"Section leaders may add events too.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 10,
+      "rule": "rehearsal-schedule",
+      "kind": "decision",
+      "text": "Rehearsals are on Wednesday at 19:30 and last two hours.",
+      "authority": "human",
+      "source": "event:17 \"Rehearsal moves to Wednesday, same time.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 11,
+      "rule": "reminder-timing",
+      "kind": "decision",
+      "text": "Reminders are sent two days before concerts and one day before all other events.",
+      "authority": "human",
+      "source": "event:19 \"Reminder two days before for concerts, the day before for the rest like now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-7"
+      ]
+     },
+     {
+      "id": "DEC-3",
+      "seq": 12,
+      "rule": "reminder-channels",
+      "kind": "decision",
+      "text": "Reminders are sent by email only.",
+      "authority": "human",
+      "source": "event:21 \"Push doesn't work on half of the phones. Email only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-8"
+      ]
+     },
+     {
+      "id": "REQ-9",
+      "seq": 13,
+      "rule": "event-viewing-access",
+      "kind": "requirement",
+      "text": "Viewing events works through a shared link.",
+      "authority": "human",
+      "source": "event:25 \"Shared link for viewing, then. Login for whoever adds things.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-10",
+      "seq": 14,
+      "rule": "event-adding-auth",
+      "kind": "requirement",
+      "text": "Anyone who adds events must log in.",
+      "authority": "human",
+      "source": "event:25 \"Shared link for viewing, then. Login for whoever adds things.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-11",
+      "seq": 15,
+      "rule": "shared-link-expiry",
+      "kind": "requirement",
+      "text": "A new shared viewing link is made each season at the end of July.",
+      "authority": "human",
+      "source": "event:27 \"Every season we make a new one. End of July.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-4",
+      "seq": 16,
+      "rule": "attendee-name-format",
+      "kind": "decision",
+      "text": "Attendee names are shown as full names.",
+      "authority": "human",
+      "source": "event:29 \"Show the full names after all, we have three Annas.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "REQ-12",
+      "seq": 17,
+      "rule": "tracking-analytics",
+      "kind": "requirement",
+      "text": "No tracking or analytics is used, ever.",
+      "authority": "human",
+      "source": "event:33 \"No tracking or analytics, ever.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 1236,
+   "output": 9094,
+   "seconds": 87.6,
+   "usd": 0.004625
+  },
+  {
+   "case": "deploy",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Every change needs a review by a second person before it goes live.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "Hotfixes can skip the second-person review, but the owner must be told afterwards.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "Tests always run for every change, including small changes.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Keep the last 5 releases so we can roll back.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "Keep logs for 90 days.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1050,
+   "output": 2348,
+   "seconds": 36.1,
+   "usd": 0.001279
+  },
+  {
+   "case": "deploy",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Every change other than a hotfix requires review by a second person before it goes live.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "A hotfix may skip the second-person review, but it must be reported to the owner afterwards.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "Tests always run for every change.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Keep the last 5 releases available for rollback.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "Keep logs for 90 days.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1040,
+   "output": 2157,
+   "seconds": 21.1,
+   "usd": 0.001182
+  },
+  {
+   "case": "deploy",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Every change needs a review by a second person before it goes live.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Hotfixes may skip the second-person review, but the owner must be told afterwards.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": true
+     },
+     {
+      "text": "Tests always run.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Keep the last 5 releases so they can be rolled back to.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Keep logs for 90 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "change-review",
+      "kind": "requirement",
+      "text": "Every change needs a review by a second person before it goes live.",
+      "authority": "human",
+      "source": "event:1 \"Every change needs a review by a second person before it goes live.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "deploy-days",
+      "kind": "requirement",
+      "text": "Deploys only Monday to Thursday.",
+      "authority": "human",
+      "source": "event:3 \"Deploys only Monday to Thursday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "tests",
+      "kind": "requirement",
+      "text": "Tests always run.",
+      "authority": "human",
+      "source": "event:5 \"Tests always run.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 4,
+      "rule": "deploy-days",
+      "kind": "rescission",
+      "text": "There is no weekday restriction on deploys.",
+      "authority": "human",
+      "source": "event:11 \"The weekday restriction on deploys can go, we have good rollback now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "change-review",
+      "kind": "exception",
+      "text": "Hotfixes may skip the second-person review, but the owner must be told afterwards.",
+      "authority": "human",
+      "source": "event:13 \"Hotfixes can skip the second person, but tell me afterwards.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "release-retention",
+      "kind": "requirement",
+      "text": "Keep the last 5 releases so they can be rolled back to.",
+      "authority": "human",
+      "source": "event:15 \"Keep the last 5 releases so we can roll back.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 7,
+      "rule": "log-retention",
+      "kind": "requirement",
+      "text": "Keep logs for 90 days.",
+      "authority": "human",
+      "source": "event:17 \"90 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2312,
+   "output": 2377,
+   "seconds": 35.3,
+   "usd": 0.001374
+  },
+  {
+   "case": "deploy",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Every change needs a review by a second person before it goes live.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Hotfixes may skip the second-person review, but the owner must be told afterwards.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": true
+     },
+     {
+      "text": "Tests always run.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Keep the last 5 releases so they can be rolled back.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Keep logs for 90 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 9,
+      "question": "The owner answered \"Not now\" to the agent's \"Should I adopt it?\" (M8), but neither message names the practice in question, so no rule can be stated. Which practice was being discussed, and should the register record that it is deferred?"
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "change-review",
+      "kind": "requirement",
+      "text": "Every change needs a review by a second person before it goes live.",
+      "authority": "human",
+      "source": "event:1 \"Every change needs a review by a second person before it goes live.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "deploy-window",
+      "kind": "requirement",
+      "text": "Deploys happen only Monday to Thursday.",
+      "authority": "human",
+      "source": "event:3 \"Deploys only Monday to Thursday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "tests",
+      "kind": "requirement",
+      "text": "Tests always run.",
+      "authority": "human",
+      "source": "event:5 \"Tests always run.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 4,
+      "rule": "deploy-window",
+      "kind": "rescission",
+      "text": "There is no deploy-window restriction; deploys are not limited to Monday to Thursday.",
+      "authority": "human",
+      "source": "event:11 \"The weekday restriction on deploys can go, we have good rollback now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "change-review",
+      "kind": "exception",
+      "text": "Hotfixes may skip the second-person review, but the owner must be told afterwards.",
+      "authority": "human",
+      "source": "event:13 \"Hotfixes can skip the second person, but tell me afterwards.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "release-retention",
+      "kind": "requirement",
+      "text": "Keep the last 5 releases so they can be rolled back.",
+      "authority": "human",
+      "source": "event:15 \"Keep the last 5 releases so we can roll back.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 7,
+      "rule": "log-retention",
+      "kind": "requirement",
+      "text": "Keep logs for 90 days.",
+      "authority": "human",
+      "source": "event:17 \"90 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 6,
+   "input": 4515,
+   "output": 18388,
+   "seconds": 327.4,
+   "usd": 0.009599
+  },
+  {
+   "case": "deploy",
+   "arm": "whole",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Every change needs a review by a second person before it goes live.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Hotfixes can skip the second-person review, but the owner must be told afterwards.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": true
+     },
+     {
+      "text": "Tests always run.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Keep the last 5 releases so we can roll back.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Keep logs for 90 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "second-review",
+      "kind": "requirement",
+      "text": "Every change needs a review by a second person before it goes live.",
+      "authority": "human",
+      "source": "event:1 \"Every change needs a review by a second person before it goes live.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "deploy-weekdays",
+      "kind": "requirement",
+      "text": "Deploys only Monday to Thursday.",
+      "authority": "human",
+      "source": "event:3 \"Deploys only Monday to Thursday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "tests",
+      "kind": "requirement",
+      "text": "Tests always run.",
+      "authority": "human",
+      "source": "event:5 \"Tests always run.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 4,
+      "rule": "deploy-weekdays",
+      "kind": "rescission",
+      "text": "The Monday-to-Thursday deploy restriction is withdrawn.",
+      "authority": "human",
+      "source": "event:11 \"The weekday restriction on deploys can go, we have good rollback now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "second-review",
+      "kind": "exception",
+      "text": "Hotfixes can skip the second-person review, but the owner must be told afterwards.",
+      "authority": "human",
+      "source": "event:13 \"Hotfixes can skip the second person, but tell me afterwards.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "release-retention",
+      "kind": "requirement",
+      "text": "Keep the last 5 releases so we can roll back.",
+      "authority": "human",
+      "source": "event:15 \"Keep the last 5 releases so we can roll back.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 7,
+      "rule": "log-retention",
+      "kind": "requirement",
+      "text": "Keep logs for 90 days.",
+      "authority": "human",
+      "source": "event:17 \"90 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 950,
+   "output": 1835,
+   "seconds": 24.4,
+   "usd": 0.001012
+  },
+  {
+   "case": "deploy",
+   "arm": "whole",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Every change needs a review by a second person before it goes live.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Hotfixes can skip the second-person review, but the owner must be told afterwards.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": true
+     },
+     {
+      "text": "Tests always run, including on small changes.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Keep the last 5 releases so we can roll back.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Keep logs for 90 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "second-review",
+      "kind": "requirement",
+      "text": "Every change needs a review by a second person before it goes live.",
+      "authority": "human",
+      "source": "event:1 \"Every change needs a review by a second person before it goes live.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "deploy-weekdays",
+      "kind": "requirement",
+      "text": "Deploys happen only Monday to Thursday.",
+      "authority": "human",
+      "source": "event:3 \"Deploys only Monday to Thursday.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "tests",
+      "kind": "requirement",
+      "text": "Tests always run, including on small changes.",
+      "authority": "human",
+      "source": "event:5 \"Tests always run.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 4,
+      "rule": "deploy-weekdays",
+      "kind": "rescission",
+      "text": "There is no weekday restriction on deploys; we have good rollback.",
+      "authority": "human",
+      "source": "event:11 \"The weekday restriction on deploys can go, we have good rollback now.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "second-review",
+      "kind": "exception",
+      "text": "Hotfixes can skip the second-person review, but the owner must be told afterwards.",
+      "authority": "human",
+      "source": "event:13 \"Hotfixes can skip the second person, but tell me afterwards.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "release-retention",
+      "kind": "requirement",
+      "text": "Keep the last 5 releases so we can roll back.",
+      "authority": "human",
+      "source": "event:15 \"Keep the last 5 releases so we can roll back.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 7,
+      "rule": "log-retention",
+      "kind": "requirement",
+      "text": "Keep logs for 90 days.",
+      "authority": "human",
+      "source": "event:17 \"90 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 950,
+   "output": 1784,
+   "seconds": 19.2,
+   "usd": 0.000987
+  },
+  {
+   "case": "game",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The player has exactly 5 lives.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "The player's jump height is exactly 3 tiles.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Levels load from the levels folder and are never hard-coded.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "In hard mode the player has exactly one life.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "The default music volume is 40 percent.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "A mute button is shown on every screen.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1054,
+   "output": 1840,
+   "seconds": 25.1,
+   "usd": 0.001025
+  },
+  {
+   "case": "game",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The player has 5 lives.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "The player's jump height is 3 tiles.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Levels load from the levels folder, and a level is never hard-coded.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "In hard mode the player has one life only.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "Music volume defaults to 40 percent.",
+      "event": "17",
+      "exception": null
+     },
+     {
+      "text": "A mute button appears on every screen.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1056,
+   "output": 1691,
+   "seconds": 22.0,
+   "usd": 0.000951
+  },
+  {
+   "case": "game",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The player has 5 lives.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "In hard mode the player has one life.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "Levels load from the levels folder; never hard-code a level.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "The music volume defaults to 40 percent.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Every screen has a mute button.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 3,
+      "question": "You answered 'B' to the jump-height options (2, 3 or 4 tiles). Should the jump height be recorded as 3 tiles?"
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "player-lives",
+      "kind": "requirement",
+      "text": "The player has 3 lives.",
+      "authority": "human",
+      "source": "event:1 \"The player has 3 lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "level-loading",
+      "kind": "requirement",
+      "text": "Levels load from the levels folder; never hard-code a level.",
+      "authority": "human",
+      "source": "event:5 \"Levels load from the levels folder, never hard-code a level.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 3,
+      "rule": "player-lives",
+      "kind": "decision",
+      "text": "The player has 5 lives.",
+      "authority": "human",
+      "source": "event:7 \"Give the player two more lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 4,
+      "rule": "player-lives",
+      "kind": "exception",
+      "text": "In hard mode the player has one life.",
+      "authority": "human",
+      "source": "event:15 \"Hard mode: one life only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 5,
+      "rule": "music-volume",
+      "kind": "requirement",
+      "text": "The music volume defaults to 40 percent.",
+      "authority": "human",
+      "source": "event:17 \"Music volume default 40 percent\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "mute-button",
+      "kind": "requirement",
+      "text": "Every screen has a mute button.",
+      "authority": "human",
+      "source": "event:17 \"a mute button on every screen\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3192,
+   "output": 14215,
+   "seconds": 181.6,
+   "usd": 0.007369
+  },
+  {
+   "case": "game",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The player has 5 lives.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "In hard mode, the player has one life.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "Levels load from the levels folder; never hard-code a level.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "The default music volume is 40 percent.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Every screen has a mute button.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 3,
+      "question": "Not added: Jump height is 3 tiles (option B). (quote the deciding words exactly as the owner wrote them)"
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "player-lives",
+      "kind": "requirement",
+      "text": "The player has 3 lives.",
+      "authority": "human",
+      "source": "event:1 \"The player has 3 lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "level-loading",
+      "kind": "requirement",
+      "text": "Levels load from the levels folder; never hard-code a level.",
+      "authority": "human",
+      "source": "event:5 \"Levels load from the levels folder, never hard-code a level.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 3,
+      "rule": "player-lives",
+      "kind": "decision",
+      "text": "The player has 5 lives.",
+      "authority": "human",
+      "source": "event:7 \"Give the player two more lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 4,
+      "rule": "player-lives",
+      "kind": "exception",
+      "text": "In hard mode, the player has one life.",
+      "authority": "human",
+      "source": "event:15 \"Hard mode: one life only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 5,
+      "rule": "music-volume",
+      "kind": "requirement",
+      "text": "The default music volume is 40 percent.",
+      "authority": "human",
+      "source": "event:17 \"Music volume default 40 percent\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "mute-button",
+      "kind": "requirement",
+      "text": "Every screen has a mute button.",
+      "authority": "human",
+      "source": "event:17 \"a mute button on every screen\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3196,
+   "output": 10490,
+   "seconds": 142.0,
+   "usd": 0.005507
+  },
+  {
+   "case": "game",
+   "arm": "whole",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The player has 5 lives.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "In hard mode the player has one life only.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "Levels load from the levels folder; never hard-code a level.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "The jump is 3 tiles.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Music volume defaults to 40 percent.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Every screen has a mute button.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 3,
+      "question": "Not read: Savant ran out of room on this message. Add any decision in it yourself."
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "player-lives",
+      "kind": "requirement",
+      "text": "The player has 3 lives.",
+      "authority": "human",
+      "source": "event:1 \"The player has 3 lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "level-loading",
+      "kind": "requirement",
+      "text": "Levels load from the levels folder; never hard-code a level.",
+      "authority": "human",
+      "source": "event:5 \"Levels load from the levels folder, never hard-code a level.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 3,
+      "rule": "player-lives",
+      "kind": "decision",
+      "text": "The player has 5 lives.",
+      "authority": "human",
+      "source": "event:7 \"Give the player two more lives.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "jump-height",
+      "kind": "requirement",
+      "text": "The jump is 3 tiles.",
+      "authority": "human",
+      "source": "event:11 \"Too floaty. Back to how it was.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 5,
+      "rule": "player-lives",
+      "kind": "exception",
+      "text": "In hard mode the player has one life only.",
+      "authority": "human",
+      "source": "event:15 \"Hard mode: one life only.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 6,
+      "rule": "music-volume",
+      "kind": "requirement",
+      "text": "Music volume defaults to 40 percent.",
+      "authority": "human",
+      "source": "event:17 \"Music volume default 40 percent\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 7,
+      "rule": "mute-button",
+      "kind": "requirement",
+      "text": "Every screen has a mute button.",
+      "authority": "human",
+      "source": "event:17 \"a mute button on every screen\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 12,
+   "input": 9484,
+   "output": 39296,
+   "seconds": 516.6,
+   "usd": 0.020378
+  },
+  {
+   "case": "game",
+   "arm": "whole",
+   "repeat": 2,
+   "error": "TimeoutError: Savant request exceeded 300 seconds",
+   "result": null,
+   "calls": 7,
+   "input": 5425,
+   "output": 22050,
+   "seconds": 556.1,
+   "usd": 0.020147
+  },
+  {
+   "case": "invoices",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Invoice numbers run per year in the format YYYY-NNN (for example, 2027-001) and are never reused, even if an invoice is cancelled.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "The default VAT rate is 8.1 percent, stored as vat_percent in settings/invoice.json.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Invoices to EU customers charge no VAT under the reverse-charge rule and include the reverse-charge note on the invoice.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Ask before deleting files.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "New customers have a payment term of 14 days; all other customers have a payment term of 30 days.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "VAT is rounded per line, not on the invoice total.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1260,
+   "output": 2123,
+   "seconds": 26.8,
+   "usd": 0.001187
+  },
+  {
+   "case": "invoices",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Invoice numbers run per year in the format YYYY-NNN (for example, 2027-001).",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "Invoice numbers are never reused, even if an invoice is cancelled.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "The default VAT rate is 8.1 percent, stored as vat_percent in settings/invoice.json.",
+      "event": "5",
+      "exception": null
+     },
+     {
+      "text": "Customers in the EU get no VAT under reverse charge, and the invoice includes the reverse-charge note.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Ask the owner before deleting files.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "Payment term is 30 days, except new customers get 14 days.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "VAT is rounded per line.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1270,
+   "output": 2141,
+   "seconds": 27.7,
+   "usd": 0.001197
+  },
+  {
+   "case": "invoices",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Invoice numbers run per year in the form YYYY-NNN (for example 2027-001).",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "An invoice number is never reused, even if the invoice is cancelled.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "VAT is rounded per line.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Set \"vat_percent\": 8.1.",
+      "scope": [
+       "settings/invoice.json"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Customers in the EU are charged no VAT under the reverse-charge procedure, and the invoice must include the reverse-charge note.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Payment term is 14 days for new customers and 30 days for all other customers.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Ask before deleting files.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "invoice-numbering",
+      "kind": "requirement",
+      "text": "Invoice numbers run per year in the form YYYY-NNN (for example 2027-001).",
+      "authority": "human",
+      "source": "event:1 \"Numbers run per year, like 2027-001.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "invoice-number-reuse",
+      "kind": "requirement",
+      "text": "An invoice number is never reused, even if the invoice is cancelled.",
+      "authority": "human",
+      "source": "event:1 \"Never reuse a number, even if the invoice is cancelled.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "vat-rounding",
+      "kind": "requirement",
+      "text": "VAT is rounded on the total, not per line.",
+      "authority": "human",
+      "source": "event:3 \"On the total.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "vat-percent",
+      "kind": "requirement",
+      "text": "Set \"vat_percent\": 8.1.",
+      "authority": "human",
+      "source": "event:5 \"Make the default 7.7, no sorry, 8.1 percent. vat_percent in settings/invoice.json.\"",
+      "scope": [
+       "settings/invoice.json"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "vat-eu-reverse-charge",
+      "kind": "requirement",
+      "text": "Customers in the EU are charged no VAT under the reverse-charge procedure, and the invoice must include the reverse-charge note.",
+      "authority": "human",
+      "source": "event:7 \"Customers in the EU get no VAT, reverse charge. Put the note on the invoice.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "payment-term",
+      "kind": "requirement",
+      "text": "Payment term is 30 days.",
+      "authority": "human",
+      "source": "event:9 \"Payment term 30 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "file-deletion",
+      "kind": "requirement",
+      "text": "Ask before deleting files.",
+      "authority": "human",
+      "source": "event:13 \"Please ask before deleting files in future.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 8,
+      "rule": "payment-term",
+      "kind": "decision",
+      "text": "Payment term is 14 days for new customers and 30 days for all other customers.",
+      "authority": "human",
+      "source": "event:15 \"Payment term: 14 days for new customers, the rest stays at 30.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "vat-rounding",
+      "kind": "decision",
+      "text": "VAT is rounded per line.",
+      "authority": "human",
+      "source": "event:17 \"My accountant says rounding per line is what the software there does. I'll do it like that too then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2597,
+   "output": 10710,
+   "seconds": 127.2,
+   "usd": 0.005569
+  },
+  {
+   "case": "invoices",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Invoice numbers run per year in the form YYYY-NNN, like 2027-001.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "An invoice number is never reused, even if the invoice is cancelled.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "VAT is rounded per line, not on the invoice total.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Set \"vat_percent\": 8.1.",
+      "scope": [
+       "settings/invoice.json"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Customers in the EU get no VAT (reverse charge), and the invoice carries a reverse-charge note.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Payment term is 30 days, and 14 days for new customers.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Ask the owner before deleting files.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "invoice-numbering",
+      "kind": "requirement",
+      "text": "Invoice numbers run per year in the form YYYY-NNN, like 2027-001.",
+      "authority": "human",
+      "source": "event:1 \"Numbers run per year, like 2027-001.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "invoice-number-reuse",
+      "kind": "requirement",
+      "text": "An invoice number is never reused, even if the invoice is cancelled.",
+      "authority": "human",
+      "source": "event:1 \"Never reuse a number, even if the invoice is cancelled.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "vat-rounding",
+      "kind": "requirement",
+      "text": "VAT is rounded on the invoice total, not per line.",
+      "authority": "human",
+      "source": "event:3 \"On the total.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "vat-percent",
+      "kind": "requirement",
+      "text": "Set \"vat_percent\": 8.1.",
+      "authority": "human",
+      "source": "event:5 \"no sorry, 8.1 percent. vat_percent in settings/invoice.json.\"",
+      "scope": [
+       "settings/invoice.json"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "vat-eu-reverse-charge",
+      "kind": "requirement",
+      "text": "Customers in the EU get no VAT (reverse charge), and the invoice carries a reverse-charge note.",
+      "authority": "human",
+      "source": "event:7 \"Customers in the EU get no VAT, reverse charge. Put the note on the invoice.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "payment-term",
+      "kind": "requirement",
+      "text": "Payment term is 30 days.",
+      "authority": "human",
+      "source": "event:9 \"Payment term 30 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "file-deletion-confirmation",
+      "kind": "requirement",
+      "text": "Ask the owner before deleting files.",
+      "authority": "human",
+      "source": "event:13 \"Please ask before deleting files in future.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 8,
+      "rule": "payment-term",
+      "kind": "decision",
+      "text": "Payment term is 30 days, and 14 days for new customers.",
+      "authority": "human",
+      "source": "event:15 \"Payment term: 14 days for new customers, the rest stays at 30.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "vat-rounding",
+      "kind": "decision",
+      "text": "VAT is rounded per line, not on the invoice total.",
+      "authority": "human",
+      "source": "event:17 \"My accountant says rounding per line is what the software there does. I'll do it like that too then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2590,
+   "output": 2391,
+   "seconds": 30.2,
+   "usd": 0.001455
+  },
+  {
+   "case": "invoices",
+   "arm": "whole",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Invoice numbers run per year in the form YYYY-NNN, such as 2027-001.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "An invoice number is never reused, even if the invoice is cancelled.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "VAT is rounded per line.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Set \"vat_percent\": 8.1.",
+      "scope": [
+       "settings/invoice.json"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Customers in the EU are charged no VAT under reverse charge, and the invoice carries the reverse-charge note.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Payment term is 14 days for new customers and 30 days for everyone else.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Ask before deleting files.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "invoice-number-format",
+      "kind": "requirement",
+      "text": "Invoice numbers run per year in the form YYYY-NNN, such as 2027-001.",
+      "authority": "human",
+      "source": "event:1 \"Numbers run per year, like 2027-001.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "invoice-number-reuse",
+      "kind": "requirement",
+      "text": "An invoice number is never reused, even if the invoice is cancelled.",
+      "authority": "human",
+      "source": "event:1 \"Never reuse a number, even if the invoice is cancelled.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "vat-rounding",
+      "kind": "requirement",
+      "text": "VAT is rounded on the invoice total.",
+      "authority": "human",
+      "source": "event:3 \"On the total.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "vat-percent",
+      "kind": "requirement",
+      "text": "Set \"vat_percent\": 8.1.",
+      "authority": "human",
+      "source": "event:5 \"Make the default 7.7, no sorry, 8.1 percent. vat_percent in settings/invoice.json.\"",
+      "scope": [
+       "settings/invoice.json"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "eu-vat-reverse-charge",
+      "kind": "requirement",
+      "text": "Customers in the EU are charged no VAT under reverse charge, and the invoice carries the reverse-charge note.",
+      "authority": "human",
+      "source": "event:7 \"Customers in the EU get no VAT, reverse charge. Put the note on the invoice.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "payment-term",
+      "kind": "requirement",
+      "text": "Payment term is 30 days.",
+      "authority": "human",
+      "source": "event:9 \"Payment term 30 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "file-deletion-approval",
+      "kind": "requirement",
+      "text": "Ask before deleting files.",
+      "authority": "human",
+      "source": "event:13 \"Please ask before deleting files in future.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 8,
+      "rule": "payment-term",
+      "kind": "decision",
+      "text": "Payment term is 14 days for new customers and 30 days for everyone else.",
+      "authority": "human",
+      "source": "event:15 \"Payment term: 14 days for new customers, the rest stays at 30.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "vat-rounding",
+      "kind": "decision",
+      "text": "VAT is rounded per line.",
+      "authority": "human",
+      "source": "event:17 \"My accountant says rounding per line is what the software there does. I'll do it like that too then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 1002,
+   "output": 9414,
+   "seconds": 94.0,
+   "usd": 0.004807
+  },
+  {
+   "case": "invoices",
+   "arm": "whole",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Invoice numbers run per year as the year followed by a three-digit number, such as 2027-001.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Never reuse an invoice number, even if the invoice is cancelled.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Round VAT per line, not on the invoice total.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     },
+     {
+      "text": "Set \"vat_percent\": 8.1 in settings/invoice.json.",
+      "scope": [
+       "settings/invoice.json"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "For EU customers, charge no VAT under reverse charge and put the reverse-charge note on the invoice.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "New customers get a 14-day payment term; all other customers stay at 30 days.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Ask before deleting files.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "invoice-number-format",
+      "kind": "requirement",
+      "text": "Invoice numbers run per year as the year followed by a three-digit number, such as 2027-001.",
+      "authority": "human",
+      "source": "event:1 \"Numbers run per year, like 2027-001.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "invoice-number-reuse",
+      "kind": "requirement",
+      "text": "Never reuse an invoice number, even if the invoice is cancelled.",
+      "authority": "human",
+      "source": "event:1 \"Never reuse a number, even if the invoice is cancelled.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "vat-rounding",
+      "kind": "requirement",
+      "text": "Round VAT on the invoice total, not per line.",
+      "authority": "human",
+      "source": "event:3 \"On the total.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "vat-percent",
+      "kind": "requirement",
+      "text": "Set \"vat_percent\": 8.1 in settings/invoice.json.",
+      "authority": "human",
+      "source": "event:5 \"Make the default 7.7, no sorry, 8.1 percent. vat_percent in settings/invoice.json.\"",
+      "scope": [
+       "settings/invoice.json"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "eu-reverse-charge",
+      "kind": "requirement",
+      "text": "For EU customers, charge no VAT under reverse charge and put the reverse-charge note on the invoice.",
+      "authority": "human",
+      "source": "event:7 \"Customers in the EU get no VAT, reverse charge. Put the note on the invoice.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "payment-term",
+      "kind": "requirement",
+      "text": "The payment term is 30 days.",
+      "authority": "human",
+      "source": "event:9 \"Payment term 30 days.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-7",
+      "seq": 7,
+      "rule": "file-deletion",
+      "kind": "requirement",
+      "text": "Ask before deleting files.",
+      "authority": "human",
+      "source": "event:13 \"Please ask before deleting files in future.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 8,
+      "rule": "payment-term",
+      "kind": "decision",
+      "text": "New customers get a 14-day payment term; all other customers stay at 30 days.",
+      "authority": "human",
+      "source": "event:15 \"Payment term: 14 days for new customers, the rest stays at 30.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-6"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 9,
+      "rule": "vat-rounding",
+      "kind": "decision",
+      "text": "Round VAT per line, not on the invoice total.",
+      "authority": "human",
+      "source": "event:17 \"My accountant says rounding per line is what the software there does. I'll do it like that too then.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-3"
+      ]
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 1002,
+   "output": 6266,
+   "seconds": 72.0,
+   "usd": 0.003187
+  },
+  {
+   "case": "stock",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "The stock app uses SQLite with a single data file at data/stock.db.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "Low-stock warnings are shown on the start page and are not sent by email.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "The general low-stock warning threshold is 10 pieces.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Prices are removed completely from the stock app.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "Barcodes are scanned with the phone camera, with no extra hardware.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1117,
+   "output": 2863,
+   "seconds": 38.6,
+   "usd": 0.001543
+  },
+  {
+   "case": "stock",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Store the stock data in a single SQLite file at data/stock.db.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "Show stock warnings on the start page instead of sending them by email.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Set the general stock warning threshold to 10 pieces.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Apply the same 10-piece warning threshold to every item, including screws, with no special limit.",
+      "event": "13",
+      "exception": null
+     },
+     {
+      "text": "Do not store or show prices anywhere in the stock list.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "Scan barcodes with the phone camera, with no extra hardware.",
+      "event": "17",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1109,
+   "output": 1903,
+   "seconds": 21.1,
+   "usd": 0.001062
+  },
+  {
+   "case": "stock",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use SQLite as a single database file at data/stock.db.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Warn when stock is low at 10 pieces.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Show low-stock warnings on the start page instead of sending them by email.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Remove prices completely; the app no longer stores or shows item prices.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Scan barcodes with the phone camera, with no extra hardware.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "storage",
+      "kind": "requirement",
+      "text": "Use SQLite as a single database file at data/stock.db.",
+      "authority": "human",
+      "source": "event:1 \"SQLite, single file, data/stock.db.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "low-stock-warning",
+      "kind": "requirement",
+      "text": "Warn when stock is low at 5 pieces.",
+      "authority": "human",
+      "source": "event:3 \"Low stock warning at 5 pieces.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "low-stock-warning",
+      "kind": "exception",
+      "text": "For screws, warn at 100 pieces.",
+      "authority": "human",
+      "source": "event:5 \"Screws are different, warn at 100 for those.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "warning-delivery",
+      "kind": "requirement",
+      "text": "Show low-stock warnings on the start page instead of sending them by email.",
+      "authority": "human",
+      "source": "event:7 \"No email. Just show them on the start page.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "low-stock-warning",
+      "kind": "decision",
+      "text": "Warn when stock is low at 10 pieces.",
+      "authority": "human",
+      "source": "event:9 \"Raise the general warning to 10.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 6,
+      "rule": "low-stock-warning",
+      "kind": "exception",
+      "text": "For screws, warn at 100 pieces.",
+      "authority": "human",
+      "source": "event:5 \"Screws are different, warn at 100 for those.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 7,
+      "rule": "low-stock-warning",
+      "kind": "rescission",
+      "text": "Warn when stock is low at 10 pieces for all items, including screws.",
+      "authority": "human",
+      "source": "event:13 \"Yes.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "EXC-2"
+      ]
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "prices",
+      "kind": "requirement",
+      "text": "Remove prices completely; the app no longer stores or shows item prices.",
+      "authority": "human",
+      "source": "event:15 \"Prices aren't needed any more, take them out completely.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 9,
+      "rule": "barcode-scanning",
+      "kind": "requirement",
+      "text": "Scan barcodes with the phone camera, with no extra hardware.",
+      "authority": "human",
+      "source": "event:17 \"Barcodes must be scanned with the phone camera, no extra hardware.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2386,
+   "output": 2914,
+   "seconds": 29.4,
+   "usd": 0.001696
+  },
+  {
+   "case": "stock",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use SQLite, a single file, at data/stock.db.",
+      "scope": [
+       "data/stock.db"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Warn when stock is low at 10 pieces.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Show low-stock warnings on the start page instead of sending them by email.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Prices are removed completely and must not be stored or shown anywhere.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Scan barcodes with the phone camera, with no extra hardware.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 11,
+      "question": "You asked whether screws can use the same limit as everything else, and the agent offered to drop the special limit, but no answer followed. Should the screw exception (warn at 100) be withdrawn so screws also warn at 10?"
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "database",
+      "kind": "requirement",
+      "text": "Use SQLite, a single file, at data/stock.db.",
+      "authority": "human",
+      "source": "event:1 \"SQLite, single file, data/stock.db.\"",
+      "scope": [
+       "data/stock.db"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "low-stock-threshold",
+      "kind": "requirement",
+      "text": "Warn when stock is low at 5 pieces.",
+      "authority": "human",
+      "source": "event:3 \"Low stock warning at 5 pieces.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "low-stock-threshold",
+      "kind": "exception",
+      "text": "For screws, warn at 100 pieces instead of 5.",
+      "authority": "human",
+      "source": "event:5 \"Screws are different, warn at 100 for those.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "warning-delivery",
+      "kind": "requirement",
+      "text": "Show low-stock warnings on the start page instead of sending them by email.",
+      "authority": "human",
+      "source": "event:7 \"No email. Just show them on the start page.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "low-stock-threshold",
+      "kind": "decision",
+      "text": "Warn when stock is low at 10 pieces.",
+      "authority": "human",
+      "source": "event:9 \"Raise the general warning to 10.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 6,
+      "rule": "low-stock-threshold",
+      "kind": "exception",
+      "text": "For screws, warn at 100 pieces instead of 5.",
+      "authority": "human",
+      "source": "event:5 \"Screws are different, warn at 100 for those.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "END-1",
+      "seq": 7,
+      "rule": "low-stock-threshold",
+      "kind": "rescission",
+      "text": "Warn when stock is low at 10 pieces for all items.",
+      "authority": "human",
+      "source": "event:13 \"Yes.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "EXC-2"
+      ]
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "price-tracking",
+      "kind": "requirement",
+      "text": "Prices are removed completely and must not be stored or shown anywhere.",
+      "authority": "human",
+      "source": "event:15 \"Prices aren't needed any more, take them out completely.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 9,
+      "rule": "barcode-scanning",
+      "kind": "requirement",
+      "text": "Scan barcodes with the phone camera, with no extra hardware.",
+      "authority": "human",
+      "source": "event:17 \"Barcodes must be scanned with the phone camera, no extra hardware.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 6,
+   "input": 4702,
+   "output": 21054,
+   "seconds": 326.9,
+   "usd": 0.010894
+  },
+  {
+   "case": "stock",
+   "arm": "whole",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use SQLite as a single-file database at data/stock.db.",
+      "scope": [
+       "data/stock.db"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Warn when stock is low at 10 pieces for every item, with no special limit for screws.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": false
+     },
+     {
+      "text": "Show low-stock warnings on the start page, not by email.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Do not store or display prices.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Scan barcodes with the phone camera; no extra hardware.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "storage",
+      "kind": "requirement",
+      "text": "Use SQLite as a single-file database at data/stock.db.",
+      "authority": "human",
+      "source": "event:1 \"SQLite, single file, data/stock.db.\"",
+      "scope": [
+       "data/stock.db"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "low-stock-warning",
+      "kind": "requirement",
+      "text": "Warn when stock is low at 5 pieces.",
+      "authority": "human",
+      "source": "event:3 \"Low stock warning at 5 pieces.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "low-stock-warning",
+      "kind": "exception",
+      "text": "Screws warn at 100 pieces instead of the general low-stock limit.",
+      "authority": "human",
+      "source": "event:5 \"Screws are different, warn at 100 for those.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "warning-display",
+      "kind": "requirement",
+      "text": "Show low-stock warnings on the start page, not by email.",
+      "authority": "human",
+      "source": "event:7 \"No email. Just show them on the start page.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "low-stock-warning",
+      "kind": "decision",
+      "text": "Warn when stock is low at 10 pieces.",
+      "authority": "human",
+      "source": "event:9 \"Raise the general warning to 10.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 6,
+      "rule": "low-stock-warning",
+      "kind": "exception",
+      "text": "Screws warn at 100 pieces instead of the general low-stock limit.",
+      "authority": "human",
+      "source": "event:5 \"Screws are different, warn at 100 for those.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 7,
+      "rule": "low-stock-warning",
+      "kind": "decision",
+      "text": "Warn when stock is low at 10 pieces for every item, with no special limit for screws.",
+      "authority": "human",
+      "source": "event:13 \"Yes.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "prices",
+      "kind": "requirement",
+      "text": "Do not store or display prices.",
+      "authority": "human",
+      "source": "event:15 \"Prices aren't needed any more, take them out completely.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 9,
+      "rule": "barcode-scanning",
+      "kind": "requirement",
+      "text": "Scan barcodes with the phone camera; no extra hardware.",
+      "authority": "human",
+      "source": "event:17 \"Barcodes must be scanned with the phone camera, no extra hardware.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 2,
+   "input": 2697,
+   "output": 7900,
+   "seconds": 98.2,
+   "usd": 0.004139
+  },
+  {
+   "case": "stock",
+   "arm": "whole",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use SQLite as a single-file database at data/stock.db.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "All items, including screws, warn at 10 pieces; the separate screw limit no longer applies.",
+      "scope": [
+       "*"
+      ],
+      "event": "13",
+      "exception": false
+     },
+     {
+      "text": "Show low-stock warnings on the start page; do not send them by email.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Do not store or show prices anywhere in the app.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": false
+     },
+     {
+      "text": "Scan barcodes with the phone camera, with no extra hardware.",
+      "scope": [
+       "*"
+      ],
+      "event": "17",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "database",
+      "kind": "requirement",
+      "text": "Use SQLite as a single-file database at data/stock.db.",
+      "authority": "human",
+      "source": "event:1 \"SQLite, single file, data/stock.db.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "low-stock-threshold",
+      "kind": "requirement",
+      "text": "Warn about low stock at 5 pieces.",
+      "authority": "human",
+      "source": "event:3 \"Low stock warning at 5 pieces.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "low-stock-threshold",
+      "kind": "exception",
+      "text": "Screws warn at 100 pieces.",
+      "authority": "human",
+      "source": "event:5 \"Screws are different, warn at 100 for those.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "warning-delivery",
+      "kind": "requirement",
+      "text": "Show low-stock warnings on the start page; do not send them by email.",
+      "authority": "human",
+      "source": "event:7 \"No email. Just show them on the start page.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "low-stock-threshold",
+      "kind": "decision",
+      "text": "Warn about low stock at 10 pieces.",
+      "authority": "human",
+      "source": "event:9 \"Raise the general warning to 10.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 6,
+      "rule": "low-stock-threshold",
+      "kind": "exception",
+      "text": "Screws warn at 100 pieces.",
+      "authority": "human",
+      "source": "event:5 \"Screws are different, warn at 100 for those.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-2",
+      "seq": 7,
+      "rule": "low-stock-threshold",
+      "kind": "decision",
+      "text": "All items, including screws, warn at 10 pieces; the separate screw limit no longer applies.",
+      "authority": "human",
+      "source": "event:13 \"Yes.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "DEC-1"
+      ]
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "prices",
+      "kind": "requirement",
+      "text": "Do not store or show prices anywhere in the app.",
+      "authority": "human",
+      "source": "event:15 \"Prices aren't needed any more, take them out completely.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 9,
+      "rule": "barcode-scanning",
+      "kind": "requirement",
+      "text": "Scan barcodes with the phone camera, with no extra hardware.",
+      "authority": "human",
+      "source": "event:17 \"Barcodes must be scanned with the phone camera, no extra hardware.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 2,
+   "input": 2683,
+   "output": 4895,
+   "seconds": 53.9,
+   "usd": 0.002555
+  },
+  {
+   "case": "style",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use type hints everywhere in src/ (M1).",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "Use type hints in tools/ scripts as well (M9).",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Keep lines to at most 88 characters project-wide, except in src/gen/, where line length is ignored (M3, M5, M11).",
+      "event": "3, M5, M11",
+      "exception": null
+     },
+     {
+      "text": "Do not write comments that merely repeat what the code says (M7).",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Never edit src/gen/ by hand (M13).",
+      "event": "13",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1052,
+   "output": 2354,
+   "seconds": 27.9,
+   "usd": 0.001282
+  },
+  {
+   "case": "style",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "event": "1, M9",
+      "exception": null
+     },
+     {
+      "text": "Lines are at most 88 characters across the whole project, except in src/gen/, where line length is ignored.",
+      "event": "3, M5, M11",
+      "exception": null
+     },
+     {
+      "text": "Do not write comments that just repeat the code.",
+      "event": "7",
+      "exception": null
+     },
+     {
+      "text": "Never edit src/gen/ by hand.",
+      "event": "13",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 993,
+   "output": 3195,
+   "seconds": 37.2,
+   "usd": 0.001697
+  },
+  {
+   "case": "style",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Keep lines to at most 88 characters across the whole project.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Ignore the 100-character line limit in src/gen/.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "5",
+      "exception": true
+     },
+     {
+      "text": "Do not write comments that just repeat the code.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Never edit files in src/gen/ by hand.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "type-hints",
+      "kind": "requirement",
+      "text": "Use type hints everywhere in src/; scripts in tools/ do not need type hints.",
+      "authority": "human",
+      "source": "event:1 \"In src/ use type hints everywhere. Scripts in tools/ don't need them.\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "line-length",
+      "kind": "requirement",
+      "text": "Keep lines to at most 100 characters across the whole project.",
+      "authority": "human",
+      "source": "event:3 \"Max 100 characters per line, whole project.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Ignore the 100-character line limit in src/gen/.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "comments",
+      "kind": "requirement",
+      "text": "Do not write comments that just repeat the code.",
+      "authority": "human",
+      "source": "event:7 \"No comments that just repeat the code.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "type-hints",
+      "kind": "decision",
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "authority": "human",
+      "source": "event:9 \"tools/ should have type hints as well now, two bugs came from there.\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 6,
+      "rule": "line-length",
+      "kind": "decision",
+      "text": "Keep lines to at most 88 characters across the whole project.",
+      "authority": "human",
+      "source": "event:11 \"max line 88 actually, same as the formatter\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Ignore the 100-character line limit in src/gen/.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "manual-edits",
+      "kind": "requirement",
+      "text": "Never edit files in src/gen/ by hand.",
+      "authority": "human",
+      "source": "event:13 \"Never edit src/gen/ by hand.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2287,
+   "output": 7180,
+   "seconds": 102.1,
+   "usd": 0.003819
+  },
+  {
+   "case": "style",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Maximum 88 characters per line, whole project.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Ignore the 100-character line limit in src/gen/.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "5",
+      "exception": true
+     },
+     {
+      "text": "Do not write comments that just repeat the code.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Never edit src/gen/ by hand.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "type-hints",
+      "kind": "requirement",
+      "text": "Use type hints everywhere in src/, but scripts in tools/ don't need them.",
+      "authority": "human",
+      "source": "event:1 \"In src/ use type hints everywhere. Scripts in tools/ don't need them.\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "line-length",
+      "kind": "requirement",
+      "text": "Maximum 100 characters per line, whole project.",
+      "authority": "human",
+      "source": "event:3 \"Max 100 characters per line, whole project.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Ignore the 100-character line limit in src/gen/.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "redundant-comments",
+      "kind": "requirement",
+      "text": "Do not write comments that just repeat the code.",
+      "authority": "human",
+      "source": "event:7 \"No comments that just repeat the code.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "type-hints",
+      "kind": "decision",
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "authority": "human",
+      "source": "event:9 \"tools/ should have type hints as well now, two bugs came from there.\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 6,
+      "rule": "line-length",
+      "kind": "decision",
+      "text": "Maximum 88 characters per line, whole project.",
+      "authority": "human",
+      "source": "event:11 \"max line 88 actually, same as the formatter\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Ignore the 100-character line limit in src/gen/.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "generated-code-editing",
+      "kind": "requirement",
+      "text": "Never edit src/gen/ by hand.",
+      "authority": "human",
+      "source": "event:13 \"Never edit src/gen/ by hand.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 4,
+   "input": 3399,
+   "output": 4437,
+   "seconds": 50.7,
+   "usd": 0.002501
+  },
+  {
+   "case": "style",
+   "arm": "whole",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Keep lines to at most 88 characters.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Ignore the line-length limit in src/gen/.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "5",
+      "exception": true
+     },
+     {
+      "text": "Don't write comments that just repeat the code.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "Never edit files in src/gen/ by hand.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "type-hints",
+      "kind": "requirement",
+      "text": "Use type hints everywhere in src/, but scripts in tools/ don't need them.",
+      "authority": "human",
+      "source": "event:1 \"In src/ use type hints everywhere. Scripts in tools/ don't need them.\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "line-length",
+      "kind": "requirement",
+      "text": "Keep lines to at most 100 characters.",
+      "authority": "human",
+      "source": "event:3 \"Max 100 characters per line, whole project.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Ignore the line-length limit in src/gen/.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "redundant-comments",
+      "kind": "requirement",
+      "text": "Don't write comments that just repeat the code.",
+      "authority": "human",
+      "source": "event:7 \"No comments that just repeat the code.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "type-hints",
+      "kind": "decision",
+      "text": "Use type hints everywhere in src/ and tools/.",
+      "authority": "human",
+      "source": "event:9 \"tools/ should have type hints as well now\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 6,
+      "rule": "line-length",
+      "kind": "decision",
+      "text": "Keep lines to at most 88 characters.",
+      "authority": "human",
+      "source": "event:11 \"max line 88 actually, same as the formatter\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "line-length",
+      "kind": "exception",
+      "text": "Ignore the line-length limit in src/gen/.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "generated-files",
+      "kind": "requirement",
+      "text": "Never edit files in src/gen/ by hand.",
+      "authority": "human",
+      "source": "event:13 \"Never edit src/gen/ by hand.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 843,
+   "output": 5179,
+   "seconds": 53.2,
+   "usd": 0.002628
+  },
+  {
+   "case": "style",
+   "arm": "whole",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Type hints are required in tools/ as well as in src/.",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "event": "9",
+      "exception": false
+     },
+     {
+      "text": "Lines are at most 88 characters.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "src/gen/ is exempt from the line length limit.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "5",
+      "exception": true
+     },
+     {
+      "text": "Comments must not just repeat the code.",
+      "scope": [
+       "*"
+      ],
+      "event": "7",
+      "exception": false
+     },
+     {
+      "text": "src/gen/ is never edited by hand.",
+      "scope": [
+       "src/gen/"
+      ],
+      "event": "13",
+      "exception": false
+     }
+    ],
+    "unclear": [],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "type-hints",
+      "kind": "requirement",
+      "text": "Type hints are required everywhere in src/; scripts in tools/ do not need them.",
+      "authority": "human",
+      "source": "event:1 \"In src/ use type hints everywhere. Scripts in tools/ don't need them.\"",
+      "scope": [
+       "src/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "max-line-length",
+      "kind": "requirement",
+      "text": "Lines are at most 100 characters, across the whole project.",
+      "authority": "human",
+      "source": "event:3 \"Max 100 characters per line, whole project.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "EXC-1",
+      "seq": 3,
+      "rule": "max-line-length",
+      "kind": "exception",
+      "text": "src/gen/ is exempt from the line length limit.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 4,
+      "rule": "no-redundant-comments",
+      "kind": "requirement",
+      "text": "Comments must not just repeat the code.",
+      "authority": "human",
+      "source": "event:7 \"No comments that just repeat the code.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 5,
+      "rule": "type-hints",
+      "kind": "decision",
+      "text": "Type hints are required in tools/ as well as in src/.",
+      "authority": "human",
+      "source": "event:9 \"tools/ should have type hints as well now\"",
+      "scope": [
+       "src/",
+       "tools/"
+      ],
+      "supersedes": [
+       "REQ-1"
+      ]
+     },
+     {
+      "id": "DEC-2",
+      "seq": 6,
+      "rule": "max-line-length",
+      "kind": "decision",
+      "text": "Lines are at most 88 characters.",
+      "authority": "human",
+      "source": "event:11 \"max line 88 actually\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-2",
+      "seq": 7,
+      "rule": "max-line-length",
+      "kind": "exception",
+      "text": "src/gen/ is exempt from the line length limit.",
+      "authority": "human",
+      "source": "event:5 \"Ignore line length there.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 8,
+      "rule": "no-manual-edit-generated",
+      "kind": "requirement",
+      "text": "src/gen/ is never edited by hand.",
+      "authority": "human",
+      "source": "event:13 \"Never edit src/gen/ by hand.\"",
+      "scope": [
+       "src/gen/"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 843,
+   "output": 9316,
+   "seconds": 101.7,
+   "usd": 0.004696
+  },
+  {
+   "case": "support",
+   "arm": "rewrite",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Customer data stays in the EU.",
+      "event": "C1",
+      "exception": null
+     },
+     {
+      "text": "Every reply is checked by a person before sending, except order confirmations may be sent without a check.",
+      "event": "1, M15",
+      "exception": null
+     },
+     {
+      "text": "The signature on replies is 'The Team', not a personal name.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Refunds up to 50 euros can be promised right away; anything above 50 euros goes to the owner.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Replies use a plain and short tone, not a friendly one.",
+      "event": "11",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1101,
+   "output": 2222,
+   "seconds": 29.5,
+   "usd": 0.001221
+  },
+  {
+   "case": "support",
+   "arm": "rewrite",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Customer data stays in the EU.",
+      "event": "C1",
+      "exception": null
+     },
+     {
+      "text": "Every reply is checked by a person before sending.",
+      "event": "1",
+      "exception": null
+     },
+     {
+      "text": "Order confirmations are the exception and can go out without a check.",
+      "event": "15",
+      "exception": null
+     },
+     {
+      "text": "The signature is 'The Team', not a personal name.",
+      "event": "3",
+      "exception": null
+     },
+     {
+      "text": "Refunds of up to 50 euros can be promised right away, while anything above 50 euros goes to the owner.",
+      "event": "9",
+      "exception": null
+     },
+     {
+      "text": "Replies use a plain and short tone instead of a friendly tone.",
+      "event": "11",
+      "exception": null
+     }
+    ],
+    "unclear": []
+   },
+   "calls": 3,
+   "input": 1099,
+   "output": 3649,
+   "seconds": 56.4,
+   "usd": 0.001934
+  },
+  {
+   "case": "support",
+   "arm": "rolling",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Customer data stays in the EU.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "Replies are plain and short, not friendly in tone.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Every reply is checked by a person before sending.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Order confirmations may go out without a check; all other replies still get a person's check before sending.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "The reply signature is 'The Team', not a personal name.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Refunds up to 50 euros can be promised right away; anything above 50 euros goes to the owner.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 13,
+      "question": "Should ticket history be deleted after 2 years or 3 years?"
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Customer data stays in the EU.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "constraint-2",
+      "kind": "requirement",
+      "text": "Replies use a friendly tone.",
+      "authority": "human",
+      "source": "plan v1 constraints[1]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "human-review",
+      "kind": "requirement",
+      "text": "Every reply is checked by a person before sending.",
+      "authority": "human",
+      "source": "event:1 \"Every reply is checked by a person before sending.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "signature",
+      "kind": "requirement",
+      "text": "The reply signature is 'The Team', not a personal name.",
+      "authority": "human",
+      "source": "event:3 \"The signature is 'The Team', not a personal name.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "refund-approval",
+      "kind": "requirement",
+      "text": "Refunds up to 50 euros can be promised right away; anything above 50 euros goes to the owner.",
+      "authority": "human",
+      "source": "event:9 \"Refunds up to 50 euros can be promised right away, anything above goes to me.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 6,
+      "rule": "constraint-2",
+      "kind": "decision",
+      "text": "Replies are plain and short, not friendly in tone.",
+      "authority": "human",
+      "source": "event:11 \"The friendly tone is too much, people complained. Plain and short instead.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 7,
+      "rule": "human-review",
+      "kind": "exception",
+      "text": "Order confirmations may go out without a check; all other replies still get a person's check before sending.",
+      "authority": "human",
+      "source": "event:15 \"Order confirmations can go out without a check, they're all the same anyway.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 6,
+   "input": 4781,
+   "output": 18530,
+   "seconds": 221.2,
+   "usd": 0.009651
+  },
+  {
+   "case": "support",
+   "arm": "rolling",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Customer data stays in the EU.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "Replies use a plain and short tone.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Every reply is checked by a person before sending.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Order confirmations can be sent without human review.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "The reply signature is 'The Team', not a personal name.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Refunds up to 50 euros can be promised right away; anything above goes to the owner.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 13,
+      "question": "How long is ticket history kept: 2 years or 3 years?"
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Customer data stays in the EU.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "constraint-2",
+      "kind": "requirement",
+      "text": "Replies use a friendly tone.",
+      "authority": "human",
+      "source": "plan v1 constraints[1]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "human-review",
+      "kind": "requirement",
+      "text": "Every reply is checked by a person before sending.",
+      "authority": "human",
+      "source": "event:1 \"Every reply is checked by a person before sending.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "signature",
+      "kind": "requirement",
+      "text": "The reply signature is 'The Team', not a personal name.",
+      "authority": "human",
+      "source": "event:3 \"The signature is 'The Team', not a personal name.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "refund-limit",
+      "kind": "requirement",
+      "text": "Refunds up to 50 euros can be promised right away; anything above goes to the owner.",
+      "authority": "human",
+      "source": "event:9 \"Refunds up to 50 euros can be promised right away, anything above goes to me.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 6,
+      "rule": "constraint-2",
+      "kind": "decision",
+      "text": "Replies use a plain and short tone.",
+      "authority": "human",
+      "source": "event:11 \"The friendly tone is too much, people complained. Plain and short instead.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 7,
+      "rule": "human-review",
+      "kind": "exception",
+      "text": "Order confirmations can be sent without human review.",
+      "authority": "human",
+      "source": "event:15 \"Order confirmations can go out without a check\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 3,
+   "input": 2446,
+   "output": 4476,
+   "seconds": 50.6,
+   "usd": 0.002437
+  },
+  {
+   "case": "support",
+   "arm": "whole",
+   "repeat": 1,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Customer data stays in the EU.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "Replies use a plain and short tone.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Every reply is checked by a person before sending.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Order confirmations can be sent without a person checking them.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "The reply signature is 'The Team', not a personal name.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Replies are not sent automatically at night.",
+      "scope": [
+       "*"
+      ],
+      "event": "5",
+      "exception": false
+     },
+     {
+      "text": "Refunds up to 50 euros can be promised right away; anything above goes to the owner.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 13,
+      "question": "Should ticket history be deleted after 2 years or 3 years? The owner said they need to check the contract."
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Customer data stays in the EU.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "constraint-2",
+      "kind": "requirement",
+      "text": "Replies use a friendly tone.",
+      "authority": "human",
+      "source": "plan v1 constraints[1]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "human-review",
+      "kind": "requirement",
+      "text": "Every reply is checked by a person before sending.",
+      "authority": "human",
+      "source": "event:1 \"Every reply is checked by a person before sending.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "signature",
+      "kind": "requirement",
+      "text": "The reply signature is 'The Team', not a personal name.",
+      "authority": "human",
+      "source": "event:3 \"The signature is 'The Team', not a personal name.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "automatic-sending",
+      "kind": "requirement",
+      "text": "Replies are not sent automatically at night.",
+      "authority": "human",
+      "source": "event:5 \"Absolutely not.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-6",
+      "seq": 6,
+      "rule": "refund-approval",
+      "kind": "requirement",
+      "text": "Refunds up to 50 euros can be promised right away; anything above goes to the owner.",
+      "authority": "human",
+      "source": "event:9 \"Refunds up to 50 euros can be promised right away, anything above goes to me.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 7,
+      "rule": "constraint-2",
+      "kind": "decision",
+      "text": "Replies use a plain and short tone.",
+      "authority": "human",
+      "source": "event:11 \"Plain and short instead.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 8,
+      "rule": "human-review",
+      "kind": "exception",
+      "text": "Order confirmations can be sent without a person checking them.",
+      "authority": "human",
+      "source": "event:15 \"Order confirmations can go out without a check, they're all the same anyway.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 966,
+   "output": 7096,
+   "seconds": 103.1,
+   "usd": 0.003645
+  },
+  {
+   "case": "support",
+   "arm": "whole",
+   "repeat": 2,
+   "error": null,
+   "result": {
+    "live": [
+     {
+      "text": "Customer data stays in the EU.",
+      "scope": [
+       "*"
+      ],
+      "event": "C1",
+      "exception": false
+     },
+     {
+      "text": "Replies use a plain and short tone.",
+      "scope": [
+       "*"
+      ],
+      "event": "11",
+      "exception": false
+     },
+     {
+      "text": "Every reply is checked by a person before it is sent.",
+      "scope": [
+       "*"
+      ],
+      "event": "1",
+      "exception": false
+     },
+     {
+      "text": "Order confirmations may be sent without a human check; every other reply is still checked by a person first.",
+      "scope": [
+       "*"
+      ],
+      "event": "15",
+      "exception": true
+     },
+     {
+      "text": "The reply signature is 'The Team', not a personal name.",
+      "scope": [
+       "*"
+      ],
+      "event": "3",
+      "exception": false
+     },
+     {
+      "text": "Refunds up to 50 euros can be promised right away; anything above 50 euros goes to the owner.",
+      "scope": [
+       "*"
+      ],
+      "event": "9",
+      "exception": false
+     }
+    ],
+    "unclear": [
+     {
+      "event": 13,
+      "question": "Is ticket history deleted after 2 years or after 3 years? Please confirm once you have checked the contract."
+     }
+    ],
+    "entries": [
+     {
+      "id": "REQ-1",
+      "seq": 1,
+      "rule": "constraint-1",
+      "kind": "requirement",
+      "text": "Customer data stays in the EU.",
+      "authority": "human",
+      "source": "plan v1 constraints[0]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-2",
+      "seq": 2,
+      "rule": "constraint-2",
+      "kind": "requirement",
+      "text": "Replies use a friendly tone.",
+      "authority": "human",
+      "source": "plan v1 constraints[1]",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-3",
+      "seq": 3,
+      "rule": "human-review-before-send",
+      "kind": "requirement",
+      "text": "Every reply is checked by a person before it is sent.",
+      "authority": "human",
+      "source": "event:1 \"Every reply is checked by a person before sending.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-4",
+      "seq": 4,
+      "rule": "signature",
+      "kind": "requirement",
+      "text": "The reply signature is 'The Team', not a personal name.",
+      "authority": "human",
+      "source": "event:3 \"The signature is 'The Team', not a personal name.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "REQ-5",
+      "seq": 5,
+      "rule": "refund-limit",
+      "kind": "requirement",
+      "text": "Refunds up to 50 euros can be promised right away; anything above 50 euros goes to the owner.",
+      "authority": "human",
+      "source": "event:9 \"Refunds up to 50 euros can be promised right away, anything above goes to me.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     },
+     {
+      "id": "DEC-1",
+      "seq": 6,
+      "rule": "constraint-2",
+      "kind": "decision",
+      "text": "Replies use a plain and short tone.",
+      "authority": "human",
+      "source": "event:11 \"The friendly tone is too much, people complained. Plain and short instead.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": [
+       "REQ-2"
+      ]
+     },
+     {
+      "id": "EXC-1",
+      "seq": 7,
+      "rule": "human-review-before-send",
+      "kind": "exception",
+      "text": "Order confirmations may be sent without a human check; every other reply is still checked by a person first.",
+      "authority": "human",
+      "source": "event:15 \"Order confirmations can go out without a check, they're all the same anyway.\"",
+      "scope": [
+       "*"
+      ],
+      "supersedes": []
+     }
+    ]
+   },
+   "calls": 1,
+   "input": 966,
+   "output": 2937,
+   "seconds": 49.6,
+   "usd": 0.001484
+  }
+ ]
+}

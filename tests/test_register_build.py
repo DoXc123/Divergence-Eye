@@ -63,6 +63,13 @@ class Rules(unittest.TestCase):
         self.assertIn("owner message", self.refused(messages, decision("M2", "use Redis", "Use Redis.")))
         self.assertIn("exactly as", self.refused(messages, decision("M1", "use Redis", "Use Redis.")))
 
+    def test_a_one_letter_answer_can_be_quoted_but_a_stray_letter_cannot(self):
+        messages = said("AGENT Jump height: A) 2 tiles, B) 3 tiles?", "B", "Build it.")
+        item = decision("M2", "B", "The jump height is 3 tiles.", rule="jump", context="M1")
+        records, _ = self.build(empty(), messages, item)
+        self.assertEqual(len(records["entries"]), 1)
+        self.assertIn("exactly as", self.refused(messages, dict(item, message="M3")))
+
     def test_a_value_nobody_wrote_is_refused_but_words_and_context_count(self):
         messages = said("Give them two days.", "AGENT Option B caps it at 1000 cents.", "Take B.")
         self.assertIn("nobody wrote 3", self.refused(messages, decision("M1", "two days", "Grace is 3 days.")))
@@ -196,6 +203,7 @@ class Project(unittest.TestCase):
         first = self.propose(([decision("M1", "3 grace days", "Grace is 3 days.", rule="grace")], []))
         self.say("Cap it at 1000.")
         second = self.propose(([decision("M2", "Cap it at 1000", "The fee cap is 1000.", rule="cap")], []))
+        self.assertNotIn("Replaces", project_amendment.proposals(self.session)[-1]["rationale"])
         self.assertEqual(self.sent(), ["Cap it at 1000."])
         self.assertEqual([item["id"] for item in second["added"]], ["REQ-2", "REQ-3"])
         states = {row["proposal"]: row["state"] for row in project_amendment.proposals(self.session)}
@@ -203,6 +211,13 @@ class Project(unittest.TestCase):
         self.assertEqual(register_build.progress(self.session), (2, second["proposal"]))
         project_amendment.decline(self.session, second["proposal"])
         self.assertEqual(register_build.progress(self.session), (2, None))
+
+    def test_the_owner_sees_the_wording_a_draft_replaces(self):
+        self.say("Use 3 grace days. Sorry, 4.")
+        self.propose(([decision("M1", "3 grace days", "Grace is 3 days.", rule="grace"),
+                       decision("M1", "Sorry, 4", "Grace is 4 days.", rule="grace")], []))
+        [row] = project_amendment.proposals(self.session)
+        self.assertIn("Replaces REQ-2: Grace is 3 days.", row["rationale"])
 
     def test_messages_behind_a_lost_draft_are_read_again(self):
         self.say("Use 3 grace days.")

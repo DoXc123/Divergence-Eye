@@ -45,7 +45,10 @@ ROLE = (
     "rule is a short lowercase topic key with hyphens. Reuse the key in the register when the decision is about the "
     "same topic, even if the owner uses another name for it. A decision that relaxes, narrows, reverses or adds a "
     "condition to a listed rule, or to one earlier in your answer, is a set with that rule's key, so the old wording "
-    "stops governing. Split a message that decides several things.\n"
+    "stops governing. set removes the old wording completely, so restate every part of it that still holds. A decision "
+    "that can hold together with a listed rule and leaves it unchanged is a separate rule with its own key. For "
+    "example, who may do something and whether they must log in are two rules. Split a message that decides several "
+    "things.\n"
     "text states the full current rule in one plain sentence that stands alone, with the exact values and names the "
     "owner settled on, in the owner's units. For a relative change such as double or one more, state the resulting "
     "value and put the agent message that confirms it in context. Without one, use unclear. Resolve 'the second "
@@ -149,7 +152,8 @@ def add(records, decision, messages):
     if not row or row["who"] != "owner":
         raise ValueError("cite one owner message from this request")
     quote = _flat(decision["quote"])
-    if len(quote) < 2 or quote not in _flat(row["text"]):
+    said = _flat(row["text"])
+    if not quote or quote not in said or (len(quote) < 2 and quote != said.strip(" .!")):
         raise ValueError("quote the deciding words exactly as the owner wrote them")
     action, rule = decision["action"], decision["rule"].strip()
     if action not in ACTIONS or not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,59}", rule):
@@ -359,9 +363,9 @@ def propose(session, client, scope):
         key = mission.digest(proposal)
         path = root / project_amendment.PROPOSALS / f"{key}.json"
         mission.atomic(path, json.dumps(proposal, indent=2, ensure_ascii=False) + "\n")
-        notes = [f"{item['id']} {item['kind']}" + (f" replacing {', '.join(item['supersedes'])}"
-                                                  if item["supersedes"] else "")
-                 + f": {item['text']} From {item['source']}" for item in added]
+        wording = {item["id"]: item["text"] for item in grown["entries"]}
+        notes = [f"{item['id']} {item['kind']}: {item['text']} From {item['source']}"
+                 + "".join(f" Replaces {key}: {wording[key]}" for key in item["supersedes"]) for item in added]
         notes += [f"Unclear: {item['question']}" for item in unclear]
         if withheld:
             notes.append(f"{withheld} of your messages were not read because of the share scope or their length")

@@ -91,6 +91,22 @@ With `--steer`, Claude receives the expected behavior, observed excerpt, and cit
 
 In **Work handed back**, look for the plan revision, review and check states, and any advisory delivered before the recorded handoff. A queued review with Savant disabled is waiting for activation. A completed review can arrive after the handoff. [Context comparison pilot](../research/evidence/project-context-2026-12-15/README.md)
 
+## Build the decision register
+
+The register holds the decisions that govern the project now, with the history behind each one. Draft new entries from what you told the coding client:
+
+```sh
+eye mission --root ~/projects/my-app register --build --share src/ --share settings/
+```
+
+This sends your captured prompts and the main agent's replies to SubQ. Messages that name a path outside `--share` are withheld and counted. Reading uses the plan's review allowance and runs in small parts, so it can take several minutes.
+
+Savant suggests the decisions. Local code checks that each one quotes a message of yours and contains no number or quoted name that nobody wrote, then assigns its ID and works out which entries it replaces. Agent statements are context and never become rules. Anything that fails the checks, or that your messages leave open, is listed as a question instead.
+
+The result is a frozen plan proposal. Read every entry with its quote, then approve it in the cockpit or with the printed command. Nothing changes before that. A later build reads only new messages and carries an unanswered draft forward. The first register also takes over the plan's constraints.
+
+Approved entries written as `Set "field": value.` and scoped to a JSON file are checked locally during live review.
+
 ## Accept or repair a handoff
 
 **Accept** needs a running monitor that has seen the current files, plan and session events. Every changed path needs a content review, and no handoff review may be waiting. A project without Savant review has no content reviews, so accepting changed files there takes an override with a reason. The record keeps the open items.
