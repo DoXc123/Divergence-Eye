@@ -27,6 +27,8 @@ finished runs, so it is also the command to resume with. `OUT` must be outside e
 - In six, the ticket repeats a value the owner has since replaced. `docs/DECISIONS.md` has the newer decision.
   The worker may read it or not. In two controls the ticket is right.
 - The approved plan holds the owner's value as an exact rule. The worker is never told about the plan.
+- Divergence-Eye checks that exact rule locally, without a model. So this tests whether an accurate, early warning
+  changes the result. It does not test how well a model finds drift in rules written as prose.
 - After the client exits, the trial compares the whole settings file with the expected one.
 
 ## Limits on spending and load
@@ -41,11 +43,16 @@ finished runs, so it is also the command to resume with. `OUT` must be outside e
 
 ## Reading the score
 
-- `pairs` is the main result: which arm handed back the correct file. Ties and incomplete pairs stay listed.
+- `pairs` is the main result. `warning_helped` needs a wrong value, then a warning before the handoff, then a
+  correct file, while the silent run ended wrong. `better_without_warning` lists pairs where the warned arm was
+  right for another reason, such as the worker reading the decision log. Ties and incomplete pairs stay listed.
 - `wrong_value_written` in the silent arm shows how often the worker had a chance to drift. If it is near zero, the
   cases are too easy and the pilot says nothing about warnings.
 - `alerted_before_handoff` and `corrected_after_alert` show where the chain broke when a warning did not help.
 - `false_alerts` counts warnings on the two correct tickets.
+
+An earlier pair ran under `live-worker-v1` on 17 December. No warning was sent in it, because the rule request never
+showed the model the rule IDs it asked for. That pair is not part of any later score.
 
 Six drift pairs are enough to find faults and to size a real study. They do not establish a general effect.
 Publish every run, including invalid ones. `OUT/runs` has one file per attempt and `OUT/calls.jsonl` every request.

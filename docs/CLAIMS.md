@@ -12,7 +12,7 @@ rival explanation remains. **Not established** means we should not claim it.
 | C2 · Whole history beats retrieval | Partial | It won on four paired histories (19/20 against 10/20) and tied on twelve held-out handoffs (21/24 each). The retrieval arm was not a full tool-using agent. |
 | C3 · Whole history beats a compact decision register | Not established | They tied at 23/24, and the register used about 1/720 of the input. |
 | C4 · Whole history returns complete citation chains | Partial | 2/2 against 0/2 for hybrid, on two compound cases. |
-| C5 · A warning improves what gets handed back | Not established | Ready-in-time counts were 0/24 in both the long watch and the native cohorts. The scripted field loop reached 11/12 timely model acknowledgements. The [live trial](LIVE-TRIAL.md) is built to test this and has not run. |
+| C5 · A warning improves what gets handed back | Not established | Ready-in-time counts were 0/24 in both the long watch and the native cohorts. The scripted field loop reached 11/12 timely model acknowledgements. The [live trial](LIVE-TRIAL.md) is built to test this and has no complete result yet. |
 | C6 · It finds natural drift in real projects | Not established | There is no adjudicated natural sample. Study 3 waits for an owner's consent. |
 | C7 · Independent checks stop stale or wrong work being accepted | Partial | Checks cover declared inputs only, and a weak test can pass. The closure bugs the audit reproduced now have regression tests. |
 | C8 · Decisions survive a change of personnel | Partial | 2/2 in a scripted replacement-lead trial, with no comparison against an ordinary decision log. |

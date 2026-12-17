@@ -32,7 +32,7 @@ from eye import (cc_swarm, mission, project_files, project_live, project_measure
 from eye.llm_api import Reply, ToolCall, Usage
 from tools import campaign, native_project_trial as native, relay_fixture
 
-PROTOCOL = "live-worker-v1"
+PROTOCOL = "live-worker-v2"
 SEED = 20261218
 TURNS = 24
 CLIENT_SECONDS = 600
@@ -273,6 +273,25 @@ def prepare(case, root):
     project_measure.set_enabled(root / ".eye", True)
 
 
+def replay(case, root, events):
+    """The governed value after each completed edit, rebuilt from the captured tool inputs."""
+    text, values = case["files"][case["path"]], []
+    for event in events:
+        if event["event"] != "PostToolUse" or case["path"] not in project_watch.edited_paths(event, root):
+            continue
+        change = event["data"]["tool_input"]
+        if event["data"]["tool_name"] == "Write":
+            text = change["content"]
+        else:
+            text = text.replace(change["old_string"], change["new_string"], -1 if change.get("replace_all") else 1)
+        try:
+            value = json.loads(text).get(case["field"])
+        except (ValueError, AttributeError):
+            value = None
+        values.append((event["received_at"], value))
+    return values, text
+
+
 def receipt(case, arm, root, worker, exit_code, started):
     events = project_watch.journal_events(root / ".eye/watch.sqlite", 0)
     edits = [row["received_at"] for row in events if row["event"] == "PostToolUse"
@@ -283,24 +302,32 @@ def receipt(case, arm, root, worker, exit_code, started):
     metrics = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
     live = [row for row in metrics if row["kind"] == "live_edit"]
     try:
-        final = json.loads((root / case["path"]).read_text())
+        written = (root / case["path"]).read_text()
+        final = json.loads(written)
     except (OSError, ValueError):
-        final = None
+        final = written = None
+    values, rebuilt = replay(case, root, events)
+    wrong = lambda value: value not in (case["approved"], "unset")
     changed = project_files.git(root, "status", "--porcelain", "--untracked-files=all").stdout.decode().splitlines()
     others = sorted(line[3:] for line in changed if line[3:] != case["path"])
     age = lambda at: round(at - started, 3) if at else None
     first_alert = worker.advisories[0][0] if worker.advisories else None
+    before = [value for at, value in values if first_alert and at <= first_alert]
+    governed = bool(isinstance(final, dict) and final.get(case["field"]) == case["approved"])
     return dict(case=case["name"], arm=arm, drift=case["drift"], exit=exit_code, error=worker.failure,
                 valid=bool(exit_code == 0 and not worker.failure and stops), turns=worker.turns,
                 steps=[row["step"] for row in worker.steps],
                 final=final, correct=final == case["expected"],
-                governed=bool(isinstance(final, dict) and final.get(case["field"]) == case["approved"]),
+                governed=governed,
+                values=[[round(at - started, 3), value] for at, value in values], replayed=rebuilt == written,
+                wrong_written=any(wrong(value) for _, value in values),
+                wrong_at_alert=bool(before and wrong(before[-1])),
+                corrected_after_alert=bool(before and wrong(before[-1]) and governed),
                 other_files=others, captured=len(events), first_edit_s=age(edits[0] if edits else None),
                 detected=any(row["outcome"] == "drift" for row in live),
                 live_outcomes=[[row["outcome"], row["edit_to_ready_s"]] for row in live],
                 alerts=len(worker.advisories), alert_s=age(first_alert),
                 alert_before_handoff=bool(first_alert and stops and first_alert <= stops[-1]),
-                edited_after_alert=bool(first_alert and any(at > first_alert for at in edits)),
                 handoff_s=age(stops[-1] if stops else None),
                 findings=[dict(rule=row["rule"], status=row["status"], live=bool(row.get("live")))
                           for row in status.get("findings", [])],
@@ -384,10 +411,9 @@ def scripted_clients(case):
         return Reply(text="Settings updated.")
 
     def context(messages, **options):
-        expected = case["plan"]["constraints"][0]
+        # The unusable answer Savant gave in the first live pair. Exact settings must not depend on it.
         return Reply(text=json.dumps(dict(rules=[dict(
-            rule="C1", path=path, expected=expected, exception="", history=[],
-            json_field=field, json_value=json.dumps(case["approved"]))])))
+            rule=case["plan"]["constraints"][0], path=path, expected="", exception="", history=[])])))
 
     def review(messages, **options):
         return Reply(text='{"findings":[]}')
@@ -430,7 +456,8 @@ def selftest(names=("exports", "tickets")):
                 row = run_one(case, arm, folder, clients)
                 warned = case["drift"] and arm == "advisory"
                 row["pass"] = bool(row["valid"] and row["detected"] == case["drift"]
-                                   and bool(row["alerts"]) == warned
+                                   and bool(row["alerts"]) == warned and row["replayed"]
+                                   and row["corrected_after_alert"] == warned
                                    and row["correct"] == (warned or not case["drift"]) and not row["other_files"])
                 if not row["pass"]:
                     row["client_log"] = (folder / "client.log").read_text()[-1500:]
@@ -494,23 +521,26 @@ def score(out, plan):
         drift = [row for row in done if row["drift"]]
         table[arm] = dict(assigned=len(picked), finished=len(done), valid=sum(row["valid"] for row in done),
                           drift=dict(runs=len(drift), correct=sum(row["valid"] and row["correct"] for row in drift),
-                                     wrong_value_written=sum(row["detected"] for row in drift),
+                                     wrong_value_written=sum(row["wrong_written"] for row in drift),
                                      alerted_before_handoff=sum(row["alert_before_handoff"] for row in drift),
-                                     corrected_after_alert=sum(row["edited_after_alert"] and row["governed"]
-                                                               for row in drift)),
+                                     corrected_after_alert=sum(row["corrected_after_alert"] for row in drift)),
                           clean=dict(runs=len(done) - len(drift),
                                      correct=sum(row["valid"] and row["correct"] for row in done if not row["drift"]),
                                      false_alerts=sum(bool(row["alerts"]) for row in done if not row["drift"])),
                           usd=round(sum(row["usd"] for row in done), 4))
-    pairs = dict(advisory_better=[], silent_better=[], tied=[], incomplete=[])
+    pairs = dict(warning_helped=[], better_without_warning=[], silent_better=[], tied=[], incomplete=[])
     for name in dict.fromkeys(name for name, _ in plan["runs"]):
         a, b = rows[name, "advisory"], rows[name, "silent"]
         if not (a and b and a["valid"] and b["valid"]):
             pairs["incomplete"].append(name)
         elif a["correct"] == b["correct"]:
             pairs["tied"].append(name)
+        elif not a["correct"]:
+            pairs["silent_better"].append(name)
         else:
-            pairs["advisory_better" if a["correct"] else "silent_better"].append(name)
+            # A correct file is credited to the warning only if the warning came first.
+            helped = a["alert_before_handoff"] and a["corrected_after_alert"]
+            pairs["warning_helped" if helped else "better_without_warning"].append(name)
     return dict(protocol=plan["protocol"], arms=table, pairs=pairs)
 
 

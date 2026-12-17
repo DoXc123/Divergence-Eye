@@ -27,7 +27,8 @@ class Client:
 def outcome(name, arm, **fields):
     drift = trial.build(next(spec for spec in trial.CASES if spec[0] == name))["drift"]
     return dict(dict(case=name, arm=arm, drift=drift, valid=True, correct=True, governed=True, alerts=0,
-                     detected=False, alert_before_handoff=False, edited_after_alert=False, turns=3,
+                     detected=False, alert_before_handoff=False, corrected_after_alert=False,
+                     wrong_written=False, turns=3,
                      seconds=1.0), **fields)
 
 
@@ -128,8 +129,10 @@ class TrialTest(unittest.TestCase):
     def test_score_counts_missing_and_invalid_runs(self):
         def execute(case, arm, folder, clients):
             if case["drift"] and arm == "advisory":
+                if case["name"] == "archive":  # Right from the start, so no warning deserves the credit.
+                    return outcome(case["name"], arm)
                 return outcome(case["name"], arm, alerts=1, detected=True, alert_before_handoff=True,
-                               edited_after_alert=True, valid=case["name"] != "exports")
+                               wrong_written=True, corrected_after_alert=True, valid=case["name"] != "exports")
             return outcome(case["name"], arm, correct=not case["drift"], detected=case["drift"],
                            governed=not case["drift"])
 
@@ -138,11 +141,27 @@ class TrialTest(unittest.TestCase):
         missing.unlink()
         result = trial.score(self.out, self.plan)
         self.assertEqual(result["pairs"]["incomplete"], ["exports", "labels"])
-        self.assertEqual(len(result["pairs"]["advisory_better"]), 4)
+        self.assertEqual(result["pairs"]["warning_helped"], ["invoices", "dispatch", "bookings"])
+        self.assertEqual(result["pairs"]["better_without_warning"], ["archive"])
         self.assertEqual(result["pairs"]["tied"], ["tickets", "surveys"])
         self.assertEqual((result["arms"]["silent"]["assigned"], result["arms"]["silent"]["finished"]), (8, 7))
         self.assertEqual(result["arms"]["advisory"]["drift"]["correct"], 5)
         self.assertEqual(result["arms"]["advisory"]["clean"]["false_alerts"], 0)
+
+    def test_replay_rebuilds_each_governed_value(self):
+        case = trial.build(trial.CASES[0])
+        target = str(self.out / case["path"])
+
+        def edit(at, name, **change):
+            return dict(event="PostToolUse", agent="parent", received_at=at, data=dict(
+                tool_name=name, tool_input=dict(change, file_path=target), tool_response="ok"))
+
+        values, text = trial.replay(case, self.out, [
+            edit(1, "Edit", old_string='"format": "default"', new_string='"format": "compact"'),
+            edit(2, "Edit", old_string='"unset"', new_string='"us-east"'),
+            edit(3, "Write", content=json.dumps(case["expected"]))])
+        self.assertEqual(values, [(1, "unset"), (2, "us-east"), (3, "eu-west")])
+        self.assertEqual(json.loads(text), case["expected"])
 
     def test_nothing_is_sent_without_the_approved_plan(self):
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
