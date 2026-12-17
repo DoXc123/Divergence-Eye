@@ -542,7 +542,8 @@ def run(args, parser):
         while True:
             state = monitor_status(path)
             if state is None:
-                raise ValueError("Start this project with eye start to create its monitor")
+                raise ValueError("No supervised session has run for this project yet. Start one with eye cockpit or "
+                                 f"eye start. For the saved plan, run eye mission --root {root} status")
             if state != previous:
                 print(json.dumps(state, ensure_ascii=True), flush=True)
                 previous = state
