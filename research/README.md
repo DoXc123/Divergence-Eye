@@ -2,6 +2,8 @@
 
 [Read the paper](paper.md) · [PDF](paper.pdf) · [Present the cockpit](../docs/DEMO.md)
 
+The [same-model context study plan](CONTEXT-EXPERIMENTS.md) proposes matched Savant replays, live drift detection during real coding work and a randomized native handoff trial.
+
 The [field loop](FIELD-LOOP.md) follows the stopped campaign with native decision pairs, replacement leads in real worktrees, isolation controls and a five-person observation protocol. It traces the first missing fact in sequential handoffs.
 
 The [16 December Savant study](evidence/compound-2026-12-16/README.md) compares repeated compaction, retrieval and whole-history review over gaps above two million reference tokens. It includes a real release question and separate native hook trials. The [48-hour campaign](CAMPAIGN.md) adds model-directed coding and policy tasks. See the [original experiment brief](SAVANT-SPRINT.md) and [pre-study scorecard](../docs/SCORECARD.md).

@@ -79,7 +79,7 @@ class Rate:
         self.refresh(now)
         if now < self.state["next_hour"]:
             return
-        n, bad, tokens, cost = db.execute("""SELECT count(*),coalesce(sum(state!='ok'),0),
+        n, bad, tokens, cost = db.execute("""SELECT count(*),coalesce(sum(state IN ('429','transient','interrupted')),0),
             coalesce(sum(input+output),0),coalesce(sum(cost),0) FROM calls
             WHERE sent>=? AND state!='reserved'""", (now-HOUR,)).fetchone()
         self.state["next_hour"] = now+HOUR

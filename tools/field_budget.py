@@ -103,21 +103,26 @@ class Ledger:
                         (job, key, day, now, review, amount, estimate, limit)).lastrowid
             time.sleep(delay)
 
-    def call(self, job, role, payload, *, meter=None, reference=None):
+    def call(self, job, role, payload, *, meter=None, reference=None, max_output=None, probe=False):
         long = reference is not None
         assessment = job == "assessor/review"
         limit = 4096 if assessment else 3072 if long else 1600
-        client = project_review.Savant(project_review.model_key(), timeout=480 if long else 180 if assessment else 32,
-                                       socket_timeout=180 if long or assessment else 25, request_bytes=4_000_000)
+        if max_output is not None:
+            if type(max_output) is not int or not 1 <= max_output <= 8192:
+                raise ValueError("Invalid study output allowance")
+            limit = max_output
+        extended = long or probe or limit > 4096
+        client = project_review.Savant(project_review.model_key(), timeout=480 if extended else 180 if assessment else 32,
+                                       socket_timeout=180 if extended or assessment else 25, request_bytes=4_000_000)
         messages = [dict(role="system", content=role), dict(role="user", content=mission.canonical(payload))]
-        key = mission.digest(messages)
+        key = mission.digest(messages if max_output is None else [messages, limit, probe])
         with self.lock:
             past = self.db.execute("SELECT * FROM calls WHERE job=? ORDER BY id", (job,)).fetchall()
         if past:
             last = past[-1]
             if last["hash"] != key:
                 raise ValueError("Request changed on resume")
-            if last["state"] == "ok":
+            if last["state"] == "ok" or probe and last["state"] == "length":
                 return json.loads(last["answer"])
             if last["state"] not in ("429", "transient", "interrupted", "context") or len(past) >= 5:
                 raise ValueError("Earlier dispatch failed or was interrupted")
@@ -148,7 +153,22 @@ class Ledger:
 
             start = time.monotonic()
             try:
-                reply = client(messages, limit=limit, reserve=reserve, settle=settle)
+                try:
+                    reply = client(messages, limit=limit, reserve=reserve, settle=settle)
+                except project_review.IncompleteSavantResponse as exc:
+                    if exc.reply.finish != "length":
+                        raise
+                    state = "length"
+                    if not probe:
+                        raise ValueError("Output limit exhausted") from None
+                    reply = exc.reply
+                if probe:
+                    if state != "length":
+                        state = "ok"
+                    answer = dict(finish=reply.finish, max_tokens=limit, input=inputs, output=outputs,
+                                  reasoning_tokens=reply.usage.reason_tok, text=reply.text,
+                                  message_digest=mission.digest(messages))
+                    return answer
                 try:
                     answer = project_review.model_json(reply.text)
                 except ValueError:
@@ -173,7 +193,7 @@ class Ledger:
             finally:
                 if ident is not None:
                     with self.lock, self.db:
-                        if state in ("429", "transient", "context"):
+                        if state in ("429", "transient"):
                             self.rate.reduce(time.time(), state)
                         if cost > amount:
                             (self.folder / "PAUSE").touch()
