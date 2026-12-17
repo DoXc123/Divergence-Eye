@@ -14,16 +14,12 @@ one-shot run that shuts its server down at once can exit first, so the journal h
 `Stop`. A persistent `opencode serve` records it. Where: `plugins/opencode/divergence-eye.js` (the `ctx.event.subscribe`
 loop), [plugins/opencode/README.md](../plugins/opencode/README.md) (Limits).
 
-## KI-005 · The cockpit never passes `--live-review`  (since 2026-12-17)
-`Board.launch` adds `--remote-review`, `--auto-check`, `--review-history` and `--steer` from the saved settings, and has
-no setting for live review. Live review, with its local exact-setting check, starts only from a terminal command that
-adds `--live-review`. Where: `eye/project_board.py` (`Board.launch`, `configuration`), `eye/project_app.py` (`start`).
-
-## KI-007 · Shell commands can still change protected files  (since 2026-12-17, narrowed the same day)
-In a Claude Code session, a file tool that would write a path named with `--protect` is refused before it runs, while
-the supervisor is live. A shell command, Codex and OpenCode are not stopped: the change is reported after the write,
-also for files Git ignores. Where: `eye/claude_watch.py` (`refuse_protected`), `eye/watch_evidence.py`
-(`protected_target`), `eye/project_watch.py` (`Supervisor.scan`).
+## KI-007 · Three ways around the lock on protected files  (since 2026-12-17, narrowed the same day)
+A path named with `--protect` is read-only for the whole agent session where bubblewrap is available. An agent can
+still use a service outside the session (`systemd-run --user`, a container daemon), create a protected file that does
+not exist yet from the shell, or change Eye's own records in `.eye`. Replacing a protected file from outside during the
+session also drops its lock. Without bubblewrap, shell writes are only reported. Where: `eye/project_lock.py`,
+[evidence](../research/evidence/safety-2026-12-17/README.md).
 
 ## KI-008 · Shell writes have no author  (since 2026-12-17)
 `WRITES` lists only file-editing tools, and `edited_paths` adds Codex `apply_patch` and nothing else. A change made

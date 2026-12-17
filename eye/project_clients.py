@@ -15,7 +15,7 @@ STAGES = {
     "advisory": "how a finding reaches the client: hook, plugin or none",
     "acknowledgement": "client-reported receipt of an advisory; none today",
     "steer_flag": "--steer enables advisory delivery through the hook or plugin",
-    "protect": "file-tool writes to protected paths are refused before they run",
+    "protect": "file-tool writes to protected paths are refused with a reason before they run",
     "begin_prompt": "the launcher sends the first assignment automatically",
 }
 
@@ -25,7 +25,7 @@ CAPABILITIES = {
         "advisory": "hook",   # additionalContext on an eligible parent hook
         "acknowledgement": None,
         "steer_flag": True,   # --steer turns advisory delivery on
-        "protect": True,      # a PreToolUse refusal; shell commands are not covered
+        "protect": True,      # a PreToolUse refusal; project_lock covers the shell for every client
         "begin_prompt": True,
     },
     "codex": {

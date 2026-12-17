@@ -133,6 +133,18 @@ async function main() {
     await page.getByLabel("What should the coding assistant do?").fill("Preserve the expected value");
     await page.getByLabel("How should it check the work?").fill("python3 -m unittest discover -s tests");
     await page.getByLabel("Run checks when work is handed back").check();
+    await page.getByText("Advanced settings", {exact: true}).click();
+    const live = page.getByLabel("Check edits during the session");
+    assert.equal(await live.isChecked(), false, "Live review is off until the owner asks for it");
+    assert.equal(await live.isDisabled(), true);
+    await page.getByLabel("AI review with Savant").check();
+    await page.getByLabel("Include related conversations").check();
+    assert.equal(await live.isDisabled(), false);
+    if (process.env.EYE_TEST_SHOT) await page.screenshot({path: process.env.EYE_TEST_SHOT, fullPage: true});
+    await page.getByLabel("Include related conversations").uncheck();
+    assert.equal(await live.isDisabled(), true);
+    await page.getByLabel("AI review with Savant").uncheck();
+    await page.getByText("Advanced settings", {exact: true}).click();
     await start.click();
     await page.getByText("Session active", {exact: true}).waitFor();
     assert.equal(fs.readFileSync(clientMarker, "utf8"), path.join(project, ".eye", "watch.sqlite"));

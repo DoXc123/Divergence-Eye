@@ -67,6 +67,7 @@ function readForm() {
     auto_check: get("auto-check").checked,
     remote: get("remote").checked,
     review_history: get("remote").checked && get("review-history").checked,
+    live_review: get("remote").checked && get("review-history").checked && get("live-review").checked,
     steer: get("steer").checked && get("remote").checked && Boolean(state.capabilities?.[get("client").value]?.steer_flag),
     protect: lines("protect"),
     share: lines("share"),
@@ -80,7 +81,7 @@ function fillForm(config) {
   get("planning-client").value = config.planning_client || "subq";
   get("model").value = config.model || "";
   for (const [id, key] of [["measure", "measure"], ["auto-check", "auto_check"], ["remote", "remote"],
-    ["review-history", "review_history"], ["steer", "steer"]]) {
+    ["review-history", "review_history"], ["live-review", "live_review"], ["steer", "steer"]]) {
     get(id).checked = Boolean(config[key]);
   }
   get("share").value = (config.share || []).join("\n");
@@ -129,6 +130,7 @@ function renderControls() {
   get("budget-hint").hidden = !(get("remote").checked && !(budget > 0));
   get("steer-label").hidden = !state.capabilities?.[get("client").value]?.steer_flag;
   get("steer").disabled = state.live;
+  get("live-review").disabled = state.live || !get("remote").checked || !get("review-history").checked;
   get("start-session").disabled = Boolean(working || elsewhere || state.starting);
   get("start-session").textContent = state.starting ? "Opening coding window…" : "Start supervised session";
   get("primary").hidden = !state.live;

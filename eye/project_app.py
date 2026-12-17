@@ -65,7 +65,7 @@ def arguments(commands):
     start.add_argument("--share", type=project_files.scope, action="append", default=[],
                        help="file or directory prefix ending in / allowed in remote reviews. Repeat as needed")
     start.add_argument("--protect", type=project_files.scope, action="append", default=[],
-                       help="flag observed changes to this file or directory prefix")
+                       help="keep this file or directory prefix read-only for the agent, or report changes where that is not possible")
     start.add_argument("--auto-check", action="store_true", help="run approved verification commands on a changed handoff")
     start.add_argument("--audit-sample", action="store_true",
                        help="run a deep audit on every fourth handoff, including apparently clean ones")

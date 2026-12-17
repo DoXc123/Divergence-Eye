@@ -193,7 +193,7 @@ def configuration(data, approved_files=()):
     if not isinstance(model, str) or len(model) > 160 or model and not model.isprintable():
         raise ValueError("Enter a model ID on one line")
     config["model"] = model.strip()
-    for key in ("measure", "steer"):
+    for key in ("measure", "steer", "live_review"):
         value = data.get(key, False)
         if type(value) is not bool:
             raise ValueError(f"Invalid {key} setting")
@@ -202,6 +202,8 @@ def configuration(data, approved_files=()):
         raise ValueError("In-session alerts are unavailable for this coding client")
     if config["steer"] and not config["remote"]:
         raise ValueError("In-session alerts require Savant review")
+    if config["live_review"] and not (config["remote"] and config["review_history"]):
+        raise ValueError("Checking edits during the session requires Savant review and related conversations")
     return config
 
 
@@ -419,6 +421,7 @@ class Board:
             settings = monitor.get("settings", {})
             preferences = {**preferences, **{key: settings[key] for key in
                            ("share", "protect", "remote", "auto_check", "review_history") if key in settings}}
+            preferences["live_review"] = bool(monitor.get("live_review"))
             if monitor.get("client"):
                 preferences["client"] = monitor["client"]
         preferences.setdefault("client", self.client)
@@ -488,7 +491,7 @@ class Board:
                 command.append(f"--replan-finding={data['replan_finding']}")
         for enabled, flag in ((config["remote"], "--remote-review"), (config["auto_check"], "--auto-check"),
                               (config["review_history"], "--review-history"),
-                              (config["steer"], "--steer")):
+                              (config["live_review"], "--live-review"), (config["steer"], "--steer")):
             if enabled:
                 command.append(flag)
         for path in config["protect"]:

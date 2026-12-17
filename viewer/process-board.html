@@ -89,6 +89,8 @@
                 <textarea id="share" rows="3" placeholder="backend/&#10;tests/" spellcheck="false"></textarea>
               </div>
               <label class="toggle"><span>Include related conversations</span><input id="review-history" type="checkbox" role="switch"></label>
+              <label class="toggle"><span>Check edits during the session</span><input id="live-review" type="checkbox" role="switch" aria-describedby="live-review-note"></label>
+              <p id="live-review-note" class="hint">Also sends Savant a redacted copy of this project's recorded prompts and agent replies, not only those about the files under review. Needs related conversations.</p>
               <label id="steer-label" class="toggle"><span>In-session alerts</span><input id="steer" type="checkbox" role="switch"></label>
               <label class="toggle"><span>Save workflow measurements</span><input id="measure" type="checkbox" role="switch"></label>
               <label for="protect">Protect these files or folders</label>

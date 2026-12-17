@@ -681,6 +681,11 @@ class ProjectAppTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "require Savant review"):
             project_board.configuration(dict(settings, client="claude-code", remote=False, share=[]))
         self.assertTrue(project_board.configuration(dict(settings, client="claude-code"))["steer"])
+        settings["client"] = "claude-code"
+        self.assertFalse(project_board.configuration(settings)["live_review"], "off unless it is asked for")
+        with self.assertRaisesRegex(ValueError, "requires Savant review and related conversations"):
+            project_board.configuration(dict(settings, live_review=True))
+        self.assertTrue(project_board.configuration(dict(settings, live_review=True, review_history=True))["live_review"])
         self.assertIn("--plugin-dir", project_app.client_command("claude-code", "claude", False))
         self.assertEqual(project_app.client_command("codex", "codex", True),
                          ["codex", "--no-daemon", project_app.START_PROMPT])
@@ -1317,6 +1322,10 @@ class ProjectAppTest(unittest.TestCase):
             )
             preferences = board.snapshot()["preferences"]
             self.assertTrue(preferences["measure"])
+            live = board.launch(dict(client="claude-code", planning_client="subq", remote=True, review_history=True,
+                                     live_review=True, share=["main.js"], allowance="1"), manual=True)
+        self.assertNotIn("--live-review", command)
+        self.assertIn("--live-review", shlex.split(live))
         argv = shlex.split(command)
         self.assertEqual(argv[argv.index("--project") + 1], str(root))
         self.assertIn("--measure", argv)
