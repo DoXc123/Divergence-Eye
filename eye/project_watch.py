@@ -541,6 +541,8 @@ class Supervisor:
         for path in batch:
             if path not in result.content:
                 coverage[path] = "metadata only"
+        if result.withdrawn:
+            job["withdrawn"] = (job.get("withdrawn", []) + result.withdrawn)[-30:]
         job["budget"] = result.budget
         deferred = (result.budget or {}).get("deferred") or []
         if deferred:
@@ -555,7 +557,9 @@ class Supervisor:
         self.reviewed = dict(revision=revision, at=mission.now(), paths=len(result.content),
                              metadata_only=len(result.metadata_only), warnings=len(result.findings))
         self.review_message = (f"Last review received content for {len(result.content)} path(s), "
-                               f"metadata only for {len(result.metadata_only)} and proposed {len(result.findings)} finding(s)")
+                               f"metadata only for {len(result.metadata_only)} and proposed {len(result.findings)} finding(s)"
+                               + (f", after withdrawing {len(result.withdrawn)} on a second look"
+                                  if result.withdrawn else ""))
         project_measure.record(self.folder, "review", revision=revision, job=job["id"], outcome="published",
                                seconds=elapsed, paths_reviewed=len(result.content), paths_with_content=len(result.content),
                                paths_metadata_only=len(result.metadata_only), findings=len(result.findings),

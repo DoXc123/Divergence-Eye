@@ -212,6 +212,9 @@ class ProjectAppTest(unittest.TestCase):
                 return Reply(text="", tool_calls=tuple(
                     ToolCall(str(index), "read_file", '{"path":"main.js"}') for index in range(5)))
             self.assertIsNone(options["tools"])
+            if len(calls) == 3:
+                self.assertEqual(options["response_format"], project_review.VERDICT_FORMAT)
+                raise ValueError("No answer, so the finding stays")
             self.assertEqual(options["response_format"], project_review.FINDING_FORMAT)
             packet = json.loads(messages[1]["content"])
             source = next(item for item in packet["evidence"] if item["kind"] == "working tree")
@@ -222,6 +225,31 @@ class ProjectAppTest(unittest.TestCase):
         fake.supports_response_format = True
         outcome = project_review.review(self.root, self.plan, after, changed, ["main.js"], fake)
         self.assertEqual([item["path"] for item in outcome.findings], ["main.js"])
+        self.assertEqual((len(calls), outcome.withdrawn), (3, []))
+
+    def test_a_second_look_withdraws_only_what_it_answers_clearly(self):
+        before = project_files.snapshot(self.root, {})
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        after = project_files.snapshot(self.root, before)
+        changed = project_files.changes(before, after)
+        for verdict, kept in (("breaks", 1), ("follows", 0), ("unproven", 0), ("other", 1), (None, 1)):
+            def fake(messages, **options):
+                packet = json.loads(messages[1]["content"])
+                if options.get("response_format") == project_review.VERDICT_FORMAT:
+                    self.assertEqual(packet["claims"][0]["rule"], "C1")
+                    self.assertIn("foreign", packet["code"][0]["text"])
+                    self.assertIn("C1", packet["approved_obligations"])
+                    rows = [dict(claim=1, does="Exports foreign.", case="", verdict=verdict)] if verdict else []
+                    return Reply(text=json.dumps(dict(verdicts=rows)))
+                source = next(item for item in packet["evidence"] if item["kind"] == "working tree")
+                return Reply(text=json.dumps(dict(findings=[
+                    dict(rule="C1", evidence=source["id"], quote="foreign", message="Wrong region.")])))
+
+            fake.supports_response_format = True
+            result = project_review.review(self.root, self.plan, after, changed, ["main.js"], fake)
+            self.assertEqual((len(result.findings), len(result.withdrawn)), (kept, 1 - kept), verdict)
+            if not kept:
+                self.assertEqual(result.withdrawn[0]["reason"], "Exports foreign.")
 
     def test_review_stales_if_repository_changes_during_request(self):
         monitor = project_watch.Supervisor(self.root, allowed=["*"])
@@ -685,7 +713,8 @@ class ProjectAppTest(unittest.TestCase):
         self.assertFalse(project_board.configuration(settings)["live_review"], "off unless it is asked for")
         with self.assertRaisesRegex(ValueError, "requires Savant review and related conversations"):
             project_board.configuration(dict(settings, live_review=True))
-        self.assertTrue(project_board.configuration(dict(settings, live_review=True, review_history=True))["live_review"])
+        live = project_board.configuration(dict(settings, live_review=True, review_history=True))
+        self.assertTrue(live["live_review"])
         self.assertIn("--plugin-dir", project_app.client_command("claude-code", "claude", False))
         self.assertEqual(project_app.client_command("codex", "codex", True),
                          ["codex", "--no-daemon", project_app.START_PROMPT])
