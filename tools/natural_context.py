@@ -20,7 +20,7 @@ from pathlib import Path
 import sqlite3
 import time
 
-from eye import mission, project_files
+from eye import mission, project_files, project_reopen
 from eye.contract import api_tokens
 from tools import context_sweep
 from tools import long_watch as study
@@ -60,6 +60,16 @@ def allowed(root):
     return (status.get("settings") or {}).get("share") or []
 
 
+def consent(root):
+    """Sending needs the owner's current sharing choice, not the one in force at freeze time."""
+    try:
+        settings = json.loads((Path(root) / ".eye/status.json").read_text()).get("settings") or {}
+    except (OSError, ValueError):
+        settings = {}
+    if settings.get("remote") is not True or not settings.get("share"):
+        raise ValueError("Turn on remote review and choose what to share before sending")
+
+
 def relative(root, name):
     path = Path(name)
     if path.is_absolute():
@@ -85,16 +95,20 @@ def history(root, scopes=None):
             if not isinstance(inputs, dict):
                 continue
             name = relative(root, inputs.get("file_path") or inputs.get("path") or "")
-            if not name or not project_files.shareable(name, scopes):
+            named = [relative(root, path) for path in project_reopen._paths(data)]
+            if not name or not all(project_files.shareable(path, scopes) for path in [name, *named]):
                 continue
             rows.append(dict(seq=seq, event=event.get("event"), agent=event.get("agent"),
                              session=event.get("session"), data=data))
     return rows
 
 
-def files(root):
+def files(root, scopes=None):
+    """Shared paths only. The study never lists the rest of the project."""
+    scopes = allowed(root) if scopes is None else scopes
     raw = project_files.git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard").stdout
-    return sorted({os.fsdecode(item) for item in raw.split(b"\0") if item and project_files.valid_path(os.fsdecode(item))})
+    return sorted({name for item in raw.split(b"\0") if item
+                   and project_files.shareable(name := os.fsdecode(item), scopes)})
 
 
 def render(rows):
@@ -130,6 +144,7 @@ def plan(root):
 
 
 def send(root, cases, directory):
+    consent(root)
     key = os.getenv("SUBQ_API_KEY") or Path("~/.config/subq/key").expanduser().read_text().strip()
     rows, paths = history(root), files(root)
     with mission.project(root) as project:
@@ -141,6 +156,7 @@ def send(root, cases, directory):
             return
         body = packet(root, rows, item["arm"], approved, paths)
         check(study.digest(body) == item["request"], "changed request")
+        consent(root)
         record = request(key, body, time.monotonic())
         record.update(model=study.MODEL, cap=OUTPUT, rows=item["events"])
         output.write_text(json.dumps(record, indent=2) + "\n")
