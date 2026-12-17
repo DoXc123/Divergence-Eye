@@ -1,6 +1,7 @@
 import argparse
-from contextlib import nullcontext
+from contextlib import nullcontext, redirect_stdout
 from http.client import IncompleteRead
+import io
 import json
 import os
 from pathlib import Path
@@ -374,6 +375,9 @@ class ProjectAppTest(unittest.TestCase):
         review = next(row for row in records if row["kind"] == "review")
         self.assertEqual(review["outcome"], "published")
         self.assertGreaterEqual(review["oldest_change_to_finding_s"], 0)
+        (self.root / "unrelated.js").write_text("export const other = 1;\n", encoding="utf-8")
+        monitor.scan()
+        self.assertEqual(monitor.latest["findings"][0]["status"], "Active")
 
     def test_opted_in_review_cites_only_conversation_linked_to_the_candidate(self):
         database = self.folder / "watch.sqlite"
@@ -750,6 +754,10 @@ class ProjectAppTest(unittest.TestCase):
         monitor.add_finding(dict(rule="C1", path="main.js", message="Check region", quote="local",
                                  evidence="working tree", events=[dict(id=2, session="fixture")]),
                             {"main.js": project_files.identity(monitor.files["main.js"])}, state["plan_hash"])
+        monitor.dismissed = [monitor.findings[0]["id"]]
+        monitor.publish(state, "Watching")
+        self.assertIsNone(project_advice.take(self.root, database, "fixture"), "a dismissed note is not sent on")
+        monitor.dismissed = []
         monitor.publish(state, "Watching")
         self.assertIn("main.js", project_advice.take(self.root, database, "fixture"))
         self.assertIsNone(project_advice.take(self.root, database, "fixture"))
@@ -1078,6 +1086,111 @@ class ProjectAppTest(unittest.TestCase):
                 self.assertEqual(project_app.monitor_status(path)["health"], "Watching")
             self.assertEqual(project_app.monitor_status(path)["health"], "Stale")
 
+    def test_cockpit_client_argument_preselects_over_a_saved_preference(self):
+        with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "host-state")):
+            board = project_board.Board(self.root, "codex", None)
+            board.save_preferences(dict(client="codex"))
+            board = project_board.Board(self.root, "opencode", None)
+            self.assertEqual(board.snapshot()["preferences"]["client"], "opencode")
+            board.save_preferences(dict(client="claude-code"))
+            self.assertEqual(board.snapshot()["preferences"]["client"], "claude-code")
+
+    def test_open_builds_start_command_from_cockpit_preferences(self):
+        preferences = dict(client="opencode", planning_client="codex", measure=False, remote=True,
+                           share=["src/"], review_history=True, auto_check=True, steer=True, protect=["config/"])
+        argv = project_app.open_start_argv(self.root, "opencode", preferences)
+        self.assertEqual(argv[:5], ["start", "--project", str(self.root), "--client", "opencode"])
+        self.assertEqual(argv[argv.index("--planning-client") + 1], "codex")
+        for flag in ("--no-measure", "--remote-review", "--share=src/", "--review-history",
+                     "--auto-check", "--protect=config/"):
+            self.assertIn(flag, argv)
+        self.assertIn("--steer", argv)
+        self.assertNotIn("--steer", project_app.open_start_argv(self.root, "codex", preferences))
+
+    def test_open_uses_only_installed_clients(self):
+        with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "host-state")), \
+                patch.object(project_app.shutil, "which",
+                             side_effect=lambda name: "/bin/" + name if name == "opencode" else None):
+            self.assertEqual(project_app.choose_client(self.root, "opencode"), "opencode")
+            self.assertEqual(project_app.choose_client(self.root, None), "opencode")
+            with self.assertRaisesRegex(ValueError, "Install codex"):
+                project_app.choose_client(self.root, "codex")
+
+    def test_stale_reason_names_a_changed_workspace_file(self):
+        with mission.project(self.root) as project:
+            self.assertTrue(project.check("export")[0])
+        (self.root / "unrelated.js").write_text("export const other = 1;\n", encoding="utf-8")
+        with mission.project(self.root) as project:
+            reason = mission.task(project.snapshot(), "export")["reason"]
+        self.assertIn("unrelated.js", reason)
+
+    def test_cockpit_dismiss_merges_review_note_requests(self):
+        board = project_board.Board(self.root, "codex", None)
+        board.dismiss({"finding": "F-" + "a" * 12})
+        board.dismiss({"finding": "F-" + "b" * 12})
+        request = project_watch.read_json(self.folder / "dismiss-request.json")
+        self.assertEqual(request["findings"], ["F-" + "a" * 12, "F-" + "b" * 12])
+        with self.assertRaisesRegex(ValueError, "Choose a review note"):
+            board.dismiss({"finding": "nope"})
+
+    def test_dismissed_finding_stops_counting_as_active(self):
+        def fake(messages, **opts):
+            packet = json.loads(messages[-1]["content"])
+            evidence = next(item for item in packet["evidence"] if item["kind"] == "working tree")
+            return Reply(text=json.dumps(dict(findings=[
+                dict(rule="C1", evidence=evidence["id"], quote="'foreign'", message="Changed the region."),
+            ])))
+
+        monitor = project_watch.Supervisor(self.root, allowed=["main.js"], client=fake)
+        monitor.scan()
+        self.path.write_text("export const region = 'foreign';\n", encoding="utf-8")
+        monitor.scan()
+        result = monitor.messages.get(timeout=5)
+        monitor.messages.put(result)
+        monitor.scan()
+        [finding] = monitor.latest["findings"]
+        self.assertEqual(finding["status"], "Active")
+        project_watch.save_json(monitor.dismiss_path, dict(id="request", findings=[finding["id"]]))
+        monitor.scan()
+        self.assertEqual(monitor.latest["findings"][0]["status"], "Dismissed")
+
+    def test_plan_can_opt_out_of_the_whole_workspace_fingerprint(self):
+        with mission.project(self.root) as project:
+            plan = dict(project.plan(), version=2,
+                        policy=dict(project.plan()["policy"], workspace_check=False))
+            project.approve(plan, mission.digest(plan))
+            self.assertTrue(project.check("export")[0])
+            (self.root / "another.js").write_text("export const other = 1;\n", encoding="utf-8")
+            self.assertEqual(mission.task(project.snapshot(), "export")["status"], "verified")
+            with self.assertRaisesRegex(ValueError, "workspace_check"):
+                plan = dict(plan, version=3, policy=dict(plan["policy"], workspace_check="no"))
+                project.approve(plan, mission.digest(plan))
+
+    def test_plan_drift_names_missing_files_and_close_matches(self):
+        (self.root / "src").mkdir()
+        (self.root / "src/missing.py").write_text("value = 1\n", encoding="utf-8")
+        plan = dict(self.plan, milestones=[dict(self.plan["milestones"][0],
+                                               files=["main.js", "missing.py"])])
+        [missing] = project_board.plan_missing(self.root, plan)
+        self.assertEqual(missing["path"], "missing.py")
+        self.assertIn("src/missing.py", missing["similar"])
+
+    def test_second_cockpit_reuses_the_running_url(self):
+        with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "host-state")):
+            first = project_board.cockpit_guard(self.root)
+            try:
+                folder = project_settings.home() / "cockpit"
+                url = folder / f"{mission.digest(str(self.root))}.cockpit.url"
+                mission.atomic(url, "http://127.0.0.1:1234/#token\n")
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    self.assertIsNone(project_board.cockpit_guard(self.root))
+                self.assertIn("http://127.0.0.1:1234/#token", output.getvalue())
+            finally:
+                first.close()
+            second = project_board.cockpit_guard(self.root)
+            second.close()
+
     def test_cockpit_applies_live_settings_and_revokes_inflight_scope(self):
         sent, release = threading.Event(), threading.Event()
         self.addCleanup(release.set)
@@ -1215,9 +1328,13 @@ class ProjectAppTest(unittest.TestCase):
         target = self.root / ".opencode/plugins/divergence-eye.js"
         source = mission.ROOT / "plugins/opencode/divergence-eye.js"
         self.assertEqual(target.read_text(encoding="utf-8"), source.read_text(encoding="utf-8"))
+        settings = json.loads(target.with_name("divergence-eye.json").read_text(encoding="utf-8"))
+        self.assertEqual(settings, dict(workspace=str(self.root), state=str(self.root / ".eye/watch.sqlite"),
+                                        repo=str(mission.ROOT), python=sys.executable, steer=False))
         project_app.opencode_setup(self.root)
-        exclude = (self.root / ".git/info/exclude").read_text(encoding="utf-8")
-        self.assertEqual(exclude.count("/.opencode/plugins/divergence-eye.js"), 1)
+        exclude = (self.root / ".git/info/exclude").read_text(encoding="utf-8").splitlines()
+        for name in ("divergence-eye.js", "divergence-eye.json"):
+            self.assertEqual(exclude.count(f"/.opencode/plugins/{name}"), 1)
         self.assertEqual(project_app.client_command("opencode", "/bin/opencode", True), ["/bin/opencode"])
 
     def test_setup_without_planning_service_saves_an_approved_check(self):

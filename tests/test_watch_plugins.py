@@ -6,8 +6,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
+from eye import watch_capture
 from eye.claude_watch import capture as capture_claude
 from eye.codex_watch import EVENTS
 from eye.opencode_watch import capture as capture_opencode
@@ -16,6 +18,28 @@ from eye.watch_feed import journal, read_events
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+OPENCODE_PLUGIN_HARNESS = r"""
+import { pathToFileURL } from "node:url"
+const [plugin, directory] = process.argv.slice(2)
+const hooks = {}
+const ctx = {
+  location: { directory },
+  session: {
+    hook: async (name, callback) => { hooks[`session:${name}`] = callback },
+    prompt: async () => {},
+  },
+  tool: { hook: async (name, callback) => { hooks[`tool:${name}`] = callback } },
+  event: { subscribe: async function* () {} },
+}
+const module = await import(pathToFileURL(plugin).href)
+await module.default.setup(ctx)
+await hooks["session:prompt"]({sessionID: "ses_test", messageID: "msg_1", prompt: {text: "Fix it."}})
+await hooks["tool:execute.before"]({sessionID: "ses_test", messageID: "msg_1", tool: "edit", id: "call_1",
+  input: {path: "main.py"}})
+await new Promise(resolve => setTimeout(resolve, 1500))
+console.log("opencode plugin harness ok")
+"""
 
 
 class WatchPluginsTest(unittest.TestCase):
@@ -111,6 +135,111 @@ class WatchPluginsTest(unittest.TestCase):
         change = {"seq": 3, "file": sha256(b"bye\n").hexdigest()}
         event = {"seq": 3, "data": {"tool_name": "edit", "tool_input": {"newString": "bye", "oldString": "hi"}}}
         self.assertTrue(matches(event, change, self.workspace, "main.py"))
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def run_opencode_plugin(self, heartbeat, fake=False):
+        plugin = self.workspace / ".opencode/plugins/divergence-eye.js"
+        plugin.parent.mkdir(parents=True)
+        shutil.copy(ROOT / "plugins/opencode/divergence-eye.js", plugin)
+        (self.workspace / ".eye").mkdir()
+        (self.workspace / ".eye/status.json").write_text(json.dumps(dict(health="Watching", heartbeat=heartbeat)))
+        captured = ""
+        with tempfile.TemporaryDirectory() as folder:
+            python = sys.executable
+            env = {name: value for name, value in os.environ.items() if not name.startswith("DIVERGENCE_EYE_")}
+            if fake:
+                python = str(Path(folder) / "fake-python")
+                Path(python).write_text('#!/bin/sh\ncat >> "$OPENCODE_CAPTURE_LOG"\n'
+                                        'printf "\\n" >> "$OPENCODE_CAPTURE_LOG"\n', encoding="utf-8")
+                Path(python).chmod(0o700)
+                log = Path(folder) / "captures.jsonl"
+                env["OPENCODE_CAPTURE_LOG"] = str(log)
+            plugin.with_name("divergence-eye.json").write_text(json.dumps(dict(
+                workspace=str(self.workspace), state=str(self.db), repo=str(ROOT), python=python)))
+            harness = Path(folder) / "opencode-plugin.mjs"
+            harness.write_text(OPENCODE_PLUGIN_HARNESS)
+            result = subprocess.run(["node", str(harness), str(plugin), str(self.workspace)],
+                                    env=env, capture_output=True, text=True, timeout=30)
+            if fake:
+                captured = log.read_text(encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("opencode plugin harness ok", result.stdout)
+        return captured
+
+    def test_opencode_plugin_reads_project_settings_without_launcher_environment(self):
+        self.run_opencode_plugin(time.time())
+        self.assertEqual([row["event"] for row in self.events()], ["UserPromptSubmit", "PreToolUse"])
+
+    def test_opencode_plugin_batches_events_into_one_collector(self):
+        captured = self.run_opencode_plugin(time.time(), fake=True)
+        lines = [line for line in captured.splitlines() if line.strip()]
+        self.assertEqual(len(lines), 1, captured)
+        self.assertEqual([item["hook_event_name"] for item in json.loads(lines[0])],
+                         ["UserPromptSubmit", "PreToolUse"])
+
+    def test_opencode_plugin_stays_idle_without_a_live_supervisor(self):
+        self.run_opencode_plugin(time.time() - 120)
+        self.assertFalse(self.db.exists())
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_opencode_plugin_records_an_edit_before_it_asks_for_advice(self):
+        """Through the settings file, as on a shared server, with and without --steer."""
+        plugin = self.workspace / ".opencode/plugins/divergence-eye.js"
+        plugin.parent.mkdir(parents=True)
+        shutil.copy(ROOT / "plugins/opencode/divergence-eye.js", plugin)
+        (self.workspace / ".eye").mkdir()
+        (self.workspace / ".eye/status.json").write_text(json.dumps(dict(health="Watching", heartbeat=time.time())))
+        harness = self.workspace / "steer.mjs"
+        harness.write_text(OPENCODE_PLUGIN_HARNESS.replace("prompt: async () => {},",
+                                                           "prompt: async (sent) => console.log(`SENT ${sent.text}`),")
+                           .replace("await new Promise", """const big = "x".repeat(700_000)
+for (const id of ["call_1", "call_2", "call_3", "call_4"])
+  await hooks["tool:execute.after"]({sessionID: "ses_test", messageID: "msg_1", tool: "edit", id, status: "completed",
+    input: {path: "main.py"}, result: big})
+await new Promise""", 1))
+        log, fake = self.workspace / "calls.log", self.workspace / "fake-python"
+        fake.write_text(f"""#!/bin/sh
+case "$2" in
+  *advice.py) echo advice >> '{log}'; echo "Divergence-Eye advice $DIVERGENCE_EYE_PROJECT_STEER" ;;
+  *) printf 'capture %s\\n' "$(wc -c)" >> '{log}' ;;
+esac
+""", encoding="utf-8")
+        fake.chmod(0o700)
+        env = {name: value for name, value in os.environ.items() if not name.startswith("DIVERGENCE_EYE_")}
+        for steer in (True, False):
+            log.write_text("")
+            plugin.with_name("divergence-eye.json").write_text(json.dumps(dict(
+                workspace=str(self.workspace), state=str(self.db), repo=str(ROOT), python=str(fake), steer=steer)))
+            result = subprocess.run(["node", str(harness), str(plugin), str(self.workspace)], env=env,
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            calls = log.read_text().split("\n")[:-1]
+            sizes = [int(line.split()[1]) for line in calls if line.startswith("capture")]
+            self.assertGreater(sum(sizes), 2_800_000)
+            self.assertTrue(all(size < watch_capture.HOOK_LIMIT for size in sizes), sizes)
+            self.assertEqual("SENT Divergence-Eye advice 1" in result.stdout, steer)
+            if steer:
+                self.assertEqual(calls[-1], "advice")
+                self.assertLess(calls.count("advice"), 4)
+            else:
+                self.assertNotIn("advice", calls)
+
+    def test_one_bad_event_does_not_drop_the_rest_of_its_batch(self):
+        envelope = {"cwd": str(self.workspace), "session_id": "ses_batch"}
+        payloads = [["not an event"], {**envelope, "hook_event_name": "Stop", "prompt_id": "msg_1"}]
+        result = subprocess.run([sys.executable, "-B", str(ROOT / "plugins/opencode/capture.py")], env=self.env,
+                                input=json.dumps(payloads), capture_output=True, text=True, timeout=10)
+        self.assertEqual([row["event"] for row in self.events()], ["Stop"], result.stderr)
+
+    def test_opencode_capture_records_a_batch(self):
+        script = ROOT / "plugins/opencode/capture.py"
+        envelope = {"cwd": str(self.workspace), "session_id": "ses_batch"}
+        payloads = [{**envelope, "hook_event_name": "UserPromptSubmit", "prompt": "One", "prompt_id": "msg_1"},
+                    {**envelope, "hook_event_name": "Stop", "prompt_id": "msg_1"}]
+        result = subprocess.run([sys.executable, "-B", str(script)], env=self.env,
+                                input=json.dumps(payloads), capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([row["event"] for row in self.events()], ["UserPromptSubmit", "Stop"])
 
     def test_opencode_advice_helper_is_silent_without_a_finding(self):
         script = ROOT / "plugins/opencode/advice.py"

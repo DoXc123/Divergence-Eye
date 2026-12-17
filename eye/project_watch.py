@@ -32,6 +32,16 @@ FINDINGS_KEPT = 120
 SESSION_IDLE_SECONDS = 1800  # A quieter session no longer holds its unfinished changes.
 
 
+def finding_key(row):
+    return (row["rule"], row["path"], row.get("message"), row.get("quote"), bool(row.get("live")))
+
+
+def finding_id(key):
+    """Follow the finding itself, not the review attempt, so a repair, a receipt and a recheck name one row."""
+    rule, path, message, quote, live = key
+    return "F-" + mission.digest(dict(rule=rule, path=path, message=message, quote=quote, live=live))[:12]
+
+
 def read_json(path, default=None):
     if path.is_symlink():
         raise ValueError(f"Use a local file for {path.name}")
@@ -211,6 +221,9 @@ class Supervisor:
         self.cursor = saved.get("cursor", 0)
         self.revision = saved.get("revision")
         self.request = saved.get("request")
+        self.dismiss_path = self.folder / "dismiss-request.json"
+        self.dismiss_request = saved.get("dismiss_request")
+        self.dismissed = saved.get("dismissed", [])
         dirty = saved.get("dirty") or {}
         self.dirty = dict(dirty) if isinstance(dirty, dict) else {path: [] for path in dirty}
         self.sessions = saved.get("sessions", {})
@@ -257,7 +270,8 @@ class Supervisor:
         save_json(self.path, dict(files=self.files, hidden=self.hidden, pending=self.pending, changes=self.history,
                                  findings=self.findings, cursor=self.cursor, revision=self.revision,
                                  request=self.request, dirty=self.dirty, coverage=self.coverage,
-                                 sessions=self.sessions,
+                                 sessions=self.sessions, dismissed=self.dismissed,
+                                 dismiss_request=self.dismiss_request,
                                  live=self.live.save() if self.live else {},
                                  reviewed=self.reviewed, jobs=self.jobs, handoffs=self.handoffs,
                                  handoffs_archived=self.handoffs_archived, archived_last=self.archived_last))
@@ -309,7 +323,8 @@ class Supervisor:
 
     def audit_reason(self, paths, plan_hash, plan=None):
         """Only a named risk or an explicit sample turns a handoff into deep work."""
-        if any(row.get("revision") == plan_hash and row.get("path") in paths for row in self.findings):
+        if any(row.get("revision") == plan_hash and row.get("path") in paths and row.get("id") not in self.dismissed
+               for row in self.findings):
             return "unresolved finding at handoff"
         if set(paths) & set(self.protected):
             return "protected path changed"
@@ -387,13 +402,8 @@ class Supervisor:
 
     def add_finding(self, finding, guard, plan_hash):
         key = (finding["rule"], finding["path"], finding.get("message"), finding.get("quote"), bool(finding.get("live")))
-        # The ID follows the finding itself, not the review attempt or revision,
-        # so a repair brief, delivery receipt and later recheck can name one row.
-        ident = "F-" + mission.digest(dict(rule=key[0], path=key[1], message=key[2],
-                                          quote=key[3], live=key[4]))[:12]
-        self.findings = [row for row in self.findings if
-                         (row["rule"], row["path"], row.get("message"), row.get("quote"), bool(row.get("live"))) != key]
-        self.findings.append(dict(finding, id=ident, guard=guard, revision=plan_hash, at=mission.now()))
+        self.findings = [row for row in self.findings if finding_key(row) != key]
+        self.findings.append(dict(finding, id=finding_id(key), guard=guard, revision=plan_hash, at=mission.now()))
 
     def review_candidates(self, plan_hash, job=None):
         paths = (job["paths"] if job and (job["handoff"] is not None or job.get("split"))
@@ -1032,6 +1042,11 @@ class Supervisor:
             oldest = max(self.sessions.values()) - SESSION_IDLE_SECONDS
             self.sessions = {name: when for name, when in self.sessions.items() if when >= oldest}
         self.handle_request(plan_hash, plan)
+        request = read_json(self.dismiss_path)
+        if request and request.get("id") != self.dismiss_request:
+            self.dismiss_request = request.get("id")
+            self.dismissed = list(dict.fromkeys([*self.dismissed, *request.get("findings", [])]))[-200:]
+            self.persist()
         self.capture_count += len(events)
         gaps = sum(event["event"] == "CaptureGap" for event in events)
         self.capture_gaps += gaps
@@ -1068,8 +1083,9 @@ class Supervisor:
                 expected != project_files.identity(observed.get(path)) for path, expected in guard.items()))
             if row.get("live"):
                 stale |= not self.live or not self.live.current(row)
-            visible.append(dict({k: v for k, v in row.items() if k != "guard"},
-                                status="Stale" if stale else "Active"))
+            identity = row.get("id") or finding_id(finding_key(row))
+            status = "Dismissed" if identity in self.dismissed else "Stale" if stale else "Active"
+            visible.append(dict({k: v for k, v in row.items() if k != "guard"}, id=identity, status=status))
         capture = (f"{self.capture_count} hook events this run" if self.capture_count
                    else "No client hooks captured this run")
         if self.capture_gaps:

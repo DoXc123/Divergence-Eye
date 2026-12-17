@@ -1,7 +1,10 @@
 """Run the private browser process board for locally supervised projects."""
 from argparse import ArgumentTypeError
+from contextlib import contextmanager
 from hmac import compare_digest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import difflib
+import fcntl
 import json
 import os
 from pathlib import Path, PureWindowsPath
@@ -158,6 +161,20 @@ def plan_scope(plan):
     return sorted(path for path in paths if project_app.source_file(path))
 
 
+def plan_missing(root, plan):
+    """Name plan paths that are absent, with close workspace matches for a rename."""
+    paths = {path for step in plan["milestones"]
+             for path in step["files"] + step["checks"] + [name for command in step["commands"] for name in command["inputs"]]}
+    absent = sorted(path for path in paths
+                    if (root / path).is_symlink() or not (root / path).is_file())
+    if not absent:
+        return []
+    listed = project_files.git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard").stdout
+    existing = [os.fsdecode(path) for path in listed.split(b"\0") if path]
+    return [dict(path=path, similar=difflib.get_close_matches(path, existing, n=2, cutoff=0.6))
+            for path in absent]
+
+
 def suggested_check(root):
     package = root / "package.json"
     try:
@@ -212,6 +229,9 @@ class Board:
         self.root = None
         self.client = client or next((name for name, executable in reversed(project_app.CLIENTS.items())
                                       if shutil.which(executable)), "codex")
+        # An explicit --client preselects the client for this window. It stays in
+        # front of saved preferences until the user saves a choice in the cockpit.
+        self.client_override = client
         self.terminal = terminal
         self.launching = None
         self.launch_error = None
@@ -272,6 +292,7 @@ class Board:
                     return dict(version=plan["version"], revision=revision,
                                 review_files=len(plan_scope(plan)), outcomes=plan.get("outcomes", []),
                                 register=register.summary(view),
+                                missing=plan_missing(self.root, plan),
                                 **mission_control.accounting(project, plan))
         return None
 
@@ -425,6 +446,8 @@ class Board:
             if monitor.get("client"):
                 preferences["client"] = monitor["client"]
         preferences.setdefault("client", self.client)
+        if self.client_override:
+            preferences["client"] = self.client_override
         preferences.setdefault("planning_client", self.planning_client)
         if live or "measure" not in preferences:
             preferences["measure"] = project_measure.enabled(self.root / ".eye")
@@ -448,6 +471,7 @@ class Board:
 
     def save_preferences(self, config):
         project_watch.save_json(project_settings.preferences_path(self.root), config)
+        self.client_override = None
 
     def launch(self, data, *, manual=False):
         active = project_app.active_workspace()
@@ -609,6 +633,15 @@ class Board:
         project_measure.set_enabled(folder, config["measure"])
         self.save_preferences(config)
 
+    def dismiss(self, data):
+        finding = data.get("finding")
+        if not isinstance(finding, str) or not re.fullmatch(r"F-[0-9a-f]{12}", finding):
+            raise ValueError("Choose a review note to dismiss")
+        path = self.root / ".eye/dismiss-request.json"
+        current = project_watch.read_json(path, default={}) or {}
+        findings = list(dict.fromkeys([*(current.get("findings") or []), finding]))
+        project_watch.save_json(path, dict(id=uuid4().hex, findings=findings))
+
     def acceptance(self, data):
         if not self.plan():
             raise ValueError("Approve a plan before recording acceptance")
@@ -659,7 +692,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; form-action 'none'")
         self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            # The browser tab or poll closed while the response was in flight.
+            self.close_connection = True
 
     def send_json(self, status, body):
         self.send_body(status, json.dumps(body, ensure_ascii=True).encode(), "application/json")
@@ -732,7 +769,8 @@ class Handler(BaseHTTPRequestHandler):
         actions = {"/api/launch": board.launch, "/api/stop": board.stop, "/api/settings": board.apply,
                    "/api/allowance": board.allowance, "/api/acceptance": board.acceptance,
                    "/api/repair": board.repair, "/api/proposal": board.proposal,
-                   "/api/register": board.register, "/api/finding": board.finding}
+                   "/api/register": board.register, "/api/finding": board.finding,
+                   "/api/dismiss": board.dismiss}
         if self.path == "/api/review":
             return project_app.queue_review(board.root, audit=bool(data.get("audit")))
         if self.path == "/api/focus":
@@ -744,20 +782,79 @@ class Handler(BaseHTTPRequestHandler):
         actions[self.path](data)
 
 
+def cockpit_guard(root):
+    """Hold one cockpit per project, or print the URL of the one already running."""
+    folder = project_settings.home() / "cockpit"
+    folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+    key = mission.digest(str(root))
+    path = folder / f"{key}.cockpit.lock"
+    handle = os.fdopen(os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600), "r+", encoding="utf-8")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        handle.close()
+        try:
+            existing = (folder / f"{key}.cockpit.url").read_text(encoding="utf-8").strip()
+        except OSError:
+            existing = ""
+        if existing:
+            print(f"Divergence-Eye cockpit {existing} (already running)", flush=True)
+            return None
+        raise ValueError(f"A cockpit for {root} is already running. Close it before starting another.") from None
+    handle.seek(0)
+    handle.truncate()
+    handle.write(f"{os.getpid()}\n")
+    handle.flush()
+    return handle
+
+
+@contextmanager
+def serving(board, *, open=True):
+    """Serve the cockpit on a loopback port until the caller leaves the block."""
+    guard = url_path = None
+    if board.root:
+        guard = cockpit_guard(board.root)
+        if guard is None:
+            yield None
+            return
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = None
+    try:
+        server.board = board
+        token = secrets.token_urlsafe(32)
+        server.token = token.encode()
+        server.origin = f"http://127.0.0.1:{server.server_port}"
+        url = f"{server.origin}/#{token}"
+        if board.root:
+            url_path = project_settings.home() / "cockpit" / f"{mission.digest(str(board.root))}.cockpit.url"
+            mission.atomic(url_path, url + "\n")
+        thread = threading.Thread(target=server.serve_forever, daemon=True, name="Divergence-Eye cockpit")
+        thread.start()
+        print(f"Divergence-Eye cockpit {url}", flush=True)
+        if open:
+            threading.Thread(target=open_browser, args=(url,), daemon=True).start()
+        yield url
+    finally:
+        if thread:
+            server.shutdown()
+        server.server_close()
+        if thread:
+            thread.join(timeout=5)
+        if url_path:
+            url_path.unlink(missing_ok=True)
+        if guard:
+            guard.close()
+
+
 def run(args, parser):
     try:
         board = Board(args.project or project_app.active_workspace(), args.client,
                       shlex.split(args.terminal) if args.terminal else None)
-        with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
-            server.board = board
-            token = secrets.token_urlsafe(32)
-            server.token = token.encode()
-            server.origin = f"http://127.0.0.1:{server.server_port}"
-            url = f"{server.origin}/#{token}"
-            print(f"Divergence-Eye cockpit {url}", flush=True)
-            if not args.no_open:
-                threading.Thread(target=open_browser, args=(url,), daemon=True).start()
-            server.serve_forever()
+        with serving(board, open=not args.no_open) as url:
+            if url is None:
+                return 0
+            while True:
+                time.sleep(3600)
     except KeyboardInterrupt:
         return 0
     except (ValueError, OSError) as error:

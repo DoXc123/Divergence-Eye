@@ -1,5 +1,6 @@
 """Regression cases for evidence, steering and project continuity."""
 from copy import deepcopy
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -100,6 +101,28 @@ class MissionChecks(unittest.TestCase):
         self.assertEqual(executed, [dict(check="tests/test_start.py")])
         commands.assert_called_once_with(self.root, step["commands"], executed=executed)
         self.assertEqual(self.states()["start"], "verified")
+
+    def test_project_virtualenv_is_on_the_check_path(self):
+        scripts = self.root / ".venv" / ("Scripts" if os.name == "nt" else "bin")
+        scripts.mkdir(parents=True)
+        env = mission.check_env(self.root)
+        self.assertEqual(env["PATH"].split(os.pathsep)[0], str(scripts))
+        self.assertEqual(env["VIRTUAL_ENV"], str(self.root / ".venv"))
+        self.assertNotIn("SUBQ_API_KEY", mission.check_env(self.root))
+
+    @unittest.skipIf(os.name == "nt", "uses a POSIX executable")
+    def test_check_command_finds_the_project_virtualenv_tool(self):
+        scripts = self.root / ".venv" / "bin"
+        scripts.mkdir(parents=True)
+        tool = scripts / "project-tool"
+        tool.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        tool.chmod(0o700)
+        self.assertEqual(mission.run_commands(self.root, [dict(argv=["project-tool"], inputs=[])])[0], True)
+
+    def test_missing_check_executable_is_named(self):
+        ok, reason = mission.run_commands(self.root, [dict(argv=["eye-no-such-command"], inputs=[])])
+        self.assertFalse(ok)
+        self.assertIn("eye-no-such-command was not found", reason)
 
     def test_reject_unobserved_files_and_symlinks(self):
         path = self.root / "start.txt"

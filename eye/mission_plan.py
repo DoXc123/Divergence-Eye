@@ -149,10 +149,14 @@ def validate(plan):
         fields = {"pause_tasks", "review_microusd"}
         if isinstance(policy, dict) and "check_hashes" in policy:
             fields.add("check_hashes")
+        if isinstance(policy, dict) and "workspace_check" in policy:
+            fields.add("workspace_check")
         _fields(policy, fields, "Policy")
         _dependencies(policy["pause_tasks"], graph)
         if type(policy["review_microusd"]) is not int or policy["review_microusd"] < 0:
             raise ValueError("Set a nonnegative integer review limit in microdollars")
+        if "workspace_check" in policy and type(policy["workspace_check"]) is not bool:
+            raise ValueError("Set workspace_check to true or false")
         if "check_hashes" in policy:
             hashes = policy["check_hashes"]
             declared = {path for step in steps for path in step["checks"]}

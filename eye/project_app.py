@@ -1,6 +1,6 @@
 """Start and resume a locally supervised Claude Code or Codex project."""
 from contextlib import contextmanager
-from argparse import ArgumentTypeError, BooleanOptionalAction
+from argparse import ArgumentParser, ArgumentTypeError, BooleanOptionalAction
 from decimal import Decimal, InvalidOperation
 import fcntl
 import json
@@ -74,6 +74,12 @@ def arguments(commands):
     start.add_argument("--steer", action="store_true", help="offer cited, session-linked project findings to Claude Code")
     start.add_argument("--measure", action=BooleanOptionalAction,
                        help="turn optional local workflow measurements on or off")
+    opened = commands.add_parser("open", help="choose a project and assistant, then supervise in this terminal")
+    opened.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current folder)")
+    opened.add_argument("--client", choices=CLIENTS, help="coding assistant to start")
+    opened.add_argument("--no-client", action="store_true", help="supervise without starting the coding assistant")
+    opened.add_argument("--no-cockpit", action="store_true", help="do not serve the cockpit view")
+    opened.add_argument("--no-browser", action="store_true", help="print the cockpit URL without opening a browser")
     status = commands.add_parser("status", help="read the current project monitor")
     status.add_argument("--project", type=Path, default=Path.cwd())
     status.add_argument("--follow", action="store_true")
@@ -304,8 +310,8 @@ def codex_setup(executable):
     return True
 
 
-def opencode_setup(root):
-    """Install the capture plugin in the project where OpenCode will load it."""
+def opencode_setup(root, steer=False):
+    """Install the capture plugin and its settings in the project OpenCode loads."""
     source = mission.ROOT / "plugins/opencode/divergence-eye.js"
     target = root / ".opencode/plugins/divergence-eye.js"
     if target.is_symlink() or (target.exists() and not target.is_file()):
@@ -328,7 +334,13 @@ def opencode_setup(root):
     target.parent.mkdir(parents=True, exist_ok=True)
     if not target.exists() or target.read_text(encoding="utf-8") != text:
         target.write_text(text, encoding="utf-8")
-    project_files.exclude_local(root, "/.opencode/plugins/divergence-eye.js")
+    # A shared OpenCode server may predate this launch, so it cannot receive the
+    # cockpit environment. The plugin reads these paths from its own folder.
+    project_watch.save_json(target.with_name("divergence-eye.json"), dict(
+        workspace=str(root), state=str(root / ".eye/watch.sqlite"),
+        repo=str(mission.ROOT), python=sys.executable, steer=steer))
+    for name in ("divergence-eye.js", "divergence-eye.json"):
+        project_files.exclude_local(root, f"/.opencode/plugins/{name}")
 
 
 def client_command(client, executable, begin):
@@ -434,7 +446,7 @@ def run_client(root, args, supervisor, executable):
             print("Send the first assignment after reviewing the newly installed hooks.", flush=True)
             args.begin = False
     if args.client == "opencode" and not args.monitor_only:
-        opencode_setup(root)
+        opencode_setup(root, args.steer)
         if args.begin:
             print(START_PROMPT, flush=True)
     supervisor.scan()
@@ -457,6 +469,83 @@ def run_client(root, args, supervisor, executable):
         stop.set()
         watcher.join()
         supervisor.close()
+        if args.client == "opencode":
+            (root / ".opencode/plugins/divergence-eye.json").unlink(missing_ok=True)
+
+
+def choose_client(root, requested):
+    preferences = project_watch.read_json(project_settings.preferences_path(root), default={}) or {}
+    installed = [name for name in CLIENTS if shutil.which(CLIENTS[name])]
+    if requested:
+        if requested not in installed:
+            raise ValueError(f"Install {CLIENTS[requested]} before opening {root.name}")
+        return requested
+    if not installed:
+        raise ValueError("Install Codex, Claude Code or OpenCode first")
+    saved = preferences.get("client")
+    default = saved if saved in installed else installed[0]
+    if len(installed) == 1 or not sys.stdin.isatty():
+        return default
+    print("Coding assistant:", flush=True)
+    for number, name in enumerate(installed, 1):
+        print(f"  {number}. {name}" + (" (last used)" if name == default else ""), flush=True)
+    answer = input(f"Choose 1-{len(installed)} (default {installed.index(default) + 1}): ").strip()
+    if not answer:
+        return default
+    if not answer.isdigit() or not 1 <= int(answer) <= len(installed):
+        raise ValueError("Choose one of the listed coding assistants")
+    return installed[int(answer) - 1]
+
+
+def open_start_argv(root, client, preferences, *, monitor_only=False):
+    """Build the start command from the same saved settings the cockpit shows."""
+    saved = preferences or {}
+    planning = saved.get("planning_client")
+    argv = ["start", "--project", str(root), "--client", client,
+            "--planning-client", planning if planning in ("subq", "codex") else "subq"]
+    argv.append("--measure" if saved.get("measure", True) else "--no-measure")
+    share = [path for path in saved.get("share", []) if isinstance(path, str) and path]
+    if saved.get("remote") and share:
+        argv.append("--remote-review")
+        argv.extend(f"--share={path}" for path in share)
+        if saved.get("review_history"):
+            argv.append("--review-history")
+    if saved.get("auto_check"):
+        argv.append("--auto-check")
+    if saved.get("steer") and saved.get("remote") and project_clients.supports(client, "steer_flag"):
+        argv.append("--steer")
+    argv.extend(f"--protect={path}" for path in saved.get("protect", []) if isinstance(path, str) and path)
+    if monitor_only:
+        argv.append("--monitor-only")
+    return argv
+
+
+def open_project(args):
+    root = project_files.workspace(args.project)
+    client = choose_client(root, args.client)
+    preferences = project_watch.read_json(project_settings.preferences_path(root), default={}) or {}
+    parser = ArgumentParser()
+    arguments(parser.add_subparsers(dest="command", required=True))
+    parsed = parser.parse_args(open_start_argv(root, client, preferences, monitor_only=args.no_client))
+    if args.no_cockpit:
+        return start(parsed)
+    from . import project_board
+
+    active = active_workspace()
+    board = project_board.Board(root, client, None)
+    with project_board.serving(board, open=not args.no_browser) as url:
+        if active == root:
+            if url is None:
+                return 0
+            print(f"A supervised session is already running for {root}. Press Ctrl-C to close the cockpit.", flush=True)
+            try:
+                threading.Event().wait()
+            except KeyboardInterrupt:
+                pass
+            return 0
+        if active:
+            raise ValueError(f"A supervisor is already active for {active}. Exit it first.")
+        return start(parsed)
 
 
 def start(args):
@@ -515,6 +604,8 @@ def queue_review(root, *, audit=False):
 
 def run(args, parser):
     try:
+        if args.command == "open":
+            return open_project(args)
         if args.command == "start":
             return start(args)
         if args.command == "stop":

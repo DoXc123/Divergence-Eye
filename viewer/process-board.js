@@ -160,11 +160,15 @@ function renderControls() {
     : "The interview and coding assistant open in your terminal.";
   const allowance = state.plan;
   const pending = state.pending_allowance;
-  get("allowance-status").textContent = pending
+  const unsettled = state.status?.unsettled || [];
+  const reserved = unsettled.reduce((total, item) => total + (Number(item.micros) || 0), 0);
+  const charges = unsettled.length
+    ? ` · ${unsettled.length} review charge${unsettled.length === 1 ? "" : "s"} unsettled ($${dollars(reserved)})` : "";
+  get("allowance-status").textContent = (pending
     ? `USD $${dollars(pending.micros)} approved for the next launch. Current allowance is $${dollars(allowance?.limit || 0)}.`
     : allowance
     ? `$${dollars(allowance.remaining)} available of $${dollars(allowance.limit)} on plan v${allowance.version}.`
-    : "The first plan approval includes this amount.";
+    : "The first plan approval includes this amount.") + charges;
 }
 
 function dollars(micros) {
@@ -194,7 +198,7 @@ const labels = {
   verified: "Checked and passed", ready: "Ready for checks", blocked: "Waiting on other work",
   failed: "Needs attention", stale: "Changes need rechecking", running: "Running",
   pending: "Queued", completed: "Finished", interrupted: "Paused", unanswered: "No answer", superseded: "Replaced",
-  Active: "Needs review", Stale: "Code has changed",
+  Active: "Needs review", Stale: "Code has changed", Dismissed: "Dismissed",
 };
 
 function renderOutcomes(plan) {
@@ -215,6 +219,11 @@ function renderOutcomes(plan) {
 
 function renderPlan(monitor, plan) {
   get("plan").textContent = plan ? `Plan version ${plan.version}` : "Plan awaiting approval";
+  const missing = plan?.missing || [];
+  const drift = get("plan-missing");
+  drift.hidden = !missing.length;
+  drift.textContent = missing.map(item => `Plan expects ${item.path}` + (item.similar?.length
+    ? ` · found ${item.similar.join(" or ")}` : " · no matching file found")).join(" · ");
   renderOutcomes(plan);
   const register = get("register");
   const view = plan?.register;
@@ -542,7 +551,7 @@ function renderActivity(monitor) {
     coverage: "No changed files to review.", changes: "No changes recorded yet.",
   }[tab];
   const maxDuration = tab === "jobs" ? Math.max(1, ...items.map(item => item[4] ?? 0)) : 1;
-  const rows = items.map(([title, status, detail, quote, duration]) => {
+  const rows = items.map(([title, status, detail, quote, duration], index) => {
     const item = row(title, status, detail, quote);
     if (tab === "jobs" && (duration !== null || status === "running")) {
       const graph = node("div", "", "run-graph");
@@ -554,6 +563,16 @@ function renderActivity(monitor) {
       bar.setAttribute("aria-label", `${title} ${duration === null ? "in progress" : `took ${duration} seconds`}`);
       graph.append(bar, node("span", duration === null ? "In progress" : `${duration}s`));
       item.append(graph);
+    }
+    if (tab === "findings") {
+      const finding = (monitor.findings || [])[index];
+      if (finding?.status === "Active" && finding.id) {
+        const dismiss = node("button", "Dismiss", "dismiss-note");
+        dismiss.type = "button";
+        dismiss.addEventListener("click", () => act("dismiss", {project: state.project, finding: finding.id},
+          "Review note dismissed."));
+        item.append(dismiss);
+      }
     }
     return item;
   });
