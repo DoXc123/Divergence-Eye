@@ -30,6 +30,11 @@ better. That needs the same build with warnings silent, repeated (see [live work
 4. **Sonnet answers every request:** `fix` (reassign it with the evidence), `dispute` (with counter-evidence), or
    `ask owner`. A fix closes only after a check passes on the current files.
 
+A warning must say where its authority comes from: the plan you approved, the rule ID, when you approved it, and that it
+overrides tickets and notes. In the live trial an agent got a correct warning within 3 seconds and rejected it, because
+the warning listed no source and the agent took the old ticket for the approved plan. An agent that disputes a warning
+also triggers a request to Sonnet.
+
 A request carries the rule, the file, the quoted code, what was expected and what would close it. Open requests
 block the finish.
 
@@ -128,9 +133,10 @@ Run on 17 December with OpenCode 2.5.1 and scripted models unless noted.
 1. **OpenCode supervision.** Recognise finished edits, stamp events in the hook, and find the remaining missed edit.
    Pass mark: 20 of 20 scripted runs deliver the warning. The unmerged `cockpit-opencode-client` work changes the same
    plugin, so reconcile the two first.
-2. **Reasoning level as a setting.** The reviewer is fixed at low in `eye/project_review.py`.
-3. **Gateway**, with the limits tested against a fake provider.
-4. **Requests to Sonnet** on top of the existing repair requests, and the tool server.
-5. **Project, plan and hidden checks.** The checks must pass on a reference solution and fail on one wrong version per
+2. **Warnings that state their authority**, for Claude Code and OpenCode.
+3. **Reasoning level as a setting.** The reviewer is fixed at low in `eye/project_review.py`.
+4. **Gateway**, with the limits tested against a fake provider.
+5. **Requests to Sonnet** on top of the existing repair requests, and the tool server.
+6. **Project, plan and hidden checks.** The checks must pass on a reference solution and fail on one wrong version per
    decision.
-6. **Rehearsal, freeze, score and report.**
+7. **Rehearsal, freeze, score and report.**
