@@ -214,7 +214,7 @@ class Supervisor:
         self.reviewed = saved.get("reviewed", {}) if "coverage" in saved else {}
         self.jobs = saved.get("jobs", [])
         self.handoffs = saved.get("handoffs", [])
-        self.handoff_total = saved.get("handoff_total", len(self.handoffs))
+        self.handoffs_archived = saved.get("handoffs_archived", 0)
         self.archived_last = saved.get("archived_last", {})
         self.live = project_live.LiveReview(root, *live_clients, saved.get("live", {})) if live_clients else None
         self.messages = Queue()
@@ -255,7 +255,7 @@ class Supervisor:
                                  sessions=self.sessions,
                                  live=self.live.save() if self.live else {},
                                  reviewed=self.reviewed, jobs=self.jobs, handoffs=self.handoffs,
-                                 handoff_total=self.handoff_total, archived_last=self.archived_last))
+                                 handoffs_archived=self.handoffs_archived, archived_last=self.archived_last))
 
     def archive(self, **rows):
         """Append records before they leave the working state. A crash in between repeats a row, never loses one."""
@@ -281,6 +281,7 @@ class Supervisor:
             self.archived_last = dict(sorted(self.archived_last.items(), key=lambda item: item[1])[-1000:])
             gone = {job["id"] for job in done}
             self.handoffs = self.handoffs[-HANDOFFS_KEPT:]
+            self.handoffs_archived += len(old)
             self.jobs = [job for job in self.jobs if job["id"] not in gone]
         if len(self.findings) > FINDINGS_KEPT:
             self.archive(finding=self.findings[:-FINDINGS_KEPT])
@@ -311,7 +312,7 @@ class Supervisor:
             checks = {check for step in plan["milestones"] for check in step["checks"]}
             if set(paths) & checks:
                 return "acceptance input changed"
-        if self.audit_sample and (self.handoff_total + 1) % AUDIT_EVERY == 0:
+        if self.audit_sample and (self.handoffs_archived + len(self.handoffs) + 1) % AUDIT_EVERY == 0:
             return "configured clean-handoff sample"
         return None
 
@@ -855,7 +856,6 @@ class Supervisor:
                     live_paths[path] = "pending" if row.get("ready", at) > at else row["state"]
                 else:
                     live_paths[path] = "no completed edit review"
-        self.handoff_total += 1
         self.handoffs.append(dict(hook=marker, event=event["event"], session=session, at=at,
                                   revision=plan_hash, paths={path: self.coverage_for(path, plan_hash, at=at)
                                                             for path in sorted(paths)},
