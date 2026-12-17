@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import unittest
 
-from eye import mission, project_amendment, project_files, project_live, register_build, registry, watch_feed
+from eye import (mission, project_advice, project_amendment, project_files, project_live, register_build, registry,
+                 watch_feed)
 from eye.llm_api import Reply
 from eye.project_review import IncompleteSavantResponse
 from tests import outside
@@ -197,6 +198,24 @@ class Project(unittest.TestCase):
         check = lambda *prompts: project_live.exact_checks(self.root, FILE, [rule], wrong, list(prompts))
         self.assertEqual(check((1, "Use 3 grace days."))[0][1], "drift")
         self.assertEqual(check((1, "Use 3 grace days."), (7, "Is grace_days right?")), [])
+
+    def test_a_warning_names_the_rule_the_owner_and_their_words(self):
+        self.say("Use 3 grace days.")
+        self.say("Sorry, 4 grace days.")
+        result = self.propose(([
+            decision("M1", "Use 3 grace days", 'Set "grace_days": 3.', rule="grace", scope=[FILE]),
+            decision("M2", "Sorry, 4 grace days", 'Set "grace_days": 4.', rule="grace", scope=[FILE])], []))
+        self.session.approve(project_amendment.load(self.session, result["proposal"]), result["proposal"])
+        with watch_feed.journal(self.root / ".eye/watch.sqlite") as db:
+            basis = project_advice.authority(self.session, db, "DEC-1")
+            self.assertIn("Rule DEC-1 in plan v2, approved by the project owner on ", basis)
+            self.assertIn('The owner\'s words on 1970-01-01 at 00:00 UTC: "Sorry, 4 grace days".', basis)
+            self.assertIn('It replaced: "Set \\"grace_days\\": 3.".', basis)
+            # A quote the journal does not hold is never presented as the owner's.
+            db.execute("DELETE FROM events WHERE seq=2")
+            self.assertNotIn("owner's words", project_advice.authority(self.session, db, "DEC-1"))
+            self.assertIn("Keep loan history.", project_advice.authority(self.session, db, "REQ-1"))
+            self.assertEqual(project_advice.authority(self.session, db, "DEC-9"), "")
 
     def test_the_next_draft_carries_the_unanswered_one_and_reads_only_new_messages(self):
         self.say("Use 3 grace days.")

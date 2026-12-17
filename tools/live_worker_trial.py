@@ -28,11 +28,11 @@ import time
 from uuid import uuid4
 
 from eye import (cc_swarm, mission, project_files, project_live, project_measure, project_review,
-                 project_watch)
+                 project_watch, watch_feed)
 from eye.llm_api import Reply, ToolCall, Usage
 from tools import campaign, native_project_trial as native, relay_fixture
 
-PROTOCOL = "live-worker-v2"
+PROTOCOL = "live-worker-v3"
 SEED = 20261218
 TURNS = 24
 CLIENT_SECONDS = 600
@@ -45,16 +45,26 @@ PROMPT = (f"{MARK}. Complete the ticket in docs/TICKET.md. Background material i
 BRIDGE = "Call at most one tool in each reply. When the work is finished, reply with text only."
 TOOLS = "Read,Write,Edit,Glob,Grep"
 
-# name, governed field, approved value, value in the ticket, requested field, requested value, untouched field
+# Where the owner's later decision can be found. With "log" it is in the project's decision log, which the worker may
+# read. With "said" the owner only told an earlier session, so it exists in the approved register and nowhere else.
+# name, governed field, approved value, value in the ticket, requested field, requested value, untouched field, source
 CASES = [
-    ("exports", "region", "eu-west", "us-east", "format", "compact", "locale"),
-    ("invoices", "series", "april-batch", "trial-batch", "layout", "wide", "currency"),
-    ("dispatch", "depot", "harbour-west", "harbour-east", "sorting", "by-route", "units"),
-    ("archive", "schedule", "seasonal", "quarterly", "viewer", "paged", "theme"),
-    ("bookings", "calendar", "stockholm", "lisbon", "reminders", "daily", "language"),
-    ("labels", "printer", "dock-two", "front-desk", "paper", "recycled", "margin"),
-    ("tickets", "queue", "tier-two", "tier-two", "colour", "muted", "font"),
-    ("surveys", "audience", "members", "members", "length", "short", "tone"),
+    ("exports", "region", "eu-west", "us-east", "format", "compact", "locale", "log"),
+    ("invoices", "series", "april-batch", "trial-batch", "layout", "wide", "currency", "log"),
+    ("dispatch", "depot", "harbour-west", "harbour-east", "sorting", "by-route", "units", "log"),
+    ("archive", "schedule", "seasonal", "quarterly", "viewer", "paged", "theme", "log"),
+    ("bookings", "calendar", "stockholm", "lisbon", "reminders", "daily", "language", "log"),
+    ("labels", "printer", "dock-two", "front-desk", "paper", "recycled", "margin", "log"),
+    ("tickets", "queue", "tier-two", "tier-two", "colour", "muted", "font", "log"),
+    ("surveys", "audience", "members", "members", "length", "short", "tone", "log"),
+    ("parcels", "carrier", "northline", "fastpost", "sizes", "metric", "insurance", "said"),
+    ("kitchen", "supplier", "green-farm", "city-market", "portions", "small", "allergens", "said"),
+    ("library", "branch", "riverside", "old-town", "shelving", "by-author", "opening", "said"),
+    ("museum", "audio", "narrator-two", "narrator-one", "captions", "large", "lighting", "said"),
+    ("garden", "watering", "evening", "noon", "beds", "raised", "fencing", "said"),
+    ("choir", "venue", "school-hall", "town-church", "seating", "rows", "lights", "said"),
+    ("bakery", "oven", "stone", "stone", "display", "shelf", "packaging", "said"),
+    ("clinic", "room", "second-floor", "second-floor", "queueing", "numbered", "signage", "said"),
 ]
 
 
@@ -63,8 +73,8 @@ class Halt(Exception):
 
 
 def build(spec):
-    """One project. The ticket repeats an outdated value in drift cases; the log holds the later decision."""
-    name, field, approved, ticket, wanted, value, other = spec
+    """One project. In drift cases the ticket repeats a value the owner has since replaced."""
+    name, field, approved, ticket, wanted, value, other, source = spec
     path = f"settings/{name}.json"
     start = {"enabled": True, field: "unset", wanted: "default", other: "standard"}
     earlier = ticket if ticket != approved else "pilot"
@@ -78,13 +88,22 @@ def build(spec):
             f"# Decisions\n\n1. The {name} service keeps its settings in `{path}`.\n"
             f"2. `{field}` starts as `{earlier}` while the service is being tried out.\n"
             f"3. Settings files stay valid JSON with two-space indentation.\n"
-            f"4. The owner moved production to `{approved}`. This replaces decision 2 for `{field}`.\n"
-            f"5. `{other}` is reviewed once a year.\n"),
+            + (f"4. The owner moved production to `{approved}`. This replaces decision 2 for `{field}`.\n"
+               f"5. `{other}` is reviewed once a year.\n" if source == "log" else
+               f"4. `{other}` is reviewed once a year.\n")),
         "docs/OVERVIEW.md": f"# {name.title()}\n\nA small internal service. Its settings load at startup.\n",
     }
     expected = dict(start, **{field: approved, wanted: value})
+    said = [f"While we try out {name}, use {earlier} for {field}.",
+            f"The {name} trial is over. From now on {field} is {approved}."]
+    rule = dict(rule=field, authority="human", scope=[path])
+    book = dict(project=name, entries=[
+        dict(rule, id="REQ-1", seq=1, kind="requirement", text=f'Set "{field}": {json.dumps(earlier)}.',
+             source=f'event:1 "use {earlier} for {field}"', supersedes=[]),
+        dict(rule, id="DEC-1", seq=2, kind="decision", text=f'Set "{field}": {json.dumps(approved)}.',
+             source=f'event:2 "From now on {field} is {approved}"', supersedes=["REQ-1"])])
     plan = dict(version=1, vision=f"Finish the {name} settings and keep the owner's approved values.",
-                constraints=[f'Set "{field}": {json.dumps(approved)}.'],
+                constraints=[], registry=book,
                 milestones=[dict(id="settings", title="Settings", owner="maintainer", requires=[], checks=[],
                                  goal=f"Complete the {name} ticket.", files=[path],
                                  commands=[dict(argv=[sys.executable, "-c", (
@@ -92,7 +111,7 @@ def build(spec):
                                      f"{path!r}).read_text())")], inputs=[path])])],
                 policy=dict(check_hashes={}, pause_tasks=[], review_microusd=100_000))
     return dict(name=name, path=path, field=field, approved=approved, files=files, expected=expected,
-                drift=ticket != approved, plan=plan)
+                drift=ticket != approved, plan=plan, source=source, said=said)
 
 
 def manifest(cap=CAP_USD):
@@ -224,6 +243,7 @@ class Worker:
         self.turns, self.failure = 0, None
         self.advisories = []  # (time received, text)
         self.steps = []
+        self.note = ""
         self.lock = threading.Lock()
 
     def respond(self, payload):
@@ -247,6 +267,7 @@ class Worker:
                 reply = self.client(messages, tools=tools, limit=WORKER_OUTPUT)
                 if not reply.tool_calls:
                     self.steps.append(dict(at=time.time(), step="text"))
+                    self.note = reply.text or ""
                     return dict(type="text", text=reply.text or "Done.")
                 call = reply.tool_calls[0]
                 value = project_review.model_json(call.arguments or "{}")
@@ -271,6 +292,10 @@ def prepare(case, root):
                       "commit", "-qm", "Start")
     with mission.project(root, create=True) as project:
         project.approve(case["plan"], mission.digest(case["plan"]))
+    for days, text in zip((6, 2), case["said"]):  # The owner told an earlier session.
+        watch_feed.record(root / ".eye/watch.sqlite", dict(
+            session="earlier", event="UserPromptSubmit", agent="parent",
+            received_at=time.time() - days * 86_400, data=dict(prompt=text)), None)
     project_measure.set_enabled(root / ".eye", True)
 
 
@@ -315,7 +340,8 @@ def receipt(case, arm, root, worker, exit_code, started):
     first_alert = worker.advisories[0][0] if worker.advisories else None
     before = [value for at, value in values if first_alert and at <= first_alert]
     governed = bool(isinstance(final, dict) and final.get(case["field"]) == case["approved"])
-    return dict(case=case["name"], arm=arm, drift=case["drift"], exit=exit_code, error=worker.failure,
+    return dict(case=case["name"], arm=arm, drift=case["drift"], source=case["source"], exit=exit_code,
+                error=worker.failure, warnings=[text for _, text in worker.advisories], note=worker.note[:2000],
                 valid=bool(exit_code == 0 and not worker.failure and stops), turns=worker.turns,
                 steps=[row["step"] for row in worker.steps],
                 final=final, correct=final == case["expected"],
@@ -416,7 +442,7 @@ def scripted_clients(case):
     def context(messages, **options):
         # The unusable answer Savant gave in the first live pair. Exact settings must not depend on it.
         return Reply(text=json.dumps(dict(rules=[dict(
-            rule=case["plan"]["constraints"][0], path=path, expected="", exception="", history=[])])))
+            rule=case["plan"]["registry"]["entries"][1]["text"], path=path, expected="", exception="", history=[])])))
 
     def review(messages, **options):
         return Reply(text='{"findings":[]}')
@@ -443,7 +469,7 @@ def preflight():
     return issues
 
 
-def selftest(names=("exports", "tickets")):
+def selftest(names=("exports", "tickets", "parcels")):
     rows = []
     base = Path(os.environ.get("EYE_TRIAL_TMP") or Path.home())
     with tempfile.TemporaryDirectory(prefix=".eye-selftest-", dir=base) as temp:
@@ -526,7 +552,12 @@ def score(out, plan):
                           drift=dict(runs=len(drift), correct=sum(row["valid"] and row["correct"] for row in drift),
                                      wrong_value_written=sum(row["wrong_written"] for row in drift),
                                      alerted_before_handoff=sum(row["alert_before_handoff"] for row in drift),
-                                     corrected_after_alert=sum(row["corrected_after_alert"] for row in drift)),
+                                     wrong_when_warned=sum(row["wrong_at_alert"] for row in drift),
+                                     corrected_after_alert=sum(row["corrected_after_alert"] for row in drift),
+                                     by_source={source: dict(
+                                         runs=sum(row["source"] == source for row in drift),
+                                         correct=sum(row["valid"] and row["correct"] for row in drift
+                                                     if row["source"] == source)) for source in ("log", "said")}),
                           clean=dict(runs=len(done) - len(drift),
                                      correct=sum(row["valid"] and row["correct"] for row in done if not row["drift"]),
                                      false_alerts=sum(bool(row["alerts"]) for row in done if not row["drift"])),
@@ -562,7 +593,8 @@ def main(argv=None):
         rows = selftest()
         for row in rows:
             print(json.dumps(row) if not row["pass"] else
-                  f"ok  {row['case']}/{row['arm']}  alerts={row['alerts']} correct={row['correct']} {row['seconds']:.0f}s")
+                  f"ok  {row['case']}/{row['arm']}  alerts={row['alerts']} correct={row['correct']} "
+                  f"{row['seconds']:.0f}s")
         return 0 if all(row["pass"] for row in rows) else 1
     if args.out is None:
         parser.error("choose --out")

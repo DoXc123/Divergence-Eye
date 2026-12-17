@@ -730,6 +730,8 @@ class ProjectAppTest(unittest.TestCase):
                 self.assertTrue(claude_watch.capture_and_steer(hook, self.root, database))
                 output = json.loads(sent.call_args.args[0])["hookSpecificOutput"]["additionalContext"]
             self.assertIn("Keep exports local in production", output)
+            self.assertIn("Rule C1 in plan v1, approved by the project owner on 20", output)
+            self.assertNotIn("The owner's words", output)
             self.assertIn("region = 'foreign'", output)
             self.assertIn('"conversation": ["H1", "H2"]', output)
             self.assertIsNone(project_advice.take(self.root, database, "live"))

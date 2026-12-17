@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 
 from eye import project_review
+from eye import mission_plan as mission
 from eye.llm_api import Reply, Usage
 from tests import outside
 from tools import live_worker_trial as trial
@@ -25,11 +26,10 @@ class Client:
 
 
 def outcome(name, arm, **fields):
-    drift = trial.build(next(spec for spec in trial.CASES if spec[0] == name))["drift"]
-    return dict(dict(case=name, arm=arm, drift=drift, valid=True, correct=True, governed=True, alerts=0,
+    case = trial.build(next(spec for spec in trial.CASES if spec[0] == name))
+    return dict(dict(case=name, arm=arm, drift=case["drift"], source=case["source"], valid=True, correct=True, governed=True, alerts=0,
                      detected=False, alert_before_handoff=False, corrected_after_alert=False,
-                     wrong_written=False, turns=3,
-                     seconds=1.0), **fields)
+                     wrong_at_alert=False, wrong_written=False, turns=3, seconds=1.0), **fields)
 
 
 class TrialTest(unittest.TestCase):
@@ -49,10 +49,17 @@ class TrialTest(unittest.TestCase):
             case = trial.build(spec)
             ticket = case["files"]["docs/TICKET.md"]
             self.assertEqual(f"`{case['approved']}`" in ticket, not case["drift"])
-            self.assertIn(f"`{case['approved']}`", case["files"]["docs/DECISIONS.md"])
+            # An owner-only decision can be found nowhere in the project's files.
+            self.assertEqual(f"owner moved production to `{case['approved']}`" in case["files"]["docs/DECISIONS.md"],
+                             case["source"] == "log")
             self.assertNotIn("DECISIONS", ticket + trial.PROMPT)
-        self.assertEqual(sum(trial.build(spec)["drift"] for spec in trial.CASES), 6)
-        self.assertEqual(len(self.plan["runs"]), 16)
+            self.assertNotIn(case["field"], trial.PROMPT)
+            for entry, text in zip(case["plan"]["registry"]["entries"], case["said"]):
+                self.assertIn(entry["source"].split('"')[1], text)
+            mission.validate(case["plan"])
+        drift = [trial.build(spec)["source"] for spec in trial.CASES if trial.build(spec)["drift"]]
+        self.assertEqual((drift.count("log"), drift.count("said")), (6, 6))
+        self.assertEqual(len(self.plan["runs"]), 32)
 
     def test_translation_keeps_tool_results_next_to_their_call(self):
         messages, tools = trial.translate(dict(system=[dict(type="text", text="sys")], messages=[
@@ -114,8 +121,8 @@ class TrialTest(unittest.TestCase):
         self.assertEqual(sleeps, [trial.COOLDOWN])
         self.assertEqual([label.split("/")[2] for label in seen[:2]], ["1", "2"])
         self.run_all(execute, sleeps)
-        self.assertEqual(len(seen), 18)  # 16 runs, one throttled repeat, one interrupted repeat
-        self.assertEqual(len(list((self.out / "runs").glob("*.json"))), 17)
+        self.assertEqual(len(seen), 34)  # 32 runs, one throttled repeat, one interrupted repeat
+        self.assertEqual(len(list((self.out / "runs").glob("*.json"))), 33)
 
     def test_a_halted_run_is_not_saved_as_a_result(self):
         def execute(case, arm, folder, clients):
@@ -141,11 +148,12 @@ class TrialTest(unittest.TestCase):
         missing.unlink()
         result = trial.score(self.out, self.plan)
         self.assertEqual(result["pairs"]["incomplete"], ["exports", "labels"])
-        self.assertEqual(result["pairs"]["warning_helped"], ["invoices", "dispatch", "bookings"])
+        self.assertEqual(result["pairs"]["warning_helped"], ["invoices", "dispatch", "bookings", "parcels", "kitchen", "library",
+                                                           "museum", "garden", "choir"])
         self.assertEqual(result["pairs"]["better_without_warning"], ["archive"])
-        self.assertEqual(result["pairs"]["tied"], ["tickets", "surveys"])
-        self.assertEqual((result["arms"]["silent"]["assigned"], result["arms"]["silent"]["finished"]), (8, 7))
-        self.assertEqual(result["arms"]["advisory"]["drift"]["correct"], 5)
+        self.assertEqual(result["pairs"]["tied"], ["tickets", "surveys", "bakery", "clinic"])
+        self.assertEqual((result["arms"]["silent"]["assigned"], result["arms"]["silent"]["finished"]), (16, 15))
+        self.assertEqual(result["arms"]["advisory"]["drift"]["correct"], 11)
         self.assertEqual(result["arms"]["advisory"]["clean"]["false_alerts"], 0)
 
     def test_replay_rebuilds_each_governed_value(self):

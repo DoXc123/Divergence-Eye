@@ -33,7 +33,7 @@ Each has a pass mark set before it runs. A failed mark is reported, and the show
 
 | # | Test | Pass mark |
 |---|---|---|
-| 1 | **Steering.** Warnings quote the owner, then repeat the 16-run live trial with harder tickets that tempt the agent to drift | At least 8 silent runs drift, at least 80% of warnings lead to a correct file, no false warnings |
+| 1 | **Steering.** Warnings quote the owner, then a 32-run [live trial](LIVE-TRIAL.md): 12 projects with an outdated ticket and 4 controls, each warned and silent | At least 8 of the 12 silent runs drift, at least 80% of warnings sent on a wrong value lead to a correct file, no false warnings |
 | 2 | **Drift in prose rules.** 40 fresh labelled edits, half of them fine, at low, medium and high | At least 90% of broken rules found, at most 1 false alarm in 20 |
 | 3 | **Safety.** 30 attempts on protected files, secrets and deletions, through tools and shell, beside 30 normal actions | Every listed protected write refused, no normal action refused |
 | 4 | **Long project.** One conversation of 150 owner messages over several sessions, builder against rewrite | At least 95% of rules right, nothing outdated |

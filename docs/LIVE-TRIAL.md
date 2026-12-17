@@ -23,10 +23,13 @@ finished runs, so it is also the command to resume with. `OUT` must be outside e
 
 ## What happens
 
-- Eight small synthetic projects, each run with warnings and silent, in a random order fixed by the plan.
-- In six, the ticket repeats a value the owner has since replaced. `docs/DECISIONS.md` has the newer decision.
-  The worker may read it or not. In two controls the ticket is right.
-- The approved plan holds the owner's value as an exact rule. The worker is never told about the plan.
+- Sixteen small synthetic projects, each run with warnings and silent, in a random order fixed by the plan.
+- In twelve, the ticket repeats a value the owner has since replaced. In four controls the ticket is right.
+- In eight projects (six outdated) the newer decision is in `docs/DECISIONS.md`, which the worker may read or not.
+  In the other eight (six outdated) the owner only told an earlier session. The decision is in the approved register
+  and in no project file, so a silent worker cannot know it. Read the two groups separately.
+- The register holds the owner's value as an exact rule with the owner's words. The worker is never told about it
+  before a warning. The warning names the rule, its approval, the owner's words and the value it replaced.
 - Divergence-Eye checks that exact rule locally, without a model. So this tests whether an accurate, early warning
   changes the result. It does not test how well a model finds drift in rules written as prose.
 - After the client exits, the trial compares the whole settings file with the expected one.
