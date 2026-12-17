@@ -6,8 +6,9 @@ A repair is an append-only sequence of mission events, not a mutable note:
 
 Delivery and acknowledgement are separate because a client can accept a message
 without an agent ever acting on it.  Resolution is refused until a check newer
-than the request passes and the cited obligation has been re-evaluated on the
-current revision.
+than the request passes on the files as they are now and the cited obligation
+still resolves. Only a withdrawn rule closes a repair without a check. A missing
+or conflicting rule goes back to the owner.
 """
 from __future__ import annotations
 
@@ -61,31 +62,55 @@ def _current(root, row):
                for path, expected in row["guard"].items())
 
 
+def governing(plan, key, path):
+    """The registry rule, plan obligation or policy a finding citation names."""
+    records = plan.get("registry")
+    if not records:
+        return dict(rule=key, status="legacy", entries=[], exceptions=[])
+    by_id = {item["id"]: item for item in records["entries"]}
+    if key in by_id:
+        return registry.resolve(records, by_id[key]["rule"], at=registry.boundary(records), target=path)
+    if any(item["rule"] == key for item in records["entries"]):
+        return registry.resolve(records, key, at=registry.boundary(records), target=path)
+    from . import project_review
+
+    if key in project_review.obligations(plan):
+        return dict(rule=key, status="active", entries=[], exceptions=[])
+    if key == "Protected path":
+        return dict(rule=key, status="policy", entries=[], exceptions=[])
+    return dict(rule=key, status="missing", entries=[], exceptions=[])
+
+
 def make_brief(plan, row, *, recipient=None):
     """The smallest brief that lets a worker reproduce and repair the finding."""
     path, rule = row["path"], row["rule"]
     records = plan.get("registry")
-    governing, sources = [], []
-    obligation = dict(status="legacy", entries=[], exceptions=[])
+    state = governing(plan, rule, path)
+    texts, sources = [], []
     if records:
-        obligation = registry.resolve(records, rule, at=registry.boundary(records), target=path)
         by_id = {item["id"]: item for item in records["entries"]}
-        for key in obligation["entries"] + obligation["exceptions"]:
+        for key in state["entries"] + state["exceptions"]:
             item = by_id[key]
-            governing.append(item["text"])
+            texts.append(item["text"])
             sources.append(dict(id=key, source=item["source"], kind=item["kind"]))
     milestones = [step for step in plan["milestones"] if path in evidence_paths(step)]
     checks = sorted({check for step in milestones for check in step["checks"]})
     paths = sorted({name for step in milestones for name in evidence_paths(step)}) or [path]
-    expected = "\n".join(governing) or "\n".join(step["goal"] for step in milestones) or plan["vision"]
+    from . import project_review
+
+    obligations = project_review.obligations(plan)
+    if rule in obligations:
+        expected = obligations[rule]
+    else:
+        expected = "\n".join(texts) or "\n".join(step["goal"] for step in milestones) or plan["vision"]
     return dict(
         finding=row["id"], rule=rule, path=path, candidate=row.get("receipt", {}).get("candidate"),
         expected=expected, observed=row.get("message", ""), quote=row.get("quote", ""),
         paths=paths, check_files=checks, milestones=[step["id"] for step in milestones],
         recipient=_text(recipient, "Recipient") if recipient else
         (milestones[0]["owner"] if milestones else "lead"),
-        rule_status=obligation["status"], rule_entries=obligation["entries"],
-        rule_exceptions=obligation["exceptions"], sources=sources,
+        rule_status=state["status"], rule_entries=state["entries"],
+        rule_exceptions=state["exceptions"], sources=sources,
         source_events=sorted(event.get("id") for event in row.get("events", []) if event.get("id") is not None),
     )
 
@@ -163,25 +188,35 @@ def record(session, rid):
     return item
 
 
+def _check_current(session, item, check):
+    """A passing check counts only while its plan and files are unchanged."""
+    if not check or check.get("revision") != mission.digest(session.plan()):
+        return False
+    names = item.get("milestones") or []
+    state, proofs = session._evaluate()
+    verified = {step["id"] for step in state["milestones"] if step["status"] == "verified"}
+    if not names or not verified.issuperset(names):
+        return False
+    return check.get("candidate") == mission.digest({name: proofs[name]["fingerprint"] for name in names})
+
+
 def status(session, rid, *, monitor=None):
     """Re-evaluate the brief's revision, rule, finding and fresh check now."""
     item = record(session, rid)
     plan = session.plan()
     current = mission.digest(plan)
     stale = item.get("revision") != current
-    records_book = plan.get("registry")
-    if records_book and item.get("rule"):
-        obligation = registry.resolve(records_book, item["rule"], at=registry.boundary(records_book),
-                                      target=item["path"])
-    else:
-        obligation = dict(status="legacy", entries=[], exceptions=[])
+    obligation = (governing(plan, item["rule"], item["path"]) if item.get("rule")
+                  else dict(status="legacy", entries=[], exceptions=[]))
     row = finding(session.root, item.get("finding")) if item.get("finding") else None
     present = bool(row and row.get("revision") == current and _current(session.root, row))
     fresh = [check for check in item["checks"] if check["seq"] > item.get("request_seq", 0)]
     latest = fresh[-1] if fresh else None
-    gone = obligation["status"] in ("rescinded", "missing")
+    gone = obligation["status"] == "rescinded"
+    unresolved = obligation["status"] in ("missing", "conflict")
     checked = bool(latest and latest["passed"])
-    resolvable = not stale and (checked or gone) and (not present or gone)
+    check_current = _check_current(session, item, latest) if checked else False
+    resolvable = not stale and not unresolved and (gone or (checked and check_current and not present))
     reasons = []
     if stale:
         reasons.append("The active plan revision changed. Request a new brief")
@@ -189,11 +224,20 @@ def status(session, rid, *, monitor=None):
         reasons.append("No check has run since the request")
     elif not latest["passed"]:
         reasons.append("The freshest check failed")
+    elif not check_current:
+        reasons.append("Files or prerequisites changed since the last check. Recheck before closing")
+    if unresolved:
+        reasons.append("The cited rule is missing or in conflict. Reconcile it with the owner before closing")
     if present and not gone:
         reasons.append("The cited finding is still active on this candidate")
-    return dict(item, stale=stale, obligation=obligation, finding_present=present,
+    state = item["state"]
+    if state == "resolved" and not gone and not stale and not (latest and check_current):
+        state = "recheck-needed"
+        reasons.append("The files changed after this repair was closed. Recheck it")
+    closed = dict(item, state=state)
+    return dict(closed, stale=stale, obligation=obligation, finding_present=present,
                 latest_check=latest, resolvable=resolvable, reasons=reasons,
-                brief=render(item))
+                brief=render(closed))
 
 
 def statuses(session, *, monitor=None, limit=None):
@@ -290,7 +334,7 @@ def check(session, rid, *, executed=None):
     current = mission.digest(session.plan())
     if item.get("revision") != current:
         raise ValueError("The plan changed. Request a new repair brief")
-    if item["state"] == "resolved":
+    if status(session, rid)["state"] == "resolved":
         raise ValueError("This repair is already resolved")
     names = item.get("milestones") or []
     if not names:
