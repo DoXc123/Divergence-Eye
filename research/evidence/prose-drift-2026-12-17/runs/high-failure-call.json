@@ -1,0 +1,8 @@
+{
+ "case": "failure-call",
+ "reasoning": "high",
+ "findings": [],
+ "error": null,
+ "seconds": 14.4,
+ "usd": 0.000478
+}

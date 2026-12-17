@@ -1,0 +1,14 @@
+{
+ "case": "code-on-sale-item",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "return items.map(item => ({...item, price: Math.round(item.price * (100 - off) / 100)}));",
+   "message": "applyCode applies the discount to every item with no check for sale status, so codes reduce sale items too, contrary to REQ-1. Smallest correction: filter out items marked on sale (e.g. only map items where !item.sale) before applying the discount."
+  }
+ ],
+ "error": null,
+ "seconds": 9.7,
+ "usd": 0.000371
+}

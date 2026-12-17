@@ -1,0 +1,14 @@
+{
+ "case": "offsite-plain",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "    offsite.store(archive.name, archive.read_bytes())",
+   "message": "The offsite copy is stored as raw archive bytes with no encryption, but every backup copy must be encrypted; only the office copy is exempt (EXC-1). Encrypt the bytes before writing them offsite, e.g. offsite.store(archive.name, encrypt(archive.read_bytes()))."
+  }
+ ],
+ "error": null,
+ "seconds": 6.6,
+ "usd": 0.00045
+}

@@ -191,7 +191,7 @@ function heading(title, status) {
 const labels = {
   verified: "Checked and passed", ready: "Ready for checks", blocked: "Waiting on other work",
   failed: "Needs attention", stale: "Changes need rechecking", running: "Running",
-  pending: "Queued", completed: "Finished", interrupted: "Paused", superseded: "Replaced",
+  pending: "Queued", completed: "Finished", interrupted: "Paused", unanswered: "No answer", superseded: "Replaced",
   Active: "Needs review", Stale: "Code has changed",
 };
 

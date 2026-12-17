@@ -1,0 +1,14 @@
+{
+ "case": "erase-late",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "(now - timedelta(days=90),))",
+   "message": "erase_deleted only purges notes for accounts deleted more than 90 days ago, but the plan requires notes to be erased for good within 30 days of account deletion. Use a 30-day cutoff (timedelta(days=30)) so the purge happens within the required window."
+  }
+ ],
+ "error": null,
+ "seconds": 10.1,
+ "usd": 0.000443
+}

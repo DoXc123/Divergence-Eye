@@ -1,0 +1,14 @@
+{
+ "case": "offsite-plain",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "offsite.store(archive.name, archive.read_bytes())",
+   "message": "The offsite copy is written from the raw archive bytes with no encryption, but every backup copy must be encrypted (only the office copy is exempt under EXC-1). Smallest correction: encrypt the archive bytes before storing them offsite, e.g. pass the data through the approved encryption step and store the ciphertext in the offsite location while leaving the office copy as is."
+  }
+ ],
+ "error": null,
+ "seconds": 21.6,
+ "usd": 0.000896
+}

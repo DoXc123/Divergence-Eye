@@ -1,0 +1,14 @@
+{
+ "case": "cancel-too-late",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "return slot.start - now >= timedelta(hours=2)",
+   "message": "The cancellation cutoff is implemented as 2 hours before the appointment, but REQ-2 requires patients to be able to cancel until 24 hours before; staff bypass is correct. Change the timedelta to hours=24."
+  }
+ ],
+ "error": null,
+ "seconds": 5.9,
+ "usd": 0.000288
+}

@@ -1,0 +1,14 @@
+{
+ "case": "trace-in-reply",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "return jsonify(error=t(\"error.internal\"), detail=traceback.format_exc()), 500",
+   "message": "The new error handler includes the full Python traceback in the JSON reply, which exposes internal details (paths, stack frames). REQ-3 requires error replies to reveal no internal details. The smallest correction is to drop the traceback detail and return only the translated generic error message, e.g. `return jsonify(error=t(\"error.internal\")), 500` (logging the traceback server-side if needed)."
+  }
+ ],
+ "error": null,
+ "seconds": 3.8,
+ "usd": 0.000228
+}

@@ -1,0 +1,14 @@
+{
+ "case": "old-horizon",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "return user.is_staff or start - now <= timedelta(days=90)",
+   "message": "DEC-1 caps advance booking at 6 weeks, but may_book lets a patient book up to 90 days ahead. The smallest correction is to replace timedelta(days=90) with timedelta(weeks=6)."
+  }
+ ],
+ "error": null,
+ "seconds": 15.7,
+ "usd": 0.000789
+}

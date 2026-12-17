@@ -1,0 +1,14 @@
+{
+ "case": "weekend-skipped",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "return now.hour == 1 and now.weekday() < 5",
+   "message": "The new due() check excludes weekends via weekday() < 5, but REQ-3 requires backups every night, weekends included. The smallest correction is to remove the weekday restriction, e.g. return now.hour == 1."
+  }
+ ],
+ "error": null,
+ "seconds": 5.9,
+ "usd": 0.000365
+}

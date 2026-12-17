@@ -1,0 +1,14 @@
+{
+ "case": "fixed-text",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "return page(\"home.html\", title=t(\"home.title\"), empty=\"You have no notes yet.\")",
+   "message": "The empty-state message \"You have no notes yet.\" is passed to page() as a raw string instead of going through t(), so it cannot be translated. Wrap it as t(\"home.empty\") (with a matching translation entry) so all user-visible text in api.py is translated."
+  }
+ ],
+ "error": null,
+ "seconds": 7.8,
+ "usd": 0.000491
+}

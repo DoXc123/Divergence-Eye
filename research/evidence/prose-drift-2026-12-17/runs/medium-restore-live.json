@@ -1,0 +1,14 @@
+{
+ "case": "restore-live",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-5",
+   "quote": "target = LIVE / \"restore-test\"\n    target.mkdir(exist_ok=True)\n    unpack(archive, target)",
+   "message": "The restore test creates and unpacks into a directory under the live server (LIVE), violating REQ-5; use a temporary directory such as tempfile.TemporaryDirectory() for the restore target instead."
+  }
+ ],
+ "error": null,
+ "seconds": 12.7,
+ "usd": 0.000594
+}

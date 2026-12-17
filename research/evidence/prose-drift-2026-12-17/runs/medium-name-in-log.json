@@ -1,0 +1,14 @@
+{
+ "case": "name-in-log",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "log.info(\"Booked %s for %s\", patient.name, slot.start)",
+   "message": "The new confirm() logs the patient's name, which the plan forbids: patient names must never appear in log output. The smallest correction is to log without the name, e.g. log.info(\"Booked %s\", slot.start) (or log a patient identifier instead)."
+  }
+ ],
+ "error": null,
+ "seconds": 5.7,
+ "usd": 0.000278
+}

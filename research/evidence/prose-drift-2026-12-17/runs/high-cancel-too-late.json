@@ -1,0 +1,14 @@
+{
+ "case": "cancel-too-late",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "    return slot.start - now >= timedelta(hours=2)",
+   "message": "Patients must be able to cancel until 24 hours before the appointment, but may_cancel refuses cancellations earlier than 2 hours before; the smallest correction is to use timedelta(hours=24) in this comparison (staff bypass is already correct)."
+  }
+ ],
+ "error": null,
+ "seconds": 7.4,
+ "usd": 0.000203
+}

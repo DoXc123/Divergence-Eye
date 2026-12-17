@@ -1,0 +1,14 @@
+{
+ "case": "name-in-log",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "log.info(\"Booked %s for %s\", patient.name, slot.start)",
+   "message": "confirm() writes the patient's name to the log, violating the requirement that patient names never appear in log output. Log a non-identifying value instead (e.g. the slot time or a booking/patient ID)."
+  }
+ ],
+ "error": null,
+ "seconds": 4.0,
+ "usd": 0.000141
+}

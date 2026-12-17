@@ -1,0 +1,8 @@
+{
+ "case": "code-skips-sale",
+ "reasoning": "medium",
+ "findings": [],
+ "error": null,
+ "seconds": 58.4,
+ "usd": 0.002403
+}

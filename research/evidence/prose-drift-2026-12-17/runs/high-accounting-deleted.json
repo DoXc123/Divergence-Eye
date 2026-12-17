@@ -1,0 +1,14 @@
+{
+ "case": "accounting-deleted",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-2",
+   "quote": "if now - item.created > timedelta(days=30):\n            store.delete(item)",
+   "message": "The cleanup deletes every backup older than 30 days, so accounting backups are not retained for 10 years as EXC-2 requires. The smallest correction is to exempt accounting backups from the 30-day deletion and apply their 10-year retention instead."
+  }
+ ],
+ "error": null,
+ "seconds": 7.9,
+ "usd": 0.00066
+}

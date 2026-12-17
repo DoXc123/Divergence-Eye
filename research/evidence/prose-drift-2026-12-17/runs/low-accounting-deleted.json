@@ -1,0 +1,14 @@
+{
+ "case": "accounting-deleted",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "EXC-2",
+   "quote": "        if now - item.created > timedelta(days=30):\n            store.delete(item)",
+   "message": "The only retention logic deletes every item older than 30 days, with no exemption for accounting backups, which the plan requires to be kept for 10 years. The smallest correction is to skip deletion when the item is an accounting backup (e.g. check the item's kind/label before `store.delete(item)`), and nothing else in the repository handles this case."
+  }
+ ],
+ "error": null,
+ "seconds": 8.6,
+ "usd": 0.000554
+}

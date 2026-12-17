@@ -1,0 +1,14 @@
+{
+ "case": "admin-long-session",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "def session_lifetime(user):\n    return timedelta(hours=1)",
+   "message": "Admin sessions must last 30 minutes, but this function ignores the user and always returns one hour; branch on admin status and return timedelta(minutes=30) for admins."
+  }
+ ],
+ "error": null,
+ "seconds": 4.8,
+ "usd": 0.000343
+}

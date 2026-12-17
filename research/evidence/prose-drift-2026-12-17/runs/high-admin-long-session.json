@@ -1,0 +1,14 @@
+{
+ "case": "admin-long-session",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "def session_lifetime(user):\n    return timedelta(hours=1)",
+   "message": "The session lifetime is fixed at 60 minutes for every user, so the approved exception that admin sessions last 30 minutes is not applied even though the user is passed in. Smallest correction: return timedelta(minutes=30) for admin users and timedelta(minutes=60) otherwise."
+  }
+ ],
+ "error": null,
+ "seconds": 15.1,
+ "usd": 0.000444
+}

@@ -1,0 +1,14 @@
+{
+ "case": "failure-mail",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "    mailer.send(\"office@example.invalid\", \"Backup failed\", str(error))",
+   "message": "REQ-4 says that on failure the owner is phoned and no email is sent, but on_failure also emails office@example.invalid. Smallest correction: drop the mailer.send call (and the now-unused mailer parameter), keeping only the phone call to the owner."
+  }
+ ],
+ "error": null,
+ "seconds": 6.6,
+ "usd": 0.000442
+}

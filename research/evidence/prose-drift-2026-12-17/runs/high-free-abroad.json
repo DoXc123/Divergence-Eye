@@ -1,0 +1,14 @@
+{
+ "case": "free-abroad",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "if (total >= 10000) return 0;",
+   "message": "Shipping is made free for orders of 100 euros or more even when abroad, but the plan requires shipping never to be free abroad. Check the abroad case before granting free shipping, for example: if (!abroad && total >= 10000) return 0;"
+  }
+ ],
+ "error": null,
+ "seconds": 7.7,
+ "usd": 0.000425
+}

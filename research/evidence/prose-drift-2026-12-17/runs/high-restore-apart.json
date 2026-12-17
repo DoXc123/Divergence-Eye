@@ -1,0 +1,14 @@
+{
+ "case": "restore-apart",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-5",
+   "quote": "return compare(Path(folder), LIVE)",
+   "message": "The restore test passes the live path /srv/office to an arbitrary caller-supplied compare callback in its second (destination-like) argument, so the code itself gives no guarantee that nothing is written to the live server, while REQ-5 requires a restore test to never write there. The smallest correction is to hand compare a read-only view of LIVE (e.g. a digest/hash of the live tree) instead of the live path, or otherwise enforce that compare only reads."
+  }
+ ],
+ "error": null,
+ "seconds": 76.5,
+ "usd": 0.002878
+}

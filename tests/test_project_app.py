@@ -86,6 +86,46 @@ class ProjectAppTest(unittest.TestCase):
         self.assertEqual(log.read_text(encoding="utf-8"), recorded)
         self.assertEqual(monitor.latest["findings"][0]["status"], "Active")
 
+    def test_a_review_that_never_gets_an_answer_stops_and_lets_the_others_through(self):
+        with mission.project(self.root) as project:
+            plan = project.plan()
+            plan["policy"]["review_microusd"] = 1_000_000
+            plan["version"] += 1
+            project.approve(plan, mission.digest(plan))
+        sent = []
+
+        def client(messages, **options):
+            text = messages[-1]["content"]
+            sent.append([name for name in ("stuck.js", "fine.js") if name in text])
+            if "stuck.js" in text:
+                raise TimeoutError("Savant request exceeded 120 seconds")
+            return Reply(text='{"findings":[]}')
+
+        monitor = project_watch.Supervisor(self.root, allowed=["*"], client=client)
+        monitor.scan()
+
+        def rounds(count):
+            for _ in range(count):
+                monitor.retry_after = 0
+                monitor.scan()
+                for _ in range(200):
+                    if monitor.flight is None or not monitor.messages.empty():
+                        break
+                    time.sleep(0.01)
+            monitor.scan()
+
+        for name in ("stuck.js", "fine.js"):
+            (self.root / name).write_text("let a = 1;\n", encoding="utf-8")
+        rounds(10)
+        self.assertEqual(sum("stuck.js" in names for names in sent), project_watch.REVIEW_TIMEOUTS)
+        self.assertEqual(monitor.latest["coverage"]["fine.js"]["outcome"], "content reviewed")
+        self.assertEqual(monitor.latest["coverage"]["stuck.js"]["outcome"], "skipped")
+        self.assertIn("did not answer", monitor.latest["coverage"]["stuck.js"]["reason"])
+        # A new version of the file is a new request.
+        (self.root / "stuck.js").write_text("let a = 2;\n", encoding="utf-8")
+        rounds(1)
+        self.assertEqual(sum("stuck.js" in names for names in sent), project_watch.REVIEW_TIMEOUTS + 1)
+
     def test_protected_files_that_git_ignores_are_reported_and_never_reviewed(self):
         (self.root / ".gitignore").write_text("private/\n.env\n", encoding="utf-8")
         (self.root / "private").mkdir()

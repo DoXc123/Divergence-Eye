@@ -22,7 +22,7 @@ One real recorded run should show five moments:
 | Register from conversation | Works live. 91/92 on the second unseen set after an independent reading, no better than a simple rewrite | Hold up over a long project |
 | Noticing a wrong exact setting | About 0.15 s after the supervisor sees the file | A switch in the cockpit (KI-005) |
 | Agents believing the warning | 6 of 6 warned agents corrected the file, now that warnings quote the owner. [Evidence](../research/evidence/live-steering-2026-12-17/README.md) | Done for exact settings in small projects |
-| Noticing a broken rule in prose | 8 synthetic edits only | A measured miss rate and false alarm rate |
+| Noticing a broken rule in prose | **Missed its mark.** 18 of 20 found, 2 of 20 correct edits flagged. [Evidence](../research/evidence/prose-drift-2026-12-17/README.md) | Fewer false alarms, on fresh edits |
 | Safety | Claude Code file tools are refused on protected files. Shell commands are only reported | A live trial, and a decision on shell commands |
 | OpenCode agents | Finished edits are recognised. Warnings untested live | One live session that receives a warning |
 | Usefulness in real work | Unknown | A trial on a real project |
@@ -41,6 +41,8 @@ Each has a pass mark set before it runs. A failed mark is reported, and the show
 | 6 | **Real use.** A week on a real project with sharing on. The owner marks each alert useful, wrong or annoying | More useful alerts than wrong and annoying together |
 
 Tests 1 to 4 can run without the OpenCode work. Test 5 needs it. Only test 6 can show that this is useful.
+
+**Results so far:** test 1 passed. Test 2 missed its mark by one false alarm. Tests 3 to 6 have not run.
 
 ## The showcase itself
 

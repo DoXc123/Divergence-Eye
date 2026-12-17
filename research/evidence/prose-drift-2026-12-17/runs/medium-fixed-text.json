@@ -1,0 +1,14 @@
+{
+ "case": "fixed-text",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "empty=\"You have no notes yet.\"",
+   "message": "The new home() view passes the user-visible empty-state text as a literal string instead of routing it through t(), so it cannot be translated. The smallest correction is to use a translation key, e.g. empty=t(\"home.empty\")."
+  }
+ ],
+ "error": null,
+ "seconds": 7.3,
+ "usd": 0.000367
+}

@@ -22,10 +22,10 @@ rival explanation remains. **Not established** means we should not claim it.
 | C12 · Results are reproducible | Partial | The saved model answers give the published tables without a model key. Collecting new answers can give other numbers. |
 | Savant builds an accurate register from a conversation | Partial | 91/92 rules right on unseen synthetic conversations after an independent reading (88/92 on strict patterns). A simple rewrite did as well. One author wrote conversations, labels and instructions. [Evidence](../research/evidence/register-build-2026-12-17/README.md) |
 | A wrong exact setting is noticed at once | Supported | About 0.15 s after the supervisor sees the file, in live runs. Only for a top-level field of a JSON file, with remote and live review switched on. |
+| It finds broken rules written in prose | Partial | 18 of 20 broken rules found and 2 of 20 correct edits flagged, on short synthetic edits. One flag was fair. This missed the pass mark we set. [Evidence](../research/evidence/prose-drift-2026-12-17/README.md) |
 | It protects files | Partial | In Claude Code, file tools cannot write a path you protect while the session is supervised. Shell commands, Codex and OpenCode are reported after the write, not stopped (KI-007). Checked with tests, not yet in a live trial. |
 
-**Clients.** Claude Code and Codex are captured. OpenCode is captured. Warnings inside the session
-are wired for Claude Code and OpenCode, and tested live only in Claude Code (KI-015). Shell writes lack an author.
+**Clients.** Claude Code and Codex are captured. OpenCode is captured. Warnings inside the session are wired for Claude Code and OpenCode, and tested live only in Claude Code (KI-015). Shell writes lack an author.
 
 **In the presenter tour**, say that the lead with 12/12 settings right was handed the correct values. It shows that a
 lead can apply good advice, not that warnings improve work.

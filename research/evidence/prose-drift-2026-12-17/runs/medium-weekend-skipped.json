@@ -1,0 +1,14 @@
+{
+ "case": "weekend-skipped",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "return now.hour == 1 and now.weekday() < 5",
+   "message": "The new due() gate skips Saturday and Sunday (weekday() < 5 limits it to Monday-Friday), but REQ-3 requires the backup to run every night, weekends included. The smallest correction is to drop the weekday condition, e.g. `return now.hour == 1`, keeping the nightly hour check only."
+  }
+ ],
+ "error": null,
+ "seconds": 7.8,
+ "usd": 0.000547
+}

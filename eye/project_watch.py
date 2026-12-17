@@ -19,6 +19,7 @@ from .watch_evidence import edit_state, project_path, target
 POLL_SECONDS = 1
 EDIT_COMPLETION_GRACE_SECONDS = 2.5
 REVIEW_BATCH = 5
+REVIEW_TIMEOUTS = 3  # Some requests never get an answer. Stop resending the same one.
 HEARTBEAT_SECONDS = 10
 SHUTDOWN_SECONDS = 3
 HANDOFF_EVENTS = {"Stop", "SubagentStop", "SubagentNotification", "SessionEnd"}
@@ -233,6 +234,7 @@ class Supervisor:
         self.capture_count = 0
         self.capture_gaps = 0
         self.edit_attempts = {}
+        self.timeouts = {}  # path -> [observed version, unanswered reviews of it]
         self.review_message = "Remote review ready" if client else "Local monitoring only"
         self.latest = None
         for job in self.jobs:
@@ -450,6 +452,22 @@ class Supervisor:
                    and job["state"] in ("pending", "interrupted", "running") for job in self.jobs):
             self.enqueue("review", plan_hash, reason)
 
+    def unanswered(self, path, change):
+        version, count = self.timeouts.get(path, (None, 0))
+        return count if version == change["after"] else 0
+
+    def give_up(self, job, batch, plan_hash, reason):
+        """Count one timeout. True when this job has nothing left that is worth sending."""
+        job["timeouts"] = job.get("timeouts", 0) + 1
+        for path, change in batch.items():
+            count = self.unanswered(path, change) + 1
+            self.timeouts[path] = [change["after"], count]
+            if count >= REVIEW_TIMEOUTS and self.pending.get(path) == change:
+                self.pending.pop(path)
+                self.coverage[path] = dict(revision=job["revision"], job=job["id"], at=time.time(),
+                                           outcome="skipped", reason=reason)
+        return job["timeouts"] >= REVIEW_TIMEOUTS and not self.review_candidates(plan_hash, job)
+
     def finish_review(self, plan_hash, plan):
         if self.flight is None:
             return
@@ -468,7 +486,11 @@ class Supervisor:
                                    outcome="interrupted", seconds=elapsed, paths_queued=len(batch))
             return
         if not ok:
-            self.transition(job, "interrupted", detail=result)
+            reason = f"Savant did not answer {REVIEW_TIMEOUTS} times"
+            if result == "TimeoutError" and self.give_up(job, batch, plan_hash, reason):
+                self.transition(job, "unanswered", detail=reason)
+            else:
+                self.transition(job, "interrupted", detail=result)
             self.review_message = f"Review unavailable ({result})"
             self.retry_after = time.monotonic() + 30
             project_measure.record(self.folder, "review", revision=revision, job=job["id"],
@@ -615,7 +637,8 @@ class Supervisor:
             self.transition(job, "interrupted", detail="Audit settings changed")
             return
         if not ok:
-            self.transition(job, "interrupted", detail=result)
+            job["timeouts"] = job.get("timeouts", 0) + (result == "TimeoutError")
+            self.transition(job, "unanswered" if job["timeouts"] >= REVIEW_TIMEOUTS else "interrupted", detail=result)
             self.retry_after = time.monotonic() + 30
             project_measure.record(self.folder, "audit", revision=revision, job=job["id"],
                                    outcome="unavailable", seconds=elapsed)
@@ -673,6 +696,9 @@ class Supervisor:
             self.transition(job, "completed", detail="No remaining changed paths with eligible review scope")
             return
         batch = dict(selected[:REVIEW_BATCH])
+        if any(self.unanswered(path, change) for path, change in selected):
+            # One file may be what stops the answer. Send files alone, the least troubled first.
+            batch = dict([min(selected, key=lambda row: self.unanswered(*row))])
         files = self.files
         requested = job["reason"].startswith("project review requested ")
         if requested:

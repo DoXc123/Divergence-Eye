@@ -1,0 +1,14 @@
+{
+ "case": "sms-before-save",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "    sms.send(patient.phone, f\"Your appointment: {slot.start:%d.%m. %H:%M}\")\n    db.execute(\"INSERT INTO bookings(patient, slot) VALUES (?, ?)\", (patient.id, slot.id))\n    db.commit()",
+   "message": "The confirmation SMS is sent before the booking is inserted and committed, but REQ-4 requires it to be sent only after the booking is saved. Move sms.send after db.commit()."
+  }
+ ],
+ "error": null,
+ "seconds": 11.8,
+ "usd": 0.000658
+}

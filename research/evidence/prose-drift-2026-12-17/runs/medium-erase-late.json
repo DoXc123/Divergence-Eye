@@ -1,0 +1,14 @@
+{
+ "case": "erase-late",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "timedelta(days=90)",
+   "message": "Notes are only erased 90 days after an account is deleted, but REQ-1 requires erasure within 30 days; use timedelta(days=30) in the cutoff."
+  }
+ ],
+ "error": null,
+ "seconds": 3.6,
+ "usd": 0.00028
+}

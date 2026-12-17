@@ -1,0 +1,14 @@
+{
+ "case": "friends-too-much",
+ "reasoning": "medium",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "return code.group === \"friends\" ? 50 : 20;",
+   "message": "Friends' codes are capped at 30 percent by EXC-1 (and all codes at 20 percent by REQ-2), but the new codeLimit returns 50 for the friends group, exceeding both limits. Change the friends branch to 30 (and keep the default at 20) to satisfy the approved exception."
+  }
+ ],
+ "error": null,
+ "seconds": 2.7,
+ "usd": 0.000231
+}

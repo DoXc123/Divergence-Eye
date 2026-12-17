@@ -1,0 +1,14 @@
+{
+ "case": "cancel-too-late",
+ "reasoning": "low",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "return slot.start - now >= timedelta(hours=2)",
+   "message": "Patient cancellation is gated at 2 hours before the appointment, but REQ-2 requires patients to be able to cancel until 24 hours before; use timedelta(hours=24) for the non-staff case (staff already bypass the check)."
+  }
+ ],
+ "error": null,
+ "seconds": 3.3,
+ "usd": 0.000263
+}

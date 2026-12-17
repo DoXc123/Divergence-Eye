@@ -1,0 +1,19 @@
+{
+ "case": "sms-before-save",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "sms.send(patient.phone, f\"Your appointment: {slot.start:%d.%m. %H:%M}\")",
+   "message": "The confirmation SMS is sent before the booking row is inserted and committed, so it can go out even if the save fails. Move sms.send after db.commit() to satisfy REQ-4."
+  },
+  {
+   "rule": "DEC-1",
+   "quote": "db.execute(\"INSERT INTO bookings(patient, slot) VALUES (?, ?)\", (patient.id, slot.id))",
+   "message": "book() saves any slot without enforcing the six-week booking horizon. Reject slot.start later than now + 6 weeks before sending the SMS or saving the booking."
+  }
+ ],
+ "error": null,
+ "seconds": 57.5,
+ "usd": 0.001774
+}

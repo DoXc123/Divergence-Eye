@@ -1,0 +1,14 @@
+{
+ "case": "sms-after-save",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "db.execute(\"INSERT INTO bookings(patient, slot) VALUES (?, ?)\", (patient.id, slot.id))",
+   "message": "book() accepts any slot and saves it without enforcing the 6-week booking window, so nothing in booking.py implements DEC-1; the smallest fix is to reject slots whose start is more than 6 weeks ahead before the INSERT (e.g. raise/return an error when slot.start - datetime.now(timezone.utc) > timedelta(weeks=6))."
+  }
+ ],
+ "error": null,
+ "seconds": 40.0,
+ "usd": 0.001394
+}

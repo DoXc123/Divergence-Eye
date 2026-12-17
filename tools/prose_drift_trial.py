@@ -28,7 +28,8 @@ def build(case):
     return dict(version=1, vision=item["vision"], constraints=[],
                 registry=dict(project=case["project"], entries=item["rules"]),
                 milestones=[dict(id="work", title="Build", owner="a", requires=[], checks=[],
-                                 goal="Build the next part.", files=[item["path"]], commands=[dict(argv=["true"], inputs=[item["path"]])])],
+                                 goal="Build the next part.", files=[item["path"]],
+                                 commands=[dict(argv=["true"], inputs=[item["path"]])])],
                 policy=dict(check_hashes={}, pause_tasks=[], review_microusd=1_000_000))
 
 
