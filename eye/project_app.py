@@ -56,6 +56,8 @@ def arguments(commands):
     start.add_argument("--review-budget-usd", type=budget, default=0,
                        help="add this Savant review allowance to a new plan before approval")
     start.add_argument("--remote-review", action="store_true", help="allow Savant to review the plan and project evidence")
+    start.add_argument("--review-reasoning", choices=project_review.EFFORTS, default=project_review.REVIEW_EFFORT,
+                       help="how much Savant reasons in edit, handoff and audit reviews (default: %(default)s)")
     start.add_argument("--review-history", action="store_true",
                        help="also share bounded prompt and handback excerpts from sessions linked to reviewed edits")
     start.add_argument("--live-review", action="store_true",
@@ -482,7 +484,7 @@ def start(args):
             if not plan.get("policy", {}).get("review_microusd"):
                 raise ValueError("Approve a plan with a positive review allowance to enable Savant")
             key = project_review.model_key()
-            client = project_review.Savant(key)
+            client = project_review.reviewer(key, args.review_reasoning)
             if args.live_review:
                 context = project_review.Savant(key, timeout=300, socket_timeout=90,
                                                 request_bytes=project_live.REQUEST_BYTES)
@@ -490,7 +492,8 @@ def start(args):
         supervisor = project_watch.Supervisor(root, protected=args.protect, allowed=args.share,
                                               client=client, auto_check=args.auto_check, run=run,
                                               engine=args.client, review_history=args.review_history,
-                                              live_clients=live_clients, audit_sample=args.audit_sample)
+                                              live_clients=live_clients, audit_sample=args.audit_sample,
+                                              reasoning=args.review_reasoning)
         try:
             return run_client(root, args, supervisor, executable)
         finally:

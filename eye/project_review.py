@@ -18,6 +18,9 @@ from .llm_api import assistant_message, parse_sse
 from .watch_capture import redact
 
 MAX_OUTPUT = 4_000
+EFFORTS = ("low", "medium", "high")
+REVIEW_EFFORT = "high"
+REVIEW_OUTPUT = 8_000  # Reasoning counts against the output allowance.
 MAX_REQUEST_BYTES = 192_000
 MAX_ROUNDS = 5
 FILE_LINES = 100
@@ -125,16 +128,22 @@ class Savant:
 
     supports_response_format = True
 
-    def __init__(self, key, model=MODEL, *, timeout=60, socket_timeout=30, request_bytes=MAX_REQUEST_BYTES):
+    def __init__(self, key, model=MODEL, *, timeout=60, socket_timeout=30, request_bytes=MAX_REQUEST_BYTES,
+                 effort="low", output=MAX_OUTPUT):
+        if effort not in EFFORTS:
+            raise ValueError(f"Choose {', '.join(EFFORTS)} reasoning")
         self.key = key
         self.model = model
         self.timeout = timeout
         self.socket_timeout = socket_timeout
         self.request_bytes = request_bytes
+        self.effort = effort
+        self.output = output
 
-    def __call__(self, messages, *, tools=None, limit=MAX_OUTPUT, reserve=None, settle=None, response_format=None,
+    def __call__(self, messages, *, tools=None, limit=None, reserve=None, settle=None, response_format=None,
                  prompt_cache_key=None):
-        data = {"model": self.model, "messages": messages, "max_tokens": limit, "reasoning_effort": "low",
+        limit = limit or self.output
+        data = {"model": self.model, "messages": messages, "max_tokens": limit, "reasoning_effort": self.effort,
                 "stream": True, "stream_options": {"include_usage": True}}
         if tools:
             data["tools"] = tools
@@ -179,6 +188,11 @@ class Savant:
         if not stream_complete or reply.finish not in ("stop", "tool_calls"):
             raise IncompleteSavantResponse(reply, limit, stream_complete=stream_complete)
         return reply
+
+
+def reviewer(key, effort=REVIEW_EFFORT):
+    """The client for edit, handoff and audit reviews. Rule preparation and planning keep low reasoning."""
+    return Savant(key, effort=effort, output=REVIEW_OUTPUT, timeout=120, socket_timeout=60)
 
 
 def model_json(text):
@@ -372,7 +386,7 @@ def meter(root, plan_hash, client, *, job=None, stop=None, stage=None, free=Fals
         with mission.project(root) as project:
             mission_control.settle(project, number, cost, asdict(usage), round(elapsed, 3))
         project_measure.record(root / ".eye", "model_usage", revision=plan_hash, seconds=round(elapsed, 3),
-                               model=getattr(client, "model", None),
+                               model=getattr(client, "model", None), reasoning=getattr(client, "effort", None),
                                **({"stage": stage} if stage else {}),
                                input_tokens=usage.in_tok, cached_tokens=usage.cached_tok,
                                output_tokens=usage.out_tok, reasoning_tokens=usage.reason_tok, estimated_microusd=cost)

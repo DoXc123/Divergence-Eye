@@ -154,7 +154,8 @@ class Metered:
         self.client, self.ledger, self.role, self.run = client, ledger, role, run
         self.model = client.model
 
-    def __call__(self, messages, *, limit=project_review.MAX_OUTPUT, **options):
+    def __call__(self, messages, *, limit=None, **options):
+        limit = limit or getattr(self.client, "output", project_review.MAX_OUTPUT)
         size = len(json.dumps([messages, options.get("tools")], ensure_ascii=False, default=str).encode())
         amount = ((size + 4096) * 100 + limit * 500) / campaign.NANO
         self.ledger.hold(amount)
@@ -377,9 +378,11 @@ def live_clients(ledger, run):
     def client(role, **options):
         return Metered(project_review.Savant(key, **options), ledger, role, run)
 
+    review = Metered(project_review.reviewer(key), ledger, "review", run)
+
     return dict(worker=client("worker", timeout=240, socket_timeout=120, request_bytes=600_000),
                 context=client("context", timeout=300, socket_timeout=90, request_bytes=project_live.REQUEST_BYTES),
-                review=client("review"), snap=project_live.Snap(key))
+                review=review, snap=project_live.Snap(key))
 
 
 def scripted_clients(case):

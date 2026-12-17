@@ -187,13 +187,15 @@ def edited_paths(event, root):
 
 class Supervisor:
     def __init__(self, root, *, protected=(), allowed=(), client=None, auto_check=False, run=None, engine=None,
-                 review_history=False, live_clients=None, audit_sample=False, audit_budget=AUDIT_BUDGET):
+                 review_history=False, live_clients=None, audit_sample=False, audit_budget=AUDIT_BUDGET,
+                 reasoning=project_review.REVIEW_EFFORT):
         self.root, self.folder = root, root / ".eye"
         self.path = self.folder / "supervision.json"
         self.request_path = self.folder / "review-request.json"
         self.protected, self.allowed = list(protected), list(allowed)
         self.client, self.auto_check = client, auto_check
         self.review_history = review_history
+        self.reasoning = reasoning
         self.audit_sample, self.audit_budget = audit_sample, audit_budget
         self.run, self.engine = run, engine
         self.settings_path = project_settings.session_path(run) if run else None
@@ -428,7 +430,7 @@ class Supervisor:
             try:
                 if not has_allowance:
                     raise ValueError("Approve a positive Savant review allowance")
-                client = self.client or project_review.Savant(project_review.model_key())
+                client = self.client or project_review.reviewer(project_review.model_key(), self.reasoning)
             except (OSError, ValueError) as error:
                 self.settings_error = str(error)
         if self.client is not client or self.allowed != settings["share"] or self.review_history != settings["review_history"]:

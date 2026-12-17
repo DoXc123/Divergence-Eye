@@ -134,7 +134,7 @@ Run on 17 December with OpenCode 2.5.1 and scripted models unless noted.
    Pass mark: 20 of 20 scripted runs deliver the warning. The unmerged `cockpit-opencode-client` work changes the same
    plugin, so reconcile the two first.
 2. **Warnings that state their authority**, for Claude Code and OpenCode.
-3. **Reasoning level as a setting.** The reviewer is fixed at low in `eye/project_review.py`.
+3. **Reasoning level as a setting.** Done on 17 December. Reviews default to high, and `--review-reasoning` changes it.
 4. **Gateway**, with the limits tested against a fake provider.
 5. **Requests to Sonnet** on top of the existing repair requests, and the tool server.
 6. **Project, plan and hidden checks.** The checks must pass on a reference solution and fail on one wrong version per
