@@ -211,7 +211,7 @@ def translate(payload):
             messages.append(dict(role="user", content=text))
     tools = [dict(type="function", function=dict(name=item["name"], description=item.get("description", ""),
                                                  parameters=item["input_schema"]))
-             for item in payload.get("tools", []) if "input_schema" in item]
+             for item in payload.get("tools", []) if item.get("name") in TOOLS.split(",")]
     return messages, tools
 
 

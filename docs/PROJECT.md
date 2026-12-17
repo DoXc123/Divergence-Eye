@@ -75,7 +75,7 @@ Add a review allowance before approving a new plan with `--review-budget-usd 1`.
   --remote-review --share src/ --share test/
 ```
 
-This authorizes sending the approved plan and scoped repository evidence to SubQ. Repeat `--share` for each exact file or directory prefix. A quoted `--share '*'` covers the project. Known sensitive paths and symlinks are excluded, and text redaction is best effort. Use a scope you are comfortable sharing. Reviews reserve estimated spend against the approved allowance and settle against reported usage. The monitor reports pending, unavailable, and stale reviews.
+This authorizes sending the approved plan and scoped repository evidence to SubQ. Repeat `--share` for each exact file or directory prefix. A quoted `--share '*'` covers the project. Known sensitive paths and symlinks are excluded, and text redaction is best effort. Use a scope you are comfortable sharing. A saved session record is sent only when every project path it names is in scope. Audit jobs list what was withheld and why. Reviews reserve estimated spend against the approved allowance and settle against reported usage. The monitor reports pending, unavailable, and stale reviews.
 
 The reviewer starts with changed paths and can search and read related files in scope. Coverage records whether each path supplied a content excerpt, supplied change metadata alone, was skipped, or is pending. Excerpts are bounded. Changes observed during local monitoring or outside the current share scope stay available for a later scoped review. Run `eye review --project ~/projects/my-app` for a deeper review or to revisit paths that previously supplied metadata only.
 
@@ -90,6 +90,16 @@ Add `--live-review` to a launch with `--remote-review --review-history --share P
 With `--steer`, Claude receives the expected behavior, observed excerpt, and cited source IDs in the hook response. The monitor records live review status at handoff, and `eye mission check` reports the latest status of checked inputs alongside the independent check result. A correction changes the candidate and requires fresh verification. [Live review architecture and evaluation](../research/LIVE-DELIVERY-ARCHITECTURE.md)
 
 In **Work handed back**, look for the plan revision, review and check states, and any advisory delivered before the recorded handoff. A queued review with Savant disabled is waiting for activation. A completed review can arrive after the handoff. [Context comparison pilot](../research/evidence/project-context-2026-12-15/README.md)
+
+## Accept or repair a handoff
+
+**Accept** needs a running monitor that has seen the current files, plan and session events. Every changed path needs a content review, and no handoff review may be waiting. A project without Savant review has no content reviews, so accepting changed files there takes an override with a reason. The record keeps the open items.
+
+**Resolve** on a repair needs a check that passed on the files as they are now, with the cited finding gone. A rule the owner withdrew closes without a check. A missing or conflicting rule has to be settled first. If the files change after a repair closes, it shows `recheck-needed`.
+
+Overlapping joint work completes only after every other member has reviewed that exact assignment. Each session hands off its own edits. A change nobody claimed goes to the only open session, or stays unassigned while several are open.
+
+The working state keeps the last 200 handoffs. Older ones move to `.eye/supervision-archive.jsonl`.
 
 ## Collect measurements
 
