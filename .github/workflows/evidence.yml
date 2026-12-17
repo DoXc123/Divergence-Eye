@@ -27,6 +27,7 @@ jobs:
           python3 -m tools.native_project_trial --mode score --out research/evidence/native-project-2026-12-15/two-workers
           python3 -m tools.native_project_trial --mode score --out research/evidence/native-project-2026-12-15/after-capture-fix --case catalog --case notices --case preview
       - run: python3 -m tools.mission_stress --check
+      - run: python3 -m tools.release
       - run: node --check viewer/handoff.js && node --check viewer/archive.js && node --check viewer/mission.js && node --check viewer/demo.js && node --check viewer/cockpit.js && node --check viewer/process-board.js
       - name: Test first-run cockpit and project resume
         run: |
