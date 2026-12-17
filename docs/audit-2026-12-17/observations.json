@@ -1,0 +1,74 @@
+{
+  "acceptance": {
+    "different_status_candidate": true,
+    "changed": [
+      "keep.txt"
+    ],
+    "coverage": {
+      "counts": {},
+      "unreviewed": [],
+      "unreviewed_total": 0
+    },
+    "override": false,
+    "full_check": "current"
+  },
+  "handoffs": {
+    "writer": "A",
+    "attributed": [
+      [
+        "B",
+        [
+          "keep.txt"
+        ]
+      ]
+    ]
+  },
+  "repair": {
+    "rule": "REQ-1",
+    "rule_name": "retention",
+    "obligation": "missing",
+    "active": true,
+    "checks": 0,
+    "result": "resolved"
+  },
+  "stale_repair": {
+    "mission": "stale",
+    "resolution": "resolved",
+    "actual_pass": false
+  },
+  "leases": {
+    "reviews_of_A": 0,
+    "pending_for_A": [],
+    "result": "completed"
+  },
+  "scope": {
+    "marker_in_fake_audit": true,
+    "unrelated_path_in_study_list": true
+  },
+  "history": {
+    "events": 20001,
+    "journal_bytes": 10833920,
+    "scanned": 512,
+    "first_in_scan": "H19489",
+    "live_rows": 9118,
+    "live_partial": true,
+    "explicit_missing": [
+      "watch:20001"
+    ],
+    "selection_complete": true,
+    "audit_rows": 0,
+    "audit_complete": true
+  },
+  "install": {
+    "tracked_plugin_overwritten": true
+  },
+  "trimming": {
+    "supplied_kinds": [
+      "observed change"
+    ],
+    "marked_content": [
+      "long.txt"
+    ],
+    "marked_metadata_only": []
+  }
+}
