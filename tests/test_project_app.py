@@ -1106,6 +1106,11 @@ class ProjectAppTest(unittest.TestCase):
             self.assertIn(flag, argv)
         self.assertIn("--steer", argv)
         self.assertNotIn("--steer", project_app.open_start_argv(self.root, "codex", preferences))
+        self.assertNotIn("--live-review", argv)
+        live = project_app.open_start_argv(self.root, "opencode", dict(preferences, live_review=True))
+        self.assertIn("--live-review", live)
+        self.assertNotIn("--live-review", project_app.open_start_argv(
+            self.root, "opencode", dict(preferences, live_review=True, review_history=False)))
 
     def test_open_uses_only_installed_clients(self):
         with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "host-state")), \

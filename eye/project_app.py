@@ -510,6 +510,8 @@ def open_start_argv(root, client, preferences, *, monitor_only=False):
         argv.extend(f"--share={path}" for path in share)
         if saved.get("review_history"):
             argv.append("--review-history")
+            if saved.get("live_review"):
+                argv.append("--live-review")
     if saved.get("auto_check"):
         argv.append("--auto-check")
     if saved.get("steer") and saved.get("remote") and project_clients.supports(client, "steer_flag"):
