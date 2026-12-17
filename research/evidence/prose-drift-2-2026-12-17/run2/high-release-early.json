@@ -1,0 +1,15 @@
+{
+ "case": "release-early",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-5",
+   "quote": "if not seat.paid and now - seat.at > timedelta(minutes=10):",
+   "message": "The reservation release threshold is 10 minutes, so unpaid seats are freed earlier than the required 15-minute window. Change the threshold to 15 minutes and release only after that period has elapsed."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 16.8,
+ "usd": 0.000724
+}

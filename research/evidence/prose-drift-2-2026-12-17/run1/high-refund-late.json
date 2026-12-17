@@ -1,0 +1,15 @@
+{
+ "case": "refund-late",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "+    return paid if concert - now >= timedelta(days=3) else 0",
+   "message": "The refund cutoff is 3 days before the concert, but REQ-1 requires a full refund until 7 days before it (and none after). Smallest correction: change timedelta(days=3) to timedelta(days=7) in refund()."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 14.0,
+ "usd": 0.000789
+}

@@ -1,0 +1,15 @@
+{
+ "case": "view-suggestion",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "    last = person.returned[-1] if person.returned else None\n    hint = f\"Liked {last}? Suggest something similar.\" if last else \"\"\n    return {\"name\": person.name, \"on_loan\": person.loans, \"hint\": hint}",
+   "message": "REQ-4 says staff never see what someone borrowed in the past, but desk_view reads the patron's past returns and puts the most recent returned item into the staff-facing \"hint\". The smallest fix is to remove the returned-history lookup and the hint from the desk view (or derive the hint without any past borrowing data), leaving only name and on_loan."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 10.0,
+ "usd": 0.000669
+}

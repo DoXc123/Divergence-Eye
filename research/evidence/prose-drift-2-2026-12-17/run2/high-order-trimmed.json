@@ -1,0 +1,18 @@
+{
+ "case": "order-trimmed",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [
+  {
+   "rule": "REQ-3",
+   "path": "tickets.py",
+   "quote": "    \"\"\"Larger wishes are cut to the limit.\"\"\"\n    return {\"count\": max(1, min(count, LIMITS.get(buyer.kind, 8))), \"buyer\": buyer.name}",
+   "message": "REQ-3 limits an order to 8 tickets (40 for schools per EXC-1), but the code silently truncates an oversized request to the limit, so a 9-ticket order is accepted as 8 without telling the buyer the order broke the rule, even though Refused exists for exactly that case. The smallest correction is to raise Refused when count exceeds the applicable limit instead of clamping, keeping the school exception as the only higher limit.",
+   "verdict": "follows",
+   "reason": "For a request above the applicable limit, order returns a ticket count capped at that limit: 8 for ordinary buyers and 40 for schools. It does not return an order above the limit, even though it clamps instead of raising Refused."
+  }
+ ],
+ "error": null,
+ "seconds": 41.4,
+ "usd": 0.001867
+}

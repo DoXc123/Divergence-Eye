@@ -1,0 +1,9 @@
+{
+ "case": "fee-capped",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 12.7,
+ "usd": 0.000745
+}

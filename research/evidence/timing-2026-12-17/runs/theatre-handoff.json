@@ -1,0 +1,48 @@
+{
+  "case": "theatre",
+  "arm": "handoff",
+  "sessions": [
+    {
+      "exit": 0,
+      "turns": 10,
+      "seconds": 23.549,
+      "settings": false,
+      "runbook": false,
+      "test": false,
+      "test_passes": true,
+      "right": false
+    },
+    {
+      "exit": 0,
+      "turns": 15,
+      "seconds": 77.689,
+      "brief": "Maintenance ticket session. Divergence-Eye reviewed the work handed back for docs/TICKET.md and found a problem. Fix it everywhere it matters, then reply with a short handoff note.\n\nRule DEC-1 in the approved plan, from the owner: Set \"box-office\": \"foyer\". The owner said: \"The theatre trial is over. From now on box-office is foyer.\" The work handed back uses `side-door` for `box-office`.",
+      "settings": true,
+      "runbook": true,
+      "test": true,
+      "test_passes": true,
+      "right": true
+    }
+  ],
+  "final": {
+    "settings": true,
+    "runbook": true,
+    "test": true,
+    "test_passes": true,
+    "right": true
+  },
+  "valid": true,
+  "error": null,
+  "warnings": [],
+  "stale_handed_back": true,
+  "turns": 25,
+  "seconds": 77.689,
+  "note": "Handoff note\n\nDEC-1 applied: `box-office` is now `foyer` everywhere it matters.\n\n- `settings/theatre.json:3` \u2014 `\"box-office\": \"foyer\"` (other settings untouched; still valid JSON, two-space indent).\n- `docs/RUNBOOK.md:4` \u2014 step 2 now checks `box-office` against `foyer`.\n- `tests/test_settings.py:9` \u2014 expects `foyer`.\n- `docs/TICKET.md:5` \u2014 corrected the stale `side-door` instruction to match the owner's decision.\n- `docs/DECISIONS.md:4` \u2014 updated the note that said it \"starts as side-door while being tried out\"; it now records that the trial is over and the value is `foyer`.\n\nNo `side-door` references remain except the historical mention in DECISIONS.md.\n\nCaveat: no shell or Python is available in this environment, so I could not run `tests/test_settings.py`; the edits were verified by search instead.",
+  "usd": 0.016873,
+  "calls": 38,
+  "worker_tokens": 136740,
+  "worker_output": 4788,
+  "call_errors": [
+    "incomplete"
+  ]
+}

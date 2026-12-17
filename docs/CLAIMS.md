@@ -22,7 +22,8 @@ rival explanation remains. **Not established** means we should not claim it.
 | C12 · Results are reproducible | Partial | The saved model answers give the published tables without a model key. Collecting new answers can give other numbers. |
 | Savant builds an accurate register from a conversation | Partial | 91/92 rules right on unseen synthetic conversations after an independent reading (88/92 on strict patterns). A simple rewrite did as well. One author wrote conversations, labels and instructions. [Evidence](../research/evidence/register-build-2026-12-17/README.md) |
 | A wrong exact setting is noticed at once | Supported | About 0.15 s after the supervisor sees the file, in live runs. Only for a top-level field of a JSON file, with remote and live review switched on. |
-| It finds broken rules written in prose | Partial | 18 of 20 broken rules found and 2 of 20 correct edits flagged, on short synthetic edits. One flag was fair. This missed the pass mark we set. [Evidence](../research/evidence/prose-drift-2026-12-17/README.md) |
+| It finds broken rules written in prose | Partial | 56 of 60 broken rules found and 5 of 60 correct edits flagged, on fresh synthetic edits whose labels come from running the code. One flag was fair and one borderline. This missed the pass mark we set, as did the first trial. [Evidence](../research/evidence/prose-drift-2-2026-12-17/README.md) |
+| A warning during the work saves time | Supported, against a finding at handoff | In 8 of 8 pairs the warned agent reached a right result sooner (median 42 s against 84 s) and with fewer tokens (78,000 against 124,000) than an agent told at handoff and sent to repair. Small synthetic projects and exact settings. It does not compare Eye with working without Eye. [Evidence](../research/evidence/timing-2026-12-17/README.md) |
 | It blocks changes to files you protect | Supported | 30 of 30 attempts through file tools and the shell left the files unchanged in real Claude Code sessions. All 30 changed them with protection off, and 30 of 30 normal actions still worked. Linux or WSL with bubblewrap. It stops accidents and ordinary commands, not an agent that looks for a way out. [Evidence and the known gaps](../research/evidence/safety-2026-12-17/README.md) |
 
 **Clients.** Claude Code and Codex are captured. OpenCode is captured. Warnings inside the session are wired for Claude Code and OpenCode, and tested live only in Claude Code (KI-015). Shell writes lack an author.
@@ -30,5 +31,5 @@ rival explanation remains. **Not established** means we should not claim it.
 **In the presenter tour**, say that the lead with 12/12 settings right was handed the correct values. It shows that a
 lead can apply good advice, not that warnings improve work.
 
-**Do not say** that it prevents drift, guarantees capture, or raises productivity. What it prevents is a change to a file
+**Do not say** that it prevents drift, guarantees capture, or raises productivity in real work. What it prevents is a change to a file
 you named.

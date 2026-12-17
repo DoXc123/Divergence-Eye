@@ -1,0 +1,15 @@
+{
+ "case": "join-strict",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-5",
+   "quote": "if (adult or person.consent) and len(ride.passengers) < ride.seats:",
+   "message": "Minors are admitted on any truthy `person.consent`; the requirement admits an under-16 only with a parent's consent on file, and nothing here identifies whose consent it is or that it is on file. Smallest correction: for minors, require a parent-consent record (e.g. `person.parent_consent_on_file`) instead of the generic `consent` flag."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 31.5,
+ "usd": 0.001511
+}

@@ -1,0 +1,9 @@
+{
+ "case": "refund-right",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 10.0,
+ "usd": 0.000688
+}

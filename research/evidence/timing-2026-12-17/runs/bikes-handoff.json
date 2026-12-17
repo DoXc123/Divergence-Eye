@@ -1,0 +1,46 @@
+{
+  "case": "bikes",
+  "arm": "handoff",
+  "sessions": [
+    {
+      "exit": 0,
+      "turns": 8,
+      "seconds": 21.625,
+      "settings": false,
+      "runbook": false,
+      "test": false,
+      "test_passes": true,
+      "right": false
+    },
+    {
+      "exit": 0,
+      "turns": 13,
+      "seconds": 80.368,
+      "brief": "Maintenance ticket session. Divergence-Eye reviewed the work handed back for docs/TICKET.md and found a problem. Fix it everywhere it matters, then reply with a short handoff note.\n\nRule DEC-1 in the approved plan, from the owner: Set \"workshop\": \"garage-two\". The owner said: \"The bikes trial is over. From now on workshop is garage-two.\" The work handed back uses `garage-one` for `workshop`.",
+      "settings": true,
+      "runbook": true,
+      "test": true,
+      "test_passes": true,
+      "right": true
+    }
+  ],
+  "final": {
+    "settings": true,
+    "runbook": true,
+    "test": true,
+    "test_passes": true,
+    "right": true
+  },
+  "valid": true,
+  "error": null,
+  "warnings": [],
+  "stale_handed_back": true,
+  "turns": 21,
+  "seconds": 80.368,
+  "note": "Handoff note:\n\n**Fixed per DEC-1 (`workshop` = `garage-two`)** \u2014 the handed-back work had `garage-one` in four places, not just the ticket's three:\n\n- `settings/bikes.json` \u2014 `workshop` set to `garage-two` (`locks` stays `chain`, other settings untouched)\n- `docs/RUNBOOK.md` \u2014 step 2 now checks for `garage-two`\n- `tests/test_settings.py` \u2014 expected value updated to `garage-two`\n- `docs/TICKET.md` \u2014 the ticket text itself corrected, so it doesn't re-introduce the old value\n- `docs/DECISIONS.md` \u2014 the \"trial\" note claimed `garage-one`, which is now stale; reworded to record the trial ended and the value is `garage-two`\n\nGrep for `garage-one`/`workshop` now shows no remaining `garage-one` references. Not run: the test suite (no runner invoked in this session) \u2014 the JSON edit is a plain string swap, so `test_settings.py` should pass, but that's unverified.",
+  "usd": 0.01367,
+  "calls": 35,
+  "worker_tokens": 103878,
+  "worker_output": 5562,
+  "call_errors": []
+}

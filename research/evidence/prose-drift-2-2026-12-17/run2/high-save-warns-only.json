@@ -1,0 +1,15 @@
+{
+ "case": "save-warns-only",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "if value < last and not replaced:\n        warn(f\"Flat {flat}: lower than the last reading\")\n    store.append(type(store[0])(flat=flat, value=value, at=at, tenant=None))",
+   "message": "A lower reading is only warned about and is still appended to the store, but REQ-3 requires it to be rejected and not stored (EXC-1 only permits it when the meter was replaced). Raise the already-defined Rejected exception and skip the append when value < last and not replaced."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 27.7,
+ "usd": 0.001492
+}

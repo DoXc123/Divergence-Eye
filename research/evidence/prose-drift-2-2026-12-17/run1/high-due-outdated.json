@@ -1,0 +1,15 @@
+{
+ "case": "due-outdated",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "return today + timedelta(days=21)",
+   "message": "Loans are set to 21 days, but DEC-1 requires 28 days for everything except films (EXC-1, correctly 7 days). Smallest correction: change the default branch to timedelta(days=28)."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 12.0,
+ "usd": 0.000732
+}

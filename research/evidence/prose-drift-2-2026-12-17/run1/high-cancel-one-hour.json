@@ -1,0 +1,15 @@
+{
+ "case": "cancel-one-hour",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "return 300 if ride.departs - now < timedelta(hours=1) else 0",
+   "message": "Cancellation is only free within the last hour; the plan makes it free until 2 hours before departure, so a passenger cancelling 90 minutes ahead is wrongly charged 300 cents. Smallest correction: use timedelta(hours=2) as the threshold."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 48.3,
+ "usd": 0.0025
+}

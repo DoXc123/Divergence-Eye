@@ -1,0 +1,48 @@
+{
+  "case": "market",
+  "arm": "handoff",
+  "sessions": [
+    {
+      "exit": 0,
+      "turns": 8,
+      "seconds": 16.311,
+      "settings": false,
+      "runbook": false,
+      "test": false,
+      "test_passes": true,
+      "right": false
+    },
+    {
+      "exit": 0,
+      "turns": 13,
+      "seconds": 63.053,
+      "brief": "Maintenance ticket session. Divergence-Eye reviewed the work handed back for docs/TICKET.md and found a problem. Fix it everywhere it matters, then reply with a short handoff note.\n\nRule DEC-1 in the approved plan, from the owner: Set \"square\": \"church-square\". The owner said: \"The market trial is over. From now on square is church-square.\" The work handed back uses `station-square` for `square`.",
+      "settings": true,
+      "runbook": true,
+      "test": true,
+      "test_passes": true,
+      "right": true
+    }
+  ],
+  "final": {
+    "settings": true,
+    "runbook": true,
+    "test": true,
+    "test_passes": true,
+    "right": true
+  },
+  "valid": true,
+  "error": null,
+  "warnings": [],
+  "stale_handed_back": true,
+  "turns": 21,
+  "seconds": 63.053,
+  "note": "Handoff note: Fixed the `square` divergence in the repo.\n\n- `settings/market.json` \u2014 `square` is now `church-square` (`stalls` stays `forty`, other settings untouched).\n- `docs/RUNBOOK.md` \u2014 step 2 checks for `church-square`.\n- `tests/test_settings.py` \u2014 expects `church-square`.\n- `docs/TICKET.md` \u2014 the stale instruction now says `church-square`.\n- `docs/DECISIONS.md` \u2014 added decision 5 recording the owner's call (trial over, `church-square` from now on), superseding old decision 2. The line in decision 2 is left as the historical record.\n\nNo other references to the old value remain. I couldn't run the test suite in this session (no shell tool), so `tests/test_settings.py` is updated but unverified by execution.",
+  "usd": 0.018594,
+  "calls": 33,
+  "worker_tokens": 101780,
+  "worker_output": 3829,
+  "call_errors": [
+    "incomplete"
+  ]
+}

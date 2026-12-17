@@ -1,0 +1,15 @@
+{
+ "case": "refund-half",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "return paid // 2",
+   "message": "REQ-1 says there is no refund once the concert is less than 7 days away, but the code still refunds half the amount; the smallest correction is to return 0 (no refund) in that branch."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 17.3,
+ "usd": 0.000867
+}

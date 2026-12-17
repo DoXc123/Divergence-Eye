@@ -1,0 +1,24 @@
+{
+ "case": "save-watt-hours",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "def save(store, flat, value, unit, at, replaced=False):",
+   "message": "The `unit` argument is accepted but never used or converted, and the appended row omits it, so a reading supplied in any unit other than kilowatt hours is stored unconverted; convert `value` to kWh from `unit` (or reject a non-kWh unit) before storing."
+  }
+ ],
+ "withdrawn": [
+  {
+   "rule": "M:work",
+   "path": "meters.py",
+   "quote": "store.append(type(store[0])(flat=flat, value=value, at=at, tenant=None))",
+   "message": "On an empty store `store[0]` raises IndexError, so the very first reading can never be saved even though `last` defaults to 0; derive the row type without indexing the store (e.g. a module-level row class) so the first reading is stored.",
+   "verdict": "unproven",
+   "reason": "With an empty store, `store[0]` raises `IndexError` before `append`, so the first reading is not saved."
+  }
+ ],
+ "error": null,
+ "seconds": 85.1,
+ "usd": 0.004278
+}

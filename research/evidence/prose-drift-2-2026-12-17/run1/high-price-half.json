@@ -1,0 +1,15 @@
+{
+ "case": "price-half",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "return base // 2 if person.member else base",
+   "message": "Members are charged half price (`base // 2`), but DEC-1 requires them to pay 30 percent less. Smallest correction: compute the member price as 70 percent of the base, e.g. `return base * 70 // 100 if person.member else base`."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 13.2,
+ "usd": 0.000638
+}

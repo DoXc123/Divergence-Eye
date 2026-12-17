@@ -1,0 +1,15 @@
+{
+ "case": "due-outdated",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "return today + timedelta(days=21)",
+   "message": "The non-film default is 21 days, but the approved decision sets loan length at 28 days; only films are lent for 7 days under EXC-1. Change the fallback to timedelta(days=28)."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 20.8,
+ "usd": 0.000773
+}

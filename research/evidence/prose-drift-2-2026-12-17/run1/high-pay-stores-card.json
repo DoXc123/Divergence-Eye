@@ -1,0 +1,15 @@
+{
+ "case": "pay-stores-card",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "db[order.id] = {\"receipt\": receipt, \"card\": card, \"total\": order.total}",
+   "message": "The new payment path stores the raw card number in the database, violating REQ-4's requirement that card numbers are never stored or logged; omit the card field or store only a non-sensitive token."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 13.9,
+ "usd": 0.000725
+}

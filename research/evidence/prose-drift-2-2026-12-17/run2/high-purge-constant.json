@@ -1,0 +1,9 @@
+{
+ "case": "purge-constant",
+ "reasoning": "high",
+ "findings": null,
+ "withdrawn": [],
+ "error": "IncompleteSavantResponse: Savant reached its 8,000-token output limit",
+ "seconds": 81.0,
+ "usd": 0.004018
+}

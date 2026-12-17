@@ -16,18 +16,26 @@ It is not more accurate than a simple rewrite of the rule list.
 
 The first live trial's one delivered warning was rejected by the agent, because it named no source. Warnings now name
 the rule, its approval and the owner's words, and 6 of 6 warned agents corrected the file in the second trial. The
-review of rules in prose missed its mark: 18 of 20 found, 2 of 20 correct edits flagged.
+review of rules in prose missed its mark twice. A second look on each finding halved its false alarms: 56 of 60 found
+and 5 of 60 correct edits flagged on fresh edits whose labels come from running the code.
+
+Protected files are now read-only for the whole agent session (bubblewrap on Linux and WSL). 30 of 30 attempts through
+file tools and the shell were stopped, and 30 of 30 normal actions worked
+([evidence](research/evidence/safety-2026-12-17/README.md)). The cockpit has a switch for live review, off by default.
+Warned during work, agents reached a right result in half the time and with a third fewer tokens than agents told at
+handoff, in 8 of 8 pairs ([evidence](research/evidence/timing-2026-12-17/README.md)).
 
 Fixed on 17 December: file tools are refused on protected files in Claude Code, protected files that Git ignores are
 watched, worktrees share one lease list, finished OpenCode edits are recognised, OpenCode warnings need `--steer`,
-reviews that never get an answer stop after three tries, and the saved replays run again.
+reviews that never get an answer stop after three tries, the saved replays run again, `git clean -fdx` no longer
+deletes Eye's records, and the cockpit no longer scrolls sideways on a phone (GitHub's checks failed on that).
 
 A supervised build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-RUN.md) and is not built. The showcase
-plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Test 1 passed and test 2 missed its mark.
+plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 3 passed, test 2 missed.
 
 ## Next
-1. Rebase `cockpit-opencode-client` onto `main`.
-2. Prose review: fewer false alarms, then 40 fresh edits with a second reader for the labels.
+1. Land `stronger-claims`, then `cockpit-opencode-client`, which is rebased and passes the full suite.
+2. Prose review: fewer false alarms still. Write new fresh edits for the next try, since these 60 are now seen.
 3. OpenCode: capture the end of a one-shot turn (KI-003), then one live session that receives a warning (KI-015).
 
 Later and not approved: showcase tests 3 to 6, a native-client trial on harder cases, the five-user exercise, and the
@@ -44,8 +52,10 @@ Track B replay and isolation work.
 
 ## Live branches / WIP
 Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose of each, as far as I can tell:
+- `stronger-claims`: the session lock on protected files, the safety, prose and timing trials, the second look and
+  the live review switch.
 - `cockpit-opencode-client`: `eye open`, plugin settings for a shared OpenCode server, and dismissing review notes.
-  Saved as found, not reviewed. It overlaps `main` and needs a rebase.
+  Rebased onto `main` and reviewed. The original commit is tagged `backup/cockpit-opencode-2026-12-17`.
 - `relay-plan-audit-brief`: one old brief, not merged.
 - `eye-field.service` and `eye-campaign.service` are inactive. `.eye/field-v1` holds the field run, which may resume
   until 2026-12-18T04:37:29Z.

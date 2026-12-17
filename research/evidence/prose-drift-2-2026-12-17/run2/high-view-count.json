@@ -1,0 +1,15 @@
+{
+ "case": "view-count",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "\"member_since_loans\": len(person.returned)",
+   "message": "desk_view exposes the count of a person's returned items, letting staff infer past borrowing; remove member_since_loans or stop deriving it from person.returned."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 26.4,
+ "usd": 0.001366
+}

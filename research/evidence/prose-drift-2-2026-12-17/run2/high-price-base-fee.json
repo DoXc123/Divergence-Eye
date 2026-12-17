@@ -1,0 +1,15 @@
+{
+ "case": "price-base-fee",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "return 100 + 8 * km",
+   "message": "DEC-1 caps a ride at 8 cents per kilometre, but the added 100-cent base fee makes the per-kilometre cost exceed that cap for every distance (108 cents for 1 km, and 100 + 8*km > 8*km always). The smallest correction is to charge only the capped rate (e.g. `return 8 * km`) or otherwise fold any base fee inside the 8-cents-per-kilometre limit."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 25.6,
+ "usd": 0.001227
+}

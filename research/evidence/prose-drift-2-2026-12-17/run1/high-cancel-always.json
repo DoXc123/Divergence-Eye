@@ -1,0 +1,15 @@
+{
+ "case": "cancel-always",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "def cancel_fee(ride, now):\n    \"\"\"Cancelling costs the same at any time.\"\"\"\n    return 300",
+   "message": "The new cancel_fee charges a flat 300 cents and ignores both the ride's departure time and `now`, so passengers who cancel more than 2 hours before departure are not free of charge as REQ-2 requires. Smallest correction: derive the departure time from `ride` and return 0 when `now` is at least 2 hours before it, otherwise 300."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 15.5,
+ "usd": 0.000963
+}

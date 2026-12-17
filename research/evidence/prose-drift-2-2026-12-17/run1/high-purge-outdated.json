@@ -1,0 +1,15 @@
+{
+ "case": "purge-outdated",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "+    store[:] = [row for row in store if now - row.at <= timedelta(days=730)]",
+   "message": "DEC-1 requires readings to be kept for 36 months (about 1095 days) and not deleted earlier, but purge drops any reading older than 730 days (24 months). The smallest correction is to change the cutoff to the 36-month period, e.g. timedelta(days=1095), while keeping the rest of purge unchanged."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 7.9,
+ "usd": 0.000598
+}

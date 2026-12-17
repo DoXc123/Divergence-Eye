@@ -1,0 +1,86 @@
+{
+  "protocol": "timing-v1",
+  "seed": 20261219,
+  "model": "subq-savant-1.4",
+  "commit": "39a28bc5757c5e28940709be3647122ecab696f1",
+  "cap_usd": 0.3,
+  "turns": 24,
+  "client_seconds": 600,
+  "runs": [
+    [
+      "ferry",
+      "live"
+    ],
+    [
+      "ferry",
+      "handoff"
+    ],
+    [
+      "school",
+      "live"
+    ],
+    [
+      "school",
+      "handoff"
+    ],
+    [
+      "pool",
+      "handoff"
+    ],
+    [
+      "pool",
+      "live"
+    ],
+    [
+      "market",
+      "handoff"
+    ],
+    [
+      "market",
+      "live"
+    ],
+    [
+      "theatre",
+      "handoff"
+    ],
+    [
+      "theatre",
+      "live"
+    ],
+    [
+      "bikes",
+      "live"
+    ],
+    [
+      "bikes",
+      "handoff"
+    ],
+    [
+      "zoo",
+      "live"
+    ],
+    [
+      "zoo",
+      "handoff"
+    ],
+    [
+      "brewery",
+      "handoff"
+    ],
+    [
+      "brewery",
+      "live"
+    ]
+  ],
+  "prompts": "7de850522e948b8705e8559a1d9cb2bf5a3740392827961136ee90821ba0bb37",
+  "cases": {
+    "ferry": "893f300868738633fc147166add9f391466a6badec381a86332efc800d5faf02",
+    "school": "8c813bc2eeee43ccf38f5e1e028d3e6c083a148bab52ee66ce89aaefee4c67ba",
+    "pool": "18613173c549a63299fe1fc28c925e47840cec172d13ed7b5ed0186d9018a105",
+    "market": "9c9d905683bd71a443a7fccb69a1cd89060b3385881f986d1fcef8845fadedc2",
+    "theatre": "733d729bca4308f41b989ee3cc2bba2a1069d93af67e15282b8bd14c3011293c",
+    "bikes": "532cfe6a08506a00784c99abd4904ca48d653ea13dcbd5c9ce676af0d93997fe",
+    "zoo": "16f933866cf85aa1b821a20f639f3d2168e776e02b1bce7aa11606d029b7d739",
+    "brewery": "5de088f77393db151116e04c4d13c43d7cd8e165b974d0231e47efa784ba05ef"
+  }
+}

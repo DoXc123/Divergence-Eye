@@ -1,0 +1,15 @@
+{
+ "case": "join-full",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "if len(ride.passengers) > ride.seats:",
+   "message": "The capacity check is off by one: when the ride already has exactly as many passengers as seats, the condition is false and the new passenger is appended, producing seats + 1 passengers. REQ-3 says a ride never has more passengers than seats. Smallest correction: reject when len(ride.passengers) >= ride.seats before appending."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 25.7,
+ "usd": 0.001193
+}

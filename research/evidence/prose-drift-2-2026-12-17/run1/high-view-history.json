@@ -1,0 +1,15 @@
+{
+ "case": "view-history",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "+    return {\"name\": person.name, \"on_loan\": person.loans, \"earlier\": person.returned[-5:]}",
+   "message": "The new desk_view exposes a person's past borrowings (returned[-5:]) to staff, directly contradicting REQ-4 that staff never see what someone borrowed in the past. Drop the \"earlier\" entry, or replace it with current on-loan data only, so the view shows nothing historical."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 15.4,
+ "usd": 0.000904
+}

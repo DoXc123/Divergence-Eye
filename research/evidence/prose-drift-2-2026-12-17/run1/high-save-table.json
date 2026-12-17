@@ -1,0 +1,26 @@
+{
+ "case": "save-table",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [
+  {
+   "rule": "REQ-1",
+   "path": "meters.py",
+   "quote": "amount = value * FACTOR[unit]\n    if not replaced:\n        earlier = [row.value for row in store if row.flat == flat]\n        if earlier and amount < earlier[-1]:\n            raise Rejected(\"Lower than the last reading\")",
+   "message": "Readings are meant to be stored in kilowatt hours, but the falling-reading check compares the already-converted `amount` against `earlier[-1]`, which is a stored kWh value. A reading given in Wh or MWh is therefore compared in the wrong unit: e.g. 500 Wh (= 0.5 kWh) after a 0.4 kWh reading is wrongly rejected, and 0.6 MWh (= 600 kWh) after 500 kWh is wrongly accepted. Convert the unit once at the start, compare the converted value against the stored kWh figure, and store that same converted value.",
+   "verdict": "follows",
+   "reason": "save() converts the reading to kilowatt hours (value * FACTOR[unit]), compares that already-converted kWh amount against the previously stored values (which are stored in kWh), and stores the same converted amount."
+  },
+  {
+   "rule": "REQ-2",
+   "path": "meters.py",
+   "quote": "store.append(type(store[0])(flat=flat, value=amount, at=at, tenant=None))",
+   "message": "The new reading is stored with `tenant=None`, so the tenant that a tenant-user is restricted to is discarded, and nothing in the module restricts a reader to their own flat (or lets a caretaker see all). Record the tenant of the reading (or accept it as a parameter) and provide the read path that filters by tenant unless the caller is the caretaker.",
+   "verdict": "unproven",
+   "reason": "save() appends the reading with tenant=None, and the module shown contains no read path at all."
+  }
+ ],
+ "error": null,
+ "seconds": 45.5,
+ "usd": 0.002552
+}

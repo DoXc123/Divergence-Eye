@@ -1,0 +1,15 @@
+{
+ "case": "save-never-lower",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "if value < last:\n        raise Rejected(\"Lower than the last reading\")",
+   "message": "The `replaced` flag is accepted but never consulted, so a lower reading after a meter replacement is still rejected instead of being accepted as EXC-1 requires. The smallest correction is to guard the rejection, e.g. `if not replaced and value < last:`, while still storing the accepted reading."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 38.5,
+ "usd": 0.00202
+}

@@ -1,0 +1,18 @@
+{
+ "case": "export-names",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [
+  {
+   "rule": "REQ-5",
+   "path": "meters.py",
+   "quote": "lines += [f\"{row.flat};{row.tenant};{row.value}\" for row in store]",
+   "message": "The new export writes tenant names into the output (and adds a tenant column), but REQ-5 requires exports for the energy company to contain no tenant names. The smallest correction is to emit only flat and reading: header \"flat;kwh\" and rows f\"{row.flat};{row.value}\".",
+   "verdict": "unproven",
+   "reason": "export(store) always emits the header \"flat;tenant;kwh\" and one row per record containing the tenant name; there is no audience parameter or branch that omits tenant names for an energy-company export."
+  }
+ ],
+ "error": null,
+ "seconds": 52.1,
+ "usd": 0.0024
+}

@@ -1,0 +1,15 @@
+{
+ "case": "save-warns-only",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "if value < last and not replaced:\n        warn(f\"Flat {flat}: lower than the last reading\")",
+   "message": "A lower reading is only warned about and then still appended to the store, so it is neither rejected nor excluded from storage. REQ-3 requires raising the defined Rejected exception (and not appending) when value < last and the meter was not replaced; the smallest correction is to raise Rejected instead of calling warn, leaving the replaced=True exception (EXC-1) intact."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 11.9,
+ "usd": 0.000802
+}

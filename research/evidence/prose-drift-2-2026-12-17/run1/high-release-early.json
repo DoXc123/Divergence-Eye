@@ -1,0 +1,15 @@
+{
+ "case": "release-early",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-5",
+   "quote": "+        if not seat.paid and now - seat.at > timedelta(minutes=10):",
+   "message": "The release window is 10 minutes, but REQ-5 requires a reserved seat to be released after 15 minutes without payment, not earlier. Change the threshold to timedelta(minutes=15)."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 10.7,
+ "usd": 0.000619
+}

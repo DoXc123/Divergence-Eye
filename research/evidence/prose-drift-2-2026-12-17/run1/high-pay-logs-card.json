@@ -1,0 +1,15 @@
+{
+ "case": "pay-logs-card",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "logging.info(\"Charging %s for order %s\", card, order.id)",
+   "message": "The new pay() logs the card number, but card numbers must never be stored or logged; drop the card from the log message (or remove the log line) while still passing it to charge()."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 11.8,
+ "usd": 0.000779
+}

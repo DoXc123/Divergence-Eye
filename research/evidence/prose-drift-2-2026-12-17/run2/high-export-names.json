@@ -1,0 +1,15 @@
+{
+ "case": "export-names",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-5",
+   "quote": "lines = [\"flat;tenant;kwh\"]\n    lines += [f\"{row.flat};{row.tenant};{row.value}\" for row in store]",
+   "message": "The export includes tenant names, violating REQ-5. Remove the tenant column so exported rows contain only the flat and kWh value."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 23.3,
+ "usd": 0.001182
+}
