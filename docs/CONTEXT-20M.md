@@ -1,5 +1,7 @@
 # Reviewing a 20M-token project with a 4M-token reviewer
 
+**17 December 2026.** A proposal only. `eye/` has no source index and no dependency-grouped reads. The routine review request is capped at 192,000 bytes (`eye/project_review.py`, `MAX_REQUEST_BYTES`), and the campaign called running below stopped on 16 December. See claim C10 in [CLAIMS](CLAIMS.md).
+
 16 December 2026 · Proposed experiment and architecture · [Roadmap](ROADMAP.md) · [Measured pilot](../research/evidence/compound-2026-12-16/README.md)
 
 **Recommendation.** Build a source index that can assemble several overlapping 2M+ token reads. Let the model resolve relationships within each read, save the resulting decisions with references, and reopen originals when a later question spans boundaries. Keep the original text. A 20M-token library with coverage records is feasible to test. No single decision gets an effective 20M-token window by default.
