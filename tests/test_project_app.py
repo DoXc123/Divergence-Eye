@@ -126,6 +126,20 @@ class ProjectAppTest(unittest.TestCase):
         rounds(1)
         self.assertEqual(sum("stuck.js" in names for names in sent), project_watch.REVIEW_TIMEOUTS + 1)
 
+    def test_git_cleanup_leaves_the_project_records_alone(self):
+        project_files.exclude_state(self.root)
+        project_files.exclude_state(self.root)
+        who = ["-c", "user.name=T", "-c", "user.email=t@example.invalid"]
+        project_files.git(self.root, "add", ".")
+        project_files.git(self.root, *who, "commit", "-qm", "Start")
+        for command in (["clean", "-fdxq"], [*who, "stash", "-aq"]):
+            (self.root / "scratch.txt").write_text("x\n", encoding="utf-8")
+            project_files.git(self.root, *command)
+            self.assertFalse((self.root / "scratch.txt").exists())
+            with mission.project(self.root) as project:
+                self.assertEqual(project.plan()["vision"], self.plan["vision"])
+        self.assertNotIn(b".eye", project_files.git(self.root, "status", "--porcelain").stdout)
+
     def test_protected_files_that_git_ignores_are_reported_and_never_reviewed(self):
         (self.root / ".gitignore").write_text("private/\n.env\n", encoding="utf-8")
         (self.root / "private").mkdir()

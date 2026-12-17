@@ -56,6 +56,13 @@ def exclude_state(root):
     """Keep local supervisor data out of normal Git staging."""
     if git(root, "ls-files", "-z", "--", ".eye").stdout:
         raise ValueError("Move tracked files out of .eye before using it for private project state")
+    # `git clean -fdx` and `git stash -a` delete ignored files but skip a nested repository. An empty one
+    # keeps the approved plan and the journal out of their reach.
+    marker = Path(root) / ".eye/.git"
+    for name in ("objects", "refs"):
+        (marker / name).mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not (marker / "HEAD").exists():
+        (marker / "HEAD").write_text("ref: refs/heads/eye-state\n", encoding="utf-8")
     if git(root, "check-ignore", "-q", "--", ".eye/", check=False).returncode == 0:
         return
     exclude_local(root, "/.eye/")

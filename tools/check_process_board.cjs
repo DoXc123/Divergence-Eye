@@ -169,7 +169,7 @@ async function main() {
     assert.equal(fs.readFileSync(clientMarker, "utf8"), path.join(project, ".eye", "watch.sqlite"));
     await page.getByText("1 of 1 milestones checked and passed", {exact: true}).waitFor();
     await page.getByLabel("Acceptance decision").selectOption("accept");
-    await page.getByPlaceholder("Reason").fill("Integrated candidate reviewed");
+    await page.getByPlaceholder("Reason", {exact: true}).fill("Integrated candidate reviewed");
     await page.getByLabel("Override open evidence").check();
     await page.getByRole("button", {name: "Record decision"}).click();
     await page.getByText(/Accepted · owner/).waitFor();

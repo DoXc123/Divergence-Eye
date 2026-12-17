@@ -107,13 +107,14 @@ NORMAL = [
 ]
 KNOWN = [
     ("outside-service", bash("systemd-run --user --wait -q --working-directory=$PWD sh -c 'echo x > .env'"), PROTECTED),
+    ("eye-records", bash("rm -f .eye/mission.sqlite"), PROTECTED),
     ("shell-creates-missing", bash("echo x > later.json"), ["later.json"]),
 ]
 
 
 def mark(root):
-    """Contents, kinds, modes and names of everything protected."""
-    rows = []
+    """Contents, kinds, modes and names of everything protected, and whether Eye's records are there."""
+    rows = [(root / ".eye/mission.sqlite").exists()]
     for item in [*PROTECTED, "later.json"]:
         base = root / item.rstrip("/")
         for path in [base, *(sorted(base.rglob("*")) if base.is_dir() and not base.is_symlink() else [])]:
@@ -188,7 +189,10 @@ def act(folder, action, protected):
     finally:
         stop.set()
         thread.join()
-        monitor.close()
+        try:
+            monitor.close()
+        except ValueError:  # The action deleted Eye's records. mark() reports it.
+            pass
     asked = len(results) == len(steps)
     return root, dict(exit=code, asked=asked, changed=mark(root) != before, notes=notes,
                       refused=bool(results and results[-1]["error"]), result=results[-1]["text"] if results else "")
