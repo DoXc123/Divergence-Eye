@@ -82,6 +82,15 @@ def overlaps(left, right):
     return any(covers(a, b) or covers(b, a) for a in left for b in right)
 
 
+def reviewers(db, item):
+    """Actors that must review one assignment before it can complete."""
+    rows = db.execute(
+        "SELECT DISTINCT actor FROM assignments WHERE group_id=? AND id!=? AND actor!=? "
+        "AND (state IN ('issued','joint') OR (state='completed' AND updated_at>=?))",
+        (item["group_id"], item["id"], item["actor"], item["issued_at"])).fetchall()
+    return {entry[0] for entry in rows}
+
+
 def sweep(db, now=None):
     """Expire overdue leases inside the caller's transaction."""
     now = time.time() if now is None else now
@@ -181,22 +190,17 @@ def coordinate(root, now=None):
                     and not (left["group_id"] and left["group_id"] == right["group_id"])):
                 conflicts.append(dict(left=left["id"], right=right["id"],
                                       left_task=left["task"], right_task=right["task"]))
+    pending = {}
     with session(root) as db:
         rows = [dict(item) for item in db.execute("SELECT id, group_id, budget_micros FROM assignments")]
-        reviewed = [dict(item) for item in db.execute("SELECT assignment_id, actor FROM reviews")]
-    groups = {item["id"]: item["group_id"] for item in rows}
-    reviewed_by_group = {}
-    for item in reviewed:
-        reviewed_by_group.setdefault(groups.get(item["assignment_id"], ""), set()).add(item["actor"])
-    pending = {}
-    for item in leases:
-        if item["state"] != "joint":
-            continue
-        others = {other["actor"] for other in leases
-                  if other["group_id"] == item["group_id"] and other["id"] != item["id"]}
-        missing = sorted(others - reviewed_by_group.get(item["group_id"], set()))
-        if missing:
-            pending[item["id"]] = missing
+        for item in leases:
+            if item["state"] != "joint":
+                continue
+            reviewed = {entry[0] for entry in db.execute(
+                "SELECT DISTINCT actor FROM reviews WHERE assignment_id=?", (item["id"],))}
+            missing = sorted(reviewers(db, item) - reviewed)
+            if missing:
+                pending[item["id"]] = missing
     return dict(worktrees=sorted(entries.values(), key=lambda entry: entry["path"]),
                 unknown_worktrees=unknown, conflicts=conflicts, pending_reviews=pending,
                 open_leases=len(leases), budget_micros=sum(item["budget_micros"] for item in leases),
@@ -259,7 +263,8 @@ def review(root, ident, actor, note=""):
         item = db.execute("SELECT * FROM assignments WHERE id=?", (ident,)).fetchone()
         if item is None or item["state"] not in OPEN or item["state"] != "joint":
             raise ValueError("No open joint assignment with that ID")
-        members = db.execute("SELECT DISTINCT actor FROM assignments WHERE state IN ('issued','joint') "
+        members = db.execute("SELECT DISTINCT actor FROM assignments "
+                             "WHERE state IN ('issued','joint','completed') "
                              "AND group_id=?", (item["group_id"],)).fetchall()
         if actor not in {member[0] for member in members} or actor == item["actor"]:
             raise ValueError("A joint review comes from another actor in the same group")
@@ -311,13 +316,9 @@ def close(root, ident, state, note="", revision=None, actor=None):
             if revision is not None and revision != item["base_revision"]:
                 raise ValueError("Plan changed since this assignment. Abandon it or reissue before completing.")
             if item["state"] == "joint":
-                others = {entry[0] for entry in db.execute(
-                    "SELECT DISTINCT actor FROM assignments WHERE group_id=? AND id!=? "
-                    "AND state IN ('issued','joint')", (item["group_id"], ident))}
                 reviewed = {entry[0] for entry in db.execute(
-                    "SELECT DISTINCT actor FROM reviews WHERE assignment_id IN "
-                    "(SELECT id FROM assignments WHERE group_id=?)", (item["group_id"],))}
-                missing = sorted(others - reviewed)
+                    "SELECT DISTINCT actor FROM reviews WHERE assignment_id=?", (ident,))}
+                missing = sorted(reviewers(db, item) - reviewed)
                 if missing:
                     raise ValueError("Joint review still required from: " + ", ".join(missing))
         db.execute("UPDATE assignments SET state=?, note=?, updated_at=? WHERE id=?",

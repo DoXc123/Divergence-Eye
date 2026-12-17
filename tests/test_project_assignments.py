@@ -122,6 +122,10 @@ class AssignmentsTest(unittest.TestCase):
         self.assertEqual([item["actor"] for item in assignments.review_rows(self.root, first["id"])], ["worker"])
         done = assignments.close(self.root, first["id"], "completed", "Done", REV, "dev")
         self.assertEqual(done["state"], "completed")
+        # Reviewing a colleague does not count as being reviewed.
+        with self.assertRaisesRegex(ValueError, "Joint review still required from: dev"):
+            assignments.close(self.root, second["id"], "completed", "Done", REV, "worker")
+        assignments.review(self.root, second["id"], "dev")
         self.assertEqual(assignments.close(self.root, second["id"], "completed", "Done", REV, "worker")["state"],
                          "completed")
 
