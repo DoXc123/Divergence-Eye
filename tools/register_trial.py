@@ -67,13 +67,15 @@ def build(case, arm, client):
             if item["kind"] != "rescission":
                 said = re.match(r"event:(\d+)", item["source"])
                 event = said[1] if said else f"C{int(re.search(r'constraints.(\d+)', item['source'])[1]) + 1}"
-                live.append(dict(text=item["text"], event=event, exception=item["kind"] == "exception"))
+                live.append(dict(text=item["text"], scope=item["scope"], event=event,
+                                 exception=item["kind"] == "exception"))
     return dict(live=live, unclear=unclear, entries=records["entries"])
 
 
 def fits(item, rule):
+    text = f"{item['text']} @ {', '.join(item.get('scope', ['*']))}"
     return str(item["event"]) in map(str, rule["events"]) and all(
-        re.search(pattern, item["text"], re.IGNORECASE) for pattern in rule["match"])
+        re.search(pattern, text, re.IGNORECASE) for pattern in rule["match"])
 
 
 def grade(case, result):
