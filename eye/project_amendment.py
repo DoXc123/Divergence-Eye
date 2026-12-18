@@ -52,6 +52,19 @@ def propose(session, finding_id, entry, *, rationale=""):
                 changes=mission_control.render_changes(delta))
 
 
+def link_impacts(session, key, corrections):
+    """Attach the impact note only where a frozen entry cites the same owner event."""
+    proposal = load(session, key)
+    if mission.digest(proposal) != key:
+        raise ValueError("The register proposal changed")
+    sources = {entry["source"].split(" ", 1)[0] for entry in proposal["registry"]["entries"]}
+    impacts = [item for item in corrections if item["verdict"] == "deviation" and f"event:{item['seq']}" in sources]
+    if impacts:
+        with session.db:
+            session.event(session.plan()["version"], "register-impact",
+                          mission.canonical(dict(proposal=key, impacts=impacts)), "", "Savant review")
+
+
 def proposals(session):
     """Every frozen proposal with its state under the current active revision."""
     current = mission.digest(session.plan())
@@ -74,6 +87,10 @@ def proposals(session):
         if item["state"] in ("pending", "deferred", "disputed", "declined"):
             item["state"] = {"decline": "declined", "defer": "deferred",
                              "dispute": "disputed"}.get(data.get("action"), item["state"])
+    for (message,) in session.db.execute("SELECT message FROM events WHERE kind='register-impact' ORDER BY seq"):
+        data = json.loads(message)
+        if data["proposal"] in result:
+            result[data["proposal"]]["impacts"] = data["impacts"]
     return list(result.values())
 
 

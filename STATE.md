@@ -1,6 +1,6 @@
 # STATE — Divergence-Eye
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-18 · big-register-check
+**Updated:** 2026-12-18 · drift-trigger
 
 ## Now
 The 17 December audit ([docs/audit-2026-12-17/](docs/audit-2026-12-17/README.md)) found four Critical faults in the
@@ -25,13 +25,13 @@ file tools and the shell were stopped, and 30 of 30 normal actions worked
 Warned during work, agents reached a right result in half the time and with a third fewer tokens than agents told at
 handoff, in 8 of 8 pairs ([evidence](research/evidence/timing-2026-12-17/README.md)).
 
-Fixed on 17 December: protected files in Claude Code and ignored by Git, shared leases across worktrees, OpenCode edit
-and warning handling, unanswered reviews, the saved replays, `git clean -fdx`, and the cockpit on a phone.
-
-Built on 18 December (`big-register-check`): a whole-record register check that reads the full recorded conversation,
-proposes register corrections for approval, and runs after 8 handoffs, 30 owner messages or on request. The cockpit
-and terminal show what is live. A trial of big against small readers creating and updating registers is running
-([evidence](research/evidence/register-lifecycle-2026-12-18/README.md)).
+With whole-record checks enabled, three distinct Savant findings trigger a register review after the cockpit
+reports them. Cited owner corrections get a focused impact review. Only deviations trigger an early proposal
+check. Approval stays manual. The 8 handoff and 30 prompt limits remain. Message scoring is advisory because
+the [synthetic replay](research/evidence/drift-trigger-2026-12-18/README.md) missed the cost target.
+The graph and impact review have offline tests only.
+The lifecycle trial is independent. Pass two retries 58 errors under the original $60 cap in the separate
+`big-register-check` worktree. The first pass is in `~/eye-live/lifecycle2-first-pass`. Keep both for reporting.
 
 **Do not cite** the void runs. The first lifecycle run (`~/eye-live/lifecycle`, outside the repo) blocked every reader
 from reverting to a value only an early owner message states, and about one answer in ten hit its output limit. Its
@@ -68,9 +68,9 @@ Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose
   Rebased onto `main` and reviewed. The original commit is tagged `backup/cockpit-opencode-2026-12-17`.
 - `big-register-check`: the whole-record register check, the live coverage panel and both register trials. Built on
   `cockpit-opencode-client`.
+- `drift-trigger` adds the local score, Savant findings graph and owner correction review to `big-register-check`.
 - `relay-plan-audit-brief`: one old brief, not merged.
-- `eye-field.service` and `eye-campaign.service` are inactive. `.eye/field-v1` holds the field run, which may resume
-  until 2026-12-18T04:37:29Z.
+- `eye-field.service` and `eye-campaign.service` are inactive. The field run's resume window ended at 04:37 UTC.
 
 ## Owed human passes
 - Live client check: Claude Code ran live in the live trial. The last recorded live Codex run is in the 15 December

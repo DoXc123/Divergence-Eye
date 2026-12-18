@@ -432,6 +432,74 @@ function renderRepairs(next) {
   get("apply-repair").disabled = !selected;
 }
 
+function correctionText(item) {
+  const title = {deviation: "Possible divergence", aligned: "Consistent with the plan", unclear: "Needs clarification"};
+  return [
+    `${title[item.verdict]} · M${item.seq} · “${item.quote}”`,
+    `Approved · ${item.obligation} · ${item.approved}`,
+    item.implication,
+    item.milestones?.length ? "Check milestones · " + item.milestones.join(", ") : "",
+    ...(item.outcomes || []).map(goal => `Outcome · ${goal.statement} · Success means ${goal.success}`),
+    item.suggestion ? "Possible register update · " + item.suggestion : ""
+  ].filter(Boolean).join("\n");
+}
+
+function driftReport(id, report, outcome) {
+  const panel = get(id);
+  panel.hidden = !report || (!report.count && !outcome);
+  if (panel.hidden) return;
+  const rows = [];
+  if (outcome) {
+    rows.push(node("p", outcome, "hint"));
+    for (const change of report.corrections) rows.push(node("p", correctionText(change), "correction"));
+  }
+  for (const group of report.groups) {
+    rows.push(node("strong", group.rule + " · " + group.path));
+    for (const finding of group.findings) {
+      rows.push(node("p", `Review ${finding.review} · ${finding.id} · ${finding.message}`, "hint"));
+    }
+  }
+  panel.querySelector("div").replaceChildren(...rows);
+}
+
+function renderDrift(big) {
+  const chart = get("drift-chart");
+  const series = big.overview;
+  chart.hidden = !big.enabled || !series;
+  if (chart.hidden) return;
+  const {steps, reviews, threshold, report} = series;
+  const count = steps.length;
+  const unit = 84 / Math.max(threshold, count);
+  const x = step => 600 * step / (reviews + 0.5);
+  const y = n => 94 - n * unit;
+  let path = "M0 94";
+  steps.forEach((step, i) => { path += ` H${x(step)} V${y(i + 1)}`; });
+  path += " H600";
+  get("drift-line").setAttribute("d", path);
+  get("drift-fill").setAttribute("d", path + " V94 Z");
+  get("drift-limit").setAttribute("d", `M0 ${y(threshold)} H600`);
+  get("drift-count").textContent = `${count} / ${threshold} to trigger a check`;
+  get("drift-reviews").textContent = `${reviews} completed review${reviews === 1 ? "" : "s"}`;
+  get("drift-description").textContent = `${count} distinct findings over ${reviews} reviews since the last register check. Baseline zero. Check at ${threshold}.`;
+  const summary = get("drift-summary");
+  get("correction-count").textContent = `${report.owner_messages} cited message${report.owner_messages === 1 ? "" : "s"}`;
+  get("correction-impact").replaceChildren(...report.corrections.map(change =>
+    node("p", correctionText(change), "correction " + change.verdict)));
+  const files = new Set(report.groups.map(group => group.path));
+  const scope = count ? `${count} finding${count === 1 ? "" : "s"} across ${files.size} file${files.size === 1 ? "" : "s"}. ` : "";
+  summary.textContent = scope + (big.running ? "Checking the whole conversation."
+    : big.queued ? "Register check queued."
+    : big.error ? `Check unavailable. ${big.error}`
+    : count >= threshold || report.corrections.some(c => c.verdict === "deviation") ? "Threshold reached. Waiting for Savant review and conversation sharing."
+    : "Each step counts new findings since the last register check.");
+  driftReport("drift-current", report);
+  const last = big.last;
+  driftReport("drift-last", last?.overview, last?.overview
+    ? `${last.overview.count} findings reviewed. ${last.corrections} register differences. ${last.unclear} open questions. ` +
+      (last.proposal ? "See Amendment proposals to review changes." : "No new proposal.") +
+      (last.impact_error ? " " + last.impact_error : "") : "");
+}
+
 function renderCoverage(next) {
   const rows = next.coverage || [];
   get("coverage-panel").hidden = !next.live;
@@ -444,6 +512,7 @@ function renderCoverage(next) {
     return line;
   }));
   const big = next.status?.register_check || {};
+  renderDrift(big);
   get("check-register").hidden = !big.enabled;
   get("check-register").textContent = big.running ? "Checking the register…" : "Check register against everything";
   get("check-register").disabled = Boolean(working || big.running || big.queued);
@@ -469,6 +538,7 @@ function renderProposals(next) {
   detail.hidden = !selected;
   detail.textContent = selected
     ? [`Base ${selected.base.slice(0, 12)}`, `Rule ${selected.entry}`, selected.rationale,
+      ...(selected.impacts || []).map(correctionText),
       `Frozen at ${selected.path}`].filter(Boolean).join(" · ")
     : "";
   get("approve-proposal").disabled = !selected || selected.state !== "pending";

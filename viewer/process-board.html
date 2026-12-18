@@ -118,6 +118,22 @@
         <section id="coverage-panel" class="panel coverage" aria-labelledby="coverage-title" hidden>
           <div class="panel-heading"><h2 id="coverage-title">What is live</h2><span id="coverage-state" class="muted"></span></div>
           <div id="coverage" class="rows"></div>
+          <div id="drift-chart" hidden>
+            <div class="drift-caption"><strong>Savant findings</strong><span id="drift-count"></span></div>
+            <svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-labelledby="drift-description">
+              <title id="drift-description"></title>
+              <path id="drift-limit"></path>
+              <path id="drift-fill"></path>
+              <path id="drift-baseline" d="M0 94H600"></path>
+              <path id="drift-line"></path>
+            </svg>
+            <div class="drift-caption hint"><span>Baseline · 0</span><span id="drift-reviews"></span></div>
+            <div class="drift-caption" id="correction-caption"><strong>Correction from User</strong><span id="correction-count"></span></div>
+            <div id="correction-impact"></div>
+            <p class="hint" id="drift-summary" role="status"></p>
+            <details id="drift-current" hidden><summary>Review findings by rule and file</summary><div></div></details>
+            <details id="drift-last" hidden><summary>Last register check</summary><div></div></details>
+          </div>
           <div class="inline">
             <button id="check-register" type="button" class="secondary" hidden>Check register against everything</button>
             <span id="check-register-cost" class="hint"></span>

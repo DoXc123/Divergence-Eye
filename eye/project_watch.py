@@ -12,8 +12,8 @@ import time
 from uuid import uuid4
 
 from . import mission, mission_control, project_checks, project_files, project_history, project_measure, project_review
-from . import project_live, project_reopen, project_settings
-from . import register, register_check, registry, watch_feed
+from . import project_amendment, project_live, project_reopen, project_settings
+from . import register, register_build, register_check, register_drift, registry, watch_feed
 from .watch_evidence import edit_state, project_path, target
 
 POLL_SECONDS = 1
@@ -238,7 +238,12 @@ def coverage(status, plan=None):
         nxt = ("running now" if big.get("running") else f"queued ({big['queued']})" if big.get("queued") else
                f"next after {big.get('handoffs_left')} handoff(s) or {big.get('messages_left')} owner message(s), "
                f"about ${big.get('estimate_usd', 0):.2f} for {big.get('tokens', 0):,} tokens")
-        row("register", "Register", True, f"{rules}. Whole-record check {when}, {nxt}")
+        drift = big.get("drift") or {}
+        reason = next(iter(drift.get("reasons", [])), "")
+        detail = f"drift score {drift.get('score', 0):.1f}" + (f" ({reason})" if reason else "")
+        if big.get("threshold") is None:
+            detail += ", advisory only"
+        row("register", "Register", True, f"{rules}. Whole-record check {when}, {nxt}. {detail}")
     else:
         row("register", "Register", bool(summary.get("rules")),
             f"{rules}. Whole-record check: {big.get('reason') or 'Off'}")
@@ -288,6 +293,11 @@ class Supervisor:
         self.live = project_live.LiveReview(root, *live_clients, saved.get("live", {})) if live_clients else None
         self.register_client = register_client
         self.register_state = saved.get("register", {})
+        self.overview = self.register_state.get("overview", {})
+        self.drift = dict(score=0.0, reasons=[], signals={})
+        self.drift_key = None
+        self.drift_boundary = {}
+        self.drift_messages = []
         self.register_flight = None
         self.register_messages = Queue()
         self.register_count = (0.0, 0, 0)  # When owner messages were last counted, how many are new, their tokens.
@@ -491,10 +501,78 @@ class Supervisor:
         self.register_count = (time.monotonic(), new, tokens)
         return new, tokens
 
+    def update_drift(self, plan, events, mission_seq):
+        """Replay only after relevant activity. Watch and mission sequences are independent."""
+        if not self.register_client or not self.review_history:
+            return
+        after = self.register_state.get("through", 0)
+        previous = self.register_state.get("boundary", {})
+        log = self.folder / "acceptance-log.jsonl"
+        length = log.stat().st_size if log.is_file() and not log.is_symlink() else 0
+        entries = len((plan.get("registry") or {}).get("entries", plan["constraints"]))
+        self.drift_boundary = dict(mission=mission_seq, dismissed=self.dismissed, acceptance=length, entries=entries)
+        key = (self.revision, tuple(self.allowed), after, self.drift_boundary)
+        prompt = any(e["event"] == "UserPromptSubmit" and e["agent"] == "parent" for e in events)
+        if key == self.drift_key and not prompt:
+            return
+        # Apply the whole-record reader's scope and redaction. Avoid rebuilding its
+        # conversation index on unrelated mission receipts and every idle poll.
+        if prompt or self.drift_key is None or self.drift_key[:3] != key[:3]:
+            self.drift_messages = []
+            if (self.folder / "watch.sqlite").is_file() and self.cursor > after:
+                messages, _, _ = register_build.conversation(self.root, self.allowed, after)
+                self.drift_messages = [msg for msg in messages if msg["who"] == "owner"]
+        warnings = []
+        with mission.project(self.root) as session:
+            rows = session.db.execute("SELECT kind, message FROM events WHERE seq>? AND seq<=? "
+                                      "AND kind IN ('response', 'repair') ORDER BY seq",
+                                      (previous.get("mission", 0), mission_seq))
+            for kind, message in rows:
+                data = json.loads(message)
+                if kind == "response" and data.get("state") in ("disputed", "rejected"):
+                    warnings.append(data["state"])
+                elif kind == "repair" and data.get("action") == "dispute":
+                    warnings.append("disputed")
+        warnings.extend("dismissed" for key_id in self.dismissed if key_id not in previous.get("dismissed", []))
+        if length > previous.get("acceptance", 0):
+            with log.open("rb") as handle:
+                handle.seek(previous.get("acceptance", 0))
+                while handle.tell() < length:
+                    line = handle.readline()
+                    if not line.endswith(b"\n"):
+                        self.drift_boundary["acceptance"] = handle.tell() - len(line)
+                        break
+                    try:
+                        row = json.loads(line)
+                    except ValueError:
+                        continue
+                    if row.get("override") and row.get("decision") == "accept":
+                        warnings.extend("overridden" for _ in row["evidence"].get("findings") or [])
+        records = register_build.seed(plan, self.root.name)
+        # A newly approved decision quoting the questioned event settles that question.
+        first = previous.get("entries", len(records["entries"]))
+        settled = {entry["source"].split(" ", 1)[0] for entry in records["entries"][first:]}
+        unclear = [q for q in self.register_state.get("unclear", []) if f"event:{q['event']}" not in settled]
+        self.drift = register_drift.score(records, self.drift_messages, warnings=warnings, unclear=unclear)
+        self.drift_key = key
+
     def register_due(self, plan_hash):
-        if not self.register_client or self.register_flight:
+        if not self.register_client or not self.review_history or self.register_flight:
             return
         if any(job["kind"] == "register" and job["state"] in ("pending", "interrupted") for job in self.jobs):
+            return
+        report = register_drift.report(self.overview)
+        deviation = next((row for row in report["corrections"] if row["verdict"] == "deviation"), None)
+        if (report["count"] >= register_drift.FINDINGS or deviation) and self.client and self.review_history:
+            reason = (f"Correction from User in M{deviation['seq']}" if deviation
+                      else f"Savant flagged {report['count']} distinct findings in {report['reviews']} review(s)")
+            job = self.enqueue_register(plan_hash, reason)
+            job["overview"] = report
+            return True  # Publish the consolidated report before starting this check.
+        threshold = register_drift.DRIFT_THRESHOLD
+        if threshold is not None and self.drift["score"] >= threshold:
+            reasons = "; ".join(self.drift["reasons"][:2])
+            self.enqueue_register(plan_hash, f"drift score {self.drift['score']:.1f}: {reasons}")
             return
         handoffs = self.handoff_total() - self.register_state.get("handoffs", 0)
         if handoffs >= REGISTER_HANDOFFS:
@@ -505,20 +583,32 @@ class Supervisor:
             self.enqueue_register(plan_hash, f"{new} new owner messages")
 
     def start_register(self, plan_hash):
-        if not self.register_client or self.register_flight or time.monotonic() < self.retry_after:
+        if not self.register_client or not self.review_history or self.register_flight or time.monotonic() < self.retry_after:
             return
         job = self.next_job("register")
         if job is None:
             return
+        if job.get("overview") and not self.client:
+            return
+        if self.overview.get("items") or self.overview.get("corrections"):
+            job["overview"] = register_drift.report(self.overview)
         self.transition(job, "running")
         self.persist()
-        self.register_flight = (job, plan_hash, self.handoff_total(), time.monotonic())
+        self.register_flight = (job, plan_hash, self.handoff_total(), time.monotonic(),
+                                dict(self.drift_boundary, reviews=self.overview.get("reviews", 0)))
         root, client, scope = self.root, self.register_client, list(self.allowed)
 
         def work():
             try:
                 with mission.project(root) as session:
                     result = register_check.check(session, client, scope, trigger=job["reason"])
+                    changes = job.get("overview", {}).get("corrections")
+                    if result.get("proposal") and changes:
+                        try:
+                            project_amendment.link_impacts(session, result["proposal"], changes)
+                        except (OSError, ValueError, sqlite3.Error):
+                            # The paid check already completed. Do not retry it for a missing annotation.
+                            result["impact_error"] = "Could not attach the impact note. See the register report."
             except Exception as error:
                 self.register_messages.put((False, str(error) if isinstance(error, ValueError)
                                             else type(error).__name__))
@@ -538,7 +628,7 @@ class Supervisor:
             ok, result = self.register_messages.get_nowait()
         except Empty:
             return
-        job, revision, handoffs, started = self.register_flight
+        job, revision, handoffs, started, boundary = self.register_flight
         self.register_flight = None
         elapsed = round(time.monotonic() - started, 3)
         if not ok:
@@ -556,14 +646,22 @@ class Supervisor:
                                                   f"{summary['corrections']} place(s)" +
                                                   (". A proposal waits for your approval" if result["proposal"]
                                                    else "")), register=summary)
-        self.register_state = dict(handoffs=handoffs, through=result["through"], last=summary)
+        if job.get("overview"):
+            summary["overview"] = job["overview"]
+        if result.get("impact_error"):
+            summary["impact_error"] = result["impact_error"]
+        self.overview = register_drift.remaining(self.overview, boundary["reviews"])
+        self.register_state = dict(handoffs=handoffs, through=result["through"], last=summary, boundary=boundary,
+                                   overview=self.overview,
+                                   unclear=[dict(event=q.get("event")) for q in result["unclear"]])
+        self.drift_key = None
         self.register_count = (0.0, 0, 0)
         project_measure.record(self.folder, "register_check", revision=revision, job=job["id"],
                                outcome="completed", seconds=elapsed, corrections=summary["corrections"])
 
     def register_status(self):
         """What the whole-record check covers now, when it last ran and what starts the next one."""
-        if not self.register_client:
+        if not self.register_client or not self.review_history:
             reason = ("Off: turn on 'Check the register against the whole conversation'" if self.review_history
                       else "Off: needs Savant review with related conversations")
             return dict(enabled=False, reason=reason, last=self.register_state.get("last"))
@@ -571,7 +669,12 @@ class Supervisor:
         running = self.register_flight is not None
         queued = next((job["reason"] for job in self.jobs if job["kind"] == "register"
                        and job["state"] in ("pending", "interrupted")), None)
+        overview = self.overview
         return dict(enabled=True, running=running, queued=queued, last=self.register_state.get("last"),
+                    overview=dict(reviews=overview.get("reviews", 0), threshold=register_drift.FINDINGS,
+                                  steps=[item["review"] for item in overview.get("items", [])],
+                                  report=register_drift.report(overview)),
+                    drift=dict(self.drift, reasons=self.drift["reasons"][:2]), threshold=register_drift.DRIFT_THRESHOLD,
                     error=self.register_state.get("error"),
                     handoffs_left=max(0, REGISTER_HANDOFFS - (self.handoff_total()
                                                               - self.register_state.get("handoffs", 0))),
@@ -583,6 +686,7 @@ class Supervisor:
         key = (finding["rule"], finding["path"], finding.get("message"), finding.get("quote"), bool(finding.get("live")))
         self.findings = [row for row in self.findings if finding_key(row) != key]
         self.findings.append(dict(finding, id=finding_id(key), guard=guard, revision=plan_hash, at=mission.now()))
+        return self.findings[-1]
 
     def review_candidates(self, plan_hash, job=None):
         paths = (job["paths"] if job and (job["handoff"] is not None or job.get("split"))
@@ -705,8 +809,14 @@ class Supervisor:
         if job.get("contract") is not None:
             job["contract"]["candidate"] = candidate
         receipt = dict(job=job["id"], through=job.get("capture_through"), candidate=candidate)
-        for warning in result.findings:
-            self.add_finding(dict(warning, receipt=receipt), observed, revision)
+        findings = [self.add_finding(dict(warning, receipt=receipt), observed, revision)
+                    for warning in result.findings]
+        if self.register_client and self.review_history:
+            changes = [row for row in result.corrections if row["seq"] > self.register_state.get("through", 0)]
+            self.overview = register_drift.overview(self.overview, findings, self.dismissed, changes)
+            self.register_state["overview"] = self.overview
+            if changes:
+                job["corrections"] = changes
         job["candidate"] = candidate
         if result.context is not None:
             job["conversation"] = result.context
@@ -903,6 +1013,8 @@ class Supervisor:
                     batch[path] = dict(before=None, after=project_files.identity(files.get(path)),
                                        events=change["events"])
         through, with_history = self.cursor, self.review_history
+        after = self.register_state.get("through", 0) if self.register_client and with_history else None
+        assessed = {f"H{item['seq']}" for item in self.overview.get("corrections", [])}
         job["capture_through"] = through
         rules = self.rules_for(plan, plan_hash, batch)
         job["contract"] = self.contract(
@@ -967,7 +1079,8 @@ class Supervisor:
                     job["contract"]["sources"] = [row["id"] for row in history]
                     job["contract"]["mode"] = (context or {}).get("mode", "review")
                 result = project_review.review(self.root, plan, files, batch, allowed, client,
-                                               reason=job["reason"], job=job["id"], stop=stop, history=history)
+                                               reason=job["reason"], job=job["id"], stop=stop, history=history,
+                                               corrections_after=after, assessed=assessed)
                 result.context = context
             except Exception as error:
                 self.messages.put((False, str(error) if isinstance(error, ValueError) else type(error).__name__))
@@ -1235,12 +1348,14 @@ class Supervisor:
         if expired:
             self.jobs = [job for job in self.jobs if job["id"] not in expired]
         self.finish_register(plan_hash)
-        self.register_due(plan_hash)
+        self.update_drift(plan, events, state["events"][-1]["seq"])
+        reporting = self.register_due(plan_hash)
         if start_jobs:
             self.start_checks()
             self.start_review(plan, plan_hash)
             self.start_audit(plan, plan_hash)
-            self.start_register(plan_hash)
+            if not reporting:
+                self.start_register(plan_hash)
         assignments = mission.dispatch(state)
         assignment_key = mission.digest({k: v for k, v in assignments.items() if k != "at"})
         if assignment_key != self.assignment_key:
