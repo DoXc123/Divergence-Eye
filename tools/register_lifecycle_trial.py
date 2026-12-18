@@ -643,8 +643,30 @@ def run(out, cap):
                 future.result()
 
 
+def costs(out):
+    """Per run: billed cost with caching, the same calls at the fresh-input price, and the tokens behind them."""
+    result = {}
+    path = out / "calls.jsonl"
+    for line in (path.read_text().splitlines() if path.exists() else []):
+        call = json.loads(line)
+        fresh_price = (call.get("input", 0) * 100 + call.get("output", 0) * 500) / 1e9
+        # Older rows lack the cached count. The billed cost gives it exactly: cached input costs 10 instead of 100.
+        cached = call.get("cached")
+        if cached is None:
+            cached = max(0, round((fresh_price - call["usd"]) * 1e9 / 90)) if call.get("input") else 0
+        item = result.setdefault(call["run"], dict(usd=0.0, uncached_usd=0.0, input=0, cached=0, output=0, calls=0))
+        item["usd"] += call["usd"]
+        item["uncached_usd"] += fresh_price if call.get("input") or call.get("output") else call["usd"]
+        item["input"] += call.get("input", 0)
+        item["cached"] += cached
+        item["output"] += call.get("output", 0)
+        item["calls"] += 1
+    return result
+
+
 def score(out):
     rows = [json.loads(path.read_text()) for path in sorted(out.glob("runs/*.json"))]
+    spend = costs(out)
     table = {}
     for size_name in SIZES:
         for cell in CELLS:
@@ -664,7 +686,7 @@ def score(out):
                 percent=round(100 * sum(row["right"] for row in done) / rules, 1) if rules else None,
                 decoys=sum(row["decoys"] for row in done), invented=sum(row["invented"] for row in done),
                 by_pattern={key: f"{a}/{b}" for key, (a, b) in sorted(by_pattern.items())},
-                usd=round(sum(row.get("usd", 0) for row in picked), 3),
+                **cost_of([spend.get(f"{row['family']}-{size_name}-{cell}", {}) for row in picked]),
                 median_seconds=sorted(row["seconds"] for row in done)[len(done) // 2] if done else None)
     marks = {}
     for size_name in SIZES:
@@ -677,6 +699,13 @@ def score(out):
             marks[f"{size_name} big-big at least 15 points above small-small"] = share(bb) - share(ss) >= 0.15
         marks[f"{size_name} big-big adopts no more decoys"] = bb["decoys"] <= ss["decoys"]
     return dict(table=table, marks=marks, passed=len(marks) == 7 and all(marks.values()))
+
+
+def cost_of(items):
+    total = lambda key: sum(item.get(key, 0) for item in items)
+    return dict(usd=round(total("usd"), 3), uncached_usd=round(total("uncached_usd"), 3),
+                input_tokens=total("input"), cached_share=round(total("cached") / total("input"), 3)
+                if total("input") else 0.0, output_tokens=total("output"), calls=total("calls"))
 
 
 def oracle(case, messages):
