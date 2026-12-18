@@ -9,6 +9,13 @@ from tools import release
 
 LINK = re.compile(r'\]\(([^)\s]+)\)|(?:href|src)="([^"]+)"')
 FENCE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
+# Links left out on purpose. The 17 December audit names its two missing companions in its README and leaves its own
+# text unchanged; STATE.md is a working file, not part of the review copy.
+KNOWN_GAPS = {
+    ("docs/audit-2026-12-17/issues.md", "competition.md"),
+    ("docs/audit-2026-12-17/issues.md", "../../STATE.md"),
+    ("docs/audit-2026-12-17/validation.md", "baseline.md"),
+}
 EXTERNAL = ("#", "http://", "https://", "mailto:", "data:", "//")
 
 
@@ -43,7 +50,8 @@ class ReleaseTest(unittest.TestCase):
             text = FENCE.sub("", (release.ROOT / name).read_text(encoding="utf-8"))
             for target in targets(text):
                 resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(target)))
-                if target and resolved not in names and resolved not in folders:
+                if (target and resolved not in names and resolved not in folders
+                        and (name, target) not in KNOWN_GAPS):
                     broken.append(f"{name} -> {target}")
         self.assertEqual(broken, [])
 
