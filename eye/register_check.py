@@ -15,7 +15,7 @@ from . import mission, project_review, register_build
 from .contract import api_tokens
 
 TOKENS = 2_000_000          # Savant reads 4M. Half leaves room for the answer and for a growing project.
-OUTPUT, SECONDS = 16_000, 1_800  # A 2M-token prefill can be quiet for many minutes.
+OUTPUT, SECONDS = 32_000, 1_800  # A 2M-token prefill can be quiet for many minutes.
 REASONING = "medium"
 REQUEST_BYTES = 12_000_000
 ROLE = (
