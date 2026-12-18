@@ -1129,6 +1129,73 @@ class ProjectAppTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Install codex"):
                 project_app.choose_client(self.root, "codex")
 
+    def test_open_finds_the_project_around_a_folder_and_asks_before_starting_one(self):
+        nested = self.root / "src" / "deep"
+        nested.mkdir(parents=True)
+        fresh = self.root.parent / "fresh"
+        fresh.mkdir()
+        with redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(project_app.open_root(nested), self.root)
+        self.assertIn(str(self.root), said.getvalue())
+        with patch.object(sys.stdin, "isatty", return_value=False), self.assertRaisesRegex(ValueError, "Run git init"):
+            project_app.open_root(fresh)
+        with patch.object(sys.stdin, "isatty", return_value=True), patch("builtins.input", return_value="n"), \
+                self.assertRaisesRegex(ValueError, "project folder first"):
+            project_app.open_root(fresh)
+        self.assertFalse((fresh / ".git").exists())
+        with patch.object(Path, "home", return_value=fresh), patch.object(sys.stdin, "isatty", return_value=True), \
+                self.assertRaisesRegex(ValueError, "project folder first"):
+            project_app.open_root(fresh)
+        self.assertFalse((fresh / ".git").exists(), "the home folder never becomes a project")
+        with patch.object(sys.stdin, "isatty", return_value=True), patch("builtins.input", return_value=""):
+            self.assertEqual(project_app.open_root(fresh), fresh.resolve())
+        self.assertTrue((fresh / ".git").is_dir())
+
+    def test_open_asks_two_questions_once_and_needs_no_planning_service(self):
+        root = project_files.workspace(self.root.parent / "first run", init=True)
+        (root / "tests").mkdir()
+        (root / "tests" / "test_main.py").write_text("import unittest\n")
+        args = argparse.Namespace(command="open", project=root, client="claude-code", goal=None, check=None,
+                                  interview=False, no_client=False, no_cockpit=True, no_browser=True)
+        answers = iter(["", "npm test && true", "Add an export button", ""])
+        started = []
+        with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "host-state")), \
+                patch.object(project_app.shutil, "which", side_effect=lambda name: "/bin/" + name), \
+                patch.object(project_app, "start", side_effect=lambda parsed: started.append(parsed) or 0), \
+                patch.object(project_review, "model_key", side_effect=ValueError("No API key")), \
+                redirect_stdout(io.StringIO()):
+            with patch.object(sys.stdin, "isatty", return_value=False), self.assertRaisesRegex(ValueError, "--goal"):
+                project_app.open_project(args)
+            with patch.object(sys.stdin, "isatty", return_value=True), \
+                    patch("builtins.input", side_effect=lambda prompt: next(answers)):
+                self.assertEqual(project_app.open_project(args), 0)
+                self.assertEqual(project_app.open_project(args), 0, "the second run asks nothing")
+            with self.assertRaisesRegex(ValueError, "already has an approved plan"):
+                project_app.open_project(argparse.Namespace(**dict(vars(args), goal="Other", check="true")))
+        self.assertEqual([item.begin for item in started], [True, False])
+        with mission.project(root) as project:
+            [step] = project.plan()["milestones"]
+        self.assertEqual(step["goal"], "Add an export button")
+        self.assertEqual(step["commands"][0]["argv"], ["python3", "-m", "unittest", "discover", "-s", "tests"])
+
+    def test_suggested_check_matches_the_project(self):
+        for name, text, expected in (("pyproject.toml", "[tool.pytest.ini_options]\n", "python3 -m pytest"),
+                                     ("test_app.py", "", "python3 -m unittest"),
+                                     ("Makefile", "all:\n\ntest: all\n", "make test"),
+                                     ("Makefile", "testing:\n", ""), ("notes.md", "pytest", "")):
+            with self.subTest(name=name, text=text), tempfile.TemporaryDirectory() as folder:
+                (Path(folder) / name).write_text(text)
+                self.assertEqual(project_board.suggested_check(Path(folder)), expected)
+
+    def test_stop_recognises_a_session_started_with_open(self):
+        for args, expected in ((["open", "--project", str(self.root)], True),
+                               (["open", f"--project={self.root / 'src'}"], True),
+                               (["start", "--project", str(self.root / "src")], False),
+                               (["open", "--project", str(self.root.parent)], False)):
+            with self.subTest(args=args), patch.object(project_app, "command_line",
+                                                       return_value=["python", "-m", "eye", *args]):
+                self.assertEqual(project_app.supervisor_command(os.getpid(), self.root), expected)
+
     def test_stale_reason_names_a_changed_workspace_file(self):
         with mission.project(self.root) as project:
             self.assertTrue(project.check("export")[0])

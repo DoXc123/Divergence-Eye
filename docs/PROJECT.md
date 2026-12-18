@@ -8,7 +8,15 @@ Use Python 3.12+, Git, and Claude Code, Codex or OpenCode on Linux, macOS, or Wi
 
 Choose your existing Git project and coding assistant. Enter the first task and the check command you already use, then click **Start supervised session**. The plan is saved on your machine and uses the source and test files in the workspace. The coding window opens with the assignment. For a project where you want a fuller plan, choose **Use the planning interview instead**. On a first Codex launch, review and trust the Divergence-Eye hooks in `/hooks`.
 
-From this checkout, run `sh bin/divergence --project /path/to/project`. With this checkout’s `bin` on your PATH, use `eye open` in the project folder. It lists installed coding assistants, starts the chosen one in the current terminal, supervises it, and serves the cockpit view. Flags make it scriptable: `--project PATH`, `--client NAME`, `--no-client`, `--no-cockpit`, `--no-browser`.
+To install the `eye` command for your user, run the line below. Run it again to update.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/DoXc123/Divergence-Eye/main/install.sh | sh
+```
+
+Then run `eye open` in your project, or in any folder inside it. From a checkout without installing, `sh bin/divergence --project /path/to/project` does the same. It lists installed coding assistants, starts the chosen one in the current terminal, supervises it, and serves the cockpit view. A project without a plan first gets two questions: the first task, and the command that shows it works. No model or API key is involved, and the command does not run at that point. In a folder without Git, it asks before starting a repository.
+
+Flags make it scriptable: `--project PATH`, `--client NAME`, `--goal TASK` with `--check COMMAND` for a first run, `--no-client`, `--no-cockpit`, `--no-browser`. Use `--interview` for the longer planning interview. The installer reads `EYE_HOME` (program folder), `EYE_BIN` (command folder), `EYE_SOURCE` (Git URL or path) and `EYE_REF` (branch), and uses `DIVERGENCE_EYE_PYTHON` if you set it.
 
 The cockpit shows what has passed its checks, what can be checked next, and what is waiting. The timeline groups project changes, review notes, and verification. **Runs** shows queued, running, and finished reviews and checks. On Windows through WSL, **Show coding window** selects the project's Windows Terminal tab.
 
@@ -23,7 +31,7 @@ sh bin/eye setup --project ~/projects/my-app --goal 'Add exports to the report p
 sh bin/eye start --project ~/projects/my-app --client claude-code --begin
 ```
 
-Replace the example goal and command with your own. The setup command saves the plan and leaves its check for you to run independently or enable at handoff. For an existing approved plan, run only the second command. One launcher can supervise one local workspace at a time. Add the checkout's `bin` directory to your PATH to run `eye` from other directories.
+Replace the example goal and command with your own. The setup command saves the plan and leaves its check for you to run independently or enable at handoff. For an existing approved plan, run only the second command. One launcher can supervise one local workspace at a time. [Install it](#supervise-a-local-project), or add the checkout's `bin` directory to your PATH, to run `eye` from other directories.
 
 If the browser cannot connect, keep the terminal running where you started `eye cockpit` and reopen the printed URL in a browser on the same host. If the launcher cannot open a coding window, use **Copy terminal command** under **Advanced settings**. If the launcher reports an existing session, use that project's coding window or exit it before launching another.
 

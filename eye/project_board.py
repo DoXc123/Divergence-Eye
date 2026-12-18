@@ -190,7 +190,24 @@ def suggested_check(root):
                           ("go.mod", "go test ./...")):
         if (root / path).is_file():
             return command
+    for path in ("pyproject.toml", "setup.cfg", "tox.ini", "requirements-dev.txt", "requirements.txt"):
+        if mentions(root / path, r"\bpytest\b"):
+            return "python3 -m pytest"
+    if any((root / "tests").glob("test_*.py")):
+        return "python3 -m unittest discover -s tests"
+    if any(root.glob("test_*.py")):
+        return "python3 -m unittest"
+    if mentions(root / "Makefile", r"(?m)^test\s*:"):
+        return "make test"
     return ""
+
+
+def mentions(path, pattern):
+    try:
+        return (not path.is_symlink() and path.stat().st_size <= 64_000
+                and re.search(pattern, path.read_text(encoding="utf-8")) is not None)
+    except (OSError, ValueError):
+        return False
 
 
 def configuration(data, approved_files=()):

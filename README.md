@@ -49,21 +49,23 @@ The first command checks the published replay against its source records. The se
 
 ## Run it on your project
 
-On Linux, macOS, or Windows through WSL, use Python 3.12+, Git, and a signed-in Codex, Claude Code or OpenCode CLI. Point the launcher at the root of your Git project:
+Install it once. You need Linux, macOS, or Windows through WSL, with Python 3.12+, Git, and a signed-in Claude Code, Codex or OpenCode:
 
 ```sh
-sh bin/eye cockpit --project /path/to/your/project --client codex
+curl -fsSL https://raw.githubusercontent.com/DoXc123/Divergence-Eye/main/install.sh | sh
 ```
 
-Use `--client claude-code` or `--client opencode` for those clients. The browser opens on your project. Enter the first task and the check command you already use, then click **Start supervised session**. The cockpit saves the plan locally and opens the coding window. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted. Keep the launcher running while you use the cockpit.
-
-To choose a client in the terminal, run this from the extracted Divergence-Eye folder with your project path.
+Then, in your project folder:
 
 ```sh
-sh bin/divergence --project /path/to/your/project
+eye open
 ```
 
-It offers the installed coding assistants, starts the chosen one in the current terminal, supervises it, and serves the cockpit view. Use `--project`, `--client`, `--no-client` (supervise only), `--no-cockpit` or `--no-browser` to make it non-interactive.
+The first time, it asks what the assistant should do and which command shows that it works. It saves that plan on your machine, starts your coding assistant in the same terminal, and opens the cockpit in your browser. After that, `eye open` picks up where you left off. `eye stop` ends the session from another terminal.
+
+The installer needs no root. It puts the program in `~/.local/share/divergence-eye` and the `eye` command in `~/.local/bin`. Run the same line again to update. To remove it, delete that folder and `~/.local/bin/eye`. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted.
+
+**From a checkout or ZIP**, without installing, use `sh bin/divergence --project /path/to/your/project`. To set everything up in the browser instead, run `sh bin/eye cockpit --project /path/to/your/project`. [More ways to start](docs/PROJECT.md)
 
 You can also ask Codex, Claude Code or OpenCode to set up the project from this checkout:
 
