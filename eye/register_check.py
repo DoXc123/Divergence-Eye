@@ -60,6 +60,16 @@ def fit(messages, tokens=TOKENS):
     return chosen, len(messages) - len(chosen), used
 
 
+def ask(client, prompt, **options):
+    """One answer. A reply cut off at the output limit is asked again once, since reasoning length varies."""
+    for attempt in range(2):
+        try:
+            return client(prompt, response_format=answer_format(), **options)
+        except project_review.IncompleteSavantResponse as error:
+            if error.reply.finish != "length" or attempt:
+                raise
+
+
 def correct(records, messages, client, *, files=(), vision="", reserve=None, settle=None):
     """The register with every supported correction added, the corrections, and what the owner should settle."""
     packet = dict(project=vision, files=list(files)[:300], register=register_build.current(records),
@@ -67,7 +77,7 @@ def correct(records, messages, client, *, files=(), vision="", reserve=None, set
     prompt = [dict(role="system", content=ROLE), dict(role="user", content=mission.canonical(packet))]
     order = {row["id"]: index for index, row in enumerate(messages)}
     for attempt in range(2):
-        reply = client(prompt, reserve=reserve, settle=settle, response_format=answer_format())
+        reply = ask(client, prompt, reserve=reserve, settle=settle)
         answer = project_review.model_json(reply.text)
         grown, refused, made = records, [], []
         for item in sorted(answer["corrections"], key=lambda item: order.get(item["message"], 0)):

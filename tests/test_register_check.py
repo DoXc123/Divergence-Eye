@@ -8,6 +8,7 @@ from unittest.mock import patch
 from eye import (mission, project_amendment, project_app, project_files, project_watch, register_build, register_check,
                  registry, watch_feed)
 from eye.llm_api import Reply
+from eye.project_review import IncompleteSavantResponse
 from tests import outside
 
 
@@ -64,6 +65,24 @@ class Correct(unittest.TestCase):
         self.assertEqual(len(client.requests), 2)
         self.assertEqual(len(unclear), 2)
         self.assertTrue(all(item["question"].startswith("Not added:") for item in unclear))
+
+    def test_an_answer_cut_off_by_its_limit_is_asked_again_once(self):
+        cut = Reply(text="", finish="length")
+        calls = []
+
+        def client(messages, **options):
+            calls.append(1)
+            if len(calls) == 1:
+                raise IncompleteSavantResponse(cut, 10)
+            return Reply(text=json.dumps(dict(corrections=[], unclear=[])))
+        records = book(("late-fee", "The late fee is 50 cents a day."))
+        self.assertEqual(register_check.correct(records, said("Hello."), client)[0], records)
+        self.assertEqual(len(calls), 2)
+
+        def always(messages, **options):
+            raise IncompleteSavantResponse(cut, 10)
+        with self.assertRaises(IncompleteSavantResponse):
+            register_check.correct(records, said("Hello."), always)
 
     def test_every_owner_message_is_kept_and_the_oldest_agent_replies_go_first(self):
         messages = said("Rule one.", "AGENT " + "a" * 4000, "Rule two.", "AGENT " + "b" * 4000)
