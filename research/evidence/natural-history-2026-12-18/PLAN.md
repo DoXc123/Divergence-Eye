@@ -1,6 +1,6 @@
 # Natural history: register, 200k window or the whole record?
 
-**Status: planned.** Written and pushed on 18 December 2026, before any label was made and before any reader ran. No result may be cited until this folder reports one. Harness: [tools/natural_study.py](../../../tools/natural_study.py)
+**Status: labels frozen, readers not run.** Written and pushed on 18 December 2026, before any label was made and before any reader ran. No result may be cited until this folder reports one. Harness: [tools/natural_study.py](../../../tools/natural_study.py)
 
 This is Study 3 of the [experiment program](../../CONTEXT-EXPERIMENTS.md), narrowed to one real project and to finding the governing decision.
 
@@ -10,7 +10,7 @@ A reviewer looks at one completed edit in a real project. Does it find the owner
 
 ## Material
 
-One private software project whose owner agreed to this use. It is 18 consecutive Claude Code sessions over three weeks, about 4.9M estimated tokens, with about 260 owner messages (answers to multiple-choice questions included) and 150 file edits. Nothing is planted. The project has nothing to do with Divergence-Eye. Subagent transcripts, system prompts and attached instruction files are not in the record. Summaries written at context compaction stay in, as they did for the agent, and are marked as summaries. Known key formats are redacted.
+One private software project whose owner agreed to this use. It is 18 consecutive Claude Code sessions over three weeks, about 2.3M estimated tokens, with 257 owner messages (answers to multiple-choice questions included) and 150 file edits. Nothing is planted. The project has nothing to do with Divergence-Eye. Subagent transcripts, system prompts and attached instruction files are not in the record. Summaries written at context compaction stay in, as they did for the agent, and are marked as summaries. Known key formats are redacted.
 
 The text stays on the owner's machine, SubQ (reader), Anthropic and OpenAI (graders). This folder holds only counts, digests and scores, so others can check the method and the arithmetic but not repeat the run.
 
@@ -57,3 +57,11 @@ Intervals resample whole topics. Input tokens, cost per correct decision, unsupp
 - A label needs agreement, so hard or ambiguous decisions drop out. The study measures clear ones.
 - Beyond 200k the owner's latest statement is outside the window by definition. `cap-200k` can still find a decision through a later summary, a file the agent read, or an agent's words. How often that happens in real work is what the comparison measures.
 - The question tells the reader to look for governing decisions, which is easier than noticing one unprompted.
+
+## Changes before the manifest
+
+- **Size corrected from 4.9M to 2.3M tokens.** The first estimate counted embedded pictures as text. The whole record therefore fits in every open read, and no edit is past the limit.
+- **The far group is thin:** 5 of the 101 labels are over 800k tokens away, and 26 are between 200k and 800k. The main comparison is mostly about the middle distance.
+- **Only two labels are broken decisions,** so this cannot measure how well natural drift is caught.
+
+No rule, prompt or threshold changed. [Frozen manifest](manifest.json)
