@@ -353,29 +353,40 @@ def propose(session, client, scope):
                            reserve=reserve, settle=settle)
     if mission.digest(session.plan()) != revision:
         raise ValueError("The plan changed while the conversation was read. Build the register again")
-    old = {item["id"] for item in (plan.get("registry") or seed(plan, root.name))["entries"]}
-    added = [item for item in grown["entries"] if item["id"] not in old]
     result = dict(after=after, through=through, messages=sum(row["who"] == "owner" for row in messages),
-                  withheld=withheld, unclear=unclear, added=added, proposal=None)
-    if added and grown["entries"] != records["entries"]:
-        proposal = validate(dict(plan, version=plan["version"] + 1, constraints=plan["constraints"]
-                                 if plan.get("registry") else [], registry=grown))
-        key = mission.digest(proposal)
-        path = root / project_amendment.PROPOSALS / f"{key}.json"
-        mission.atomic(path, json.dumps(proposal, indent=2, ensure_ascii=False) + "\n")
-        wording = {item["id"]: item["text"] for item in grown["entries"]}
-        notes = [f"{item['id']} {item['kind']}: {item['text']} From {item['source']}"
-                 + "".join(f" Replaces {key}: {wording[key]}" for key in item["supersedes"]) for item in added]
-        notes += [f"Unclear: {item['question']}" for item in unclear]
-        if withheld:
-            notes.append(f"{withheld} of your messages were not read because of the share scope or their length")
-        receipt = dict(proposal=key, base=revision, finding=None, replaces=pending, rationale="\n".join(notes),
-                       entry=", ".join(item["id"] for item in added), path=str(path), at=mission.now())
-        project_amendment._event(session, receipt, plan["version"])
-        result.update(proposal=key, path=str(path), changes=mission_control.render_changes(
-            mission_control.diff(session, proposal)))
+                  withheld=withheld, unclear=unclear, **freeze(session, plan, records, grown, unclear,
+                                                              pending=pending, withheld=withheld))
     with session.db:
         session.event(plan["version"], "register-scan", mission.canonical(dict(
             after=after, through=through, base=revision, proposal=result["proposal"] or pending, unclear=unclear)),
             "", "Register builder")
     return result
+
+
+def freeze(session, plan, records, grown, unclear, *, pending=None, withheld=0, origin=None):
+    """Save the grown register as one frozen proposal that also carries an unanswered earlier draft."""
+    root, revision = session.root, mission.digest(plan)
+    old = {item["id"] for item in (plan.get("registry") or seed(plan, root.name))["entries"]}
+    added = [item for item in grown["entries"] if item["id"] not in old]
+    result = dict(added=added, proposal=None)
+    if not added or grown["entries"] == records["entries"]:
+        return result
+    proposal = validate(dict(plan, version=plan["version"] + 1, constraints=plan["constraints"]
+                             if plan.get("registry") else [], registry=grown))
+    key = mission.digest(proposal)
+    path = root / project_amendment.PROPOSALS / f"{key}.json"
+    mission.atomic(path, json.dumps(proposal, indent=2, ensure_ascii=False) + "\n")
+    wording = {item["id"]: item["text"] for item in grown["entries"]}
+    notes = [origin] if origin else []
+    notes += [f"{item['id']} {item['kind']}: {item['text']} From {item['source']}"
+              + "".join(f" Replaces {key}: {wording[key]}" for key in item["supersedes"]) for item in added]
+    notes += [f"Unclear: {item['question']}" for item in unclear]
+    if withheld:
+        notes.append(f"{withheld} of your messages were not read because of the share scope or their length")
+    receipt = dict(proposal=key, base=revision, finding=None, replaces=pending, rationale="\n".join(notes),
+                   entry=", ".join(item["id"] for item in added), path=str(path), at=mission.now())
+    project_amendment._event(session, receipt, plan["version"])
+    result.update(proposal=key, path=str(path), changes=mission_control.render_changes(
+        mission_control.diff(session, proposal)))
+    return result
+
