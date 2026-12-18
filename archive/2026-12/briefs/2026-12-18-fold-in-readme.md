@@ -1,8 +1,8 @@
 # Fold in: README lead, lifecycle rescore and the Jingle Jangle demo
 
 Written 18 December 2026, 19:50 Berlin, by a Claude session working from `Tensoric-Compression`.
-**Folded in on 18 December, branch `readme-and-install`.** The README now leads with the detection result, and points 1 and 3
-below are settled. Point 2 is open: `docs/COMPETITION.md` and its PDF are still uncommitted and wait for the owner.
+**Folded in on 18 December, merged to `main`.** The README now leads with the detection result, and all three points
+below are settled. The signed entry and its PDF carry the rescored 3M figures, with the owner's approval.
 The text below describes the state before that.
 The contest closes 19 December, 08:59 Berlin. Intended category: Best Agent Workflow.
 
