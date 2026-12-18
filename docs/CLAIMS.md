@@ -30,6 +30,13 @@ rival explanation remains. **Not established** means we should not claim it.
 
 **When to check.** The [scheduling simulation](../research/evidence/drift-trigger-2026-12-18/README.md#held) assumes instant, perfect register updates. The wording score remains advisory. Tests cover the separate triggers for findings and owner corrections with scripted responses. Their accuracy and cost in real sessions remain open.
 
+**Results that went against us.** More retrieval on top of the register lowered exact recall to 20/24 from 23/24
+and more than tripled the input. Capping it at 2,000 tokens only tied the register. A latest-confirmation reranker fixed its
+target case and broke two others, so it scored 44/48 against the register's 45/48. It stays a research option so the
+result can be reproduced, and the product does not use it.
+[Evidence](../research/evidence/context-sweep-2026-12-16/README.md#register-with-bounded-reopening). The 48-hour
+campaign stopped early, after five cycles and 202 attempts. [Record](../research/CAMPAIGN.md)
+
 **Clients.** Claude Code and Codex are captured. OpenCode is captured. Warnings inside the session are wired for Claude Code and OpenCode, and tested live only in Claude Code (KI-015). Shell writes lack an author.
 
 **In the presenter tour**, say that the lead with 12/12 settings right was handed the correct values. It shows that a
