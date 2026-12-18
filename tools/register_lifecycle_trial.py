@@ -53,6 +53,8 @@ WORKERS = 8               # One per project. Within a project, the creates and t
 INFLIGHT_TOKENS = 4_000_000    # Savant refuses about 4.4M input tokens in flight.
 MINUTE_TOKENS = 4_500_000      # SubQ allows 5M input tokens and 250 requests a minute.
 MINUTE_REQUESTS = 200
+CONCURRENT = 6                 # Savant serves about 10 requests at once per key. Another run needs the rest.
+PAUSE_SECONDS = 300            # After a 429 every worker waits this long. A second 429 stops the trial.
 OUTPUT = 32_000
 CELLS = ("create-big", "create-small", "big-big", "big-small", "small-big", "small-small")
 PATTERNS = ("kept", "changed", "agreed", "excepted", "withdrawn", "changed-late", "reverted-late", "excepted-late",
@@ -486,15 +488,17 @@ def run_cell(case, cell, created, client, index):
 class Flight:
     """Input tokens in flight, and input tokens and requests started in the last minute, under SubQ's limits."""
 
-    def __init__(self, tokens, minute_tokens=MINUTE_TOKENS, minute_requests=MINUTE_REQUESTS):
+    def __init__(self, tokens, minute_tokens=MINUTE_TOKENS, minute_requests=MINUTE_REQUESTS, concurrent=CONCURRENT):
         self.tokens, self.used, self.ready = tokens, 0, threading.Condition()
         self.minute_tokens, self.minute_requests, self.started = minute_tokens, minute_requests, []
+        self.concurrent, self.running, self.paused_until, self.throttled = concurrent, 0, 0.0, 0
 
     def room(self, amount):
         now = time.monotonic()
         self.started = [(at, size) for at, size in self.started if now - at < 60]
         recent = sum(size for _, size in self.started)
-        return ((self.used == 0 or self.used + amount <= self.tokens)
+        return (now >= self.paused_until and self.running < self.concurrent
+                and (self.used == 0 or self.used + amount <= self.tokens)
                 and (not self.started or recent + amount <= self.minute_tokens)
                 and len(self.started) < self.minute_requests)
 
@@ -503,12 +507,30 @@ class Flight:
             while not self.room(amount):
                 self.ready.wait(1.0)
             self.used += amount
+            self.running += 1
             self.started.append((time.monotonic(), amount))
 
     def release(self, amount):
         with self.ready:
             self.used -= amount
+            self.running -= 1
             self.ready.notify_all()
+
+    def rate_limited(self):
+        """The first 429 pauses everyone. The second stops the trial."""
+        with self.ready:
+            self.throttled += 1
+            if self.throttled >= 2:
+                raise Halt("second HTTP 429 in this run")
+            self.paused_until = time.monotonic() + PAUSE_SECONDS
+        print(f"HTTP 429: every worker pauses {PAUSE_SECONDS} s", flush=True)
+
+
+class RunLedger(Ledger):
+    """The trial ledger, with 429s counted by the Flight for this run only, not from earlier runs."""
+
+    def throttled(self):
+        return 0
 
 
 class Throttled:
@@ -521,11 +543,16 @@ class Throttled:
 
     def __call__(self, messages, **options):
         amount = api_tokens(sum(len(item["content"]) for item in messages))
-        self.flight.hold(amount)
-        try:
-            return self.client(messages, **options)
-        finally:
-            self.flight.release(amount)
+        for attempt in range(2):
+            self.flight.hold(amount)
+            try:
+                return self.client(messages, **options)
+            except ValueError as error:
+                if str(error) != "Savant HTTP 429" or attempt:
+                    raise
+            finally:
+                self.flight.release(amount)
+            self.flight.rate_limited()
 
 
 def savant(key):
@@ -609,7 +636,7 @@ def run(out, cap):
     else:
         mission.atomic(out / "plan.json", json.dumps(plan, indent=1) + "\n")
     (out / "runs").mkdir(exist_ok=True)
-    ledger, key, flight = Ledger(out, cap), project_review.model_key(), Flight(INFLIGHT_TOKENS)
+    ledger, key, flight = RunLedger(out, cap), project_review.model_key(), Flight(INFLIGHT_TOKENS)
     for size_name in SIZES:  # Small first, so a fault in the harness costs little.
         with ThreadPoolExecutor(WORKERS) as pool:
             for future in [pool.submit(unit, out, ledger, key, flight, family, size_name) for family in FAMILIES]:
