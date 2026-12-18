@@ -55,7 +55,7 @@ MINUTE_TOKENS = 4_500_000      # SubQ allows 5M input tokens and 250 requests a 
 MINUTE_REQUESTS = 200
 CONCURRENT = 6                 # Savant serves about 10 requests at once per key. Another run needs the rest.
 PAUSE_SECONDS = 300            # After a 429 every worker waits this long. A second 429 stops the trial.
-OUTPUT = 32_000
+OUTPUT = 128_000          # Savant accepts it. Answers cut off at 32k in about one cell in ten.
 CELLS = ("create-big", "create-small", "big-big", "big-small", "small-big", "small-small")
 PATTERNS = ("kept", "changed", "agreed", "excepted", "withdrawn", "changed-late", "reverted-late", "excepted-late",
             "withdrawn-late", "new-late")
@@ -410,7 +410,7 @@ def grown_or_empty(records):
 
 def big(records, messages, client, vision):
     grown, made, unclear = register_check.correct(records, messages, client, vision=vision)
-    return grown, dict(calls=1, unclear=len(unclear), corrections=len(made))
+    return grown, dict(calls=1, unclear=len(unclear), corrections=len(made), questions=unclear[:10])
 
 
 def parts(messages, start, end, budget=PART):
@@ -456,6 +456,7 @@ class Index:
 def small(records, messages, start, end, client, vision, index):
     calls = searched = found = 0
     unclear = corrections = 0
+    asked = []
     for part in parts(messages, start, end):
         owners = [dict(id=messages[i]["id"], text=messages[i]["text"]) for i in part if messages[i]["who"] == "owner"]
         packet = dict(register=register_build.current(records), owner_messages=owners)
@@ -470,8 +471,10 @@ def small(records, messages, start, end, client, vision, index):
         records, made, questions = register_check.correct(records, shown, client, vision=f"{vision}. {WINDOW_NOTE}")
         calls += 1
         unclear += len(questions)
+        asked.extend(questions)
         corrections += len(made)
-    return records, dict(calls=calls, queries=searched, found_tokens=found, unclear=unclear, corrections=corrections)
+    return records, dict(calls=calls, queries=searched, found_tokens=found, unclear=unclear, corrections=corrections,
+                         questions=asked[:10])
 
 
 def run_cell(case, cell, created, client, index):
