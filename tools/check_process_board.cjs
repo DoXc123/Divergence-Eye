@@ -137,16 +137,27 @@ async function main() {
     const live = page.getByLabel("Check edits during the session");
     assert.equal(await live.isChecked(), false, "Live review is off until the owner asks for it");
     assert.equal(await live.isDisabled(), true);
+    const big = page.getByLabel("Check the register against the whole conversation");
+    assert.equal(await big.isChecked(), false, "The whole-record check is off until the owner asks for it");
+    assert.equal(await big.isDisabled(), true);
     await page.getByLabel("AI review with Savant").check();
     await page.getByLabel("Include related conversations").check();
     assert.equal(await live.isDisabled(), false);
+    assert.equal(await big.isDisabled(), false);
     if (process.env.EYE_TEST_SHOT) await page.screenshot({path: process.env.EYE_TEST_SHOT, fullPage: true});
     await page.getByLabel("Include related conversations").uncheck();
     assert.equal(await live.isDisabled(), true);
+    assert.equal(await big.isDisabled(), true);
     await page.getByLabel("AI review with Savant").uncheck();
     await page.getByText("Advanced settings", {exact: true}).click();
     await start.click();
     await page.getByText("Session active", {exact: true}).waitFor();
+    const coverage = page.locator("#coverage-panel");
+    await coverage.getByText("What is live", {exact: true}).waitFor();
+    await coverage.locator('[data-key="errors"]').getByText("On", {exact: true}).waitFor();
+    await coverage.locator('[data-key="drift"]').getByText("Off: needs Savant review").waitFor();
+    assert.equal(await page.getByRole("button", {name: "Check register against everything"}).isVisible(), false);
+    if (process.env.EYE_TEST_SHOT_LIVE) await page.screenshot({path: process.env.EYE_TEST_SHOT_LIVE, fullPage: true});
     assert.equal(fs.readFileSync(clientMarker, "utf8"), path.join(project, ".eye", "watch.sqlite"));
     if (client === "codex") assert(fs.existsSync(env.EYE_TEST_PLUGIN));
     if (client === "opencode") assert(fs.existsSync(path.join(project, ".opencode/plugins/divergence-eye.js")));
@@ -192,7 +203,7 @@ async function main() {
     fs.writeFileSync(stopFile, "");
     await page.getByText("No active session", {exact: true}).waitFor();
     assert.deepEqual(errors, []);
-    console.log(`Cockpit verified with ${client} stub: first launch, connection recovery, failing and passing checks, mobile controls, resume, and acceptance freshness.`);
+    console.log(`Cockpit verified with ${client} stub: first launch, connection recovery, live coverage, failing and passing checks, mobile controls, resume, and acceptance freshness.`);
   } finally {
     fs.writeFileSync(stopFile, "");
     if (browser) await browser.close();

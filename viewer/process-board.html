@@ -91,6 +91,8 @@
               <label class="toggle"><span>Include related conversations</span><input id="review-history" type="checkbox" role="switch"></label>
               <label class="toggle"><span>Check edits during the session</span><input id="live-review" type="checkbox" role="switch" aria-describedby="live-review-note"></label>
               <p id="live-review-note" class="hint">Also sends Savant a redacted copy of this project's recorded prompts and agent replies, not only those about the files under review. Needs related conversations.</p>
+              <label class="toggle"><span>Check the register against the whole conversation</span><input id="big-check" type="checkbox" role="switch" aria-describedby="big-check-note"></label>
+              <p id="big-check-note" class="hint">Now and then sends Savant a redacted copy of every recorded prompt and agent reply in this project, up to about 2M tokens, paid from the review budget. Corrections wait for your approval under Amendment proposals. Needs related conversations.</p>
               <label id="steer-label" class="toggle"><span>In-session alerts</span><input id="steer" type="checkbox" role="switch"></label>
               <label class="toggle"><span>Save workflow measurements</span><input id="measure" type="checkbox" role="switch"></label>
               <label for="protect">Protect these files or folders</label>
@@ -113,6 +115,14 @@
         </form>
       </aside>
       <div class="main-column">
+        <section id="coverage-panel" class="panel coverage" aria-labelledby="coverage-title" hidden>
+          <div class="panel-heading"><h2 id="coverage-title">What is live</h2><span id="coverage-state" class="muted"></span></div>
+          <div id="coverage" class="rows"></div>
+          <div class="inline">
+            <button id="check-register" type="button" class="secondary" hidden>Check register against everything</button>
+            <span id="check-register-cost" class="hint"></span>
+          </div>
+        </section>
         <section class="panel progress" aria-labelledby="progress-title">
           <div class="panel-heading"><h2 id="progress-title">Project progress</h2><span id="plan" class="muted"></span></div>
           <p id="vision" class="vision" hidden></p>

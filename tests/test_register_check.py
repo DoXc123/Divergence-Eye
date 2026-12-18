@@ -1,9 +1,12 @@
 """The whole-record check corrects the register only where the conversation supports it, and waits for the owner."""
 import json
 from pathlib import Path
+import time
 import unittest
+from unittest.mock import patch
 
-from eye import mission, project_amendment, project_files, register_build, register_check, registry, watch_feed
+from eye import (mission, project_amendment, project_app, project_files, project_watch, register_build, register_check,
+                 registry, watch_feed)
 from eye.llm_api import Reply
 from tests import outside
 
@@ -70,7 +73,7 @@ class Correct(unittest.TestCase):
         self.assertLessEqual(used, 1_500)
 
 
-class Project(unittest.TestCase):
+class Base(unittest.TestCase):
     def setUp(self):
         folder = outside.folder()
         self.addCleanup(folder.cleanup)
@@ -90,6 +93,9 @@ class Project(unittest.TestCase):
         watch_feed.record(self.root / ".eye/watch.sqlite", dict(session="s", event=event, agent="parent",
                                                               received_at=1.0, data={field: text}), None)
 
+
+
+class Project(Base):
     def test_a_correction_waits_for_the_owner_and_the_rolling_build_continues_after_it(self):
         self.say("Grace is 3 days.")
         self.say("Noted.", "Stop")
@@ -116,6 +122,62 @@ class Project(unittest.TestCase):
         self.assertIsNone(result["proposal"])
         self.assertEqual(project_amendment.proposals(self.session), [])
         self.assertEqual(register_check.history(self.session)[0]["corrections"], [])
+
+
+class Supervised(Base):
+    def finish(self, monitor):
+        end = time.monotonic() + 5
+        while monitor.register_messages.empty() and time.monotonic() < end:
+            time.sleep(0.01)
+        monitor.scan(start_jobs=False)
+
+    def test_an_owner_request_runs_once_and_the_panel_says_what_it_found(self):
+        self.say("Grace is 3 days.")
+        client = Scripted(([fix("M1", "Grace is 3 days", "Grace is 3 days.", rule="grace")], []))
+        monitor = project_watch.Supervisor(self.root, allowed=["fees.py"], review_history=True,
+                                           register_client=client)
+        monitor.scan()
+        self.assertEqual(client.requests, [], "nothing is sent before it is due or requested")
+        status = monitor.latest["register_check"]
+        self.assertEqual((status["enabled"], status["messages_left"]), (True, project_watch.REGISTER_PROMPTS - 1))
+        project_watch.save_json(self.root / ".eye/review-request.json", {"id": "r1", "register": True})
+        monitor.scan()
+        self.finish(monitor)
+        [job] = [job for job in monitor.jobs if job["kind"] == "register"]
+        self.assertEqual((job["state"], job["reason"]), ("completed", "owner request"))
+        last = monitor.latest["register_check"]["last"]
+        self.assertEqual((last["corrections"], last["rules"]), (1, ["grace"]))
+        self.assertEqual(project_amendment.proposals(self.session)[0]["state"], "pending")
+        monitor.scan()
+        self.assertEqual(len(client.requests), 1, "the same request is not run twice")
+        rows = {row["key"]: row for row in project_watch.coverage(monitor.latest, dict(
+            version=1, register=dict(rules=1), remaining=50_000, limit=100_000))}
+        self.assertTrue(rows["register"]["on"])
+        self.assertIn("found 1 difference(s)", rows["register"]["detail"])
+        self.assertFalse(rows["errors"]["on"])
+        self.assertEqual(rows["budget"]["detail"], "$0.05 left of $0.10")
+
+    def test_enough_new_owner_messages_start_a_check_by_themselves(self):
+        for n in range(3):
+            self.say(f"Note {n}.")
+        client = Scripted(([], []))
+        with patch.object(project_watch, "REGISTER_PROMPTS", 3):
+            monitor = project_watch.Supervisor(self.root, allowed=["fees.py"], review_history=True,
+                                               register_client=client)
+            monitor.scan()
+            self.finish(monitor)
+        [job] = [job for job in monitor.jobs if job["kind"] == "register"]
+        self.assertEqual((job["reason"], job["state"]), ("3 new owner messages", "completed"))
+        self.assertEqual(monitor.register_state["through"], 3)
+
+    def test_off_says_why_and_a_request_is_refused(self):
+        monitor = project_watch.Supervisor(self.root, allowed=["fees.py"], review_history=False)
+        monitor.scan()
+        row = {row["key"]: row for row in project_watch.coverage(monitor.latest)}["register"]
+        self.assertFalse(row["on"])
+        self.assertIn("needs Savant review with related conversations", row["detail"])
+        with self.assertRaisesRegex(ValueError, "Enable Savant review|Turn on the whole-record"):
+            project_app.queue_review(self.root, register=True)
 
 
 if __name__ == "__main__":

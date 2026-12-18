@@ -16,7 +16,8 @@ import threading
 import time
 from uuid import uuid4
 
-from . import mission, project_clients, project_files, project_live, project_measure, project_planner, project_review, project_settings
+from . import mission, mission_control, project_clients, project_files, project_live, project_measure, project_planner
+from . import project_review, project_settings, register
 from . import project_lock, project_watch, watch_feed
 from .mission_plan import read_plan, validate, with_review_allowance
 
@@ -62,6 +63,9 @@ def arguments(commands):
                        help="also share bounded prompt and handback excerpts from sessions linked to reviewed edits")
     start.add_argument("--live-review", action="store_true",
                        help="precompute rules from captured project conversations and check completed edits with Snap")
+    start.add_argument("--big-check", action="store_true",
+                       help="now and then send Savant the whole recorded conversation to find where the register "
+                            "differs from what the owner decided. Corrections wait for approval")
     start.add_argument("--share", type=project_files.scope, action="append", default=[],
                        help="file or directory prefix ending in / allowed in remote reviews. Repeat as needed")
     start.add_argument("--protect", type=project_files.scope, action="append", default=[],
@@ -88,6 +92,8 @@ def arguments(commands):
     review = commands.add_parser("review", help="queue a deeper repository review in the supervisor")
     review.add_argument("--project", type=Path, default=Path.cwd())
     review.add_argument("--audit", action="store_true", help="queue a deep background audit instead")
+    review.add_argument("--register", action="store_true",
+                        help="check the register against the whole recorded conversation now")
     measure = commands.add_parser("measure", help="toggle or inspect the local measurement log")
     measure.add_argument("setting", choices=("on", "off", "status"))
     measure.add_argument("--project", type=Path, default=Path.cwd())
@@ -450,6 +456,7 @@ def run_client(root, args, supervisor, executable):
         if args.begin:
             print(START_PROMPT, flush=True)
     supervisor.scan()
+    print(banner(root, supervisor.latest), flush=True)
     print(f"Project monitor {(supervisor.folder / 'monitor.html').as_uri()}", flush=True)
     if not args.monitor_only and not args.begin:
         print(START_PROMPT, flush=True)
@@ -497,6 +504,19 @@ def choose_client(root, requested):
     return installed[int(answer) - 1]
 
 
+def banner(root, status):
+    """What is live and what it covers, in the terminal at launch."""
+    with mission.project(root) as session:
+        plan = session.plan()
+        summary = dict(version=plan["version"], **mission_control.accounting(session, plan),
+                       register=register.summary(register.from_plan(plan, plan_hash=mission.digest(plan))))
+    client = (status or {}).get("client") or "no client"
+    lines = [f"Divergence-Eye is live · {client} · {root}"]
+    lines += [f"  {'on ' if item['on'] else 'off'}  {item['name']:<14}{item['detail']}"
+              for item in project_watch.coverage(status, summary)]
+    return "\n".join(lines)
+
+
 def open_start_argv(root, client, preferences, *, monitor_only=False):
     """Build the start command from the same saved settings the cockpit shows."""
     saved = preferences or {}
@@ -512,6 +532,8 @@ def open_start_argv(root, client, preferences, *, monitor_only=False):
             argv.append("--review-history")
             if saved.get("live_review"):
                 argv.append("--live-review")
+            if saved.get("big_check"):
+                argv.append("--big-check")
     if saved.get("auto_check"):
         argv.append("--auto-check")
     if saved.get("steer") and saved.get("remote") and project_clients.supports(client, "steer_flag"):
@@ -561,6 +583,8 @@ def start(args):
         raise ValueError("--review-history requires --remote-review")
     if args.live_review and not args.review_history:
         raise ValueError("--live-review requires --review-history and --remote-review")
+    if args.big_check and not args.review_history:
+        raise ValueError("--big-check requires --review-history and --remote-review")
     executable = None if args.monitor_only else shutil.which(CLIENTS[args.client])
     if not args.monitor_only and not executable:
         raise ValueError(f"Install {CLIENTS[args.client]} or run with --monitor-only")
@@ -572,7 +596,7 @@ def start(args):
         plan = approve_plan(root, args)
         if plan is None:
             return 0
-        client = live_clients = None
+        client = live_clients = register_client = None
         if args.remote_review:
             if not plan.get("policy", {}).get("review_microusd"):
                 raise ValueError("Approve a plan with a positive review allowance to enable Savant")
@@ -582,25 +606,33 @@ def start(args):
                 context = project_review.Savant(key, timeout=300, socket_timeout=90,
                                                 request_bytes=project_live.REQUEST_BYTES)
                 live_clients = (context, project_live.Snap(key))
+            if args.big_check:
+                from . import register_check
+
+                register_client = register_check.client(key)
         supervisor = project_watch.Supervisor(root, protected=args.protect, allowed=args.share,
                                               client=client, auto_check=args.auto_check, run=run,
                                               engine=args.client, review_history=args.review_history,
                                               live_clients=live_clients, audit_sample=args.audit_sample,
-                                              reasoning=args.review_reasoning)
+                                              reasoning=args.review_reasoning, register_client=register_client)
         try:
             return run_client(root, args, supervisor, executable)
         finally:
             project_settings.session_path(run).unlink(missing_ok=True)
 
 
-def queue_review(root, *, audit=False):
+def queue_review(root, *, audit=False, register=False):
     path = root / ".eye" / "status.json"
     state = monitor_status(path)
     if state is None or not state["remote"] or state["health"] != "Watching":
         raise ValueError("Enable Savant review in a running supervisor before requesting a review")
+    if register and not (state.get("register_check") or {}).get("enabled"):
+        raise ValueError("Turn on the whole-record register check before requesting one")
     request = {"id": uuid4().hex[:12]}
     if audit:
         request["audit"] = True
+    if register:
+        request["register"] = True
     project_watch.save_json(path.with_name("review-request.json"), request)
 
 
@@ -630,8 +662,9 @@ def run(args, parser):
             return 0
         path = root / ".eye" / "status.json"
         if args.command == "review":
-            queue_review(root, audit=args.audit)
-            print("Background audit queued." if args.audit else "Repository review queued.")
+            queue_review(root, audit=args.audit, register=args.register)
+            print("Register check queued. Corrections will wait for your approval." if args.register else
+                  "Background audit queued." if args.audit else "Repository review queued.")
             return 0
         previous = None
         while True:

@@ -68,6 +68,7 @@ function readForm() {
     remote: get("remote").checked,
     review_history: get("remote").checked && get("review-history").checked,
     live_review: get("remote").checked && get("review-history").checked && get("live-review").checked,
+    big_check: get("remote").checked && get("review-history").checked && get("big-check").checked,
     steer: get("steer").checked && get("remote").checked && Boolean(state.capabilities?.[get("client").value]?.steer_flag),
     protect: lines("protect"),
     share: lines("share"),
@@ -81,7 +82,8 @@ function fillForm(config) {
   get("planning-client").value = config.planning_client || "subq";
   get("model").value = config.model || "";
   for (const [id, key] of [["measure", "measure"], ["auto-check", "auto_check"], ["remote", "remote"],
-    ["review-history", "review_history"], ["live-review", "live_review"], ["steer", "steer"]]) {
+    ["review-history", "review_history"], ["live-review", "live_review"], ["big-check", "big_check"],
+    ["steer", "steer"]]) {
     get(id).checked = Boolean(config[key]);
   }
   get("share").value = (config.share || []).join("\n");
@@ -131,6 +133,8 @@ function renderControls() {
   get("steer-label").hidden = !state.capabilities?.[get("client").value]?.steer_flag;
   get("steer").disabled = state.live;
   get("live-review").disabled = state.live || !get("remote").checked || !get("review-history").checked;
+  get("big-check").disabled = get("live-review").disabled;
+  get("check-register").disabled = Boolean(working);
   get("start-session").disabled = Boolean(working || elsewhere || state.starting);
   get("start-session").textContent = state.starting ? "Opening coding window…" : "Start supervised session";
   get("primary").hidden = !state.live;
@@ -197,6 +201,7 @@ function heading(title, status) {
 const labels = {
   verified: "Checked and passed", ready: "Ready for checks", blocked: "Waiting on other work",
   failed: "Needs attention", stale: "Changes need rechecking", running: "Running",
+  on: "On", off: "Off",
   pending: "Queued", completed: "Finished", interrupted: "Paused", unanswered: "No answer", superseded: "Replaced",
   Active: "Needs review", Stale: "Code has changed", Dismissed: "Dismissed",
 };
@@ -302,7 +307,7 @@ function clockTime(value) {
 }
 
 function runTitle(job) {
-  return job.kind === "verification" ? "Independent checks" : "Savant review";
+  return job.kind === "verification" ? "Independent checks" : job.kind === "register" ? "Register check" : "Savant review";
 }
 
 function changedFiles(paths) {
@@ -425,6 +430,26 @@ function renderRepairs(next) {
   brief.hidden = !selected;
   brief.textContent = selected?.brief || "";
   get("apply-repair").disabled = !selected;
+}
+
+function renderCoverage(next) {
+  const rows = next.coverage || [];
+  get("coverage-panel").hidden = !next.live;
+  if (!next.live) return;
+  const on = rows.filter(item => item.on).length;
+  get("coverage-state").textContent = `${next.status?.client || "No client"} · ${on} of ${rows.length} on`;
+  get("coverage").replaceChildren(...rows.map(item => {
+    const line = row(item.name, item.on ? "on" : "off", item.detail);
+    line.dataset.key = item.key;
+    return line;
+  }));
+  const big = next.status?.register_check || {};
+  get("check-register").hidden = !big.enabled;
+  get("check-register").textContent = big.running ? "Checking the register…" : "Check register against everything";
+  get("check-register").disabled = Boolean(working || big.running || big.queued);
+  get("check-register-cost").textContent = big.enabled
+    ? `About $${(big.estimate_usd || 0).toFixed(2)} for ${(big.tokens || 0).toLocaleString("en-US")} tokens. Changes wait for your approval.`
+    : "";
 }
 
 function renderProposals(next) {
@@ -611,6 +636,7 @@ function render(next) {
     : preparing ? "Starting session" : next.live ? "Session needs attention"
       : next.active ? "Another project active" : "No active session";
   renderControls();
+  renderCoverage(next);
   renderPlan(next.status, next.plan);
   renderRegister(next);
   renderFindingArchive(next);
@@ -773,6 +799,8 @@ get("apply-repair").addEventListener("click", () => act("repair", {
   note: get("repair-note").value.trim(),
 }, "Repair request updated."));
 get("repair-id").addEventListener("change", () => renderRepairs(state));
+get("check-register").addEventListener("click", () => act("review", {project: state.project, register: true},
+  "Register check queued. Corrections will appear under Amendment proposals."));
 get("approve-proposal").addEventListener("click", () => {
   const key = get("proposal-id").value;
   if (key && confirm(`Approve plan revision ${key.slice(0, 12)} exactly as frozen?`))

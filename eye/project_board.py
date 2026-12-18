@@ -212,7 +212,7 @@ def configuration(data, approved_files=()):
     if not isinstance(model, str) or len(model) > 160 or model and not model.isprintable():
         raise ValueError("Enter a model ID on one line")
     config["model"] = model.strip()
-    for key in ("measure", "steer", "live_review"):
+    for key in ("measure", "steer", "live_review", "big_check"):
         value = data.get(key, False)
         if type(value) is not bool:
             raise ValueError(f"Invalid {key} setting")
@@ -223,6 +223,9 @@ def configuration(data, approved_files=()):
         raise ValueError("In-session alerts require Savant review")
     if config["live_review"] and not (config["remote"] and config["review_history"]):
         raise ValueError("Checking edits during the session requires Savant review and related conversations")
+    if config["big_check"] and not (config["remote"] and config["review_history"]):
+        raise ValueError("Checking the register against the whole conversation requires Savant review and related "
+                         "conversations")
     return config
 
 
@@ -445,6 +448,7 @@ class Board:
             preferences = {**preferences, **{key: settings[key] for key in
                            ("share", "protect", "remote", "auto_check", "review_history") if key in settings}}
             preferences["live_review"] = bool(monitor.get("live_review"))
+            preferences["big_check"] = bool((monitor.get("register_check") or {}).get("enabled"))
             if monitor.get("client"):
                 preferences["client"] = monitor["client"]
         preferences.setdefault("client", self.client)
@@ -469,7 +473,8 @@ class Board:
                     finding_archive=self.finding_view, archive=self.archive(),
                     acceptance=project_acceptance.read(self.root, monitor),
                     can_set_up=can_set_up, suggested_check=suggested_check(self.root) if can_set_up else "",
-                    pending_allowance=pending, can_focus=bool(live and windows_focus_command()))
+                    pending_allowance=pending, can_focus=bool(live and windows_focus_command()),
+                    coverage=project_watch.coverage(monitor, plan) if live else [])
 
     def save_preferences(self, config):
         project_watch.save_json(project_settings.preferences_path(self.root), config)
@@ -517,7 +522,8 @@ class Board:
                 command.append(f"--replan-finding={data['replan_finding']}")
         for enabled, flag in ((config["remote"], "--remote-review"), (config["auto_check"], "--auto-check"),
                               (config["review_history"], "--review-history"),
-                              (config["live_review"], "--live-review"), (config["steer"], "--steer")):
+                              (config["live_review"], "--live-review"), (config["big_check"], "--big-check"),
+                              (config["steer"], "--steer")):
             if enabled:
                 command.append(flag)
         for path in config["protect"]:
@@ -774,7 +780,7 @@ class Handler(BaseHTTPRequestHandler):
                    "/api/register": board.register, "/api/finding": board.finding,
                    "/api/dismiss": board.dismiss}
         if self.path == "/api/review":
-            return project_app.queue_review(board.root, audit=bool(data.get("audit")))
+            return project_app.queue_review(board.root, audit=bool(data.get("audit")), register=bool(data.get("register")))
         if self.path == "/api/focus":
             return board.focus()
         if self.path == "/api/command":

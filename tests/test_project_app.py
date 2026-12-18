@@ -719,6 +719,10 @@ class ProjectAppTest(unittest.TestCase):
             project_board.configuration(dict(settings, live_review=True))
         live = project_board.configuration(dict(settings, live_review=True, review_history=True))
         self.assertTrue(live["live_review"])
+        self.assertFalse(live["big_check"], "the whole-record check is off unless it is asked for")
+        with self.assertRaisesRegex(ValueError, "whole conversation requires Savant review and related"):
+            project_board.configuration(dict(settings, big_check=True))
+        self.assertTrue(project_board.configuration(dict(settings, big_check=True, review_history=True))["big_check"])
         self.assertIn("--plugin-dir", project_app.client_command("claude-code", "claude", False))
         self.assertEqual(project_app.client_command("codex", "codex", True),
                          ["codex", "--no-daemon", project_app.START_PROMPT])
@@ -1111,6 +1115,10 @@ class ProjectAppTest(unittest.TestCase):
         self.assertIn("--live-review", live)
         self.assertNotIn("--live-review", project_app.open_start_argv(
             self.root, "opencode", dict(preferences, live_review=True, review_history=False)))
+        self.assertNotIn("--big-check", argv)
+        self.assertIn("--big-check", project_app.open_start_argv(self.root, "opencode", dict(preferences, big_check=True)))
+        self.assertNotIn("--big-check", project_app.open_start_argv(
+            self.root, "opencode", dict(preferences, big_check=True, review_history=False)))
 
     def test_open_uses_only_installed_clients(self):
         with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "host-state")), \
@@ -1477,8 +1485,11 @@ class ProjectAppTest(unittest.TestCase):
             preferences = board.snapshot()["preferences"]
             self.assertTrue(preferences["measure"])
             live = board.launch(dict(client="claude-code", planning_client="subq", remote=True, review_history=True,
-                                     live_review=True, share=["main.js"], allowance="1"), manual=True)
+                                     live_review=True, big_check=True, share=["main.js"], allowance="1"),
+                                manual=True)
         self.assertNotIn("--live-review", command)
+        self.assertNotIn("--big-check", command)
+        self.assertIn("--big-check", shlex.split(live))
         self.assertIn("--live-review", shlex.split(live))
         argv = shlex.split(command)
         self.assertEqual(argv[argv.index("--project") + 1], str(root))

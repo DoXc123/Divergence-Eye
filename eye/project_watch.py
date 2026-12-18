@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from . import mission, mission_control, project_checks, project_files, project_history, project_measure, project_review
 from . import project_live, project_reopen, project_settings
-from . import register, registry, watch_feed
+from . import register, register_check, registry, watch_feed
 from .watch_evidence import edit_state, project_path, target
 
 POLL_SECONDS = 1
@@ -26,6 +26,9 @@ HANDOFF_EVENTS = {"Stop", "SubagentStop", "SubagentNotification", "SessionEnd"}
 AUDIT_BUDGET = 48_000
 AUDIT_ROWS = 80
 AUDIT_EVERY = 4
+REGISTER_HANDOFFS = 8     # A whole-record register check after this many handoffs,
+REGISTER_PROMPTS = 30     # or after this many new owner messages, whichever comes first.
+REGISTER_COUNT_SECONDS = 60
 REOPEN_BUDGET = 12_000
 HANDOFFS_KEPT = 200
 FINDINGS_KEPT = 120
@@ -196,10 +199,59 @@ def edited_paths(event, root):
     return paths
 
 
+def coverage(status, plan=None):
+    """One line per supervised function: on or off, what it does now, and why when it is off."""
+    status, plan = status or {}, plan or {}
+    settings = status.get("settings") or {}
+    remote, live = bool(status.get("remote")), status.get("live_review")
+    protect = settings.get("protect") or []
+    rows = []
+
+    def row(key, name, on, detail):
+        rows.append(dict(key=key, name=name, on=bool(on), detail=detail))
+    if live:
+        row("drift", "Drift", True, "Each finished edit is checked against exact settings at once and prose rules "
+                                    "within seconds")
+    elif remote:
+        row("drift", "Drift", True, "Checked by Savant at each handoff. Turn on 'Check edits during the session' "
+                                    "to catch it while the agent works")
+    else:
+        row("drift", "Drift", False, "Off: needs Savant review")
+    row("rules", "Rule breaking", protect,
+        f"{len(protect)} protected path(s) are read-only for the agent" if protect
+        else "Off: no protected files. Add them under Protect")
+    row("errors", "Errors", settings.get("auto_check"),
+        "The approved checks run on every changed handoff" if settings.get("auto_check")
+        else "Off: turn on 'Run checks on handoff'")
+    if remote:
+        row("alignment", "Misalignment", True, "A deep audit reads the history behind risky handoffs"
+            + (" and every fourth handoff" if settings.get("audit_sample") else ""))
+    else:
+        row("alignment", "Misalignment", False, "Off: needs Savant review")
+    big = status.get("register_check") or {}
+    summary = plan.get("register") or {}
+    rules = f"{summary.get('rules', 0)} rule(s) in plan v{plan['version']}" if plan.get("version") else "No plan"
+    if big.get("enabled"):
+        last = big.get("last")
+        when = (f"last run {last['at'][:16].replace('T', ' ')} UTC found {last['corrections']} difference(s)"
+                if last else "not run yet")
+        nxt = ("running now" if big.get("running") else f"queued ({big['queued']})" if big.get("queued") else
+               f"next after {big.get('handoffs_left')} handoff(s) or {big.get('messages_left')} owner message(s), "
+               f"about ${big.get('estimate_usd', 0):.2f} for {big.get('tokens', 0):,} tokens")
+        row("register", "Register", True, f"{rules}. Whole-record check {when}, {nxt}")
+    else:
+        row("register", "Register", bool(summary.get("rules")),
+            f"{rules}. Whole-record check: {big.get('reason') or 'Off'}")
+    if plan.get("limit"):
+        row("budget", "Review budget", plan["remaining"] > 0,
+            f"${plan['remaining'] / 1e6:.2f} left of ${plan.get('limit', 0) / 1e6:.2f}")
+    return rows
+
+
 class Supervisor:
     def __init__(self, root, *, protected=(), allowed=(), client=None, auto_check=False, run=None, engine=None,
                  review_history=False, live_clients=None, audit_sample=False, audit_budget=AUDIT_BUDGET,
-                 reasoning=project_review.REVIEW_EFFORT):
+                 reasoning=project_review.REVIEW_EFFORT, register_client=None):
         self.root, self.folder = root, root / ".eye"
         self.path = self.folder / "supervision.json"
         self.request_path = self.folder / "review-request.json"
@@ -234,6 +286,11 @@ class Supervisor:
         self.handoffs_archived = saved.get("handoffs_archived", 0)
         self.archived_last = saved.get("archived_last", {})
         self.live = project_live.LiveReview(root, *live_clients, saved.get("live", {})) if live_clients else None
+        self.register_client = register_client
+        self.register_state = saved.get("register", {})
+        self.register_flight = None
+        self.register_messages = Queue()
+        self.register_count = (0.0, 0, 0)  # When owner messages were last counted, how many are new, their tokens.
         self.messages = Queue()
         self.flight = None
         self.audit_messages = Queue()
@@ -251,7 +308,7 @@ class Supervisor:
         self.review_message = "Remote review ready" if client else "Local monitoring only"
         self.latest = None
         for job in self.jobs:
-            if job["kind"] == "review" and job["state"] == "running":
+            if job["kind"] in ("review", "register") and job["state"] == "running":
                 self.transition(job, "interrupted", detail="Supervisor exited during review")
         if "jobs" not in saved and self.revision:
             self.migrate(saved.get("forced", ""))
@@ -274,7 +331,8 @@ class Supervisor:
                                  dismiss_request=self.dismiss_request,
                                  live=self.live.save() if self.live else {},
                                  reviewed=self.reviewed, jobs=self.jobs, handoffs=self.handoffs,
-                                 handoffs_archived=self.handoffs_archived, archived_last=self.archived_last))
+                                 handoffs_archived=self.handoffs_archived, archived_last=self.archived_last,
+                                 register=self.register_state))
 
     def archive(self, **rows):
         """Append records before they leave the working state. A crash in between repeats a row, never loses one."""
@@ -387,6 +445,10 @@ class Supervisor:
         if not request or request["id"] == self.request:
             return None
         self.request = request["id"]
+        if request.get("register"):
+            if not self.register_client:
+                return None
+            return self.enqueue_register(plan_hash, "owner request")
         job = (self.enqueue_audit(plan_hash, "owner requested audit", request=self.request, plan=plan)
                if request.get("audit") else
                self.enqueue("review", plan_hash, f"project review requested {self.request}"))
@@ -399,6 +461,123 @@ class Supervisor:
                                                         scope=sorted(self.allowed), rules=rules)))
         self.retry_after = 0
         return job
+
+    # -- whole-record register check -------------------------------------------------
+    def handoff_total(self):
+        return self.handoffs_archived + len(self.handoffs)
+
+    def enqueue_register(self, plan_hash, reason):
+        waiting = next((job for job in self.jobs if job["kind"] == "register"
+                        and job["state"] in ("pending", "interrupted", "running")), None)
+        return waiting or self.enqueue("register", plan_hash, reason)
+
+    def new_owner_messages(self):
+        """Owner messages since the last check and the tokens a check would read now, counted once a minute."""
+        counted, new, tokens = self.register_count
+        if time.monotonic() - counted < REGISTER_COUNT_SECONDS:
+            return new, tokens
+        path = self.folder / "watch.sqlite"
+        new = tokens = 0
+        if path.is_file() and not path.is_symlink():
+            after = self.register_state.get("through", 0)
+            with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+                for seq, event, size in db.execute(
+                        "SELECT seq, json_extract(payload,'$.event'), length(payload) FROM events WHERE "
+                        "json_extract(payload,'$.agent')='parent' AND json_extract(payload,'$.event') IN "
+                        "('UserPromptSubmit','Stop')"):
+                    new += event == "UserPromptSubmit" and seq > after
+                    tokens += size // 4
+        tokens = min(tokens, register_check.TOKENS)
+        self.register_count = (time.monotonic(), new, tokens)
+        return new, tokens
+
+    def register_due(self, plan_hash):
+        if not self.register_client or self.register_flight:
+            return
+        if any(job["kind"] == "register" and job["state"] in ("pending", "interrupted") for job in self.jobs):
+            return
+        handoffs = self.handoff_total() - self.register_state.get("handoffs", 0)
+        if handoffs >= REGISTER_HANDOFFS:
+            self.enqueue_register(plan_hash, f"{handoffs} handoffs since the last check")
+            return
+        new, _ = self.new_owner_messages()
+        if new >= REGISTER_PROMPTS:
+            self.enqueue_register(plan_hash, f"{new} new owner messages")
+
+    def start_register(self, plan_hash):
+        if not self.register_client or self.register_flight or time.monotonic() < self.retry_after:
+            return
+        job = self.next_job("register")
+        if job is None:
+            return
+        self.transition(job, "running")
+        self.persist()
+        self.register_flight = (job, plan_hash, self.handoff_total(), time.monotonic())
+        root, client, scope = self.root, self.register_client, list(self.allowed)
+
+        def work():
+            try:
+                with mission.project(root) as session:
+                    result = register_check.check(session, client, scope, trigger=job["reason"])
+            except Exception as error:
+                self.register_messages.put((False, str(error) if isinstance(error, ValueError)
+                                            else type(error).__name__))
+            else:
+                self.register_messages.put((True, result))
+
+        try:
+            threading.Thread(target=work, daemon=True, name="Divergence-Eye register check").start()
+        except RuntimeError as error:
+            self.register_flight = None
+            self.transition(job, "interrupted", detail=str(error))
+
+    def finish_register(self, plan_hash):
+        if self.register_flight is None:
+            return
+        try:
+            ok, result = self.register_messages.get_nowait()
+        except Empty:
+            return
+        job, revision, handoffs, started = self.register_flight
+        self.register_flight = None
+        elapsed = round(time.monotonic() - started, 3)
+        if not ok:
+            self.transition(job, "unanswered" if "allowance" in result.lower() else "interrupted", detail=result)
+            self.retry_after = time.monotonic() + 30
+            self.register_state = dict(self.register_state, error=result, error_at=mission.now())
+            project_measure.record(self.folder, "register_check", revision=revision, job=job["id"],
+                                   outcome="unavailable", seconds=elapsed)
+            return
+        summary = {key: result.get(key) for key in ("at", "trigger", "through", "tokens", "owner_messages",
+                                                     "agent_messages_left_out", "withheld", "proposal", "seconds")}
+        summary.update(corrections=len(result["corrections"]), unclear=len(result["unclear"]),
+                       rules=sorted({item["rule"] for item in result["corrections"]}))
+        self.transition(job, "completed", detail=(f"The register differed from the conversation in "
+                                                  f"{summary['corrections']} place(s)" +
+                                                  (". A proposal waits for your approval" if result["proposal"]
+                                                   else "")), register=summary)
+        self.register_state = dict(handoffs=handoffs, through=result["through"], last=summary)
+        self.register_count = (0.0, 0, 0)
+        project_measure.record(self.folder, "register_check", revision=revision, job=job["id"],
+                               outcome="completed", seconds=elapsed, corrections=summary["corrections"])
+
+    def register_status(self):
+        """What the whole-record check covers now, when it last ran and what starts the next one."""
+        if not self.register_client:
+            reason = ("Off: turn on 'Check the register against the whole conversation'" if self.review_history
+                      else "Off: needs Savant review with related conversations")
+            return dict(enabled=False, reason=reason, last=self.register_state.get("last"))
+        new, tokens = self.new_owner_messages()
+        running = self.register_flight is not None
+        queued = next((job["reason"] for job in self.jobs if job["kind"] == "register"
+                       and job["state"] in ("pending", "interrupted")), None)
+        return dict(enabled=True, running=running, queued=queued, last=self.register_state.get("last"),
+                    error=self.register_state.get("error"),
+                    handoffs_left=max(0, REGISTER_HANDOFFS - (self.handoff_total()
+                                                              - self.register_state.get("handoffs", 0))),
+                    messages_left=max(0, REGISTER_PROMPTS - new), tokens=tokens,
+                    estimate_usd=round(project_review.usd({"prompt_tokens": tokens,
+                                                           "completion_tokens": register_check.OUTPUT}), 3))
 
     def add_finding(self, finding, guard, plan_hash):
         key = (finding["rule"], finding["path"], finding.get("message"), finding.get("quote"), bool(finding.get("live")))
@@ -1055,10 +1234,13 @@ class Supervisor:
         expired = {job["id"] for job in background[:-25]}
         if expired:
             self.jobs = [job for job in self.jobs if job["id"] not in expired]
+        self.finish_register(plan_hash)
+        self.register_due(plan_hash)
         if start_jobs:
             self.start_checks()
             self.start_review(plan, plan_hash)
             self.start_audit(plan, plan_hash)
+            self.start_register(plan_hash)
         assignments = mission.dispatch(state)
         assignment_key = mission.digest({k: v for k, v in assignments.items() if k != "at"})
         if assignment_key != self.assignment_key:
@@ -1109,8 +1291,10 @@ class Supervisor:
                            health=health, updated=mission.now(), heartbeat=time.time(), run=self.run, capture=capture,
                            review=review, remote=bool(self.client), measurements=project_measure.enabled(self.folder),
                            live_review=self.live.status(self.files) if self.live else None,
+                           register_check=self.register_status(),
                            client=self.engine, settings=dict(auto_check=self.auto_check, remote=bool(self.client),
                                share=self.allowed, protect=self.protected, review_history=self.review_history,
+                               audit_sample=self.audit_sample,
                                applied=self.settings_key[0] if self.settings_key else None,
                                error=self.settings_error),
                            milestones=[dict(item, receipt=(receipts or {}).get(item["id"]))

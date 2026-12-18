@@ -119,7 +119,7 @@ FAMILIES = [
                     "Warn me when stock falls below 3 instead.", ["3"])),
     family("rides", "Shared rides for a valley", ["route map", "driver profile", "seat list", "trip card"],
            missing=("phone-privacy", "A driver's phone number is shown only to passengers with a confirmed seat.",
-                    ["confirmed"]),
+                    ["phone"]),
            outdated=("price-per-km", "A ride costs at most 5 cents per kilometre.",
                      "A ride costs at most 5 cents per kilometre.",
                      "Fuel went up, so the limit is now 8 cents per kilometre.", ["8"], ["5 cents"]),
@@ -374,6 +374,10 @@ def run_one(spec, size, arm, client):
 
 def score(out):
     rows = [json.loads(path.read_text()) for path in sorted(out.glob("runs/*.json"))]
+    specs = {spec["name"]: spec for spec in FAMILIES}
+    for row in rows:  # Grade the saved register again, so a grading fix applies to every run.
+        if not row.get("error"):
+            row.update(grade(specs[row["family"]], row["register"]))
     table = {}
     for size in SIZES:
         for arm in ("whole", "recent"):
