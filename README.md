@@ -100,4 +100,4 @@ These are early results on adherence to explicit rules. Reliable detection of na
 
 The [client plugins](plugins/README.md) can capture a session started outside the cockpit. Inspect its handoff with `sh bin/eye audit --session SESSION`. The [bundled JSONL example](examples/own-swarm/README.md) can be replayed offline.
 
-[Presenter guide](docs/DEMO.md) · [Research paper](research/paper.pdf) · [Study archive](research/README.md) · [Development history](https://github.com/DoXc123/Divergence_Eye_Trial) · [MIT License](LICENSE)
+[Presenter guide](docs/DEMO.md) · [Research paper](research/paper.pdf) · [Study archive](research/README.md) · [MIT License](LICENSE)
