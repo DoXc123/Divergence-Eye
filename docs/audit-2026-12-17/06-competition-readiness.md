@@ -1,6 +1,8 @@
 # 06 · Competition readiness assessment
 
 **Subject:** Divergence-Eye at `4f476d1` · 17 December 2026
+**Re-audited:** 18 December 2026 at `409c282` plus uncommitted presentation work. The four Critical probes now have fixes and regression tests, and the lifecycle comparison now favors whole history against a 200k retrieval reader. The headline product claim is still unproven. The 17 December record below is unchanged; the [re-audit](#re-audit--18-december-2026) is at the end.
+
 **Positioning under review:** a standalone entry demonstrating the practical advantages of long-context AI
 supervision over complex agentic workflows.
 
@@ -117,3 +119,20 @@ If the competition rewards **originality, rigor and a working artifact**, this e
 end-to-end outcome result before it can compete on that claim. The fastest way to raise the ceiling is not more
 architecture; it is to fix the four reproduced trust-path defects, then close the evidence gaps without
 overstating them.
+
+## Re-audit · 18 December 2026
+
+This does not rewrite the 17 December record. It records what moved at `409c282` plus uncommitted work.
+
+| Item | 17 December | 18 December | Evidence |
+|---|---|---|---|
+| Four Critical trust-path probes (P-01…P-04) | Reproduced | Fixed, with regression tests | `tests/test_audit_probes.py` covers repair authority, stale repair, acceptance coherence and scoped sharing. An independent re-probe is still owed. |
+| Long context against a strong short reader | Beat a 200k window; tied a compact register | Whole history led a 200k window **with search** on matched projects at 300K, 1M, 2M and 3M | [Interim lifecycle evaluation](../REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md). 1M and 2M clear the preset bar. 3M clears it on the 181 recorded runs, but two missing runs could still change that, so the overall pass is open. |
+| Offline reproduction | Two documented commands failed at HEAD | `eye verify` passes, `ruff check .` passes, 1,505 tests pass, 147 Markdown files have no broken links | Local run, 18 December |
+| Negative-result index | Scattered across studies | One page | [Limits and negative results](../LIMITS.md) |
+| Delivery | Long-watch 0/24 | Long-watch still 0/24. A separate paired trial found a warning during work reached a correct result in a median 42 s against 84 s for repair at handoff | It does not show a warning improves the final outcome in real work. |
+| Client coverage | Codex capture-only; OpenCode advisory unreachable | No new live evidence. OpenCode warnings are still untested live (KI-015) | [Known issues](../KNOWN-ISSUES.md) |
+
+**Revised judgment.** The trust-path exposure that dominated the 17 December assessment is addressed in code and tests, pending independent re-probe. The context comparison is stronger: whole history leads even when the short reader already has a 200k window and retrieval. What has not moved is the headline product claim: there is no powered outcome trial, no blinded natural-history adjudication, and no live run in all three clients. Readiness remains **competitive as a research/engineering entry; not yet competitive as a proof of the headline product claim**.
+
+**Indicative four-category view**, same method and scale as above, still judgments rather than measurements: Originality 8 (unchanged), Contextmaxxing 6.5 (was 5.5), Technicality 7.5 (was 6.5), Usefulness 5.5 (was 5) → **27.5/40**, up from 25. The repository's separate 47-repo rubric now reads 35.5/40 in the score plan (`docs/PLAN-SCORE-2026-12-18.md`), with ContextMaxing at 9.5. The two numbers use different scales and should not be compared directly.
