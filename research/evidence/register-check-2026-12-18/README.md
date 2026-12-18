@@ -36,8 +36,8 @@ as correcting nothing, 2M corrected 35 of 40 faults (88%).
 
 ## Read it with these limits
 
-- **Do not cite the last-200k comparison as big beating small.** It was built to lose. Four of the five faults were planted further back than 200k tokens,
-  so that reader could not see them. The fair comparison, where a small reader can reach the whole history through
+- **Do not cite the last-200k comparison as big beating small.** It was built to lose. Four of the five faults were
+  planted further back than 200k tokens, so that reader could not see them. The fair comparison, where a small reader can reach the whole history through
   search, is the [register lifecycle trial](../register-lifecycle-2026-12-18/README.md).
 - The planted decisions stand out from repetitive filler. Real conversations bury decisions more deeply.
 - One grading word was wrong at first: the rides project's missing rule was matched on "confirmed", which the late rule

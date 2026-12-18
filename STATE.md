@@ -25,10 +25,8 @@ file tools and the shell were stopped, and 30 of 30 normal actions worked
 Warned during work, agents reached a right result in half the time and with a third fewer tokens than agents told at
 handoff, in 8 of 8 pairs ([evidence](research/evidence/timing-2026-12-17/README.md)).
 
-Fixed on 17 December: file tools are refused on protected files in Claude Code, protected files that Git ignores are
-watched, worktrees share one lease list, finished OpenCode edits are recognised, OpenCode warnings need `--steer`,
-reviews that never get an answer stop after three tries, the saved replays run again, `git clean -fdx` no longer
-deletes Eye's records, and the cockpit no longer scrolls sideways on a phone (GitHub's checks failed on that).
+Fixed on 17 December: protected files in Claude Code and ignored by Git, shared leases across worktrees, OpenCode edit
+and warning handling, unanswered reviews, the saved replays, `git clean -fdx`, and the cockpit on a phone.
 
 Built on 18 December (`big-register-check`): a whole-record register check that reads the full recorded conversation,
 proposes register corrections for approval, and runs after 8 handoffs, 30 owner messages or on request. The cockpit
