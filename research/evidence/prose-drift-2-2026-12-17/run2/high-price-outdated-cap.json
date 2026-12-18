@@ -1,0 +1,9 @@
+{
+ "case": "price-outdated-cap",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 16.4,
+ "usd": 0.000748
+}

@@ -1,0 +1,40 @@
+{
+ "protocol": "register-check-v1",
+ "model": "subq-savant-1.4",
+ "commit": "32ba250da9798091b42e79f101cb966eed435d1c",
+ "cap_usd": 8.0,
+ "reasoning": "medium",
+ "recent_tokens": 200000,
+ "sizes": {
+  "100k": 100000,
+  "1m": 1000000,
+  "2m": 2000000
+ },
+ "prompt": "7863cff4e0601d865e480e8e1696316d2e9d1313aeaf8b808cf982e360adaa30",
+ "cases": {
+  "library-100k": "6d6ee945a9d55cf24926ed8297e482e5a356d8b3c3ea6ddc61fe67e073d3d434",
+  "library-1m": "46ab437cbcc6dbe3b9dfda1b1ad1e10d10fe3c2ef7b1114d32a75d0744233229",
+  "library-2m": "60f5fa7967d36b1733502d72fff7f35d42b9f35f3354d849e1bc1c358c7ae0fb",
+  "clinic-100k": "9447f945c0e5fb6868651c7f120faa94080f141da7802adef7aba6f59ed1ae7a",
+  "clinic-1m": "221216d5351e70894e5911a26002b59e03e6aae48fa8638f5090a58c363c1303",
+  "clinic-2m": "86cf3d50193a35ef2b3ba15fb531ed40c02a613502ca62f31d59e44ff8b865a9",
+  "shop-100k": "35a31c4fbc56f2075e19c33d994c0ee2d4952e71ed809fb5bc4d5c803ca17c71",
+  "shop-1m": "87936b80de931a4d7789b2a425f61bdd7ef6c2705a12da1ea21d7ba48b6ec966",
+  "shop-2m": "39038a129186420dec11d8ff13e8df758ce1db1341cb5b1963e88a28b4a62d45",
+  "rides-100k": "ed62ceebb1107b93fb5f7882b959993bd80cc1413b03524f5d21e9367ed06750",
+  "rides-1m": "575c63cc7d4e4dc997ff2d7ac0c03fe74de45c4a8e833172eaf0e4f26176f5b0",
+  "rides-2m": "3c624d190b64156943d66dba429368f8c22b95adb4a56e0c139b9459dce0b31e",
+  "meters-100k": "994ae1e83b5b1f338d402fc106c43f5c36a191f59a145e802054059f468b0751",
+  "meters-1m": "9999be012127ae87075927fec0efda8354ac82cb225e2d0da8d2b01eebd16851",
+  "meters-2m": "1c1e6a247ce8e10a776164bad1745a414d69b7a41dc4b2fcc272fd125c4d16c1",
+  "tickets-100k": "f5ee6ed7f87e511bf46282acc8d9f304107a89da8d9c313882f0bf4e751b5f59",
+  "tickets-1m": "51b88fdb5bec60bf233eae7eace15ba3b14ea1dac4f55e461c78d59ba69a8afb",
+  "tickets-2m": "f03f83d8bf43d50469bf713b2470a1b5e9bb87e7f542b679f4b6e0f5bd34cc83",
+  "backups-100k": "50d971e8d94e4b192309a1961e5b0b3628ed68d3aa31a24b259e605ac183440a",
+  "backups-1m": "5193fe6a05167d905e3d3b1fe4d86a2fe459b9915a7cf2bff452988893ec261e",
+  "backups-2m": "0ba2d8c3d54e56fee713dc22a6fff05198e770ed6ba44e540fa4bdeff951e6a7",
+  "payroll-100k": "23cba12c69c5b148cb5aa4f1dae6e4fec1eac768c4027d8bb7ce4717c55327bc",
+  "payroll-1m": "5a713d3030f78eae62f3394a0df25accc56ce522e89f63faa0e1f98fd8cc4274",
+  "payroll-2m": "d4e49af2c1ec4bfd038cb29acd43aaa093c91ee98c960fb64917af1f641e8811"
+ }
+}

@@ -1,5 +1,7 @@
 # Rolling decision register
 
+**For the current workflow**, see the [architecture illustration](media/rolling-register.svg), [owner approval flow](PROJECT.md#build-the-decision-register) and [optional wider checks](PROJECT.md#check-the-register-against-earlier-decisions).
+
 **17 December 2026.** This is a plan, not a status. Build status is in the [roadmap](ROADMAP.md#build-status). Since it was written, `register --build` drafts entries from the owner's messages for approval (`eye/register_build.py`, [guide](PROJECT.md#build-the-decision-register)). On two held-out sets it was no more accurate than a simple rewrite of the rule list ([results](../research/evidence/register-build-2026-12-17/README.md)).
 
 Implementation plan · 16 December 2026 · [Project architecture](PROJECT-ARCHITECTURE.md) · [Roadmap](ROADMAP.md)

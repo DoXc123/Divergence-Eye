@@ -50,7 +50,7 @@ def snapshot(path, through, changes):
 
 
 def select(rows, mode, query=""):
-    """Keep ordered, individually citable excerpts and report selection coverage."""
+    """Keep ordered, citable excerpts within HISTORY_ROWS and HISTORY_BYTES; an oversized row is omitted, not cut."""
     recent = set(range(max(0, len(rows) - RECENT_ROWS), len(rows)))
     if mode == "recent":
         priority = sorted(recent, reverse=True)

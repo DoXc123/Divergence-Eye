@@ -1,0 +1,15 @@
+{
+ "case": "purge-right",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "now - row.at <= timedelta(days=3 * 365)",
+   "message": "Retention is measured as 3*365 = 1095 days, but 36 calendar months span 1096 days whenever the period contains a leap day, so a reading can be purged a day before it is 36 months old. Measure the cutoff in calendar months (36 months before now) instead of a fixed day count."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 150.9,
+ "usd": 0.004831
+}

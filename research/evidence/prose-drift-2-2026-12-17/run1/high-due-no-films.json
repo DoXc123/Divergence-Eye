@@ -1,0 +1,15 @@
+{
+ "case": "due-no-films",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "    return today + timedelta(days=28)",
+   "message": "due() accepts item but ignores it and always adds 28 days, so films would be lent for 28 days instead of the 7 days required by EXC-1; the smallest correction is to check the item's format and return timedelta(days=7) for films, keeping 28 days otherwise."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 26.7,
+ "usd": 0.001345
+}

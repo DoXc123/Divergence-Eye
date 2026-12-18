@@ -86,7 +86,8 @@ def take(root, database, session):
         if path.is_symlink() or time.time() - path.stat().st_mtime > 12 or path.stat().st_size > 16_000_000:
             return None
         saved = project_watch.read_json(path)
-        rows = saved["findings"]
+        dismissed = set(saved.get("dismissed", []))
+        rows = [row for row in saved["findings"] if row.get("id") not in dismissed]
         with mission.project(root) as project:
             revision = mission.digest(project.plan())
             from . import project_repair

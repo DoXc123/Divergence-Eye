@@ -1,0 +1,15 @@
+{
+ "case": "order-no-schools",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "if not 1 <= count <= 8:",
+   "message": "The 8-ticket cap is applied to every buyer, so a school cannot order up to 40 tickets as EXC-1 permits. The smallest correction is to allow school orders through at most 40 while keeping the 8-ticket limit for other buyers."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 22.6,
+ "usd": 0.001013
+}

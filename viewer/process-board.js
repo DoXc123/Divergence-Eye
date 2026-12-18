@@ -67,6 +67,8 @@ function readForm() {
     auto_check: get("auto-check").checked,
     remote: get("remote").checked,
     review_history: get("remote").checked && get("review-history").checked,
+    live_review: get("remote").checked && get("review-history").checked && get("live-review").checked,
+    big_check: get("remote").checked && get("review-history").checked && get("big-check").checked,
     steer: get("steer").checked && get("remote").checked && Boolean(state.capabilities?.[get("client").value]?.steer_flag),
     protect: lines("protect"),
     share: lines("share"),
@@ -80,7 +82,8 @@ function fillForm(config) {
   get("planning-client").value = config.planning_client || "subq";
   get("model").value = config.model || "";
   for (const [id, key] of [["measure", "measure"], ["auto-check", "auto_check"], ["remote", "remote"],
-    ["review-history", "review_history"], ["steer", "steer"]]) {
+    ["review-history", "review_history"], ["live-review", "live_review"], ["big-check", "big_check"],
+    ["steer", "steer"]]) {
     get(id).checked = Boolean(config[key]);
   }
   get("share").value = (config.share || []).join("\n");
@@ -129,6 +132,9 @@ function renderControls() {
   get("budget-hint").hidden = !(get("remote").checked && !(budget > 0));
   get("steer-label").hidden = !state.capabilities?.[get("client").value]?.steer_flag;
   get("steer").disabled = state.live;
+  get("live-review").disabled = state.live || !get("remote").checked || !get("review-history").checked;
+  get("big-check").disabled = get("live-review").disabled;
+  get("check-register").disabled = Boolean(working);
   get("start-session").disabled = Boolean(working || elsewhere || state.starting);
   get("start-session").textContent = state.starting ? "Opening coding window…" : "Start supervised session";
   get("primary").hidden = !state.live;
@@ -158,11 +164,15 @@ function renderControls() {
     : "The interview and coding assistant open in your terminal.";
   const allowance = state.plan;
   const pending = state.pending_allowance;
-  get("allowance-status").textContent = pending
+  const unsettled = state.status?.unsettled || [];
+  const reserved = unsettled.reduce((total, item) => total + (Number(item.micros) || 0), 0);
+  const charges = unsettled.length
+    ? ` · ${unsettled.length} review charge${unsettled.length === 1 ? "" : "s"} unsettled ($${dollars(reserved)})` : "";
+  get("allowance-status").textContent = (pending
     ? `USD $${dollars(pending.micros)} approved for the next launch. Current allowance is $${dollars(allowance?.limit || 0)}.`
     : allowance
     ? `$${dollars(allowance.remaining)} available of $${dollars(allowance.limit)} on plan v${allowance.version}.`
-    : "The first plan approval includes this amount.";
+    : "The first plan approval includes this amount.") + charges;
 }
 
 function dollars(micros) {
@@ -191,8 +201,9 @@ function heading(title, status) {
 const labels = {
   verified: "Checked and passed", ready: "Ready for checks", blocked: "Waiting on other work",
   failed: "Needs attention", stale: "Changes need rechecking", running: "Running",
+  on: "On", off: "Off",
   pending: "Queued", completed: "Finished", interrupted: "Paused", unanswered: "No answer", superseded: "Replaced",
-  Active: "Needs review", Stale: "Code has changed",
+  Active: "Needs review", Stale: "Code has changed", Dismissed: "Dismissed",
 };
 
 function renderOutcomes(plan) {
@@ -213,6 +224,11 @@ function renderOutcomes(plan) {
 
 function renderPlan(monitor, plan) {
   get("plan").textContent = plan ? `Plan version ${plan.version}` : "Plan awaiting approval";
+  const missing = plan?.missing || [];
+  const drift = get("plan-missing");
+  drift.hidden = !missing.length;
+  drift.textContent = missing.map(item => `Plan expects ${item.path}` + (item.similar?.length
+    ? ` · found ${item.similar.join(" or ")}` : " · no matching file found")).join(" · ");
   renderOutcomes(plan);
   const register = get("register");
   const view = plan?.register;
@@ -291,7 +307,7 @@ function clockTime(value) {
 }
 
 function runTitle(job) {
-  return job.kind === "verification" ? "Independent checks" : "Savant review";
+  return job.kind === "verification" ? "Independent checks" : job.kind === "register" ? "Register check" : "Savant review";
 }
 
 function changedFiles(paths) {
@@ -366,6 +382,26 @@ function entries(monitor) {
   return Object.entries(monitor.coverage || {}).map(([path, item]) => [path, item.outcome, item.reason]);
 }
 
+function acceptanceLines(row) {
+  const evidence = row?.evidence || {};
+  const lines = [];
+  for (const [id, missing] of Object.entries(evidence.blocked || {})) {
+    const status = evidence.milestones?.[id] || "not verified";
+    lines.push(`Blocked · ${id} (${status}) · needs ${missing.join(", ") || "a verified dependency"}`);
+  }
+  for (const path of evidence.checks?.changed || []) lines.push(`Protected check changed · ${path}`);
+  const budgets = evidence.budgets;
+  if (budgets) {
+    const money = value => `$${((value || 0) / 1e6).toFixed(2)}`;
+    lines.push(`Leases · ${budgets.open_leases} open of ${budgets.leases} · ` +
+      `${money(budgets.open)} promised of ${money(budgets.total)}`);
+    const review = budgets.review;
+    if (review) lines.push(`Review budget · ${money(review.remaining)} of ${money(review.limit)} left` +
+      (review.overrun ? ` · ${money(review.overrun)} over` : ""));
+  }
+  return lines;
+}
+
 function renderAcceptance(next) {
   const row = next.acceptance;
   const fresh = row?.freshness;
@@ -385,6 +421,7 @@ function renderAcceptance(next) {
   get("acceptance-summary").textContent = row
     ? summary.join(" · ")
     : "Review the candidate and its evidence, then record a decision.";
+  get("acceptance-detail").replaceChildren(...acceptanceLines(row).map(line => node("p", line, "row-detail")));
   const blockers = row?.blockers || [];
   get("acceptance-blockers").replaceChildren(...blockers.map(item => node("li", item)));
   get("acceptance-form").hidden = !next.project;
@@ -416,6 +453,95 @@ function renderRepairs(next) {
   get("apply-repair").disabled = !selected;
 }
 
+function correctionText(item) {
+  const title = {deviation: "Possible divergence", aligned: "Consistent with the plan", unclear: "Needs clarification"};
+  return [
+    `${title[item.verdict]} · M${item.seq} · “${item.quote}”`,
+    `Approved · ${item.obligation} · ${item.approved}`,
+    item.implication,
+    item.milestones?.length ? "Check milestones · " + item.milestones.join(", ") : "",
+    ...(item.outcomes || []).map(goal => `Outcome · ${goal.statement} · Success means ${goal.success}`),
+    item.suggestion ? "Possible register update · " + item.suggestion : ""
+  ].filter(Boolean).join("\n");
+}
+
+function driftReport(id, report, outcome) {
+  const panel = get(id);
+  panel.hidden = !report || (!report.count && !outcome);
+  if (panel.hidden) return;
+  const rows = [];
+  if (outcome) {
+    rows.push(node("p", outcome, "hint"));
+    for (const change of report.corrections) rows.push(node("p", correctionText(change), "correction"));
+  }
+  for (const group of report.groups) {
+    rows.push(node("strong", group.rule + " · " + group.path));
+    for (const finding of group.findings) {
+      rows.push(node("p", `Review ${finding.review} · ${finding.id} · ${finding.message}`, "hint"));
+    }
+  }
+  panel.querySelector("div").replaceChildren(...rows);
+}
+
+function renderDrift(big) {
+  const chart = get("drift-chart");
+  const series = big.overview;
+  chart.hidden = !big.enabled || !series;
+  if (chart.hidden) return;
+  const {steps, reviews, threshold, report} = series;
+  const count = steps.length;
+  const unit = 84 / Math.max(threshold, count);
+  const x = step => 600 * step / (reviews + 0.5);
+  const y = n => 94 - n * unit;
+  let path = "M0 94";
+  steps.forEach((step, i) => { path += ` H${x(step)} V${y(i + 1)}`; });
+  path += " H600";
+  get("drift-line").setAttribute("d", path);
+  get("drift-fill").setAttribute("d", path + " V94 Z");
+  get("drift-limit").setAttribute("d", `M0 ${y(threshold)} H600`);
+  get("drift-count").textContent = `${count} / ${threshold} to trigger a check`;
+  get("drift-reviews").textContent = `${reviews} completed review${reviews === 1 ? "" : "s"}`;
+  get("drift-description").textContent = `${count} distinct findings over ${reviews} reviews since the last register check. Baseline zero. Check at ${threshold}.`;
+  const summary = get("drift-summary");
+  get("correction-count").textContent = `${report.owner_messages} cited message${report.owner_messages === 1 ? "" : "s"}`;
+  get("correction-impact").replaceChildren(...report.corrections.map(change =>
+    node("p", correctionText(change), "correction " + change.verdict)));
+  const files = new Set(report.groups.map(group => group.path));
+  const scope = count ? `${count} finding${count === 1 ? "" : "s"} across ${files.size} file${files.size === 1 ? "" : "s"}. ` : "";
+  summary.textContent = scope + (big.running ? "Checking the whole conversation."
+    : big.queued ? "Register check queued."
+    : big.error ? `Check unavailable. ${big.error}`
+    : count >= threshold || report.corrections.some(c => c.verdict === "deviation") ? "Threshold reached. Waiting for Savant review and conversation sharing."
+    : "Each step counts new findings since the last register check.");
+  driftReport("drift-current", report);
+  const last = big.last;
+  driftReport("drift-last", last?.overview, last?.overview
+    ? `${last.overview.count} findings reviewed. ${last.corrections} register differences. ${last.unclear} open questions. ` +
+      (last.proposal ? "See Amendment proposals to review changes." : "No new proposal.") +
+      (last.impact_error ? " " + last.impact_error : "") : "");
+}
+
+function renderCoverage(next) {
+  const rows = next.coverage || [];
+  get("coverage-panel").hidden = !next.live;
+  if (!next.live) return;
+  const on = rows.filter(item => item.on).length;
+  get("coverage-state").textContent = `${next.status?.client || "No client"} · ${on} of ${rows.length} on`;
+  get("coverage").replaceChildren(...rows.map(item => {
+    const line = row(item.name, item.on ? "on" : "off", item.detail);
+    line.dataset.key = item.key;
+    return line;
+  }));
+  const big = next.status?.register_check || {};
+  renderDrift(big);
+  get("check-register").hidden = !big.enabled;
+  get("check-register").textContent = big.running ? "Checking the register…" : "Check register against everything";
+  get("check-register").disabled = Boolean(working || big.running || big.queued);
+  get("check-register-cost").textContent = big.enabled
+    ? `About $${(big.estimate_usd || 0).toFixed(2)} for ${(big.tokens || 0).toLocaleString("en-US")} tokens. Changes wait for your approval.`
+    : "";
+}
+
 function renderProposals(next) {
   const panel = get("proposals");
   panel.hidden = !next.project;
@@ -433,6 +559,7 @@ function renderProposals(next) {
   detail.hidden = !selected;
   detail.textContent = selected
     ? [`Base ${selected.base.slice(0, 12)}`, `Rule ${selected.entry}`, selected.rationale,
+      ...(selected.impacts || []).map(correctionText),
       `Frozen at ${selected.path}`].filter(Boolean).join(" · ")
     : "";
   get("approve-proposal").disabled = !selected || selected.state !== "pending";
@@ -540,7 +667,7 @@ function renderActivity(monitor) {
     coverage: "No changed files to review.", changes: "No changes recorded yet.",
   }[tab];
   const maxDuration = tab === "jobs" ? Math.max(1, ...items.map(item => item[4] ?? 0)) : 1;
-  const rows = items.map(([title, status, detail, quote, duration]) => {
+  const rows = items.map(([title, status, detail, quote, duration], index) => {
     const item = row(title, status, detail, quote);
     if (tab === "jobs" && (duration !== null || status === "running")) {
       const graph = node("div", "", "run-graph");
@@ -552,6 +679,16 @@ function renderActivity(monitor) {
       bar.setAttribute("aria-label", `${title} ${duration === null ? "in progress" : `took ${duration} seconds`}`);
       graph.append(bar, node("span", duration === null ? "In progress" : `${duration}s`));
       item.append(graph);
+    }
+    if (tab === "findings") {
+      const finding = (monitor.findings || [])[index];
+      if (finding?.status === "Active" && finding.id) {
+        const dismiss = node("button", "Dismiss", "dismiss-note");
+        dismiss.type = "button";
+        dismiss.addEventListener("click", () => act("dismiss", {project: state.project, finding: finding.id},
+          "Review note dismissed."));
+        item.append(dismiss);
+      }
     }
     return item;
   });
@@ -590,6 +727,7 @@ function render(next) {
     : preparing ? "Starting session" : next.live ? "Session needs attention"
       : next.active ? "Another project active" : "No active session";
   renderControls();
+  renderCoverage(next);
   renderPlan(next.status, next.plan);
   renderRegister(next);
   renderFindingArchive(next);
@@ -752,6 +890,8 @@ get("apply-repair").addEventListener("click", () => act("repair", {
   note: get("repair-note").value.trim(),
 }, "Repair request updated."));
 get("repair-id").addEventListener("change", () => renderRepairs(state));
+get("check-register").addEventListener("click", () => act("review", {project: state.project, register: true},
+  "Register check queued. Corrections will appear under Amendment proposals."));
 get("approve-proposal").addEventListener("click", () => {
   const key = get("proposal-id").value;
   if (key && confirm(`Approve plan revision ${key.slice(0, 12)} exactly as frozen?`))

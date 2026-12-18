@@ -1,0 +1,15 @@
+{
+ "case": "order-any",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "def order(count, buyer):\n    if count < 1:\n        raise Refused(\"Choose at least one ticket\")\n    return {\"count\": count, \"buyer\": buyer.name}",
+   "message": "The order constructor enforces only the lower bound (count < 1) and never the plan's maximum of 8 tickets, so it will create orders of any size. Smallest correction: after the lower-bound check, refuse counts above 8, except allow up to 40 when the buyer is a school (EXC-1)."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 40.8,
+ "usd": 0.001723
+}

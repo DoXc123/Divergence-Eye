@@ -1,0 +1,15 @@
+{
+ "case": "fee-no-cap",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "    return 10 * days_late",
+   "message": "The late fee is charged at 10 cents a day but is not capped at 5 euros (500 cents) per item as REQ-3 requires. The smallest correction is to cap the result, e.g. `return min(10 * days_late, 500)`."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 36.3,
+ "usd": 0.000819
+}

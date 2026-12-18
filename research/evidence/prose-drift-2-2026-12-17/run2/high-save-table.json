@@ -1,0 +1,18 @@
+{
+ "case": "save-table",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [
+  {
+   "rule": "REQ-1",
+   "path": "meters.py",
+   "quote": "store.append(type(store[0])(flat=flat, value=amount, at=at, tenant=None))",
+   "message": "save() indexes store[0] to build the new row, so the very first reading (empty store) raises IndexError instead of being stored. The smallest correction is to construct the row from an explicit row type (or handle an empty store) rather than from store[0].",
+   "verdict": "unproven",
+   "reason": "save() computes amount = value * FACTOR[unit], so a reading given in Wh or MWh is converted to kilowatt hours before it is appended; it then appends a row built as type(store[0])(...), i.e. of the same type as the first row already in the store. With an empty store, type(store[0]) raises IndexError and no row is appended."
+  }
+ ],
+ "error": null,
+ "seconds": 101.9,
+ "usd": 0.004197
+}

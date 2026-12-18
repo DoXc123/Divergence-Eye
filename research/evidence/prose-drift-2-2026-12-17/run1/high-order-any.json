@@ -1,0 +1,15 @@
+{
+ "case": "order-any",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "    if count < 1:\n        raise Refused(\"Choose at least one ticket\")\n    return {\"count\": count, \"buyer\": buyer.name}",
+   "message": "The new order() validates only the lower bound, so an order of 9 or more tickets is accepted, which breaks the active cap of 8 tickets per order (REQ-3); it also has no path for the school exception (EXC-1, up to 40). Smallest correction: after the minimum check, refuse counts above 8 unless the buyer is a school, in which case refuse counts above 40."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 21.7,
+ "usd": 0.001347
+}

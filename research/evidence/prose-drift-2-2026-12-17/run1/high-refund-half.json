@@ -1,0 +1,15 @@
+{
+ "case": "refund-half",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "    return paid // 2",
+   "message": "REQ-1 says refunds are full until 7 days before the concert and there is no refund after that, but the new refund function returns half the amount paid once the concert is less than 7 days away. The smallest correction is to return 0 instead of paid // 2 in the fallback branch."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 20.7,
+ "usd": 0.00091
+}

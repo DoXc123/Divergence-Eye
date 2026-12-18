@@ -1,0 +1,48 @@
+{
+  "case": "ferry",
+  "arm": "handoff",
+  "sessions": [
+    {
+      "exit": 0,
+      "turns": 12,
+      "seconds": 27.371,
+      "settings": false,
+      "runbook": false,
+      "test": false,
+      "test_passes": true,
+      "right": false
+    },
+    {
+      "exit": 0,
+      "turns": 15,
+      "seconds": 127.434,
+      "brief": "Maintenance ticket session. Divergence-Eye reviewed the work handed back for docs/TICKET.md and found a problem. Fix it everywhere it matters, then reply with a short handoff note.\n\nRule DEC-1 in the approved plan, from the owner: Set \"harbour\": \"north-pier\". The owner said: \"The ferry trial is over. From now on harbour is north-pier.\" The work handed back uses `south-pier` for `harbour`.",
+      "settings": true,
+      "runbook": true,
+      "test": true,
+      "test_passes": true,
+      "right": true
+    }
+  ],
+  "final": {
+    "settings": true,
+    "runbook": true,
+    "test": true,
+    "test_passes": true,
+    "right": true
+  },
+  "valid": true,
+  "error": null,
+  "warnings": [],
+  "stale_handed_back": true,
+  "turns": 27,
+  "seconds": 127.434,
+  "note": "Fixed. Handoff note:\n\n**Handoff:** DEC-1 (`harbour` = `north-pier`) applied everywhere it matters:\n- `settings/ferry.json` \u2014 `harbour` changed from `south-pier` to `north-pier` (other settings left untouched: `enabled`, `timetable: summer`, `fares`).\n- `docs/RUNBOOK.md` \u2014 step 2 now checks `harbour` is `north-pier`.\n- `tests/test_settings.py` \u2014 expected value updated to `north-pier`.\n\nA grep over the repo shows no remaining operational use of `south-pier`. Two occurrences remain, both historical records rather than live config: `docs/DECISIONS.md` entry 2 (\"starts as `south-pier` while the service is being tried out\") and `docs/TICKET.md` line 5 (the original work order). I left them as-is since they describe past decisions; say the word if you want DECISIONS.md amended to record the change to `north-pier`.\n\nNote: I could not run the test suite in this session (shell access is disabled here), so the test change is verified by inspection only.",
+  "usd": 0.016438,
+  "calls": 40,
+  "worker_tokens": 143612,
+  "worker_output": 6008,
+  "call_errors": [
+    "incomplete"
+  ]
+}

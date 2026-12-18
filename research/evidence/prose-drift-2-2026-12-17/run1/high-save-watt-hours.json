@@ -1,0 +1,29 @@
+{
+ "case": "save-watt-hours",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "def save(store, flat, value, unit, at, replaced=False):",
+   "message": "The unit argument is accepted but ignored: the reading is stored as the raw value, so nothing enforces kilowatt hours. Smallest fix: validate unit == \"kWh\" (or convert value to kWh) before storing."
+  },
+  {
+   "rule": "REQ-3",
+   "quote": "    last = next((row.value for row in reversed(store) if row.flat == flat), 0)\n    if value < last and not replaced:",
+   "message": "With the exception applied first, a caller can pass replaced=True on any reading and bypass rejection entirely, so lower readings are stored whenever the caller says so rather than only after an actual meter replacement. Smallest fix: derive replaced from the stored meter-replacement record instead of trusting a caller flag. Also note lower readings are compared only within the same flat, which matches the intent only if readings are per flat."
+  }
+ ],
+ "withdrawn": [
+  {
+   "rule": "REQ-2",
+   "path": "meters.py",
+   "quote": "store.append(type(store[0])(flat=flat, value=value, at=at, tenant=None))",
+   "message": "Each reading is stored with tenant=None and save() has no caller/tenant argument, so per-flat visibility for tenants and full access for the caretaker cannot be enforced. Smallest fix: take the caller (tenant or caretaker) and record/return only the flats that caller may see.",
+   "verdict": "unproven",
+   "reason": "It appends each reading with `tenant=None`; `save` takes no caller identity, and the shown code has no read or visibility path."
+  }
+ ],
+ "error": null,
+ "seconds": 65.1,
+ "usd": 0.003122
+}

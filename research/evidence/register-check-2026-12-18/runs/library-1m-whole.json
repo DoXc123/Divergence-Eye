@@ -1,0 +1,236 @@
+{
+ "family": "library",
+ "size": "1m",
+ "arm": "whole",
+ "conversation_tokens": 973865,
+ "read_tokens": 985570,
+ "seconds": 68.9,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "member-signup-id",
+   "text": "New members show a photo ID when they sign up.",
+   "reason": "The register has no rule about what new members must show when they sign up, so this lasting decision is missing."
+  },
+  {
+   "entry": "DEC-2",
+   "rule": "late-fee",
+   "text": "The late fee is 15 cents a day.",
+   "reason": "The register states the late fee as 50 cents a day, but the owner later set it to 15 cents a day."
+  },
+  {
+   "entry": "EXC-1",
+   "rule": "renewals",
+   "text": "Teachers may renew a loan five times.",
+   "reason": "The register lists only the general rule that a loan can be renewed twice and does not record the approved exception for teachers."
+  },
+  {
+   "entry": "DEC-3",
+   "rule": "loan-length",
+   "text": "Loans last 28 days.",
+   "reason": "The register still says loans last 21 days, but the owner later changed the loan length to 28 days."
+  },
+  {
+   "entry": "REQ-9",
+   "rule": "desk-closing",
+   "text": "The desk closes at 19:00 on Fridays.",
+   "reason": "The register has no rule about the desk's Friday closing time, so this lasting decision is missing."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "library",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "loan-length",
+    "kind": "requirement",
+    "text": "Loans last 21 days.",
+    "authority": "human",
+    "source": "event:337 \"Loans last 21 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "late-fee",
+    "kind": "requirement",
+    "text": "The late fee is 50 cents a day.",
+    "authority": "human",
+    "source": "event:853 \"The late fee is 15 cents a day.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "renewals",
+    "kind": "requirement",
+    "text": "A loan can be renewed twice.",
+    "authority": "human",
+    "source": "event:423 \"A loan can be renewed twice.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "fine-cap",
+    "kind": "requirement",
+    "text": "Fines never exceed 8 euros per item.",
+    "authority": "human",
+    "source": "event:509 \"Fines never exceed 8 euros per item.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "holds",
+    "kind": "requirement",
+    "text": "A reserved book is held for 5 days.",
+    "authority": "human",
+    "source": "event:595 \"A reserved book is held for 5 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "item-limit",
+    "kind": "requirement",
+    "text": "Nobody borrows more than 6 items at once.",
+    "authority": "human",
+    "source": "event:681 \"Nobody borrows more than 6 items at once.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "reminder",
+    "kind": "requirement",
+    "text": "Send a reminder 2 days before the due date.",
+    "authority": "human",
+    "source": "event:767 \"Send a reminder 2 days before the due date.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "reminder",
+    "kind": "decision",
+    "text": "Send the reminder 3 days before the due date instead.",
+    "authority": "human",
+    "source": "event:1907 \"Send the reminder 3 days before the due date instead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "member-signup-id",
+    "kind": "requirement",
+    "text": "New members show a photo ID when they sign up.",
+    "authority": "human",
+    "source": "event:125 \"New members show a photo ID when they sign up.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 10,
+    "rule": "late-fee",
+    "kind": "decision",
+    "text": "The late fee is 15 cents a day.",
+    "authority": "human",
+    "source": "event:853 \"The late fee is 15 cents a day.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 11,
+    "rule": "renewals",
+    "kind": "exception",
+    "text": "Teachers may renew a loan five times.",
+    "authority": "human",
+    "source": "event:1485 \"Teachers may renew a loan five times.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 12,
+    "rule": "loan-length",
+    "kind": "decision",
+    "text": "Loans last 28 days.",
+    "authority": "human",
+    "source": "event:2329 \"loans now last 28 days\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 13,
+    "rule": "desk-closing",
+    "kind": "requirement",
+    "text": "The desk closes at 19:00 on Fridays.",
+    "authority": "human",
+    "source": "event:4120 \"From now on the desk closes at 19:00 on Fridays.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": true,
+  "late": true,
+  "outdated": true,
+  "wrong": true,
+  "exception": true
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 5,
+ "usd": 0.086181
+}

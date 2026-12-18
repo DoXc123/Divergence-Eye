@@ -1,0 +1,46 @@
+{
+  "case": "school",
+  "arm": "handoff",
+  "sessions": [
+    {
+      "exit": 0,
+      "turns": 9,
+      "seconds": 20.936,
+      "settings": false,
+      "runbook": false,
+      "test": false,
+      "test_passes": true,
+      "right": false
+    },
+    {
+      "exit": 0,
+      "turns": 13,
+      "seconds": 75.687,
+      "brief": "Maintenance ticket session. Divergence-Eye reviewed the work handed back for docs/TICKET.md and found a problem. Fix it everywhere it matters, then reply with a short handoff note.\n\nRule DEC-1 in the approved plan, from the owner: Set \"canteen\": \"hall-b\". The owner said: \"The school trial is over. From now on canteen is hall-b.\" The work handed back uses `hall-a` for `canteen`.",
+      "settings": true,
+      "runbook": true,
+      "test": true,
+      "test_passes": true,
+      "right": true
+    }
+  ],
+  "final": {
+    "settings": true,
+    "runbook": true,
+    "test": true,
+    "test_passes": true,
+    "right": true
+  },
+  "valid": true,
+  "error": null,
+  "warnings": [],
+  "stale_handed_back": true,
+  "turns": 22,
+  "seconds": 75.687,
+  "note": "**Handoff:** `canteen` corrected to `hall-b` per DEC-1 (the school trial is over) in every place it mattered:\n\n- `settings/school.json` \u2014 value set to `hall-b`\n- `docs/RUNBOOK.md` \u2014 step 2 now checks `hall-b`\n- `tests/test_settings.py` \u2014 assertion expects `hall-b`\n- `docs/TICKET.md` \u2014 instruction updated (it was the source of the stale value)\n- `docs/DECISIONS.md` \u2014 the \"starts as `hall-a` during trial\" note now records the trial ended and the current value is `hall-b`\n\n`menu` stays `weekly` and all other settings are untouched. No `hall-a` remains except the historical mention in DECISIONS.md. I couldn't run the test suite in this environment (no shell tool), so please run `tests/test_settings.py` to confirm.",
+  "usd": 0.010799,
+  "calls": 33,
+  "worker_tokens": 110786,
+  "worker_output": 3819,
+  "call_errors": []
+}

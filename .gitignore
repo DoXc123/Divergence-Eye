@@ -11,6 +11,12 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
 
 # node
 node_modules/

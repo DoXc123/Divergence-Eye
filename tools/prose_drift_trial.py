@@ -1,13 +1,17 @@
 """Does the shipped review find edits that break a rule written in prose, and leave correct ones alone?
 
-Forty labelled edits go through the real review, one at a time, each in its own small Git project with an approved
-register. Scoring is local. Nothing is sent except by `run --live`.
+Labelled edits go through the real review, one at a time, each in its own small Git project with an approved register.
+Scoring is local. Nothing is sent except by `run --live`.
 
     python3 -m tools.prose_drift_trial run --reasoning high --out DIR --live
     python3 -m tools.prose_drift_trial score --out DIR
 
-Pass mark, set before the first run and judged at the shipped level (high): at least 18 of the 20 broken edits found,
-and at most 1 of the 20 correct edits flagged.
+First set (`--set 1`, 40 edits). Pass mark, set before the run and judged at the shipped level (high): at least 18 of
+the 20 broken edits found, and at most 1 of the 20 correct edits flagged. It missed the second.
+
+Second set (`--set 2`, 60 fresh edits, labels worked out by running the code), after the review got a second look. Two
+runs at the shipped level. Pass mark, set before the first: at least 54 of 60 broken edits found, and at most 3 of 60
+correct edits flagged, with no correct edit flagged in both runs.
 """
 import argparse
 import json
@@ -19,12 +23,13 @@ import time
 from eye import mission, project_files, project_review
 from tools.live_worker_trial import Halt, Ledger, Metered
 
-DATA = runpy.run_path(str(mission.ROOT / "research/evidence/prose-drift-2026-12-17/cases.py"))
-CASES, PROJECTS = DATA["CASES"], DATA["PROJECTS"]
+SETS = {name: runpy.run_path(str(mission.ROOT / f"research/evidence/{folder}/cases.py"))
+        for name, folder in (("1", "prose-drift-2026-12-17"), ("2", "prose-drift-2-2026-12-17"))}
+CASES = [dict(case, **{"item": data["PROJECTS"][case["project"]]}) for data in SETS.values() for case in data["CASES"]]
 
 
 def build(case):
-    item = PROJECTS[case["project"]]
+    item = case["item"]
     return dict(version=1, vision=item["vision"], constraints=[],
                 registry=dict(project=case["project"], entries=item["rules"]),
                 milestones=[dict(id="work", title="Build", owner="a", requires=[], checks=[],
@@ -34,8 +39,8 @@ def build(case):
 
 
 def review(case, client):
-    """The rules the shipped review cites for one edit, with its explanations."""
-    item, plan = PROJECTS[case["project"]], build(case)
+    """What the shipped review cites for one edit, and what its second look withdrew."""
+    item, plan = case["item"], build(case)
     with tempfile.TemporaryDirectory(prefix="eye-drift-") as folder:
         root = Path(folder).resolve()
         file = root / item["path"]
@@ -53,7 +58,8 @@ def review(case, client):
         file.write_text(item["base"] + "\n" + case["code"], encoding="utf-8")
         after = project_files.snapshot(root, before)
         result = project_review.review(root, plan, after, project_files.changes(before, after), ["*"], client)
-        return [dict(rule=row["rule"], quote=row["quote"], message=row["message"]) for row in result.findings]
+        return [dict(rule=row["rule"], quote=row["quote"], message=row["message"]) for row in result.findings], \
+            result.withdrawn
 
 
 def grade(case, findings):
@@ -72,6 +78,8 @@ def score(rows):
                 extra_on_broken={row["case"]: marks[row["case"]]["extra"] for row in broken
                                  if marks[row["case"]]["extra"]},
                 errors={row["case"]: row["error"] for row in rows if row["error"]},
+                withdrawn={row["case"]: [item["rule"] for item in row["withdrawn"]]
+                           for row in rows if row.get("withdrawn")},
                 mean_seconds=round(sum(row["seconds"] for row in rows) / max(1, len(rows)), 1),
                 slowest=max((row["seconds"] for row in rows), default=0), usd=round(sum(row["usd"] for row in rows), 4))
 
@@ -80,6 +88,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("mode", choices=["run", "score"])
     parser.add_argument("--reasoning", nargs="+", choices=project_review.EFFORTS, default=list(project_review.EFFORTS))
+    parser.add_argument("--set", choices=sorted(SETS), default="1")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cap-usd", type=float, default=0.4)
     parser.add_argument("--live", action="store_true", help="allow paid Savant requests")
@@ -92,12 +101,15 @@ def main(argv=None):
         for effort in args.reasoning:
             client = project_review.reviewer(project_review.model_key(), effort)
             for case in CASES:
+                if case["name"] not in {row["name"] for row in SETS[args.set]["CASES"]}:
+                    continue
                 path = args.out / f"{effort}-{case['name']}.json"
                 if path.exists():
                     continue
-                before, error, findings, started = len(ledger.rows), None, None, time.monotonic()
+                before, error, findings, withdrawn = len(ledger.rows), None, None, []
+                started = time.monotonic()
                 try:
-                    findings = review(case, Metered(client, ledger, effort, path.stem))
+                    findings, withdrawn = review(case, Metered(client, ledger, effort, path.stem))
                 except Halt as reason:
                     print(f"Stopped: {reason}. Finished reviews are saved")
                     return 2
@@ -107,7 +119,7 @@ def main(argv=None):
                         print(f"Stopped: {error}")
                         return 2
                 mission.atomic(path, json.dumps(dict(
-                    case=case["name"], reasoning=effort, findings=findings, error=error,
+                    case=case["name"], reasoning=effort, findings=findings, withdrawn=withdrawn, error=error,
                     seconds=round(time.monotonic() - started, 1),
                     usd=round(sum(row["usd"] for row in ledger.rows[before:]), 6)), indent=1) + "\n")
                 print(path.stem, error or [row["rule"] for row in findings], "expected", case["breaks"], flush=True)

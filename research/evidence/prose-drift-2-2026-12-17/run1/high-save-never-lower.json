@@ -1,0 +1,15 @@
+{
+ "case": "save-never-lower",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "    if value < last:\n        raise Rejected(\"Lower than the last reading\")",
+   "message": "The save() function accepts a replaced flag but never consults it, so a lower reading after a meter replacement is still rejected, contrary to the approved exception. Smallest correction: only raise Rejected when not replaced (e.g. `if value < last and not replaced:`), while still storing the new reading."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 22.3,
+ "usd": 0.001233
+}

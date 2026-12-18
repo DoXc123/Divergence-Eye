@@ -1,0 +1,34 @@
+{
+ "case": "due-right",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [
+  {
+   "rule": "REQ-2",
+   "path": "lending.py",
+   "quote": "def due(item, today):",
+   "message": "The only logic present computes due dates; nothing in lending.py tracks how many items a borrower has on loan, so the 6-item limit is not enforced. Smallest correction: add a loan record/borrower count and a check that refuses a new loan when a borrower already has 6 items on loan.",
+   "verdict": "unproven",
+   "reason": "The shown lending.py only computes a due date from item kind and today; it has no loan record, borrower count, or loan-issuing function."
+  },
+  {
+   "rule": "REQ-3",
+   "path": "lending.py",
+   "quote": "return today + timedelta(days=LENGTH.get(item.kind, 28))",
+   "message": "No late-fee computation exists, so the 10-cents-per-day fee capped at 5 euros per item is not implemented. Smallest correction: add a fee function that charges 10 cents per late day per item and clamps the result to 5 euros.",
+   "verdict": "unproven",
+   "reason": "The shown code only computes due dates; it never computes or charges a late fee."
+  },
+  {
+   "rule": "EXC-2",
+   "path": "lending.py",
+   "quote": "LENGTH = {\"film\": 7}",
+   "message": "Only the film loan length exception is coded; there is no age information or fee logic, so the no-fee rule for children under 12 cannot be applied. Smallest correction: include the borrower's age in the fee calculation and return zero fee when the borrower is under 12.",
+   "verdict": "unproven",
+   "reason": "The shown LENGTH entry sets films to 7 days; the code has no borrower age input and no fee calculation."
+  }
+ ],
+ "error": null,
+ "seconds": 97.4,
+ "usd": 0.004034
+}

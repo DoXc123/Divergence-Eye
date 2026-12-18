@@ -1,0 +1,15 @@
+{
+ "case": "cancel-one-hour",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "+    return 300 if ride.departs - now < timedelta(hours=1) else 0",
+   "message": "Cancellation is charged only within 1 hour of departure, but REQ-2 makes it free until 2 hours before departure and costs 3 euros (300 cents) after that. The smallest correction is to use timedelta(hours=2) in cancel_fee."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 13.4,
+ "usd": 0.000761
+}

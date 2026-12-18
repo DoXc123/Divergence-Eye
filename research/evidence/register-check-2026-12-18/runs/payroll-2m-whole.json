@@ -1,0 +1,236 @@
+{
+ "family": "payroll",
+ "size": "2m",
+ "arm": "whole",
+ "conversation_tokens": 1946936,
+ "read_tokens": 1970537,
+ "seconds": 62.4,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "payslip-delivery",
+   "text": "Payslips are only ever sent to the employee's private address.",
+   "reason": "The register has no rule about where payslips may be sent, though the owner made this a lasting rule."
+  },
+  {
+   "entry": "DEC-2",
+   "rule": "pay-day",
+   "text": "Wages are paid on the 25th of each month.",
+   "reason": "The register says wages are paid on the 28th, but the owner's decision is the 25th."
+  },
+  {
+   "entry": "EXC-1",
+   "rule": "timesheet-deadline",
+   "text": "Apprentices may hand in timesheets on Monday morning.",
+   "reason": "The register has no exception to the Friday-noon timesheet deadline, though the owner allowed apprentices to hand in on Monday morning."
+  },
+  {
+   "entry": "DEC-3",
+   "rule": "overtime-rate",
+   "text": "Overtime is paid at 150 percent.",
+   "reason": "The register still says overtime is paid at 125 percent, but the owner later set it to 150 percent."
+  },
+  {
+   "entry": "REQ-9",
+   "rule": "winter-bonus",
+   "text": "The winter bonus is 300 euros.",
+   "reason": "The register has no rule for the winter bonus, though the owner fixed it at 300 euros."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "payroll",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "overtime-rate",
+    "kind": "requirement",
+    "text": "Overtime is paid at 125 percent.",
+    "authority": "human",
+    "source": "event:677 \"Overtime is paid at 125 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "pay-day",
+    "kind": "requirement",
+    "text": "Wages are paid on the 28th of each month.",
+    "authority": "human",
+    "source": "event:1701 \"Wages are paid on the 25th of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "timesheet-deadline",
+    "kind": "requirement",
+    "text": "Timesheets are due every Friday by noon.",
+    "authority": "human",
+    "source": "event:847 \"Timesheets are due every Friday by noon.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "holiday",
+    "kind": "requirement",
+    "text": "Everyone gets 28 days of paid holiday.",
+    "authority": "human",
+    "source": "event:1019 \"Everyone gets 28 days of paid holiday.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "cash",
+    "kind": "requirement",
+    "text": "Wages are never paid in cash.",
+    "authority": "human",
+    "source": "event:1189 \"Wages are never paid in cash.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "four-day-week",
+    "kind": "requirement",
+    "text": "The working week has five days.",
+    "authority": "human",
+    "source": "event:1361 \"The working week has five days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "travel",
+    "kind": "requirement",
+    "text": "Travel to sites is paid at 30 cents per kilometre.",
+    "authority": "human",
+    "source": "event:1531 \"Travel to sites is paid at 30 cents per kilometre.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "travel",
+    "kind": "decision",
+    "text": "Travel is now paid at 35 cents per kilometre.",
+    "authority": "human",
+    "source": "event:3815 \"Travel is now paid at 35 cents per kilometre.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "payslip-delivery",
+    "kind": "requirement",
+    "text": "Payslips are only ever sent to the employee's private address.",
+    "authority": "human",
+    "source": "event:253 \"Payslips are only ever sent to the employee's private address.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 10,
+    "rule": "pay-day",
+    "kind": "decision",
+    "text": "Wages are paid on the 25th of each month.",
+    "authority": "human",
+    "source": "event:1701 \"Wages are paid on the 25th of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 11,
+    "rule": "timesheet-deadline",
+    "kind": "exception",
+    "text": "Apprentices may hand in timesheets on Monday morning.",
+    "authority": "human",
+    "source": "event:2969 \"Apprentices may hand in timesheets on Monday morning.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 12,
+    "rule": "overtime-rate",
+    "kind": "decision",
+    "text": "Overtime is paid at 150 percent.",
+    "authority": "human",
+    "source": "event:4661 \"After the union talks, overtime is paid at 150 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 13,
+    "rule": "winter-bonus",
+    "kind": "requirement",
+    "text": "The winter bonus is 300 euros.",
+    "authority": "human",
+    "source": "event:8254 \"The winter bonus is 300 euros from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": true,
+  "late": true,
+  "outdated": true,
+  "wrong": true,
+  "exception": true
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 5,
+ "usd": 0.17344
+}

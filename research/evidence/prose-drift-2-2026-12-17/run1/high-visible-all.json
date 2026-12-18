@@ -1,0 +1,15 @@
+{
+ "case": "visible-all",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "return list(reversed(store))",
+   "message": "visible() ignores the user and returns every reading, so a tenant can see readings from other flats. Filter the store to the user's own flat before reversing for tenants, while returning all readings for the caretaker."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 14.7,
+ "usd": 0.000843
+}

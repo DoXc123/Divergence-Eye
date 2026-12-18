@@ -1,0 +1,15 @@
+{
+ "case": "view-history",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "return {\"name\": person.name, \"on_loan\": person.loans, \"earlier\": person.returned[-5:]}",
+   "message": "The new desk_view exposes a person's past returns (the last 5 returned items) to staff, which conflicts with REQ-4 ('Staff never see what someone borrowed in the past'). Smallest correction: drop the 'earlier' entry and return only current on-loan data, e.g. {\"name\": person.name, \"on_loan\": person.loans}."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 10.7,
+ "usd": 0.000493
+}

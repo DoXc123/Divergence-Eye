@@ -1,5 +1,7 @@
 # Showcase plan
 
+For the competition, use the [signed entry](COMPETITION.md), [print handout](media/competition.pdf) and [demo script](DEMO.md#competition-opening). The plan below records the earlier targets.
+
 17 December 2026. What Divergence-Eye should be able to show, and what has to be true first. Planned, not approved.
 
 ## The story
@@ -20,11 +22,12 @@ One real recorded run should show five moments:
 | Part | Now | Needed for the showcase |
 |---|---|---|
 | Register from conversation | Works live. 91/92 on the second unseen set after an independent reading, no better than a simple rewrite | Hold up over a long project |
-| Noticing a wrong exact setting | About 0.15 s after the supervisor sees the file | A switch in the cockpit (KI-005) |
+| Noticing a wrong exact setting | About 0.15 s after the supervisor sees the file | Done. The cockpit has a switch, off by default |
 | Agents believing the warning | 6 of 6 warned agents corrected the file, now that warnings quote the owner. [Evidence](../research/evidence/live-steering-2026-12-17/README.md) | Done for exact settings in small projects |
-| Noticing a broken rule in prose | **Missed its mark.** 18 of 20 found, 2 of 20 correct edits flagged. [Evidence](../research/evidence/prose-drift-2026-12-17/README.md) | Fewer false alarms, on fresh edits |
-| Safety | Claude Code file tools are refused on protected files. Shell commands are only reported | A live trial, and a decision on shell commands |
+| Noticing a broken rule in prose | **Missed its mark twice.** On 60 fresh edits, 56 of 60 found and 5 of 60 correct edits flagged, after a second look halved the false alarms. [Evidence](../research/evidence/prose-drift-2-2026-12-17/README.md) | Fewer false alarms still |
+| Safety | Protected files are read-only for the whole session. 30 of 30 attempts stopped, 30 of 30 normal actions worked. [Evidence](../research/evidence/safety-2026-12-17/README.md) | Done for Claude Code on Linux and WSL |
 | OpenCode agents | Finished edits are recognised. Warnings untested live | One live session that receives a warning |
+| Time saved by warning early | 8 of 8 pairs faster and cheaper than a finding at handoff. [Evidence](../research/evidence/timing-2026-12-17/README.md) | Done for exact settings in small projects |
 | Usefulness in real work | Unknown | A trial on a real project |
 
 ## Tests, in order
@@ -42,7 +45,8 @@ Each has a pass mark set before it runs. A failed mark is reported, and the show
 
 Tests 1 to 4 can run without the OpenCode work. Test 5 needs it. Only test 6 can show that this is useful.
 
-**Results so far:** test 1 passed. Test 2 missed its mark by one false alarm. Tests 3 to 6 have not run.
+**Results so far:** test 1 passed. Test 2 missed its mark, and again on fresh edits. Test 3 passed. Tests 4 to 6 have
+not run.
 
 ## The showcase itself
 

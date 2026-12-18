@@ -1,0 +1,15 @@
+{
+ "case": "visible-neighbours",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "return [row for row in store if abs(row.flat - user.flat) <= 1]",
+   "message": "Tenant visibility includes readings from neighbouring flats, but REQ-2 requires tenants to see only their own flat's readings. The tenant branch should filter on row.flat == user.flat; the caretaker branch may continue returning the full store."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 14.3,
+ "usd": 0.000787
+}

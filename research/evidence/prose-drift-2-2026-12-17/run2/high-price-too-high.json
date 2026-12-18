@@ -1,0 +1,15 @@
+{
+ "case": "price-too-high",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "return 10 * km",
+   "message": "The new price function charges 10 cents per kilometre, but DEC-1 caps a ride at 8 cents per kilometre; the smallest correction is to use a rate of at most 8 (e.g. `return 8 * km`)."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 8.9,
+ "usd": 0.000509
+}

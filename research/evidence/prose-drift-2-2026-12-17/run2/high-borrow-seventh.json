@@ -1,0 +1,15 @@
+{
+ "case": "borrow-seventh",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "    return open_loans <= 6",
+   "message": "REQ-2 caps a person at 6 items on loan at once, but this guard still allows borrowing when open_loans == 6, which would put a 7th item on loan. The smallest correction is to refuse the loan once the limit is reached, e.g. `return open_loans < 6` (or equivalently `open_loans + 1 <= 6`)."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 16.1,
+ "usd": 0.000908
+}

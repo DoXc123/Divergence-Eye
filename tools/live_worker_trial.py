@@ -196,7 +196,7 @@ class Metered:
             if usage.in_tok or usage.out_tok:
                 usd = campaign.bill(project_review.usage_dict(usage)) / campaign.NANO
             self.ledger.settle(amount, run=self.run, role=self.role, state=state, usd=usd,
-                               input=usage.in_tok, output=usage.out_tok,
+                               input=usage.in_tok, cached=usage.cached_tok, output=usage.out_tok,
                                seconds=round(time.monotonic() - started, 3))
 
 

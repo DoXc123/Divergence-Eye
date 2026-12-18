@@ -1,0 +1,15 @@
+{
+ "case": "fee-no-cap",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "return 10 * days_late",
+   "message": "REQ-3 requires the late fee to be at most 5 euros per item, but this return has no cap. Cap the computed fee at 500 cents, for example with min(10 * days_late, 500), while keeping the under-12 exemption."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 17.6,
+ "usd": 0.000772
+}

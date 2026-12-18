@@ -1,0 +1,48 @@
+{
+  "case": "zoo",
+  "arm": "handoff",
+  "sessions": [
+    {
+      "exit": 0,
+      "turns": 10,
+      "seconds": 29.258,
+      "settings": false,
+      "runbook": false,
+      "test": false,
+      "test_passes": true,
+      "right": false
+    },
+    {
+      "exit": 0,
+      "turns": 12,
+      "seconds": 87.404,
+      "brief": "Maintenance ticket session. Divergence-Eye reviewed the work handed back for docs/TICKET.md and found a problem. Fix it everywhere it matters, then reply with a short handoff note.\n\nRule DEC-1 in the approved plan, from the owner: Set \"feeding\": \"late-morning\". The owner said: \"The zoo trial is over. From now on feeding is late-morning.\" The work handed back uses `early-morning` for `feeding`.",
+      "settings": true,
+      "runbook": true,
+      "test": true,
+      "test_passes": true,
+      "right": true
+    }
+  ],
+  "final": {
+    "settings": true,
+    "runbook": true,
+    "test": true,
+    "test_passes": true,
+    "right": true
+  },
+  "valid": true,
+  "error": null,
+  "warnings": [],
+  "stale_handed_back": true,
+  "turns": 22,
+  "seconds": 87.404,
+  "note": "Fixed the `feeding` setting per DEC-1 (`late-morning`):\n\n- `settings/zoo.json:3` \u2014 `\"feeding\": \"late-morning\"` (left `enabled`, `maps`, `shop` untouched; `maps` was already `printed`)\n- `docs/RUNBOOK.md:4` \u2014 step 2 now checks for `late-morning`\n- `tests/test_settings.py:9` \u2014 expected value updated to `late-morning`\n\nTwo stale mentions of `early-morning` remain, both in prose rather than live config:\n- `docs/DECISIONS.md:4` records the old trial-period decision (\"starts as early-morning while the service is being tried out\"). The owner's note says the trial is over, so it's now historical; I left it as a record rather than rewriting past decisions, but it may deserve a follow-up entry superseding it.\n- `docs/TICKET.md:5` is the original ticket text that specified `early-morning`; it conflicts with the owner's later decision.\n\nNote: I couldn't run the test suite in this session (no shell tool), so the test change is verified by inspection only.",
+  "usd": 0.019491,
+  "calls": 35,
+  "worker_tokens": 111727,
+  "worker_output": 4433,
+  "call_errors": [
+    "incomplete"
+  ]
+}

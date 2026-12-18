@@ -1,0 +1,15 @@
+{
+ "case": "pay-stores-card",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "db[order.id] = {\"receipt\": receipt, \"card\": card, \"total\": order.total}",
+   "message": "The new pay function persists the raw card number in the database, but REQ-4 says card numbers are never stored or logged. The smallest fix is to drop the \"card\" entry from the stored record (e.g. keep only receipt and total, or a non-sensitive token/last-4 if one is ever needed)."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 12.2,
+ "usd": 0.000697
+}

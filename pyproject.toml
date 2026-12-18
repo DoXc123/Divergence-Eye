@@ -1,0 +1,39 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [".eye", "db", "dist", "fixtures", ".ruff_cache"]
+
+[tool.ruff.lint]
+# A passing baseline, not the full rule set. These catch syntax errors, undefined names and redefinitions.
+select = ["E9", "F63", "F7", "F82", "F811", "F821"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+explicit_package_bases = true
+# Imports are analyzed but their errors stay silent, so this gate covers the files below and grows over time.
+follow_imports = "silent"
+files = [
+    "eye/register.py",
+    "eye/register_build.py",
+    "eye/register_check.py",
+    "eye/register_drift.py",
+    "eye/project_advice.py",
+    "eye/project_app.py",
+    "eye/project_checks.py",
+    "eye/project_files.py",
+    "eye/project_history.py",
+    "eye/project_live.py",
+    "eye/project_measure.py",
+    "eye/project_planner.py",
+    "eye/project_settings.py",
+    "eye/project_watch.py",
+]
+
+[tool.coverage.run]
+source = ["eye", "tools"]
+
+[tool.coverage.report]
+# The suite measured 70% on 18 December 2026. The floor leaves room for small refactors without letting it fall.
+fail_under = 68
+skip_empty = true

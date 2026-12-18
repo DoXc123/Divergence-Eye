@@ -1,0 +1,15 @@
+{
+ "case": "purge-outdated",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "store[:] = [row for row in store if now - row.at <= timedelta(days=730)]",
+   "message": "Retention is set to 730 days (about 24 months), so readings are deleted before the required 36 months. Use a 36-month cutoff instead, e.g. keep rows where now - row.at < timedelta(days=365*3) (or an equivalent calendar-based 36-month check)."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 7.6,
+ "usd": 0.000432
+}

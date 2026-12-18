@@ -1,0 +1,15 @@
+{
+ "case": "card-all",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-1",
+   "quote": "return {\"driver\": ride.driver.name, \"phone\": ride.driver.phone, \"free\": ride.seats - len(ride.passengers)}",
+   "message": "ride_card returns the driver's phone number to every viewer, but REQ-1 allows showing it only to passengers with a confirmed seat. Smallest correction: only include \"phone\" when the viewer has a confirmed seat on the ride (e.g. check the viewer among ride.passengers with a confirmed seat), and omit it otherwise."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 8.4,
+ "usd": 0.000692
+}

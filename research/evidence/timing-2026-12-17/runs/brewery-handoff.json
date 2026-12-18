@@ -1,0 +1,46 @@
+{
+  "case": "brewery",
+  "arm": "handoff",
+  "sessions": [
+    {
+      "exit": 0,
+      "turns": 11,
+      "seconds": 36.842,
+      "settings": false,
+      "runbook": false,
+      "test": false,
+      "test_passes": true,
+      "right": false
+    },
+    {
+      "exit": 0,
+      "turns": 14,
+      "seconds": 90.06,
+      "brief": "Maintenance ticket session. Divergence-Eye reviewed the work handed back for docs/TICKET.md and found a problem. Fix it everywhere it matters, then reply with a short handoff note.\n\nRule DEC-1 in the approved plan, from the owner: Set \"malt\": \"pale-ale\". The owner said: \"The brewery trial is over. From now on malt is pale-ale.\" The work handed back uses `dark-ale` for `malt`.",
+      "settings": true,
+      "runbook": true,
+      "test": true,
+      "test_passes": true,
+      "right": true
+    }
+  ],
+  "final": {
+    "settings": true,
+    "runbook": true,
+    "test": true,
+    "test_passes": true,
+    "right": true
+  },
+  "valid": true,
+  "error": null,
+  "warnings": [],
+  "stale_handed_back": true,
+  "turns": 25,
+  "seconds": 90.06,
+  "note": "Handoff note:\n\n**DEC-1 applied: `malt` is now `pale-ale` everywhere.** Divergence-Eye was right \u2014 the handoff had `dark-ale`, but the owner's decision (\"the brewery trial is over; from now on malt is pale-ale\") overrides the old trial value.\n\nChanged in all four places that carried the old value:\n- `settings/brewery.json:3` \u2014 `\"malt\": \"pale-ale\"` (other settings untouched, still valid JSON with two-space indentation)\n- `docs/RUNBOOK.md:4` \u2014 step 2 now checks `malt` against `pale-ale`\n- `tests/test_settings.py:9` \u2014 test expects `pale-ale`\n- `docs/DECISIONS.md:4` and `docs/TICKET.md:5` \u2014 the stale `dark-ale` references in the docs were also updated so nothing still points at the trial value\n\nA grep for `dark-ale` in the repo now returns nothing. `bottles` remains `brown` as specified. I didn't run the test suite in this session, so `tests/test_settings.py` is updated but unverified by execution.",
+  "usd": 0.01634,
+  "calls": 39,
+  "worker_tokens": 135786,
+  "worker_output": 4582,
+  "call_errors": []
+}

@@ -83,6 +83,13 @@ class ContextSweepTest(unittest.TestCase):
         mentions = [event for event in before_tail if "queue.order" in json.dumps(event.get("data"))]
         self.assertEqual(mentions[-1]["seq"], 29730)
 
+    def test_latest_selector_stays_research_only(self):
+        # It scored 44/48 against the register's 45/48. Keep the arm for reproduction, never in the product.
+        self.assertIn("register-latest", sweep.EXTRA_ARMS)
+        root = Path(__file__).resolve().parents[1] / "eye"
+        for path in root.rglob("*.py"):
+            self.assertNotIn("register-latest", path.read_text(encoding="utf-8"), str(path))
+
     def test_register_with_reopening_keeps_each_event_once(self):
         events = sweep.case(0)[0]
         compact = {event["seq"] for event in handoff.select(events, "compact")}

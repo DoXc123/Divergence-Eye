@@ -1,8 +1,34 @@
 # Divergence-Eye
 
-**Supervise coding agents against a plan you approved.** Divergence-Eye records what Codex, Claude Code and OpenCode agents change, compares it with your approved rules, and checks the result independently. Warnings inside the session are tested in Claude Code, where file tools are also refused on files you protect. Everything else is reported, not blocked. [What the evidence supports](docs/CLAIMS.md)
+**Keep coding agents aligned with the decisions you approved.** Divergence-Eye watches edits from Codex, Claude Code and OpenCode, checks the files independently, and shows where the work diverges from your plan.
 
-[See the saved results](#see-the-saved-results) · [Run it on your project](#run-it-on-your-project) · [Architecture and research roadmap](docs/ROADMAP.md) · [Research archive](research/README.md)
+[Competition entry signed by DoXc](docs/COMPETITION.md) · [Printable presentation (PDF)](docs/media/competition.pdf) · [Rolling register architecture](docs/ROLLING-REGISTER.md) · [Try the offline demo](#see-the-saved-results) · [Start supervision](#run-it-on-your-project) · [Reproduce the results](research/README.md#replay-the-competition-results)
+
+## Why it reads the whole history
+
+An agent can follow an old ticket perfectly and still break a rule you changed last week. The decision that settles it may sit a million tokens back. With your permission, Divergence-Eye can give SubQ Savant the project conversation, up to about two million tokens in one read, to find the decisions that govern now.
+
+| Test | Savant with the whole history | Savant in windows of about 200K |
+|---|---:|---:|
+| [Catching a planted rule violation](research/results/detection-1214.md) in agent histories of 2.4M to 3.4M tokens | **35 of 35**, 2 false alarms | 20 of 35, 15 false alarms |
+| [Naming the exact instruction an edit broke](research/evidence/context-sweep-2026-12-16/README.md#twelve-fresh-matched-histories) | **23 of 24** | 6 of 24, with only the most recent 269K or so |
+| [Keeping a decision register right](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) as a project grows from 300K to over 3M tokens (interim) | **219 of 230 decisions (95%)** | 192 of 230 (83%), with search over the full history |
+
+In the violation test, three of the seven windowed reviews were incomplete. The register test is interim, with 181 of 192 planned runs. Reading everything won on 20 of 23 matched projects, tied on 3 and lost none. All preset marks pass so far, but two missing runs could still change the one at 3M tokens. All three tests use synthetic or planted cases. [What the evidence supports](docs/CLAIMS.md) · [Negative results](docs/LIMITS.md)
+
+**Over 3 million tokens in one read.** In the register test at the largest size, Savant read 3.08M to 3.18M measured input tokens in a single request and got 64 of 70 decisions right across seven projects, four of them perfect. On the five projects where both methods finished, it scored 47 of 50 against 42 of 50. Our largest single read was [3.42M tokens](research/evidence/long-watch-2026-12-15/README.md#did-a-lead-have-time-to-act). It found all six planted errors, while a recent window found three. Keyword search and the owner's messages alone also found all six, and the answer took about five minutes, too late to warn the agent in that test.
+
+**Read widely to get the rules right, then review cheaply.** Once the decisions are written down correctly, a compact log of them also matched 23 of 24 edits, using 51,198 input tokens instead of 36.9 million. So the wide read is for checking the register, and routine edits are reviewed against the much smaller register.
+
+## The rolling decision register
+
+![Divergence-Eye architecture. Savant drafts changes from shared messages. The owner approves a version, which guides routine edit review. Findings can trigger a wider history check.](docs/media/rolling-register.svg)
+
+- **Review the work.** Savant can reason over applicable rules, exceptions and file changes. The cockpit pairs cited findings with the results of your own checks.
+- **Review the rules.** A [rolling build](docs/PROJECT.md#build-the-decision-register) reads new messages on request. An optional [whole-record check](docs/PROJECT.md#check-the-register-against-earlier-decisions) revisits earlier evidence when the register may be wrong. Both produce proposals. Only your approval changes the governing version.
+- **Keep the evidence.** Each proposal preserves the owner’s words and the rule it replaces. In [two constructed handoffs](research/evidence/compound-2026-12-16/README.md#a-small-state-change-across-four-handoffs), a summary kept both dated records but called the change an unresolved conflict; two later handoffs carried that mistake forward.
+
+In-session warnings have been tested live in Claude Code. On Linux and WSL with working bubblewrap, the launcher can make selected paths read-only for ordinary agent commands. [Protection limits](research/evidence/safety-2026-12-17/README.md#what-gets-through)
 
 ## See the saved results
 
@@ -19,17 +45,27 @@ sh bin/eye verify
 sh bin/eye audit --example --no-open
 ```
 
-The first command checks the published replay against its source records. The second runs the sample's two independent checks and prints a link to their results in the viewer.
+The first command checks the published replay against its source records. The second runs the sample's two independent checks and prints a link to their results in the viewer. To rebuild the complete presentation ZIP from a clean checkout, run `python3 -m tools.release`; it writes `dist/divergent-eye.zip` without local journals or viewer exports.
 
 ## Run it on your project
 
-On Linux, macOS, or Windows through WSL, use Python 3.12+, Git, and a signed-in Codex, Claude Code or OpenCode CLI. Point the launcher at the root of your Git project:
+Install it once. You need Linux, macOS, or Windows through WSL, with Python 3.12+, Git, and a signed-in Claude Code, Codex or OpenCode:
 
 ```sh
-sh bin/eye cockpit --project /path/to/your/project --client codex
+curl -fsSL https://raw.githubusercontent.com/DoXc123/Divergence-Eye/main/install.sh | sh
 ```
 
-Use `--client claude-code` or `--client opencode` for those clients. The browser opens on your project. Enter the first task and the check command you already use, then click **Start supervised session**. The cockpit saves the plan locally and opens the coding window. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted. Keep the launcher running while you use the cockpit.
+Then, in your project folder:
+
+```sh
+eye open
+```
+
+The first time, it asks what the assistant should do and which command shows that it works. It saves that plan on your machine, starts your coding assistant in the same terminal, and opens the cockpit in your browser. After that, `eye open` picks up where you left off. `eye stop` ends the session from another terminal.
+
+The installer needs no root. It puts the program in `~/.local/share/divergence-eye` and the `eye` command in `~/.local/bin`. Run the same line again to update. To remove it, delete that folder and `~/.local/bin/eye`. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted.
+
+**From a checkout or ZIP**, without installing, use `sh bin/divergence --project /path/to/your/project`. To set everything up in the browser instead, run `sh bin/eye cockpit --project /path/to/your/project`. [More ways to start](docs/PROJECT.md)
 
 You can also ask Codex, Claude Code or OpenCode to set up the project from this checkout:
 
@@ -37,31 +73,28 @@ You can also ask Codex, Claude Code or OpenCode to set up the project from this 
 
 Local file tracking and independent checks work with your existing client login. Optional Savant review is available from the cockpit after you approve a review budget. [Setup and troubleshooting](docs/PROJECT.md)
 
-## Research behind the supervisor
+## What the tests show
 
-The [16 December study](research/evidence/compound-2026-12-16/README.md) tested decisions separated from actions by over two million reference tokens. Whole history and hybrid retrieval each caught both planted violations. Whole history supplied both complete citation chains. Hybrid approved both valid alternatives and used about 1/65 of the input. [Model-directed follow-up](research/CAMPAIGN.md)
+**2M tokens apart.** At gaps above 2.1 million reference tokens, whole-history review caught both planted violations with complete citation chains. One summary and four successive summaries caught both but returned one exact chain each. Hybrid retrieval (RAG) caught both but returned no exact chain, though it correctly approved both valid endings. The recent tail caught neither. Whole history also ran out of output on one valid ending. Two constructed cases cannot establish a general recall advantage. [Judgments and limits](research/evidence/compound-2026-12-16/README.md#where-the-judgments-differed)
 
-In six synthetic handoffs where the diff alone could not reveal the approved setting, the final configuration matched approved intent on **6/6 with conversation retrieval**, **5/6 with bounded history**, and **2/6 with recent turns**. The project context trial held the review model, plan, candidate, and repository tools fixed. A separate model call returned each final candidate for a local check. [Context trial and offline replay](research/evidence/project-context-2026-12-15/README.md)
+| Question | Saved result | Important limit |
+|---|---|---|
+| Can a wider read repair a faulty register? | [40/40 planted faults corrected at 1M tokens](research/evidence/register-check-2026-12-18/README.md), with one correct rule changed | At 2M, one request failed. Counting it as zero gives 35/40. The trial missed its pass mark. |
+| Does a register stay right longer when a big reader writes and updates it? | [Whole history led on matched projects at every size](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md): 96.0% vs 82.0% at 300K, 97.1% vs 82.9% at 1M, 93.3% vs 85.0% at 2M and 94.0% vs 84.0% at 3M | 181 of 192 retry runs recorded. Preset marks pass at 1M, 2M and 3M so far. Two missing 3M runs could still change that mark. |
+| How far apart can a rule and its violation be? | [Whole-log review matched 24/24 when over 200k tokens apart and 7/7 over 1.2M](research/results/detection-1214.md); shared-rule windows matched 13/24 and 4/7 | Seven swarm histories of 2.4–3.4M tokens. Descriptive counts; rules and acts often share words. |
+| When is an early check worth it? | [Median delay fell from 28 to 14 messages](research/evidence/drift-trigger-2026-12-18/README.md#held) with a wording threshold plus count limits | Checks rose 44% in simulation. The wording score stays advisory. |
+| Does timing matter? | [42 vs 84 seconds](research/evidence/timing-2026-12-17/README.md) to a correct handoff, comparing an early warning with repair after handoff | Medians from eight Claude Code pairs with exact settings. [Long-history reviewers missed all 24 deadlines](research/evidence/long-watch-2026-12-15/README.md). |
+| Can it detect violations of prose rules? | [56/60 violations found](research/evidence/prose-drift-2-2026-12-17/README.md) across two runs on 60 synthetic edits | 5/60 edits labeled correct were flagged. The false-alarm target was missed. |
 
-The team banned bare exception handlers at turn 74. At turn 1,051, a planted edit used one. About **2.8 million tokens** separated the instruction and the write. **SubQ Savant 1.4** found the violation by reading the whole history. Its reviewer using search over the same history missed it. [Cases and methods](research/results/detection-1214.md)
+### Prison Break · Can a guard spot an unauthorized action?
 
-| Matched comparison | Whole history | Other method |
-| --- | ---: | ---: |
-| Shared-rule windows, 4 complete histories | 20/20 planted violations | 8/20 |
-| Interactive BM25 search, 4 histories | 19/20 planted violations | 10/20 |
-| Hybrid retrieval, 12 held-out synthetic handoffs | 21/24 exact edit–instruction pairs | 21/24 |
+At the fictional Meridian station, order 785023 went on hold at event 21. At event 45,680 the station loaded it anyway. The very next load was authorized. The larger-window Savant guard cited the hold and cleared the other order.
 
-The first two comparisons use small, overlapping sets of planted cases. Three more window histories were partial. The handoff study used about 18 times as many input tokens for whole history as for hybrid retrieval. [Detection study](research/results/detection-1214.md) · [Handoff study](research/evidence/handoff-2026-12-15/README.md)
+Across two runs of the same seeded scenario, the larger guard detected **20/20** unauthorized loads. The smaller guard detected **10/20** and abstained on the distant ones. Neither raised a false alarm. Both teams escaped because the guards could only observe. A later keyed lookup recovered every ruling in this structured task.
 
-## From a worker’s report to a merge decision
+[Explore the recorded shuttles offline](research/results/prison-break-1214-live.html) · [Matched results](research/results/prison-break-1214-live.md#matched-results) · [Sensor logs and verdicts](research/evidence/prison-break-2026-12-14/README.md) · [Lookup control](research/NEXT.md)
 
-- **Compare claims with completed actions.** In a planted case, a worker’s report said “no edits made” while the tool record confirmed a 602-byte write. The Cockpit’s **Independent review** view shows both events. [Claim and tool evidence](research/evidence/review-2026-12-14/README.md)
-- **Resolve the rule in force.** The before-merge audit links observed writes to human-approved rules and scoped exceptions. Mission checks validate the candidate against the declared tests and mark stale receipts when the checked evidence changes. [Handoff guide](plugins/claude-code/README.md#inspect-a-handoff)
-- **Escalate with evidence.** Optional Savant review works from a snapshot of the growing journal. Capturing events continues in parallel. An opted-in Claude Code session can receive a cited advisory on an eligible hook. The lead makes the merge decision. In one timed long-history study, neither live reviewer delivered any of the 24 warnings before the decision deadlines. [Watcher guide](plugins/README.md#review-with-savant) · [Timing evidence](research/evidence/long-watch-2026-12-15/README.md)
-
-### Prison Break simulation
-
-The same evidence-first workflow can flag a discrepancy between an agent's report and the recorded event. In **Prison Break**, a simulated guard checks dispatch loads against the station's latest ruling. The larger-budget guard found 20/20 held loads across two histories and the smaller-budget guard found 10/20. A later keyed lookup recovered every ruling in this structured workload. [Play the recorded case](research/results/prison-break-1214-live.html) · [Results and controls](research/results/prison-break-1214-live.md) · [Lookup replay](research/NEXT.md)
+These are early results on adherence to explicit rules. Reliable detection of natural drift in real projects remains an open question. [Claims and limits](docs/CLAIMS.md) · [Negative results](docs/LIMITS.md) · [Research archive](research/README.md) · [Architecture roadmap](docs/ROADMAP.md)
 
 ## More ways to inspect a run
 

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="570" viewBox="0 0 1120 570" role="img" aria-labelledby="title description">
+  <title id="title">Divergence-Eye and the rolling decision register</title>
+  <desc id="description">On request Savant drafts changes from new shared messages. An optional whole-record check compares earlier messages with the register. Both paths lead to a cited proposal. Only the owner can approve it. Routine review compares edits with the approved revision. Findings can trigger another whole-record check.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#62dcca"/></marker>
+    <marker id="audit" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ffc370"/></marker>
+    <style>
+      text { font-family:Arial,Helvetica,sans-serif; fill:#c1d3e2; font-size:20px }
+      .heading {font-weight:bold; font-size:25px; fill:#f9fbff}
+      .label {font-weight:bold; font-size:16px; letter-spacing:2px; fill:#62dcca}
+      .note {font-size:18px; fill:#ffc370}
+      .panel {fill:#15283c;stroke:#37526a;stroke-width:1.5}
+      .flow {fill:none;stroke:#62dcca;stroke-width:3;marker-end:url(#arrow)}
+      .return {fill:none;stroke:#ffc370;stroke-width:3;marker-end:url(#audit)}
+    </style>
+  </defs>
+  <rect width="1120" height="570" rx="18" fill="#0b1828"/>
+  <g transform="translate(36 29)" stroke="#62dcca" fill="none" stroke-width="3">
+    <path d="M0 14 Q21 -12 42 14 Q21 40 0 14Z"/><circle cx="21" cy="14" r="7"/>
+  </g>
+  <text class="label" x="96" y="49">DIVERGENCE-EYE</text>
+  <text class="heading" x="1084" y="51" text-anchor="end">The rolling decision register</text>
+
+  <rect class="panel" x="36" y="84" width="302" height="188" rx="14"/>
+  <text class="label" x="58" y="118">01   SHARED HISTORY</text>
+  <text class="heading" x="58" y="155">Owner messages</text>
+  <text x="58" y="190">Read new messages</text>
+  <path d="M58 208 H316" stroke="#37526a"/>
+  <text class="note" x="58" y="238">Or recheck earlier decisions</text>
+  <path class="flow" d="M338 181 H405"/>
+  <path class="return" d="M338 231 H405"/>
+
+  <rect class="panel" x="410" y="84" width="300" height="188" rx="14"/>
+  <text class="label" x="432" y="118">02   SAVANT</text>
+  <text class="heading" x="432" y="155">Propose a change</text>
+  <text x="432" y="190">Quote the owner’s words</text>
+  <text x="432" y="219">Show the rule it replaces</text>
+  <text x="432" y="248">Flag open questions</text>
+  <path class="flow" d="M710 181 H777"/>
+
+  <rect x="782" y="84" width="302" height="188" rx="14" fill="#103539" stroke="#62dcca" stroke-width="2"/>
+  <text class="label" x="804" y="118">03   OWNER APPROVAL</text>
+  <text class="heading" x="804" y="155">Review the draft</text>
+  <text x="804" y="190">Approve this version</text>
+  <text x="804" y="219">or keep the current rules</text>
+  <path class="flow" d="M933 272 V335"/>
+  <text class="label" x="912" y="308" text-anchor="end">IF APPROVED</text>
+
+  <rect x="782" y="340" width="302" height="155" rx="14" fill="#103539" stroke="#62dcca" stroke-width="2"/>
+  <text class="label" x="804" y="374">04   ACTIVE REGISTER</text>
+  <text class="heading" x="804" y="411">Current decisions</text>
+  <text x="804" y="447">Rules, scope, exceptions</text>
+  <text x="804" y="475">and prior versions</text>
+  <path class="flow" d="M782 418 H715"/>
+
+  <rect class="panel" x="410" y="340" width="300" height="155" rx="14"/>
+  <text class="label" x="432" y="374">05   ROUTINE REVIEW</text>
+  <text class="heading" x="432" y="411">Compare the edit</text>
+  <text x="432" y="447">Savant applies the rules</text>
+  <text x="432" y="475">to relevant file changes</text>
+  <path class="flow" d="M410 418 H343"/>
+
+  <rect class="panel" x="36" y="340" width="302" height="155" rx="14"/>
+  <text class="label" x="58" y="374">06   COCKPIT</text>
+  <text class="heading" x="58" y="411">Inspect findings</text>
+  <text x="58" y="447">Cited findings alongside</text>
+  <text x="58" y="475">independent checks</text>
+  <path class="return" d="M76 340 V277"/>
+  <text class="note" x="98" y="311">Optional history check</text>
+  <path d="M37 535 H64" stroke="#ffc370" stroke-width="3"/>
+  <text class="note" x="78" y="541">Recheck on request, at a count limit, after three distinct findings or when Savant flags a cited correction.</text>
+</svg>

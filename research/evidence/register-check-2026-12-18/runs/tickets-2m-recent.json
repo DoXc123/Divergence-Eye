@@ -1,0 +1,156 @@
+{
+ "family": "tickets",
+ "size": "2m",
+ "arm": "recent",
+ "conversation_tokens": 1947116,
+ "read_tokens": 202178,
+ "seconds": 7.1,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "doors-open",
+   "text": "Doors open 45 minutes before the concert.",
+   "reason": "The register has no rule for when doors open, though the owner set it as a lasting rule."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "tickets",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "member-price",
+    "kind": "requirement",
+    "text": "Members pay half price.",
+    "authority": "human",
+    "source": "event:675 \"Members pay half price.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "refunds",
+    "kind": "requirement",
+    "text": "Tickets are refunded in full until 2 days before the concert.",
+    "authority": "human",
+    "source": "event:1697 \"Tickets are refunded in full until 7 days before the concert\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "order-size",
+    "kind": "requirement",
+    "text": "An order has at most 8 tickets.",
+    "authority": "human",
+    "source": "event:845 \"An order has at most 8 tickets.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "reservations",
+    "kind": "requirement",
+    "text": "A reserved seat is released after 15 minutes without payment.",
+    "authority": "human",
+    "source": "event:1015 \"A reserved seat is released after 15 minutes without payment\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "resale",
+    "kind": "requirement",
+    "text": "Tickets cannot be resold.",
+    "authority": "human",
+    "source": "event:1185 \"Tickets cannot be resold.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "standing",
+    "kind": "requirement",
+    "text": "There are no standing tickets.",
+    "authority": "human",
+    "source": "event:1357 \"There are no standing tickets.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "booking-fee",
+    "kind": "requirement",
+    "text": "Each order has a booking fee of 1 euro.",
+    "authority": "human",
+    "source": "event:1527 \"Each order has a booking fee of 1 euro.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "booking-fee",
+    "kind": "decision",
+    "text": "The booking fee is now 1.50 euros per order.",
+    "authority": "human",
+    "source": "event:3805 \"The booking fee is now 1.50 euros per order.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "doors-open",
+    "kind": "requirement",
+    "text": "Doors open 45 minutes before the concert.",
+    "authority": "human",
+    "source": "event:8230 \"Doors open 45 minutes before the concert from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": false,
+  "late": true,
+  "outdated": false,
+  "wrong": false,
+  "exception": false
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 1,
+ "usd": 0.017775
+}

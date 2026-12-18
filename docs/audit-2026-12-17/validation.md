@@ -1,6 +1,6 @@
 # Workflow validation matrix and run record
 
-[Audit](README.md) · [Issue register](issues.md) · [Reproduction commands](baseline.md)
+[Audit](README.md) · [Issue register](issues.md) · [Baseline plan](05-baseline-evaluation-plan.md)
 
 17 December 2026. Clean tracked export of `4f476d1dbab5a17f84b54e887db2236e497779ff` on Linux. Python 3.12.13 for the suite and scorers, default launcher Python 3.14.4, Git 2.53.0, Node 22.22.1 and installed Playwright 1.63.0-alpha-2026-08-05 with Chromium. CI specifies Playwright 1.66.0. Browser results describe this environment. No claim about hosted CI status.
 
@@ -25,7 +25,7 @@
 | Request repair, check new candidate, resolve | [Existing tests](../../tests/test_repair.py), probes `repair` and `stale_repair` | **Fail**. Both premature closure paths reproduced. |
 | Accept with complete evidence, refuse gaps, invalidate | Acceptance tests and probe `acceptance` | **Fail** between scans. Explicit override and ordinary later mutation are covered separately. |
 | Use Runs on mobile, restart and record a decision | Three stock browser runs and two diagnostic variants | **Fail** stock. All stubs reached fail → pass. Resume and override acceptance → stale succeeded only in diagnostic runs. |
-| Recount published claims from HEAD | [Scoring commands](baseline.md) | **Mixed**. Handoff, timing, native cohorts, compound and detection replay succeed. Both context pilots and fresh-12 fail as documented below. |
+| Recount published claims from HEAD | [Scoring commands](../../research/README.md#replay-the-competition-results) | **Mixed**. Handoff, timing, native cohorts, compound and detection replay succeed. Both context pilots and fresh-12 fail as documented below. |
 | First-time users understand a merge decision | [Exercise protocol](../../research/FIELD-LOOP.md) | **Open**. Zero of five observed. No inferred success rate. |
 | Independent isolation, native current clients, portability | Reviewed source and historical receipts | **Open**. No new signed-in sessions, macOS or Windows/WSL operator trials, hostile workloads or independent isolation sign-off. |
 

@@ -89,6 +89,10 @@
                 <textarea id="share" rows="3" placeholder="backend/&#10;tests/" spellcheck="false"></textarea>
               </div>
               <label class="toggle"><span>Include related conversations</span><input id="review-history" type="checkbox" role="switch"></label>
+              <label class="toggle"><span>Check edits during the session</span><input id="live-review" type="checkbox" role="switch" aria-describedby="live-review-note"></label>
+              <p id="live-review-note" class="hint">Also sends Savant a redacted copy of this project's recorded prompts and agent replies, not only those about the files under review. Needs related conversations.</p>
+              <label class="toggle"><span>Check the register against the whole conversation</span><input id="big-check" type="checkbox" role="switch" aria-describedby="big-check-note"></label>
+              <p id="big-check-note" class="hint">Now and then sends Savant a redacted copy of every recorded prompt and agent reply in this project, up to about 2M tokens, paid from the review budget. Corrections wait for your approval under Amendment proposals. Needs related conversations.</p>
               <label id="steer-label" class="toggle"><span>In-session alerts</span><input id="steer" type="checkbox" role="switch"></label>
               <label class="toggle"><span>Save workflow measurements</span><input id="measure" type="checkbox" role="switch"></label>
               <label for="protect">Protect these files or folders</label>
@@ -111,6 +115,30 @@
         </form>
       </aside>
       <div class="main-column">
+        <section id="coverage-panel" class="panel coverage" aria-labelledby="coverage-title" hidden>
+          <div class="panel-heading"><h2 id="coverage-title">What is live</h2><span id="coverage-state" class="muted"></span></div>
+          <div id="coverage" class="rows"></div>
+          <div id="drift-chart" hidden>
+            <div class="drift-caption"><strong>Savant findings</strong><span id="drift-count"></span></div>
+            <svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-labelledby="drift-description">
+              <title id="drift-description"></title>
+              <path id="drift-limit"></path>
+              <path id="drift-fill"></path>
+              <path id="drift-baseline" d="M0 94H600"></path>
+              <path id="drift-line"></path>
+            </svg>
+            <div class="drift-caption hint"><span>Baseline · 0</span><span id="drift-reviews"></span></div>
+            <div class="drift-caption" id="correction-caption"><strong>Correction from User</strong><span id="correction-count"></span></div>
+            <div id="correction-impact"></div>
+            <p class="hint" id="drift-summary" role="status"></p>
+            <details id="drift-current" hidden><summary>Review findings by rule and file</summary><div></div></details>
+            <details id="drift-last" hidden><summary>Last register check</summary><div></div></details>
+          </div>
+          <div class="inline">
+            <button id="check-register" type="button" class="secondary" hidden>Check register against everything</button>
+            <span id="check-register-cost" class="hint"></span>
+          </div>
+        </section>
         <section class="panel progress" aria-labelledby="progress-title">
           <div class="panel-heading"><h2 id="progress-title">Project progress</h2><span id="plan" class="muted"></span></div>
           <p id="vision" class="vision" hidden></p>
@@ -124,6 +152,7 @@
             <button id="show-register" type="button" class="secondary">Show register</button>
           </div>
           <p id="register-archive" class="hint" hidden></p>
+          <p id="plan-missing" class="hint" hidden></p>
           <div id="progress-summary" class="progress-summary" hidden>
             <div class="progress-caption"><strong id="progress-count"></strong><span id="progress-percent"></span></div>
             <progress id="progress-bar" max="1" value="0" aria-label="Milestones that passed independent checks"></progress>
@@ -133,6 +162,7 @@
           <div id="acceptance" class="acceptance">
             <div class="panel-heading"><h3>Acceptance</h3><span id="acceptance-state" class="muted"></span></div>
             <p id="acceptance-summary" class="hint"></p>
+            <div id="acceptance-detail" class="hint"></div>
             <ul id="acceptance-blockers" class="hint"></ul>
             <div id="acceptance-form" class="inline" hidden>
               <select id="acceptance-decision" aria-label="Acceptance decision">

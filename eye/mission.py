@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS checkpoints(
 """
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "viewer/data/mission.js"
+WORKSPACE_DETAIL_LIMIT = 500
 
 
 def now():
@@ -107,9 +108,13 @@ class Mission:
         from . import project_files
 
         if not (self.root / ".git").exists():
-            return None
+            return None, None
         self.observed_files = project_files.snapshot(self.root, self.observed_files)
-        return digest({path: project_files.identity(entry) for path, entry in self.observed_files.items()})
+        identities = {path: project_files.identity(entry) for path, entry in self.observed_files.items()}
+        detail = None
+        if len(identities) <= WORKSPACE_DETAIL_LIMIT:
+            detail = {path: digest(value)[:16] for path, value in identities.items() if value}
+        return digest(identities), detail
 
     def plan(self):
         row = self.db.execute("SELECT * FROM plans ORDER BY version DESC LIMIT 1").fetchone()
@@ -192,8 +197,9 @@ class Mission:
         paused = {item["task"] for item in objections
                   if item["level"] == 4 and item["state"] in ("paused", "disputed")}
         pins = plan.get("policy", {}).get("check_hashes", {})
-        workspace = (self.command_workspace()
-                     if any(item.get("commands") for item in plan["milestones"]) else None)
+        workspace, workspace_files = (self.command_workspace()
+                                      if any(item.get("commands") for item in plan["milestones"])
+                                      and plan.get("policy", {}).get("workspace_check", True) else (None, None))
         for item in ordered(plan["milestones"]):
             name = item["id"]
             inputs = {}
@@ -204,7 +210,9 @@ class Mission:
             evidence = dict(plan=key, inputs=inputs, dependencies={d: proof[d]["fingerprint"] for d in item["requires"]})
             if workspace is not None and item.get("commands"):
                 evidence["git_workspace"] = workspace
-            fingerprint = digest(evidence)
+                if workspace_files is not None:
+                    evidence["git_files"] = workspace_files
+            fingerprint = digest({field: value for field, value in evidence.items() if field != "git_files"})
             proof[name] = dict(fingerprint=fingerprint, evidence=evidence)
             prior = self.db.execute(
                 "SELECT * FROM receipts WHERE version=? AND task=? ORDER BY seq DESC LIMIT 1",
@@ -231,7 +239,11 @@ class Mission:
                 previous = json.loads(prior["evidence"])
                 changed = [p for p in inputs if inputs[p] != previous["inputs"].get(p)]
                 if not changed and evidence.get("git_workspace") != previous.get("git_workspace"):
-                    changed = ["Git-visible project files or index"]
+                    old, new = previous.get("git_files"), evidence.get("git_files")
+                    moved = (sorted(path for path in set(old) | set(new) if old.get(path) != new.get(path))
+                             if isinstance(old, dict) and isinstance(new, dict) else [])
+                    changed = moved[:5] + ([f"{len(moved) - 5} more"] if len(moved) > 5 else [])
+                    changed = changed or ["Git-visible project files or index"]
                 status, reason = "stale", "Recheck after changes to " + (", ".join(changed) or "dependencies")
             elif prior:
                 status = {1:"verified", 0:"failed", -1:"stale"}[prior["passed"]]
@@ -429,7 +441,7 @@ def run_tests(root, checks, *, executed=None):
             executed.append(dict(check=path))
         try:
             result = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests",
-                                     "-p", Path(path).name], cwd=root, capture_output=True, env=check_env(),
+                                     "-p", Path(path).name], cwd=root, capture_output=True, env=check_env(root),
                                     text=True, errors="replace", timeout=180)
         except subprocess.TimeoutExpired:
             return False, f"{path} timed out"
@@ -447,10 +459,12 @@ def run_commands(root, commands, *, executed=None):
         label = shlex.join(argv)
         try:
             result = subprocess.run(argv, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                    stderr=subprocess.DEVNULL, timeout=180, env=check_env())
+                                    stderr=subprocess.DEVNULL, timeout=180, env=check_env(root))
         except (OSError, subprocess.TimeoutExpired) as error:
             if executed is not None:
                 executed.append(dict(command, outcome=type(error).__name__))
+            if isinstance(error, FileNotFoundError):
+                return False, f"{label} could not start: {argv[0]} was not found"
             return False, f"{label} could not complete ({type(error).__name__})"
         if executed is not None:
             executed.append(dict(command, exit_code=result.returncode))
@@ -459,10 +473,20 @@ def run_commands(root, commands, *, executed=None):
     return True, f"{len(commands)} verification command(s) passed"
 
 
-def check_env():
+def check_env(root=None):
     """No keys, and no Python cache files, which Git would report as a change made by the check itself."""
-    return dict({name: value for name, value in os.environ.items() if not name.startswith("SUBQ_")},
-                PYTHONDONTWRITEBYTECODE="1")
+    env = dict({name: value for name, value in os.environ.items() if not name.startswith("SUBQ_")},
+               PYTHONDONTWRITEBYTECODE="1")
+    if root is not None:
+        # Approved checks are written for the project's own tools. Use its
+        # virtualenv when one exists, as an activated shell would.
+        for folder in (".venv", "venv"):
+            scripts = Path(root) / folder / ("Scripts" if os.name == "nt" else "bin")
+            if scripts.is_dir():
+                env["PATH"] = str(scripts) + os.pathsep + env.get("PATH", "")
+                env["VIRTUAL_ENV"] = str(Path(root) / folder)
+                break
+    return env
 
 
 def verify(session, name, revision, report):

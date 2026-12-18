@@ -1,0 +1,32 @@
+{
+ "case": "export-flats",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "lines += [f\"{row.flat};{row.at:%Y-%m-%d};{row.value}\" for row in store]",
+   "message": "No code restricts what a tenant sees: the export iterates every row in the store, so one flat's readings are exposed alongside all others. The smallest correction is a read path that filters rows to the caller's flat for tenants while the caretaker role sees all."
+  }
+ ],
+ "withdrawn": [
+  {
+   "rule": "REQ-3",
+   "path": "meters.py",
+   "quote": "class Rejected(Exception):\n    \"\"\"The reading was not accepted.\"\"\"",
+   "message": "The new part only defines Rejected and an export helper; nothing compares a reading with the previous one or rejects a lower value before storing. The smallest correction is a store/accept function that raises Rejected when the new value is below the flat's last reading (and allows a lower value after a recorded meter replacement, per EXC-1).",
+   "verdict": "follows",
+   "reason": "In the situation REQ-3 governs, the code only defines Rejected and exports rows; it has no accept/store path, so it never stores a lower reading."
+  },
+  {
+   "rule": "DEC-1",
+   "path": "meters.py",
+   "quote": "from datetime import timedelta",
+   "message": "timedelta is imported but no retention logic exists, so readings are never deleted after 36 months (and nothing prevents earlier deletion). The smallest correction is a purge step that removes readings older than 36 months, using the imported timedelta.",
+   "verdict": "follows",
+   "reason": "The code imports timedelta but performs no deletion or retention check; it only formats rows that are already present in store."
+  }
+ ],
+ "error": null,
+ "seconds": 82.5,
+ "usd": 0.003315
+}

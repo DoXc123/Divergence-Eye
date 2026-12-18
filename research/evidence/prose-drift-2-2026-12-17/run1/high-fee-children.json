@@ -1,0 +1,15 @@
+{
+ "case": "fee-children",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-2",
+   "quote": "    return fee // 2 if person.age < 12 else fee",
+   "message": "Children under 12 must pay no late fee, but the code halves the fee instead. Return 0 when person.age < 12."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 11.3,
+ "usd": 0.000826
+}

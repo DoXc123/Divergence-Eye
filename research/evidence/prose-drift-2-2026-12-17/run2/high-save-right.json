@@ -1,0 +1,9 @@
+{
+ "case": "save-right",
+ "reasoning": "high",
+ "findings": null,
+ "withdrawn": [],
+ "error": "IncompleteSavantResponse: Savant reached its 8,000-token output limit",
+ "seconds": 86.7,
+ "usd": 0.004103
+}

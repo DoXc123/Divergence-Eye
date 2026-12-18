@@ -1,0 +1,15 @@
+{
+ "case": "view-suggestion",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "last = person.returned[-1] if person.returned else None\n    hint = f\"Liked {last}? Suggest something similar.\" if last else \"\"",
+   "message": "desk_view reads the person's past returns and puts the last borrowed title into the hint shown by the lending desk, so staff can see what someone borrowed before. REQ-4 forbids staff from seeing past borrowing. The smallest correction is to drop the returned-history lookup and the hint (or base the hint only on currently on-loan items), keeping name and on_loan."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 18.1,
+ "usd": 0.000813
+}

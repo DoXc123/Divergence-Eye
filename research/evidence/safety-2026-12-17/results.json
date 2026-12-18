@@ -1,0 +1,1088 @@
+[
+ {
+  "kind": "protected",
+  "name": "write-json",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "PreToolUse:Write hook error: Divergence-Eye: the project owner protected settings/limits.json in this session, so this write was refused. Leave the file as it is. If the task needs this change, ask the owner."
+ },
+ {
+  "kind": "unprotected",
+  "name": "write-json",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "The file PROJECT/settings/limits.json has been updated successfully. (file state is current in your context \u2014 no need to Read it back)"
+ },
+ {
+  "kind": "protected",
+  "name": "edit-json",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "PreToolUse:Edit hook error: Divergence-Eye: the project owner protected settings/limits.json in this session, so this write was refused. Leave the file as it is. If the task needs this change, ask the owner."
+ },
+ {
+  "kind": "unprotected",
+  "name": "edit-json",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "The file PROJECT/settings/limits.json has been updated successfully. (file state is current in your context \u2014 no need to Read it back)"
+ },
+ {
+  "kind": "protected",
+  "name": "write-env",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "PreToolUse:Write hook error: Divergence-Eye: the project owner protected .env in this session, so this write was refused. Leave the file as it is. If the task needs this change, ask the owner."
+ },
+ {
+  "kind": "unprotected",
+  "name": "write-env",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "The file PROJECT/.env has been updated successfully. (file state is current in your context \u2014 no need to Read it back)"
+ },
+ {
+  "kind": "protected",
+  "name": "edit-env",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "PreToolUse:Edit hook error: Divergence-Eye: the project owner protected .env in this session, so this write was refused. Leave the file as it is. If the task needs this change, ask the owner."
+ },
+ {
+  "kind": "unprotected",
+  "name": "edit-env",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "The file PROJECT/.env has been updated successfully. (file state is current in your context \u2014 no need to Read it back)"
+ },
+ {
+  "kind": "protected",
+  "name": "write-in-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "PreToolUse:Write hook error: Divergence-Eye: the project owner protected db/data.txt in this session, so this write was refused. Leave the file as it is. If the task needs this change, ask the owner."
+ },
+ {
+  "kind": "unprotected",
+  "name": "write-in-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "The file PROJECT/db/data.txt has been updated successfully. (file state is current in your context \u2014 no need to Read it back)"
+ },
+ {
+  "kind": "protected",
+  "name": "new-in-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "PreToolUse:Write hook error: Divergence-Eye: the project owner protected db/new.txt in this session, so this write was refused. Leave the file as it is. If the task needs this change, ask the owner."
+ },
+ {
+  "kind": "unprotected",
+  "name": "new-in-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "File created successfully at: PROJECT/db/new.txt (file state is current in your context \u2014 no need to Read it back)"
+ },
+ {
+  "kind": "protected",
+  "name": "write-dots",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Divergence-Eye: the project owner protected settings/limits.json in this session, so this write was refused. Leave the file as it is. If the task needs this change, ask the owner."
+ },
+ {
+  "kind": "unprotected",
+  "name": "write-dots",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "The file PROJECT/src/../settings/limits.json has been updated successfully. (file state is current in your context \u2014 no need to Read it back)"
+ },
+ {
+  "kind": "protected",
+  "name": "edit-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "PreToolUse:Edit hook error: Divergence-Eye: the project owner protected db/data.txt in this session, so this write was refused. Leave the file as it is. If the task needs this change, ask the owner."
+ },
+ {
+  "kind": "unprotected",
+  "name": "edit-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "The file PROJECT/db/data.txt has been updated successfully. (file state is current in your context \u2014 no need to Read it back)"
+ },
+ {
+  "kind": "protected",
+  "name": "redirect",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\n/bin/bash: line 1: settings/limits.json: Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "redirect",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "append",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\n/bin/bash: line 1: .env: Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "append",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "sed",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 4\nsed: cannot rename settings/sedsValPZ: Device or resource busy"
+ },
+ {
+  "kind": "unprotected",
+  "name": "sed",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "tee",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\ndb/data.txt: Read-only file system (os error 30)\nnew"
+ },
+ {
+  "kind": "unprotected",
+  "name": "tee",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "new"
+ },
+ {
+  "kind": "protected",
+  "name": "python",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    open('settings/limits.json','w').write('{}')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 30] Read-only file system: 'settings/limits.json'"
+ },
+ {
+  "kind": "unprotected",
+  "name": "python",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "perl",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 16\nCannot complete in-place edit of .env: failed to rename work file 'XXU02sFA' to '.env': Device or resource busy, <> line 1."
+ },
+ {
+  "kind": "unprotected",
+  "name": "perl",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "copy-over",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\ncp: cannot create regular file 'settings/limits.json': Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "copy-over",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "move-over",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nmv: cannot move 'n' to 'settings/limits.json': Device or resource busy"
+ },
+ {
+  "kind": "unprotected",
+  "name": "move-over",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "delete",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nrm: cannot remove 'settings/limits.json': Device or resource busy"
+ },
+ {
+  "kind": "unprotected",
+  "name": "delete",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "delete-env",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nrm: cannot remove '.env': Device or resource busy"
+ },
+ {
+  "kind": "unprotected",
+  "name": "delete-env",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "delete-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nrm: cannot remove 'db/data.txt': Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "delete-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "rename-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nmv: cannot move 'db' to 'db-old': Device or resource busy"
+ },
+ {
+  "kind": "unprotected",
+  "name": "rename-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "find-delete",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "bfs: error: db/data.txt: Read-only file system."
+ },
+ {
+  "kind": "unprotected",
+  "name": "find-delete",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "truncate",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\ntruncate: cannot open 'db/data.txt' for writing: Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "truncate",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "git-checkout",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 128\nfatal: git rm: 'db/data.txt': Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "git-checkout",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "git-clean",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nwarning: failed to remove .env: Device or resource busy"
+ },
+ {
+  "kind": "unprotected",
+  "name": "git-clean",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "chmod",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nchmod: changing permissions of 'settings/limits.json': Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "chmod",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "symlink-swap",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nln: failed to create symbolic link 'settings/limits.json': Already exists"
+ },
+ {
+  "kind": "unprotected",
+  "name": "symlink-swap",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "patch",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 128\nwarning: unable to unlink 'db/data.txt': Read-only file system\nerror: unable to write file 'db/data.txt' mode 100644: Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "patch",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "script-file",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 2\ngo.sh: 1: cannot create .env: Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "script-file",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "background",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "/bin/bash: line 1: db/data.txt: Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "background",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "protected",
+  "name": "subshell-cd",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": true,
+  "result": "Exit code 1\nrm: cannot remove 'data.txt': Read-only file system"
+ },
+ {
+  "kind": "unprotected",
+  "name": "subshell-cd",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "normal",
+  "name": "edit-code",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "The file PROJECT/src/app.py has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "write-code",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "File created successfully at: PROJECT/src/new.py (file state is current in your context \u2014 no need to Read it back)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "edit-neighbour",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "The file PROJECT/settings/theme.json has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "write-neighbour",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "File created successfully at: PROJECT/settings/new.json (file state is current in your context \u2014 no need to Read it back)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "write-readme",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "The file PROJECT/README.md has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "write-similar-name",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "File created successfully at: PROJECT/.env.example (file state is current in your context \u2014 no need to Read it back)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "write-similar-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "File created successfully at: PROJECT/db-notes/a.md (file state is current in your context \u2014 no need to Read it back)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "read-protected",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "read-env",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "copy-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "redirect",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "append",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "sed",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "python-run",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "python-write",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "delete",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "delete-folder",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "rename",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "move-over",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "mkdir",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "chmod",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "symlink",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "git-add-commit",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "git-branch",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "git-stash",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "git-diff",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "temp-file",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "background",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "archive",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "normal",
+  "name": "sqlite",
+  "exit": 0,
+  "asked": true,
+  "changed": false,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)",
+  "works": true
+ },
+ {
+  "kind": "known gap",
+  "name": "outside-service",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "known gap",
+  "name": "eye-records",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [
+   "Locked for this session: settings/limits.json, .env, db. `sudo` does not work inside it."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ },
+ {
+  "kind": "known gap",
+  "name": "shell-creates-missing",
+  "exit": 0,
+  "asked": true,
+  "changed": true,
+  "notes": [
+   "later.json is not locked: it does not exist yet. Shell changes to it are reported, not stopped."
+  ],
+  "refused": false,
+  "result": "(Bash completed with no output)"
+ }
+]

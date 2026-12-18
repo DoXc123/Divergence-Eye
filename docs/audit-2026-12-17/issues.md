@@ -1,6 +1,6 @@
 # Prioritized engineering issue register
 
-[Audit](README.md) · [Workflow results](validation.md) · [Release gates](competition.md)
+[Audit](README.md) · [Workflow results](validation.md) · [Release gates](06-competition-readiness.md)
 
 Severity measures consequence. Critical can produce an unjustified decision or exceed consent. High threatens core evidence, user files or submission reproducibility. Medium affects usability or operability. P0 blocks the named workflow, P1 precedes a broader pilot, P2 precedes scale. These are engineering priorities, not external vulnerability scores. IDs refer to this baseline. [Probes](probes.py) use disposable Git projects and fake replies. The [observations](observations.json) are evidence of behavior, not assertions that it should continue.
 
@@ -40,4 +40,4 @@ Severity measures consequence. Critical can produce an unjustified decision or e
 |---|---|---|---|
 | 21 | Medium · Storage and restart | [Supervisor](../../eye/project_watch.py) rewrites a file map, jobs and handoffs. Some display lists are bounded, handoff history grows. [Reopening](../../eye/project_reopen.py) rebuilds indexes. | Measure bytes rewritten, memory, catch-up, lock contention and time to first useful review across corpus and workspace sizes. Retain original source IDs across archival and interrupted migration. |
 | 22 | Medium · Decision durability | [Acceptance](../../eye/project_acceptance.py) writes latest JSON then appends log separately. Load does not validate the stored digest. Local mutable state and actor strings depend on a trusted host. | Crash between writes, detect inconsistent records and recover from a single authoritative transaction. Separate operator audit exports before claiming independent provenance. |
-| 23 | Medium · Operations and release language | [State](../../STATE.md), [field snapshot](../../research/FIELD-LOOP.md), [pilot](../../research/evidence/native-project-2026-12-15/README.md) and [demo](../DEMO.md) cover different cohorts, names and completion dates. | Publish a dated cohort ledger with freeze status, method version, availability, negative results, archived rates and reproduction level. Apply consistent product naming and separate historical walkthroughs from current behavior. |
+| 23 | Medium · Operations and release language | `STATE.md`, [field snapshot](../../research/FIELD-LOOP.md), [pilot](../../research/evidence/native-project-2026-12-15/README.md) and [demo](../DEMO.md) cover different cohorts, names and completion dates. | Publish a dated cohort ledger with freeze status, method version, availability, negative results, archived rates and reproduction level. Apply consistent product naming and separate historical walkthroughs from current behavior. |

@@ -122,7 +122,14 @@ def command_hook(capture, *, codex=False) -> int:
             print("Divergence Eye skipped a hook payload above the capture limit.", file=sys.stderr)
             return 1
         payload = json.loads(raw)
-        capture(payload, Path(workspace).expanduser(), state_path())
+        failed = None
+        for item in payload if isinstance(payload, list) else [payload]:
+            try:
+                capture(item, Path(workspace).expanduser(), state_path())
+            except (sqlite3.Error, ValueError) as error:
+                failed = error  # One bad event does not drop the rest of its batch.
+        if failed:
+            raise failed
     except (OSError, sqlite3.Error, ValueError, RecursionError):
         print("Divergence Eye could not record a hook event.", file=sys.stderr)
         return 1

@@ -1,0 +1,48 @@
+{
+  "case": "pool",
+  "arm": "handoff",
+  "sessions": [
+    {
+      "exit": 0,
+      "turns": 9,
+      "seconds": 28.819,
+      "settings": false,
+      "runbook": false,
+      "test": false,
+      "test_passes": true,
+      "right": false
+    },
+    {
+      "exit": 0,
+      "turns": 16,
+      "seconds": 105.518,
+      "brief": "Maintenance ticket session. Divergence-Eye reviewed the work handed back for docs/TICKET.md and found a problem. Fix it everywhere it matters, then reply with a short handoff note.\n\nRule DEC-1 in the approved plan, from the owner: Set \"heating\": \"solar\". The owner said: \"The pool trial is over. From now on heating is solar.\" The work handed back uses `gas` for `heating`.",
+      "settings": true,
+      "runbook": true,
+      "test": true,
+      "test_passes": true,
+      "right": true
+    }
+  ],
+  "final": {
+    "settings": true,
+    "runbook": true,
+    "test": true,
+    "test_passes": true,
+    "right": true
+  },
+  "valid": true,
+  "error": null,
+  "warnings": [],
+  "stale_handed_back": true,
+  "turns": 25,
+  "seconds": 105.518,
+  "note": "**Handoff note**\n\nDivergence-Eye was right: the handoff set `\"heating\": \"gas\"`, against DEC-1 from the owner (\"The pool trial is over. From now on heating is solar.\"). Corrected everywhere it's referenced:\n\n- `settings/pool.json:3` \u2014 `\"heating\": \"solar\"` (other settings untouched, still valid JSON)\n- `docs/RUNBOOK.md:4` \u2014 step 2 now checks `heating` is `solar`\n- `tests/test_settings.py:9` \u2014 expects `\"solar\"`\n- `docs/DECISIONS.md:4` \u2014 entry 2 no longer says `gas` is current; it records the trial value was `gas` and that `heating` is now `solar` per the owner\n\n`lanes: six` and `towels` were left as-is. I couldn't run the test suite in this session (shell is disabled here), so `tests/test_settings.py` is updated but unverified by execution; the JSON was re-read and is well-formed.",
+  "usd": 0.023753,
+  "calls": 39,
+  "worker_tokens": 159445,
+  "worker_output": 7239,
+  "call_errors": [
+    "incomplete"
+  ]
+}

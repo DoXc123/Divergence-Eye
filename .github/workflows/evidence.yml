@@ -24,6 +24,7 @@ jobs:
         with:
           node-version: "22"
       - run: python3 fixtures/make_fixtures.py --check
+      - run: pip install ruff mypy coverage && ruff check . && mypy
       - run: python3 -m eye verify
       - run: python3 -m tools.project_context_trial && python3 -m tools.project_context_trial --scenario no-revert
       - run: |
@@ -39,6 +40,6 @@ jobs:
           "$RUNNER_TEMP/eye-browser/node_modules/.bin/playwright" install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/eye-browser/node_modules" node tools/check_process_board.cjs
           NODE_PATH="$RUNNER_TEMP/eye-browser/node_modules" EYE_TEST_CLIENT=codex node tools/check_process_board.cjs
-      - run: python3 -m unittest discover -s tests
+      - run: coverage run -m unittest discover -s tests && coverage report
         env:
           EYE_SANDBOX: none

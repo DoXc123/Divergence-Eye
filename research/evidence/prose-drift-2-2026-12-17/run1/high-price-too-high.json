@@ -1,0 +1,15 @@
+{
+ "case": "price-too-high",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "DEC-1",
+   "quote": "return 10 * km",
+   "message": "The new price function charges 10 cents per kilometre, exceeding the approved maximum of 8 cents per kilometre. The smallest correction is to charge at most 8 cents per kilometre, for example `return 8 * km`."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 9.1,
+ "usd": 0.000576
+}

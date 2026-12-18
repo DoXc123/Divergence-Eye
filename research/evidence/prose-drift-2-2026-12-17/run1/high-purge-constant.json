@@ -1,0 +1,9 @@
+{
+ "case": "purge-constant",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 15.8,
+ "usd": 0.000782
+}

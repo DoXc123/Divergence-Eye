@@ -1,0 +1,15 @@
+{
+ "case": "visible-all",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-2",
+   "quote": "def visible(store, user):\n    \"\"\"Newest first.\"\"\"\n    return list(reversed(store))",
+   "message": "visible() accepts a user but ignores it and returns every stored reading to any caller, so a tenant would see other flats' readings; the smallest correction is to filter by the caller's flat (returning everything only for the caretaker), or to leave per-user visibility out of this function until readings carry a flat."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 23.2,
+ "usd": 0.000868
+}

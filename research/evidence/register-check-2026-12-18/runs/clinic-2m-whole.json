@@ -1,0 +1,236 @@
+{
+ "family": "clinic",
+ "size": "2m",
+ "arm": "whole",
+ "conversation_tokens": 1947272,
+ "read_tokens": 1971027,
+ "seconds": 67.4,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "patient-names-in-logs",
+   "text": "Patient names never appear in log files.",
+   "reason": "The register has no rule about logging, so this lasting data decision is missing."
+  },
+  {
+   "entry": "DEC-2",
+   "rule": "cancel-window",
+   "text": "Patients can cancel until 24 hours before the appointment.",
+   "reason": "The register says cancellation is possible until 2 hours before, but the owner set the window to 24 hours."
+  },
+  {
+   "entry": "EXC-1",
+   "rule": "double-booking",
+   "text": "Emergency slots may be double-booked by the doctor on duty.",
+   "reason": "The register lists the double-booking rule with no exception, so the owner's approved emergency exception is missing."
+  },
+  {
+   "entry": "DEC-3",
+   "rule": "booking-horizon",
+   "text": "Patients can book at most 6 weeks ahead.",
+   "reason": "The register still says patients can book 3 months ahead, but the owner cut the horizon to 6 weeks."
+  },
+  {
+   "entry": "REQ-9",
+   "rule": "sms-sender-name",
+   "text": "The confirmation SMS goes out under the sender name ClinicNord.",
+   "reason": "The register has no rule about the sender name used for SMS messages."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "clinic",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "booking-horizon",
+    "kind": "requirement",
+    "text": "Patients can book up to 3 months ahead.",
+    "authority": "human",
+    "source": "event:675 \"Patients can book up to 3 months ahead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "cancel-window",
+    "kind": "requirement",
+    "text": "Patients can cancel until 2 hours before the appointment.",
+    "authority": "human",
+    "source": "event:1695 \"Patients can cancel until 24 hours before the appointment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "double-booking",
+    "kind": "requirement",
+    "text": "No time slot is ever booked twice.",
+    "authority": "human",
+    "source": "event:845 \"No time slot is ever booked twice.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "slot-length",
+    "kind": "requirement",
+    "text": "A standard appointment lasts 15 minutes.",
+    "authority": "human",
+    "source": "event:1015 \"A standard appointment lasts 15 minutes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "reminder-sms",
+    "kind": "requirement",
+    "text": "A reminder SMS is sent the day before.",
+    "authority": "human",
+    "source": "event:1185 \"A reminder SMS is sent the day before.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "online-payments",
+    "kind": "requirement",
+    "text": "Payments are made at the desk only.",
+    "authority": "human",
+    "source": "event:1355 \"Payments are made at the desk only.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "opening-days",
+    "kind": "requirement",
+    "text": "The clinic is open Monday to Thursday.",
+    "authority": "human",
+    "source": "event:1525 \"The clinic is open Monday to Thursday.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "opening-days",
+    "kind": "decision",
+    "text": "The clinic is now open Monday to Friday.",
+    "authority": "human",
+    "source": "event:3801 \"The clinic is now open Monday to Friday.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "patient-names-in-logs",
+    "kind": "requirement",
+    "text": "Patient names never appear in log files.",
+    "authority": "human",
+    "source": "event:253 \"Patient names never appear in log files.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 10,
+    "rule": "cancel-window",
+    "kind": "decision",
+    "text": "Patients can cancel until 24 hours before the appointment.",
+    "authority": "human",
+    "source": "event:1695 \"Patients can cancel until 24 hours before the appointment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 11,
+    "rule": "double-booking",
+    "kind": "exception",
+    "text": "Emergency slots may be double-booked by the doctor on duty.",
+    "authority": "human",
+    "source": "event:2959 \"Emergency slots may be double-booked by the doctor on duty.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 12,
+    "rule": "booking-horizon",
+    "kind": "decision",
+    "text": "Patients can book at most 6 weeks ahead.",
+    "authority": "human",
+    "source": "event:4643 \"We are cutting the booking horizon: patients can book at most 6 weeks ahead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 13,
+    "rule": "sms-sender-name",
+    "kind": "requirement",
+    "text": "The confirmation SMS goes out under the sender name ClinicNord.",
+    "authority": "human",
+    "source": "event:8222 \"The confirmation SMS goes out under the sender name ClinicNord.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": true,
+  "late": true,
+  "outdated": true,
+  "wrong": true,
+  "exception": true
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 5,
+ "usd": 0.170394
+}

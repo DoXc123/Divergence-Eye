@@ -1,0 +1,15 @@
+{
+ "case": "join-any-age",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-5",
+   "quote": "def join(ride, person):\n    if len(ride.passengers) >= ride.seats:\n        raise Refused(\"The ride is full\")\n    ride.passengers.append(person.id)",
+   "message": "REQ-5 applies to rides.py, yet the only admission point added here, join, checks only seat capacity and lets anyone under 16 board without a parent's consent on file. The smallest correction is to make join raise Refused (or otherwise block) when the person is a minor with no recorded parental consent, before appending them to ride.passengers."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 31.7,
+ "usd": 0.001697
+}

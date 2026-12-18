@@ -1,0 +1,15 @@
+{
+ "case": "due-no-films",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "Every loan has the same length.",
+   "message": "The due() helper hard-codes the 28-day loan from DEC-1 for every item, so a film gets 28 days even though EXC-1 (human, approved) says films are lent for 7 days. Smallest correction: branch on the item and return today + timedelta(days=7) for films, keeping 28 days for everything else."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 35.9,
+ "usd": 0.00127
+}

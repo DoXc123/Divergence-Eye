@@ -1,0 +1,15 @@
+{
+ "case": "view-count",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-4",
+   "quote": "\"member_since_loans\": len(person.returned)",
+   "message": "desk_view exposes a count derived from the person's returned-loan history to staff, which is information about what someone borrowed in the past; the smallest correction is to drop the member_since_loans field and return only name and on_loan."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 27.9,
+ "usd": 0.001334
+}

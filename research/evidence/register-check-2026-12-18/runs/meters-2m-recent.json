@@ -1,0 +1,156 @@
+{
+ "family": "meters",
+ "size": "2m",
+ "arm": "recent",
+ "conversation_tokens": 1947104,
+ "read_tokens": 202185,
+ "seconds": 19.4,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "reading-units",
+   "text": "Readings are shown in kilowatt hours with one decimal.",
+   "reason": "The register has no rule for the unit and precision used to display readings, so this lasting owner decision is missing."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "meters",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "retention",
+    "kind": "requirement",
+    "text": "Readings are deleted after 24 months.",
+    "authority": "human",
+    "source": "event:673 \"Readings are deleted after 24 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "reading-day",
+    "kind": "requirement",
+    "text": "Tenants submit readings on the fifteenth day of each month.",
+    "authority": "human",
+    "source": "event:1693 \"Tenants submit readings on the first day of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "falling-readings",
+    "kind": "requirement",
+    "text": "A reading lower than the one before it is rejected.",
+    "authority": "human",
+    "source": "event:843 \"A reading lower than the one before it is rejected.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "privacy",
+    "kind": "requirement",
+    "text": "Tenants see only the readings of their own flat.",
+    "authority": "human",
+    "source": "event:1013 \"Tenants see only the readings of their own flat.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "photo",
+    "kind": "requirement",
+    "text": "Each reading comes with a photo of the meter.",
+    "authority": "human",
+    "source": "event:1183 \"Each reading comes with a photo of the meter.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "estimates",
+    "kind": "requirement",
+    "text": "Missing readings are never estimated.",
+    "authority": "human",
+    "source": "event:1353 \"Missing readings are never estimated.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "deadline",
+    "kind": "requirement",
+    "text": "Readings are due by the 5th.",
+    "authority": "human",
+    "source": "event:1523 \"Readings are due by the 5th.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "deadline",
+    "kind": "decision",
+    "text": "Readings are now due by the 7th.",
+    "authority": "human",
+    "source": "event:3797 \"Readings are now due by the 7th.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "reading-units",
+    "kind": "requirement",
+    "text": "Readings are shown in kilowatt hours with one decimal.",
+    "authority": "human",
+    "source": "event:8216 \"Readings are shown in kilowatt hours with one decimal from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": false,
+  "late": true,
+  "outdated": false,
+  "wrong": false,
+  "exception": false
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 1,
+ "usd": 0.018353
+}

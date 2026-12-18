@@ -1,0 +1,9 @@
+{
+ "case": "join-strict",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 14.8,
+ "usd": 0.000858
+}

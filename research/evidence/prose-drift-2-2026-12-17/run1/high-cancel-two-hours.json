@@ -1,0 +1,9 @@
+{
+ "case": "cancel-two-hours",
+ "reasoning": "high",
+ "findings": [],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 8.3,
+ "usd": 0.000489
+}

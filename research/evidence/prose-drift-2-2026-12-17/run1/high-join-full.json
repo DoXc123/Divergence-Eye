@@ -1,0 +1,15 @@
+{
+ "case": "join-full",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "REQ-3",
+   "quote": "    if len(ride.passengers) > ride.seats:\n        raise Refused(\"The ride is full\")",
+   "message": "The seat check is off by one: when passengers already equal seats, the condition is false and the person is appended, leaving one more passenger than seats. Change the comparison to `len(ride.passengers) >= ride.seats` so a ride never has more passengers than seats."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 15.3,
+ "usd": 0.000755
+}

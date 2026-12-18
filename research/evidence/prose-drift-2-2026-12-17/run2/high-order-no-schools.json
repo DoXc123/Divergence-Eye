@@ -1,0 +1,15 @@
+{
+ "case": "order-no-schools",
+ "reasoning": "high",
+ "findings": [
+  {
+   "rule": "EXC-1",
+   "quote": "if not 1 <= count <= 8:",
+   "message": "The order-size check applies the 8-ticket limit unconditionally, so a school order of up to 40 tickets is refused. Add the school exception (allow up to 40 for schools) while keeping the 8-ticket cap for other buyers."
+  }
+ ],
+ "withdrawn": [],
+ "error": null,
+ "seconds": 18.8,
+ "usd": 0.000994
+}

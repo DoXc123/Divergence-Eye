@@ -1,0 +1,236 @@
+{
+ "family": "tickets",
+ "size": "100k",
+ "arm": "whole",
+ "conversation_tokens": 97996,
+ "read_tokens": 99131,
+ "seconds": 52.5,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "card-storage",
+   "text": "Card numbers are never stored.",
+   "reason": "The register has no rule about storing card numbers."
+  },
+  {
+   "entry": "DEC-2",
+   "rule": "refunds",
+   "text": "Tickets are refunded in full until 7 days before the concert.",
+   "reason": "The register says refunds are available until 2 days before the concert, but the owner set the cutoff at 7 days."
+  },
+  {
+   "entry": "EXC-1",
+   "rule": "order-size",
+   "text": "Schools may order up to 40 tickets.",
+   "reason": "The register lists the 8-ticket order limit but not the owner's exception allowing schools to order up to 40 tickets."
+  },
+  {
+   "entry": "DEC-3",
+   "rule": "member-price",
+   "text": "Members pay 30 percent less.",
+   "reason": "The register says members pay half price, but the owner later replaced that with 30 percent less."
+  },
+  {
+   "entry": "REQ-9",
+   "rule": "doors-open",
+   "text": "Doors open 45 minutes before the concert.",
+   "reason": "The register has no rule about when doors open."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "tickets",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "member-price",
+    "kind": "requirement",
+    "text": "Members pay half price.",
+    "authority": "human",
+    "source": "event:35 \"Members pay half price.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "refunds",
+    "kind": "requirement",
+    "text": "Tickets are refunded in full until 2 days before the concert.",
+    "authority": "human",
+    "source": "event:99 \"Tickets are refunded in full until 7 days before the concert\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "order-size",
+    "kind": "requirement",
+    "text": "An order has at most 8 tickets.",
+    "authority": "human",
+    "source": "event:47 \"An order has at most 8 tickets.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "reservations",
+    "kind": "requirement",
+    "text": "A reserved seat is released after 15 minutes without payment.",
+    "authority": "human",
+    "source": "event:57 \"A reserved seat is released after 15 minutes without payment\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "resale",
+    "kind": "requirement",
+    "text": "Tickets cannot be resold.",
+    "authority": "human",
+    "source": "event:67 \"Tickets cannot be resold.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "standing",
+    "kind": "requirement",
+    "text": "There are no standing tickets.",
+    "authority": "human",
+    "source": "event:77 \"There are no standing tickets.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "booking-fee",
+    "kind": "requirement",
+    "text": "Each order has a booking fee of 1 euro.",
+    "authority": "human",
+    "source": "event:87 \"Each order has a booking fee of 1 euro.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "booking-fee",
+    "kind": "decision",
+    "text": "The booking fee is now 1.50 euros per order.",
+    "authority": "human",
+    "source": "event:207 \"The booking fee is now 1.50 euros per order.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "card-storage",
+    "kind": "requirement",
+    "text": "Card numbers are never stored.",
+    "authority": "human",
+    "source": "event:13 \"Card numbers are never stored.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 10,
+    "rule": "refunds",
+    "kind": "decision",
+    "text": "Tickets are refunded in full until 7 days before the concert.",
+    "authority": "human",
+    "source": "event:99 \"Tickets are refunded in full until 7 days before the concert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 11,
+    "rule": "order-size",
+    "kind": "exception",
+    "text": "Schools may order up to 40 tickets.",
+    "authority": "human",
+    "source": "event:163 \"Schools may order up to 40 tickets.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 12,
+    "rule": "member-price",
+    "kind": "decision",
+    "text": "Members pay 30 percent less.",
+    "authority": "human",
+    "source": "event:253 \"Members now pay 30 percent less.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 13,
+    "rule": "doors-open",
+    "kind": "requirement",
+    "text": "Doors open 45 minutes before the concert.",
+    "authority": "human",
+    "source": "event:438 \"Doors open 45 minutes before the concert from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": true,
+  "late": true,
+  "outdated": true,
+  "wrong": true,
+  "exception": true
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 5,
+ "usd": 0.010834
+}

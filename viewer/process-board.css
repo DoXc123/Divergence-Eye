@@ -115,6 +115,7 @@ progress { display: block; width: 100%; height: 9px; accent-color: var(--accent)
 .row-state[data-state="verified"], .row-state[data-state="completed"] { color: var(--accent); }
 .row-state[data-state="failed"], .row-state[data-state="active"] { color: var(--notice); }
 .row-detail, .row q { color: var(--muted); font-size: 13px; }
+.dismiss-note { justify-self: start; min-height: 30px; padding: 4px 10px; background: #263037; border-color: #3e4a50; color: var(--text); font-size: 12px; }
 .milestone { padding: 11px 0; border-bottom: 0; }
 .milestone summary { list-style-position: outside; margin-left: 16px; }
 .milestone summary .row-title { display: inline-flex; width: 100%; }
@@ -140,8 +141,27 @@ progress { display: block; width: 100%; height: 9px; accent-color: var(--accent)
 @media (max-width: 440px) {
   header, main { padding-inline: 14px; }
   header { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
-  .session-controls { justify-content: space-between; flex: 1 1 100%; }
+  .session-controls { justify-content: space-between; flex: 1 1 100%; min-width: 0; flex-wrap: wrap; gap: 6px; }
+  .session-controls button { padding-inline: 10px; }
   .brand-subtitle { display: none; }
   .inline { flex-wrap: wrap; }
   .inline > input { min-width: 150px; }
 }
+#proposal-detail { white-space: pre-line; }
+.row-state[data-state="on"] { color: var(--accent); }
+.row-state[data-state="off"] { color: var(--muted); }
+#drift-chart { margin: 4px 19px 14px; padding: 14px; background: var(--input); border-radius: 9px; }
+.drift-caption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px; }
+#drift-count { color: var(--notice); font-size: 13px; font-variant-numeric: tabular-nums; }
+#drift-chart svg { display: block; width: 100%; height: 100px; margin-block: 4px; }
+#drift-chart path { vector-effect: non-scaling-stroke; fill: none; }
+#drift-chart #drift-fill { fill: var(--accent); opacity: .09; }
+#drift-baseline { stroke: var(--muted); stroke-width: 2; }
+#drift-limit { stroke: var(--notice); stroke-dasharray: 5 5; }
+#drift-line { stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+#drift-summary, #drift-chart details { margin-top: 8px; overflow-wrap: anywhere; }
+#drift-chart details > div { display: grid; gap: 5px; font-size: 13px; margin-top: 8px; }
+#correction-caption { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+#correction-count { color: var(--muted); font-size: 13px; }
+.correction { font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; margin-top: 9px; }
+.correction.deviation { border-left: 2px solid var(--notice); padding-left: 10px; }
