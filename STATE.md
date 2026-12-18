@@ -1,6 +1,6 @@
 # STATE — Divergence-Eye
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-18 · drift-trigger
+**Updated:** 2026-12-18 · competition showcase
 
 ## Now
 The 17 December audit ([docs/audit-2026-12-17/](docs/audit-2026-12-17/README.md)) found four Critical faults in the
@@ -42,17 +42,17 @@ A supervised build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-R
 plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 3 passed, test 2 missed.
 
 ## Next
-1. Land `stronger-claims`, then `cockpit-opencode-client`, then `big-register-check`. Waiting for the owner's yes.
+1. Use the [competition entry](docs/COMPETITION.md) and [demo guide](docs/DEMO.md). The owner will fold in the lifecycle results separately after the trial finishes.
 2. Finish the lifecycle trial (`~/eye-live/lifecycle2`), then write its evidence. Fix after it: a register text such
    as "unclear" replaced a rule, because host checks accept placeholder text.
 3. Prose review: fewer false alarms still. Write new fresh edits for the next try, since these 60 are now seen.
 4. OpenCode: capture the end of a one-shot turn (KI-003), then one live session that receives a warning (KI-015).
 
-Later and not approved: showcase tests 3 to 6, a native-client trial on harder cases, the five-user exercise, and the
+Later and not approved: showcase tests 4 to 6, a native-client trial on harder cases, the five-user exercise, and the
 Track B replay and isolation work.
 
 ## Owner questions
-- Approve pass marks and a budget for showcase tests 3 to 6? The plan says "planned, not approved".
+- Approve pass marks and a budget for showcase tests 4 to 6? The plan says "planned, not approved".
 - Keep `register --build`, given it is slower and dearer than a simple rewrite and not more accurate? It adds quote
   checks, history and approval.
 - Which client is the reference for OpenCode advisory parity?
@@ -60,7 +60,7 @@ Track B replay and isolation work.
 - Study 3 needs the owner's consent for a real project's history. So far one short conversation was read and sent to
   SubQ for a register draft, with the owner's approval. Nothing from it is in this repository.
 
-## Live branches / WIP
+## Branch history and work in progress
 Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose of each, as far as I can tell:
 - `stronger-claims`: the session lock on protected files, the safety, prose and timing trials, the second look and
   the live review switch.

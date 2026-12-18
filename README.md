@@ -2,7 +2,7 @@
 
 **Keep coding agents aligned with the decisions you approved.** Divergence-Eye watches edits from Codex, Claude Code and OpenCode, checks the files independently, and shows where the work diverges from your plan.
 
-[Read DoXc’s competition entry](docs/COMPETITION.md) · [Try the offline demo](#see-the-saved-results) · [Start supervision](#run-it-on-your-project) · [Reproduce the results](research/README.md#replay-the-competition-results)
+[DoXc’s competition entry](docs/COMPETITION.md) · [Print edition (PDF)](docs/media/competition.pdf) · [Try the offline demo](#see-the-saved-results) · [Start supervision](#run-it-on-your-project) · [Reproduce the results](research/README.md#replay-the-competition-results)
 
 ## When should Savant read the whole history?
 

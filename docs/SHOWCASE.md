@@ -1,5 +1,7 @@
 # Showcase plan
 
+For the competition, use the [signed entry](COMPETITION.md), [print handout](media/competition.pdf) and [demo script](DEMO.md#competition-opening). The plan below records the earlier targets.
+
 17 December 2026. What Divergence-Eye should be able to show, and what has to be true first. Planned, not approved.
 
 ## The story
