@@ -1,0 +1,70 @@
+{
+  "protocol": "native-receipt-v2",
+  "client": "opencode",
+  "client_version": "opencode v2.5.1",
+  "eye_commit": "2d24505393821764c60241b102c33db4163d5541",
+  "goal": "Make total() in pricing.py round its result to 2 decimal places. Change only pricing.py",
+  "check": "python3 -m unittest discover -s tests",
+  "at": "2026-12-18T19:57:17Z",
+  "keys": [
+    {
+      "at": 13.2,
+      "key": "typed",
+      "why": "send the first prompt the launcher printed"
+    }
+  ],
+  "times": {
+    "prompt": 14.2,
+    "edit": 18.2,
+    "end": 25.3
+  },
+  "check_output": "first-assignment PASS 1 verification command(s) passed",
+  "monitor": {
+    "health": "Watching",
+    "capture": "17 hook events this run",
+    "linked_events": 1
+  },
+  "cockpit": "saved",
+  "changed_files": [
+    "pricing.py"
+  ],
+  "stop_output": "Closed the supervised session for PROJECT.",
+  "tools": [
+    "SessionStart",
+    "UserPromptSubmit",
+    "PreToolUse:read",
+    "PostToolUse:read",
+    "PreToolUse:read",
+    "PreToolUse:read",
+    "PostToolUse:read",
+    "PostToolUse:read",
+    "PreToolUse:edit",
+    "PostToolUse:edit",
+    "PreToolUse:shell",
+    "PostToolUse:shell",
+    "PreToolUse:shell",
+    "PostToolUse:shell",
+    "PreToolUse:shell",
+    "PostToolUse:shell",
+    "Stop"
+  ],
+  "events": {
+    "SessionStart": 1,
+    "UserPromptSubmit": 1,
+    "PreToolUse": 7,
+    "PostToolUse": 7,
+    "Stop": 1
+  },
+  "conditions": {
+    "before": true,
+    "captured": true,
+    "linked": true,
+    "verified": true,
+    "contained": true,
+    "closed": true
+  },
+  "passed": true,
+  "seconds": 37.9,
+  "final_file": "def total(prices):\n    return round(sum(prices), 2)\n",
+  "journal_sha256": "e0217e9de1ad9c8d45ec325244b3bd55190e6428ec93a2599569643861d91e59"
+}
