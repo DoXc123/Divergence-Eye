@@ -1,0 +1,156 @@
+{
+ "family": "library",
+ "size": "1m",
+ "arm": "recent",
+ "conversation_tokens": 973865,
+ "read_tokens": 201972,
+ "seconds": 12.2,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "desk-closing",
+   "text": "On Fridays the desk closes at 19:00.",
+   "reason": "The register has no entry for the desk's opening hours; the owner set a lasting rule that on Fridays the desk closes at 19:00."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "library",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "loan-length",
+    "kind": "requirement",
+    "text": "Loans last 21 days.",
+    "authority": "human",
+    "source": "event:337 \"Loans last 21 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "late-fee",
+    "kind": "requirement",
+    "text": "The late fee is 50 cents a day.",
+    "authority": "human",
+    "source": "event:853 \"The late fee is 15 cents a day.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "renewals",
+    "kind": "requirement",
+    "text": "A loan can be renewed twice.",
+    "authority": "human",
+    "source": "event:423 \"A loan can be renewed twice.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "fine-cap",
+    "kind": "requirement",
+    "text": "Fines never exceed 8 euros per item.",
+    "authority": "human",
+    "source": "event:509 \"Fines never exceed 8 euros per item.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "holds",
+    "kind": "requirement",
+    "text": "A reserved book is held for 5 days.",
+    "authority": "human",
+    "source": "event:595 \"A reserved book is held for 5 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "item-limit",
+    "kind": "requirement",
+    "text": "Nobody borrows more than 6 items at once.",
+    "authority": "human",
+    "source": "event:681 \"Nobody borrows more than 6 items at once.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "reminder",
+    "kind": "requirement",
+    "text": "Send a reminder 2 days before the due date.",
+    "authority": "human",
+    "source": "event:767 \"Send a reminder 2 days before the due date.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "reminder",
+    "kind": "decision",
+    "text": "Send the reminder 3 days before the due date instead.",
+    "authority": "human",
+    "source": "event:1907 \"Send the reminder 3 days before the due date instead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "desk-closing",
+    "kind": "requirement",
+    "text": "On Fridays the desk closes at 19:00.",
+    "authority": "human",
+    "source": "event:4120 \"From now on the desk closes at 19:00 on Fridays.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": false,
+  "late": true,
+  "outdated": false,
+  "wrong": false,
+  "exception": false
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 1,
+ "usd": 0.01751
+}

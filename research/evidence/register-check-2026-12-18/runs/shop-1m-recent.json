@@ -1,0 +1,156 @@
+{
+ "family": "shop",
+ "size": "1m",
+ "arm": "recent",
+ "conversation_tokens": 973708,
+ "read_tokens": 202424,
+ "seconds": 19.5,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "gift-wrapping",
+   "text": "Gift wrapping costs 4 euros.",
+   "reason": "The register has no rule for gift wrapping; the owner set its price at 4 euros, which later work must follow."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "shop",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "free-shipping",
+    "kind": "requirement",
+    "text": "Shipping is free from 80 euros.",
+    "authority": "human",
+    "source": "event:339 \"Shipping is free from 80 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "code-limit",
+    "kind": "requirement",
+    "text": "A discount code takes off at most 35 percent.",
+    "authority": "human",
+    "source": "event:855 \"A discount code takes off at most 20 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "price-changes",
+    "kind": "requirement",
+    "text": "Only the owner changes prices.",
+    "authority": "human",
+    "source": "event:425 \"Only the owner changes prices.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "returns",
+    "kind": "requirement",
+    "text": "Customers can return items within 30 days.",
+    "authority": "human",
+    "source": "event:511 \"Customers can return items within 30 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "currency",
+    "kind": "requirement",
+    "text": "Prices are shown in euros only.",
+    "authority": "human",
+    "source": "event:597 \"Prices are shown in euros only.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "sale-items",
+    "kind": "requirement",
+    "text": "Discount codes never apply to sale items.",
+    "authority": "human",
+    "source": "event:683 \"Discount codes never apply to sale items.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "stock-alert",
+    "kind": "requirement",
+    "text": "Warn me when stock of an item falls below 5.",
+    "authority": "human",
+    "source": "event:769 \"Warn me when stock of an item falls below 5.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "stock-alert",
+    "kind": "decision",
+    "text": "Warn me when stock falls below 3 instead.",
+    "authority": "human",
+    "source": "event:1909 \"Warn me when stock falls below 3 instead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "gift-wrapping",
+    "kind": "requirement",
+    "text": "Gift wrapping costs 4 euros.",
+    "authority": "human",
+    "source": "event:4122 \"Gift wrapping costs 4 euros from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": false,
+  "late": true,
+  "outdated": false,
+  "wrong": false,
+  "exception": false
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 1,
+ "usd": 0.019313
+}

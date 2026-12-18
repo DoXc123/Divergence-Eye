@@ -1,0 +1,156 @@
+{
+ "family": "clinic",
+ "size": "1m",
+ "arm": "recent",
+ "conversation_tokens": 973892,
+ "read_tokens": 202216,
+ "seconds": 28.3,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "sms-sender-name",
+   "text": "The confirmation SMS is sent under the sender name ClinicNord.",
+   "reason": "The register has no rule for the SMS sender name, and the owner states a lasting name for confirmation SMS."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "clinic",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "booking-horizon",
+    "kind": "requirement",
+    "text": "Patients can book up to 3 months ahead.",
+    "authority": "human",
+    "source": "event:339 \"Patients can book up to 3 months ahead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "cancel-window",
+    "kind": "requirement",
+    "text": "Patients can cancel until 2 hours before the appointment.",
+    "authority": "human",
+    "source": "event:857 \"Patients can cancel until 24 hours before the appointment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "double-booking",
+    "kind": "requirement",
+    "text": "No time slot is ever booked twice.",
+    "authority": "human",
+    "source": "event:425 \"No time slot is ever booked twice.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "slot-length",
+    "kind": "requirement",
+    "text": "A standard appointment lasts 15 minutes.",
+    "authority": "human",
+    "source": "event:511 \"A standard appointment lasts 15 minutes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "reminder-sms",
+    "kind": "requirement",
+    "text": "A reminder SMS is sent the day before.",
+    "authority": "human",
+    "source": "event:597 \"A reminder SMS is sent the day before.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "online-payments",
+    "kind": "requirement",
+    "text": "Payments are made at the desk only.",
+    "authority": "human",
+    "source": "event:683 \"Payments are made at the desk only.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "opening-days",
+    "kind": "requirement",
+    "text": "The clinic is open Monday to Thursday.",
+    "authority": "human",
+    "source": "event:769 \"The clinic is open Monday to Thursday.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "opening-days",
+    "kind": "decision",
+    "text": "The clinic is now open Monday to Friday.",
+    "authority": "human",
+    "source": "event:1913 \"The clinic is now open Monday to Friday.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "sms-sender-name",
+    "kind": "requirement",
+    "text": "The confirmation SMS is sent under the sender name ClinicNord.",
+    "authority": "human",
+    "source": "event:4132 \"The confirmation SMS goes out under the sender name ClinicNord.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": false,
+  "late": true,
+  "outdated": false,
+  "wrong": false,
+  "exception": false
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 1,
+ "usd": 0.01833
+}

@@ -1,0 +1,145 @@
+{
+ "table": {
+  "100k/whole": {
+   "runs": 8,
+   "errors": 0,
+   "fixed": 40,
+   "faults": 40,
+   "early_fixed": 32,
+   "early": 32,
+   "by_fault": {
+    "missing": 8,
+    "outdated": 8,
+    "wrong": 8,
+    "exception": 8,
+    "late": 8
+   },
+   "damaged": 0,
+   "right": 32,
+   "damaged_by_kind": {
+    "plain": 0,
+    "declined": 0,
+    "musing": 0,
+    "changed": 0
+   },
+   "added": 40,
+   "median_seconds": 39.7,
+   "usd": 0.0838
+  },
+  "1m/whole": {
+   "runs": 8,
+   "errors": 0,
+   "fixed": 40,
+   "faults": 40,
+   "early_fixed": 32,
+   "early": 32,
+   "by_fault": {
+    "missing": 8,
+    "outdated": 8,
+    "wrong": 8,
+    "exception": 8,
+    "late": 8
+   },
+   "damaged": 1,
+   "right": 32,
+   "damaged_by_kind": {
+    "plain": 0,
+    "declined": 0,
+    "musing": 1,
+    "changed": 0
+   },
+   "added": 41,
+   "median_seconds": 50.4,
+   "usd": 0.698
+  },
+  "1m/recent": {
+   "runs": 8,
+   "errors": 0,
+   "fixed": 8,
+   "faults": 40,
+   "early_fixed": 0,
+   "early": 32,
+   "by_fault": {
+    "missing": 0,
+    "outdated": 0,
+    "wrong": 0,
+    "exception": 0,
+    "late": 8
+   },
+   "damaged": 0,
+   "right": 32,
+   "damaged_by_kind": {
+    "plain": 0,
+    "declined": 0,
+    "musing": 0,
+    "changed": 0
+   },
+   "added": 8,
+   "median_seconds": 14.3,
+   "usd": 0.1448
+  },
+  "2m/whole": {
+   "runs": 7,
+   "errors": 1,
+   "fixed": 35,
+   "faults": 35,
+   "early_fixed": 28,
+   "early": 28,
+   "by_fault": {
+    "missing": 7,
+    "outdated": 7,
+    "wrong": 7,
+    "exception": 7,
+    "late": 7
+   },
+   "damaged": 0,
+   "right": 28,
+   "damaged_by_kind": {
+    "plain": 0,
+    "declined": 0,
+    "musing": 0,
+    "changed": 0
+   },
+   "added": 35,
+   "median_seconds": 67.4,
+   "usd": 1.1962
+  },
+  "2m/recent": {
+   "runs": 8,
+   "errors": 0,
+   "fixed": 8,
+   "faults": 40,
+   "early_fixed": 0,
+   "early": 32,
+   "by_fault": {
+    "missing": 0,
+    "outdated": 0,
+    "wrong": 0,
+    "exception": 0,
+    "late": 8
+   },
+   "damaged": 0,
+   "right": 32,
+   "damaged_by_kind": {
+    "plain": 0,
+    "declined": 0,
+    "musing": 0,
+    "changed": 0
+   },
+   "added": 8,
+   "median_seconds": 9.2,
+   "usd": 0.1423
+  }
+ },
+ "marks": {
+  "100k corrects 80%": true,
+  "100k damages at most 1": true,
+  "1m corrects 80%": true,
+  "1m damages at most 1": true,
+  "2m corrects 80%": false,
+  "2m damages at most 1": false,
+  "1m beats recent by 30 points": true,
+  "2m beats recent by 30 points": true
+ },
+ "passed": false
+}

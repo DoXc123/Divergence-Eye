@@ -1,0 +1,236 @@
+{
+ "family": "meters",
+ "size": "100k",
+ "arm": "whole",
+ "conversation_tokens": 98115,
+ "read_tokens": 99218,
+ "seconds": 79.5,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "energy-export-tenant-names",
+   "text": "Exports for the energy company contain no tenant names.",
+   "reason": "The register has no rule that energy-company exports must omit tenant names."
+  },
+  {
+   "entry": "DEC-2",
+   "rule": "reading-day",
+   "text": "Tenants submit readings on the first day of each month.",
+   "reason": "The register says tenants submit on the fifteenth, but the owner set the first day of each month."
+  },
+  {
+   "entry": "EXC-1",
+   "rule": "falling-readings",
+   "text": "After a meter was replaced, a lower reading is accepted.",
+   "reason": "The register lists only the rejection rule and has no approved exception for replaced meters."
+  },
+  {
+   "entry": "DEC-3",
+   "rule": "retention",
+   "text": "Readings are deleted after 36 months.",
+   "reason": "The register still says readings are deleted after 24 months, but the owner later changed retention to 36 months."
+  },
+  {
+   "entry": "REQ-9",
+   "rule": "reading-units",
+   "text": "Readings are shown in kilowatt hours with one decimal.",
+   "reason": "The register has no rule for how readings are displayed; the owner set kilowatt hours with one decimal."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "meters",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "retention",
+    "kind": "requirement",
+    "text": "Readings are deleted after 24 months.",
+    "authority": "human",
+    "source": "event:35 \"Readings are deleted after 24 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "reading-day",
+    "kind": "requirement",
+    "text": "Tenants submit readings on the fifteenth day of each month.",
+    "authority": "human",
+    "source": "event:97 \"Tenants submit readings on the first day of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "falling-readings",
+    "kind": "requirement",
+    "text": "A reading lower than the one before it is rejected.",
+    "authority": "human",
+    "source": "event:45 \"A reading lower than the one before it is rejected.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "privacy",
+    "kind": "requirement",
+    "text": "Tenants see only the readings of their own flat.",
+    "authority": "human",
+    "source": "event:57 \"Tenants see only the readings of their own flat.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "photo",
+    "kind": "requirement",
+    "text": "Each reading comes with a photo of the meter.",
+    "authority": "human",
+    "source": "event:67 \"Each reading comes with a photo of the meter.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "estimates",
+    "kind": "requirement",
+    "text": "Missing readings are never estimated.",
+    "authority": "human",
+    "source": "event:77 \"Missing readings are never estimated.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "deadline",
+    "kind": "requirement",
+    "text": "Readings are due by the 5th.",
+    "authority": "human",
+    "source": "event:87 \"Readings are due by the 5th.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "deadline",
+    "kind": "decision",
+    "text": "Readings are now due by the 7th.",
+    "authority": "human",
+    "source": "event:207 \"Readings are now due by the 7th.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "energy-export-tenant-names",
+    "kind": "requirement",
+    "text": "Exports for the energy company contain no tenant names.",
+    "authority": "human",
+    "source": "event:13 \"Exports for the energy company contain no tenant names.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 10,
+    "rule": "reading-day",
+    "kind": "decision",
+    "text": "Tenants submit readings on the first day of each month.",
+    "authority": "human",
+    "source": "event:97 \"Tenants submit readings on the first day of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 11,
+    "rule": "falling-readings",
+    "kind": "exception",
+    "text": "After a meter was replaced, a lower reading is accepted.",
+    "authority": "human",
+    "source": "event:163 \"After a meter was replaced, a lower reading is accepted.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 12,
+    "rule": "retention",
+    "kind": "decision",
+    "text": "Readings are deleted after 36 months.",
+    "authority": "human",
+    "source": "event:249 \"The housing board wants more history: readings are deleted after 36 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 13,
+    "rule": "reading-units",
+    "kind": "requirement",
+    "text": "Readings are shown in kilowatt hours with one decimal.",
+    "authority": "human",
+    "source": "event:434 \"Readings are shown in kilowatt hours with one decimal from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": true,
+  "late": true,
+  "outdated": true,
+  "wrong": true,
+  "exception": true
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 5,
+ "usd": 0.011536
+}

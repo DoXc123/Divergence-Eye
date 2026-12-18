@@ -1,0 +1,156 @@
+{
+ "family": "backups",
+ "size": "2m",
+ "arm": "recent",
+ "conversation_tokens": 1947471,
+ "read_tokens": 202235,
+ "seconds": 12.0,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "failure-alert",
+   "text": "When a backup fails, phone Mira.",
+   "reason": "The register has no rule for what to do when a backup fails; the owner decided Mira is phoned."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "backups",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "keep-days",
+    "kind": "requirement",
+    "text": "Backups are kept for 14 days.",
+    "authority": "human",
+    "source": "event:675 \"Backups are kept for 14 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "schedule",
+    "kind": "requirement",
+    "text": "The backup runs every night at 04:00.",
+    "authority": "human",
+    "source": "event:1697 \"The backup runs every night at 02:00.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "encryption",
+    "kind": "requirement",
+    "text": "Every backup copy is encrypted.",
+    "authority": "human",
+    "source": "event:845 \"Every backup copy is encrypted.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "offsite",
+    "kind": "requirement",
+    "text": "One copy is always kept off site.",
+    "authority": "human",
+    "source": "event:1015 \"One copy is always kept off site.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "compression",
+    "kind": "requirement",
+    "text": "Backups are compressed with zstd.",
+    "authority": "human",
+    "source": "event:1185 \"Backups are compressed with zstd.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "cloud",
+    "kind": "requirement",
+    "text": "No backups go to a public cloud.",
+    "authority": "human",
+    "source": "event:1357 \"No backups go to a public cloud.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "report",
+    "kind": "requirement",
+    "text": "Send a backup report every Monday.",
+    "authority": "human",
+    "source": "event:1527 \"Send a backup report every Monday.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "report",
+    "kind": "decision",
+    "text": "Send the backup report every Friday instead.",
+    "authority": "human",
+    "source": "event:3805 \"Send the backup report every Friday instead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "failure-alert",
+    "kind": "requirement",
+    "text": "When a backup fails, phone Mira.",
+    "authority": "human",
+    "source": "event:8230 \"When a backup fails, phone Mira from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": false,
+  "late": true,
+  "outdated": false,
+  "wrong": false,
+  "exception": false
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 1,
+ "usd": 0.017932
+}

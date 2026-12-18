@@ -1,6 +1,6 @@
 # STATE — Divergence-Eye
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-17 · main
+**Updated:** 2026-12-18 · big-register-check
 
 ## Now
 The 17 December audit ([docs/audit-2026-12-17/](docs/audit-2026-12-17/README.md)) found four Critical faults in the
@@ -30,13 +30,25 @@ watched, worktrees share one lease list, finished OpenCode edits are recognised,
 reviews that never get an answer stop after three tries, the saved replays run again, `git clean -fdx` no longer
 deletes Eye's records, and the cockpit no longer scrolls sideways on a phone (GitHub's checks failed on that).
 
+Built on 18 December (`big-register-check`): a whole-record register check that reads the full recorded conversation,
+proposes register corrections for approval, and runs after 8 handoffs, 30 owner messages or on request. The cockpit
+and terminal show what is live. A trial of big against small readers creating and updating registers is running
+([evidence](research/evidence/register-lifecycle-2026-12-18/README.md)).
+
+**Do not cite** the void runs. The first lifecycle run (`~/eye-live/lifecycle`, outside the repo) blocked every reader
+from reverting to a value only an early owner message states, and about one answer in ten hit its output limit. Its
+numbers, such as 95% against 88% at 300k and 90% against 89% at 1M, mean nothing. The register check trial's comparison
+with a last-200k reader was built to lose and says nothing about big against small.
+
 A supervised build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-RUN.md) and is not built. The showcase
 plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 3 passed, test 2 missed.
 
 ## Next
-1. Land `stronger-claims`, then `cockpit-opencode-client`, which is rebased and passes the full suite.
-2. Prose review: fewer false alarms still. Write new fresh edits for the next try, since these 60 are now seen.
-3. OpenCode: capture the end of a one-shot turn (KI-003), then one live session that receives a warning (KI-015).
+1. Land `stronger-claims`, then `cockpit-opencode-client`, then `big-register-check`. Waiting for the owner's yes.
+2. Finish the lifecycle trial (`~/eye-live/lifecycle2`), then write its evidence. Fix after it: a register text such
+   as "unclear" replaced a rule, because host checks accept placeholder text.
+3. Prose review: fewer false alarms still. Write new fresh edits for the next try, since these 60 are now seen.
+4. OpenCode: capture the end of a one-shot turn (KI-003), then one live session that receives a warning (KI-015).
 
 Later and not approved: showcase tests 3 to 6, a native-client trial on harder cases, the five-user exercise, and the
 Track B replay and isolation work.
@@ -56,6 +68,8 @@ Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose
   the live review switch.
 - `cockpit-opencode-client`: `eye open`, plugin settings for a shared OpenCode server, and dismissing review notes.
   Rebased onto `main` and reviewed. The original commit is tagged `backup/cockpit-opencode-2026-12-17`.
+- `big-register-check`: the whole-record register check, the live coverage panel and both register trials. Built on
+  `cockpit-opencode-client`.
 - `relay-plan-audit-brief`: one old brief, not merged.
 - `eye-field.service` and `eye-campaign.service` are inactive. `.eye/field-v1` holds the field run, which may resume
   until 2026-12-18T04:37:29Z.

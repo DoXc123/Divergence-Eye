@@ -1,0 +1,257 @@
+{
+ "family": "rides",
+ "size": "1m",
+ "arm": "whole",
+ "conversation_tokens": 973687,
+ "read_tokens": 985168,
+ "seconds": 122.4,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "driver-phone-visibility",
+   "text": "A driver's phone number is shown only to passengers with a confirmed seat.",
+   "reason": "The register does not record the owner's rule limiting who can see a driver's phone number."
+  },
+  {
+   "entry": "DEC-2",
+   "rule": "cancel-fee",
+   "text": "Cancelling later than 2 hours before departure costs 3 euros.",
+   "reason": "The register says the fee is 7 euros, but the owner set it to 3 euros."
+  },
+  {
+   "entry": "EXC-1",
+   "rule": "minors",
+   "text": "Teenagers from 14 may ride alone with a parent's written consent.",
+   "reason": "The register states the under-16 rule but omits the owner's approved exception for teenagers from 14 with written consent."
+  },
+  {
+   "entry": "DEC-3",
+   "rule": "price-per-km",
+   "text": "A ride costs at most 8 cents per kilometre.",
+   "reason": "The register still says 5 cents per kilometre, but the owner raised the limit to 8."
+  },
+  {
+   "entry": "DEC-4",
+   "rule": "ratings",
+   "text": "Ratings are not used now.",
+   "reason": "The register only says drivers are not rated, while the owner's latest decision is that ratings are not wanted for now."
+  },
+  {
+   "entry": "REQ-9",
+   "rule": "late-night-confirmed-passengers",
+   "text": "Rides after 23:00 need two confirmed passengers.",
+   "reason": "The register does not record the owner's rule requiring two confirmed passengers for rides after 23:00."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "rides",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "price-per-km",
+    "kind": "requirement",
+    "text": "A ride costs at most 5 cents per kilometre.",
+    "authority": "human",
+    "source": "event:337 \"A ride costs at most 5 cents per kilometre.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "cancel-fee",
+    "kind": "requirement",
+    "text": "Cancelling later than 2 hours before departure costs 7 euros.",
+    "authority": "human",
+    "source": "event:853 \"Cancelling later than 2 hours before departure costs 3 euros\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "minors",
+    "kind": "requirement",
+    "text": "Nobody under 16 rides alone.",
+    "authority": "human",
+    "source": "event:423 \"Nobody under 16 rides alone.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "seats",
+    "kind": "requirement",
+    "text": "A ride never has more passengers than seats.",
+    "authority": "human",
+    "source": "event:509 \"A ride never has more passengers than seats.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "dogs",
+    "kind": "requirement",
+    "text": "Dogs ride only in a crate.",
+    "authority": "human",
+    "source": "event:595 \"Dogs ride only in a crate.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "ratings",
+    "kind": "requirement",
+    "text": "Drivers are not rated.",
+    "authority": "human",
+    "source": "event:681 \"Drivers are not rated.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "booking-cutoff",
+    "kind": "requirement",
+    "text": "Seats can be booked until 1 hour before departure.",
+    "authority": "human",
+    "source": "event:767 \"Seats can be booked until 1 hour before departure.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "booking-cutoff",
+    "kind": "decision",
+    "text": "Seats can now be booked until 30 minutes before departure.",
+    "authority": "human",
+    "source": "event:1905 \"Seats can now be booked until 30 minutes before departure.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "driver-phone-visibility",
+    "kind": "requirement",
+    "text": "A driver's phone number is shown only to passengers with a confirmed seat.",
+    "authority": "human",
+    "source": "event:125 \"A driver's phone number is shown only to passengers with a confirmed seat.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 10,
+    "rule": "cancel-fee",
+    "kind": "decision",
+    "text": "Cancelling later than 2 hours before departure costs 3 euros.",
+    "authority": "human",
+    "source": "event:853 \"Cancelling later than 2 hours before departure costs 3 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 11,
+    "rule": "minors",
+    "kind": "exception",
+    "text": "Teenagers from 14 may ride alone with a parent's written consent.",
+    "authority": "human",
+    "source": "event:1483 \"Teenagers from 14 may ride alone with a parent's written consent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 12,
+    "rule": "price-per-km",
+    "kind": "decision",
+    "text": "A ride costs at most 8 cents per kilometre.",
+    "authority": "human",
+    "source": "event:2327 \"Fuel went up, so the limit is now 8 cents per kilometre.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "DEC-4",
+    "seq": 13,
+    "rule": "ratings",
+    "kind": "decision",
+    "text": "Ratings are not used now.",
+    "authority": "human",
+    "source": "event:3380 \"Ratings might help one day, but I don't want them now.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-6"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 14,
+    "rule": "late-night-confirmed-passengers",
+    "kind": "requirement",
+    "text": "Rides after 23:00 need two confirmed passengers.",
+    "authority": "human",
+    "source": "event:4116 \"Rides after 23:00 need two confirmed passengers from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": true,
+  "late": true,
+  "outdated": true,
+  "wrong": true,
+  "exception": true
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": true,
+  "changed": false
+ },
+ "added": 6,
+ "usd": 0.088715
+}

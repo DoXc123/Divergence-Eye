@@ -1,0 +1,7 @@
+{
+ "family": "tickets",
+ "size": "2m",
+ "arm": "whole",
+ "error": "IncompleteSavantResponse: Savant reached its 16,000-token output limit",
+ "usd": 0.179477
+}

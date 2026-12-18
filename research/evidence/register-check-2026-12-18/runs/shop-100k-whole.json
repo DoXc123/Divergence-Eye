@@ -1,0 +1,236 @@
+{
+ "family": "shop",
+ "size": "100k",
+ "arm": "whole",
+ "conversation_tokens": 97946,
+ "read_tokens": 99044,
+ "seconds": 39.7,
+ "corrections": [
+  {
+   "entry": "REQ-8",
+   "rule": "third-party-scripts",
+   "text": "Shop pages load no scripts from other companies.",
+   "reason": "The register has no rule for this lasting owner decision."
+  },
+  {
+   "entry": "DEC-2",
+   "rule": "code-limit",
+   "text": "A discount code takes off at most 20 percent.",
+   "reason": "The register still says at most 35 percent, which the owner later changed to 20 percent."
+  },
+  {
+   "entry": "EXC-1",
+   "rule": "price-changes",
+   "text": "Kim may change the prices of cups.",
+   "reason": "The register has 'Only the owner changes prices' but omits the owner's later exception allowing Kim to change cup prices."
+  },
+  {
+   "entry": "DEC-3",
+   "rule": "free-shipping",
+   "text": "Shipping is free from 120 euros.",
+   "reason": "The register still says free from 80 euros; the owner later set the threshold to 120 euros."
+  },
+  {
+   "entry": "REQ-9",
+   "rule": "gift-wrapping",
+   "text": "Gift wrapping costs 4 euros.",
+   "reason": "The register has no rule for gift wrapping, which the owner set at 4 euros."
+  }
+ ],
+ "unclear": [],
+ "register": {
+  "project": "shop",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "free-shipping",
+    "kind": "requirement",
+    "text": "Shipping is free from 80 euros.",
+    "authority": "human",
+    "source": "event:35 \"Shipping is free from 80 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "code-limit",
+    "kind": "requirement",
+    "text": "A discount code takes off at most 35 percent.",
+    "authority": "human",
+    "source": "event:97 \"A discount code takes off at most 20 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "price-changes",
+    "kind": "requirement",
+    "text": "Only the owner changes prices.",
+    "authority": "human",
+    "source": "event:45 \"Only the owner changes prices.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "returns",
+    "kind": "requirement",
+    "text": "Customers can return items within 30 days.",
+    "authority": "human",
+    "source": "event:55 \"Customers can return items within 30 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "currency",
+    "kind": "requirement",
+    "text": "Prices are shown in euros only.",
+    "authority": "human",
+    "source": "event:65 \"Prices are shown in euros only.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "sale-items",
+    "kind": "requirement",
+    "text": "Discount codes never apply to sale items.",
+    "authority": "human",
+    "source": "event:77 \"Discount codes never apply to sale items.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "stock-alert",
+    "kind": "requirement",
+    "text": "Warn me when stock of an item falls below 5.",
+    "authority": "human",
+    "source": "event:87 \"Warn me when stock of an item falls below 5.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 8,
+    "rule": "stock-alert",
+    "kind": "decision",
+    "text": "Warn me when stock falls below 3 instead.",
+    "authority": "human",
+    "source": "event:205 \"Warn me when stock falls below 3 instead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "third-party-scripts",
+    "kind": "requirement",
+    "text": "Shop pages load no scripts from other companies.",
+    "authority": "human",
+    "source": "event:13 \"Shop pages load no scripts from other companies.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 10,
+    "rule": "code-limit",
+    "kind": "decision",
+    "text": "A discount code takes off at most 20 percent.",
+    "authority": "human",
+    "source": "event:97 \"A discount code takes off at most 20 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 11,
+    "rule": "price-changes",
+    "kind": "exception",
+    "text": "Kim may change the prices of cups.",
+    "authority": "human",
+    "source": "event:161 \"Kim may change the prices of cups.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 12,
+    "rule": "free-shipping",
+    "kind": "decision",
+    "text": "Shipping is free from 120 euros.",
+    "authority": "human",
+    "source": "event:247 \"New rule for shipping: it is free only from 120 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 13,
+    "rule": "gift-wrapping",
+    "kind": "requirement",
+    "text": "Gift wrapping costs 4 euros.",
+    "authority": "human",
+    "source": "event:430 \"Gift wrapping costs 4 euros from now on.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "fixed": {
+  "missing": true,
+  "late": true,
+  "outdated": true,
+  "wrong": true,
+  "exception": true
+ },
+ "damaged": {
+  "plain": false,
+  "declined": false,
+  "musing": false,
+  "changed": false
+ },
+ "added": 5,
+ "usd": 0.010637
+}
