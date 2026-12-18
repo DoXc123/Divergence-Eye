@@ -218,7 +218,7 @@ def coverage(status, plan=None):
     else:
         row("drift", "Drift", False, "Off: needs Savant review")
     row("rules", "Rule breaking", protect,
-        f"{len(protect)} protected path(s) are read-only for the agent" if protect
+        f"Watching {len(protect)} protected path(s). See launch notes for read-only locks" if protect
         else "Off: no protected files. Add them under Protect")
     row("errors", "Errors", settings.get("auto_check"),
         "The approved checks run on every changed handoff" if settings.get("auto_check")
@@ -236,6 +236,7 @@ def coverage(status, plan=None):
         when = (f"last run {last['at'][:16].replace('T', ' ')} UTC found {last['corrections']} difference(s)"
                 if last else "not run yet")
         nxt = ("running now" if big.get("running") else f"queued ({big['queued']})" if big.get("queued") else
+               f"paused ({big['error']})" if big.get("error") else
                f"next after {big.get('handoffs_left')} handoff(s) or {big.get('messages_left')} owner message(s), "
                f"about ${big.get('estimate_usd', 0):.2f} for {big.get('tokens', 0):,} tokens")
         drift = big.get("drift") or {}
@@ -299,6 +300,7 @@ class Supervisor:
         self.drift_boundary = {}
         self.drift_messages = []
         self.register_flight = None
+        self.register_stop = threading.Event()
         self.register_messages = Queue()
         self.register_count = (0.0, 0, 0)  # When owner messages were last counted, how many are new, their tokens.
         self.messages = Queue()
@@ -456,7 +458,7 @@ class Supervisor:
             return None
         self.request = request["id"]
         if request.get("register"):
-            if not self.register_client:
+            if not self.register_client or not self.review_history:
                 return None
             return self.enqueue_register(plan_hash, "owner request")
         job = (self.enqueue_audit(plan_hash, "owner requested audit", request=self.request, plan=plan)
@@ -559,6 +561,8 @@ class Supervisor:
     def register_due(self, plan_hash):
         if not self.register_client or not self.review_history or self.register_flight:
             return
+        if self.register_state.get("paused_revision") == plan_hash:
+            return  # A manual request can retry without spending on every poll.
         if any(job["kind"] == "register" and job["state"] in ("pending", "interrupted") for job in self.jobs):
             return
         report = register_drift.report(self.overview)
@@ -583,7 +587,7 @@ class Supervisor:
             self.enqueue_register(plan_hash, f"{new} new owner messages")
 
     def start_register(self, plan_hash):
-        if not self.register_client or not self.review_history or self.register_flight or time.monotonic() < self.retry_after:
+        if not self.register_client or not self.review_history or self.register_flight:
             return
         job = self.next_job("register")
         if job is None:
@@ -597,11 +601,13 @@ class Supervisor:
         self.register_flight = (job, plan_hash, self.handoff_total(), time.monotonic(),
                                 dict(self.drift_boundary, reviews=self.overview.get("reviews", 0)))
         root, client, scope = self.root, self.register_client, list(self.allowed)
+        stop = self.register_stop = threading.Event()
 
         def work():
             try:
                 with mission.project(root) as session:
-                    result = register_check.check(session, client, scope, trigger=job["reason"])
+                    result = register_check.check(session, client, scope, trigger=job["reason"],
+                                                  stop=stop, expected_revision=plan_hash)
                     changes = job.get("overview", {}).get("corrections")
                     if result.get("proposal") and changes:
                         try:
@@ -631,10 +637,13 @@ class Supervisor:
         job, revision, handoffs, started, boundary = self.register_flight
         self.register_flight = None
         elapsed = round(time.monotonic() - started, 3)
+        if revision != plan_hash or self.register_stop.is_set():
+            self.transition(job, "superseded", detail="Plan or review settings changed")
+            return
         if not ok:
-            self.transition(job, "unanswered" if "allowance" in result.lower() else "interrupted", detail=result)
-            self.retry_after = time.monotonic() + 30
-            self.register_state = dict(self.register_state, error=result, error_at=mission.now())
+            self.transition(job, "unanswered", detail=result)
+            self.register_state = dict(self.register_state, error=result, error_at=mission.now(),
+                                       paused_revision=revision)
             project_measure.record(self.folder, "register_check", revision=revision, job=job["id"],
                                    outcome="unavailable", seconds=elapsed)
             return
@@ -730,6 +739,9 @@ class Supervisor:
             except (OSError, ValueError) as error:
                 self.settings_error = str(error)
         if self.client is not client or self.allowed != settings["share"] or self.review_history != settings["review_history"]:
+            if self.register_flight:
+                self.register_stop.set()
+            self.drift_key = None
             if self.flight:
                 self.review_stop.set()
             if self.audit_flight:
@@ -1208,7 +1220,8 @@ class Supervisor:
         self.finish_checks()
         events = journal_events(self.folder / "watch.sqlite", self.cursor)
         with mission.project(self.root) as project:
-            project.observed_files = self.files or {}
+            previous_files = self.files or {}
+            project.observed_files = previous_files
             state = project.snapshot()
             plan = project.plan()
             receipts = project.verification_receipts(state["version"])
@@ -1222,8 +1235,9 @@ class Supervisor:
             if self.flight:
                 self.review_stop.set()
             self.review_message = "Local monitoring only"
-        files = (project.observed_files if any(item.get("commands") for item in plan["milestones"])
-                 else project_files.snapshot(self.root, self.files or {}))
+        # A plan can skip workspace fingerprints for receipts. Monitoring still needs a fresh snapshot.
+        files = (project_files.snapshot(self.root, previous_files) if project.observed_files is previous_files
+                 else project.observed_files)
         new = project_files.changes(self.files, files) if self.files is not None else {}
         self.files = files
         hidden = project_files.ignored(self.root, self.protected, (self.hidden or {}).get("files", {}))
@@ -1297,6 +1311,12 @@ class Supervisor:
             if job["revision"] != plan_hash and job["state"] in ("pending", "interrupted"):
                 self.transition(job, "superseded", detail="Approved plan changed")
         if self.revision and self.revision != plan_hash:
+            # The old plan's findings and corrections cannot justify a paid check on the new plan.
+            self.register_stop.set()
+            self.overview = {}
+            self.register_state["overview"] = self.overview
+            for key in ("error", "error_at", "paused_revision", "unclear"):
+                self.register_state.pop(key, None)
             self.enqueue("review", plan_hash, "approved plan changed")
             self.retry_after = 0
         self.revision = plan_hash
@@ -1449,11 +1469,15 @@ class Supervisor:
             while self.scan(draining=True) == 2000:
                 pass
             deadline = time.monotonic() + SHUTDOWN_SECONDS
-            while (self.flight or self.check_process) and time.monotonic() < deadline:
+            while (self.flight or self.register_flight or self.check_process) and time.monotonic() < deadline:
                 time.sleep(0.1)
                 self.scan(draining=True, start_jobs=False)
         finally:
             self.review_stop.set()
+            self.register_stop.set()
+            if self.register_flight:
+                self.transition(self.register_flight[0], "interrupted", detail="Supervisor shut down during check")
+                self.register_flight = None
             if self.live:
                 self.live.stop.set()
             interrupted = self.flight is not None

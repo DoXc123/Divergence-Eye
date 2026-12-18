@@ -142,7 +142,7 @@ class WatchPluginsTest(unittest.TestCase):
         plugin.parent.mkdir(parents=True)
         shutil.copy(ROOT / "plugins/opencode/divergence-eye.js", plugin)
         (self.workspace / ".eye").mkdir()
-        (self.workspace / ".eye/status.json").write_text(json.dumps(dict(health="Watching", heartbeat=heartbeat)))
+        (self.workspace / ".eye/status.json").write_text(json.dumps(dict(client="opencode", health="Watching", heartbeat=heartbeat)))
         captured = ""
         with tempfile.TemporaryDirectory() as folder:
             python = sys.executable
@@ -154,7 +154,7 @@ class WatchPluginsTest(unittest.TestCase):
                 Path(python).chmod(0o700)
                 log = Path(folder) / "captures.jsonl"
                 env["OPENCODE_CAPTURE_LOG"] = str(log)
-            plugin.with_name("divergence-eye.json").write_text(json.dumps(dict(
+            (self.workspace / ".eye/opencode.json").write_text(json.dumps(dict(
                 workspace=str(self.workspace), state=str(self.db), repo=str(ROOT), python=python)))
             harness = Path(folder) / "opencode-plugin.mjs"
             harness.write_text(OPENCODE_PLUGIN_HARNESS)
@@ -188,7 +188,7 @@ class WatchPluginsTest(unittest.TestCase):
         plugin.parent.mkdir(parents=True)
         shutil.copy(ROOT / "plugins/opencode/divergence-eye.js", plugin)
         (self.workspace / ".eye").mkdir()
-        (self.workspace / ".eye/status.json").write_text(json.dumps(dict(health="Watching", heartbeat=time.time())))
+        (self.workspace / ".eye/status.json").write_text(json.dumps(dict(client="opencode", health="Watching", heartbeat=time.time())))
         harness = self.workspace / "steer.mjs"
         harness.write_text(OPENCODE_PLUGIN_HARNESS.replace("prompt: async () => {},",
                                                            "prompt: async (sent) => console.log(`SENT ${sent.text}`),")
@@ -208,7 +208,7 @@ esac
         env = {name: value for name, value in os.environ.items() if not name.startswith("DIVERGENCE_EYE_")}
         for steer in (True, False):
             log.write_text("")
-            plugin.with_name("divergence-eye.json").write_text(json.dumps(dict(
+            (self.workspace / ".eye/opencode.json").write_text(json.dumps(dict(
                 workspace=str(self.workspace), state=str(self.db), repo=str(ROOT), python=str(fake), steer=steer)))
             result = subprocess.run(["node", str(harness), str(plugin), str(self.workspace)], env=env,
                                     capture_output=True, text=True, timeout=30)

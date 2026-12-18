@@ -104,22 +104,28 @@ def correct(records, messages, client, *, files=(), vision="", reserve=None, set
     return grown, made, unclear
 
 
-def check(session, client, scope, *, tokens=TOKENS, trigger="owner request"):
+def check(session, client, scope, *, tokens=TOKENS, trigger="owner request", stop=None, expected_revision=None):
     """Read the whole shared conversation, correct the register, and freeze the result for the owner."""
     from . import project_files
 
     started = time.monotonic()
     root, plan = session.root, session.plan()
     revision = mission.digest(plan)
+    if expected_revision is not None and revision != expected_revision:
+        raise ValueError("The plan changed before the register check")
     _, pending = register_build.progress(session)
     messages, withheld, through = register_build.conversation(root, scope)
     chosen, left_out, used = fit(messages, tokens)
+    if used > tokens:
+        raise ValueError("Owner messages alone exceed the register check limit. Use the rolling register build.")
     base = register_build.project_amendment.load(session, pending) if pending else plan
     records = register_build.seed(base, root.name)
     files = sorted(path for path in project_files.snapshot(root, {}) if project_files.shareable(path, scope))
-    reserve, settle = project_review.meter(root, revision, client, stage="register_check")
+    reserve, settle = project_review.meter(root, revision, client, stage="register_check", stop=stop)
     grown, made, unclear = correct(records, chosen, client, files=files, vision=plan["vision"],
                                    reserve=reserve, settle=settle)
+    if stop is not None and stop.is_set():
+        raise ValueError("Register check interrupted")
     if mission.digest(session.plan()) != revision:
         raise ValueError("The plan changed while the conversation was read. Check the register again")
     origin = (f"Whole-record check ({trigger}) read {sum(row['who'] == 'owner' for row in chosen)} owner messages, "

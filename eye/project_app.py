@@ -342,11 +342,10 @@ def opencode_setup(root, steer=False):
         target.write_text(text, encoding="utf-8")
     # A shared OpenCode server may predate this launch, so it cannot receive the
     # cockpit environment. The plugin reads these paths from its own folder.
-    project_watch.save_json(target.with_name("divergence-eye.json"), dict(
+    project_watch.save_json(root / ".eye/opencode.json", dict(
         workspace=str(root), state=str(root / ".eye/watch.sqlite"),
         repo=str(mission.ROOT), python=sys.executable, steer=steer))
-    for name in ("divergence-eye.js", "divergence-eye.json"):
-        project_files.exclude_local(root, f"/.opencode/plugins/{name}")
+    project_files.exclude_local(root, "/.opencode/plugins/divergence-eye.js")
 
 
 def client_command(client, executable, begin):
@@ -476,8 +475,8 @@ def run_client(root, args, supervisor, executable):
         stop.set()
         watcher.join()
         supervisor.close()
-        if args.client == "opencode":
-            (root / ".opencode/plugins/divergence-eye.json").unlink(missing_ok=True)
+        if args.client == "opencode" and not args.monitor_only:
+            (root / ".eye/opencode.json").unlink(missing_ok=True)
 
 
 def choose_client(root, requested):

@@ -1173,7 +1173,11 @@ class ProjectAppTest(unittest.TestCase):
                         policy=dict(project.plan()["policy"], workspace_check=False))
             project.approve(plan, mission.digest(plan))
             self.assertTrue(project.check("export")[0])
+            monitor = project_watch.Supervisor(self.root, protected=["another.js"])
+            monitor.scan()
             (self.root / "another.js").write_text("export const other = 1;\n", encoding="utf-8")
+            monitor.scan()
+            self.assertEqual(monitor.latest["findings"][0]["path"], "another.js")
             self.assertEqual(mission.task(project.snapshot(), "export")["status"], "verified")
             with self.assertRaisesRegex(ValueError, "workspace_check"):
                 plan = dict(plan, version=3, policy=dict(plan["policy"], workspace_check="no"))
@@ -1340,17 +1344,20 @@ class ProjectAppTest(unittest.TestCase):
             board.browse("bad\x00path")
 
     def test_opencode_setup_installs_its_plugin_outside_git(self):
-        project_app.opencode_setup(self.root)
         target = self.root / ".opencode/plugins/divergence-eye.js"
+        target.parent.mkdir(parents=True)
+        existing = target.with_name("divergence-eye.json")
+        existing.write_text("owner settings")
+        project_app.opencode_setup(self.root)
+        self.assertEqual(existing.read_text(), "owner settings")
         source = mission.ROOT / "plugins/opencode/divergence-eye.js"
         self.assertEqual(target.read_text(encoding="utf-8"), source.read_text(encoding="utf-8"))
-        settings = json.loads(target.with_name("divergence-eye.json").read_text(encoding="utf-8"))
+        settings = json.loads((self.folder / "opencode.json").read_text(encoding="utf-8"))
         self.assertEqual(settings, dict(workspace=str(self.root), state=str(self.root / ".eye/watch.sqlite"),
                                         repo=str(mission.ROOT), python=sys.executable, steer=False))
         project_app.opencode_setup(self.root)
         exclude = (self.root / ".git/info/exclude").read_text(encoding="utf-8").splitlines()
-        for name in ("divergence-eye.js", "divergence-eye.json"):
-            self.assertEqual(exclude.count(f"/.opencode/plugins/{name}"), 1)
+        self.assertEqual(exclude.count("/.opencode/plugins/divergence-eye.js"), 1)
         self.assertEqual(project_app.client_command("opencode", "/bin/opencode", True), ["/bin/opencode"])
 
     def test_setup_without_planning_service_saves_an_approved_check(self):

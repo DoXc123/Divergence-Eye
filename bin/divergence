@@ -2,4 +2,4 @@
 # Front door: choose a project and coding assistant, then supervise with the cockpit.
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-exec "$here/eye" open "$@"
+exec sh "$here/eye" open "$@"

@@ -1,8 +1,8 @@
 # Divergence-Eye for OpenCode
 
-The cockpit writes `divergence-eye.js` to your project's `.opencode/plugins/` folder when it starts an OpenCode session. OpenCode loads it automatically, and the file stays out of Git through `.git/info/exclude`. A `divergence-eye.json` beside it records the workspace, watch journal, this checkout and the collector interpreter.
+The cockpit writes `divergence-eye.js` to your project's `.opencode/plugins/` folder when it starts an OpenCode session. OpenCode loads it automatically, and the file stays out of Git through `.git/info/exclude`. The session file `.eye/opencode.json` records the workspace, watch journal, this checkout and the collector interpreter.
 
-The plugin activates from the launcher environment when it is present. Otherwise it reads that JSON file and records only while the project's supervisor is live (`.eye/status.json` says `Watching` with a fresh heartbeat). This keeps a shared OpenCode server, which may have started before the cockpit, able to capture the supervised session. The settings it uses are:
+The plugin activates from the launcher environment when it is present. Otherwise it reads that JSON file and records only while the project's OpenCode supervisor is live (`.eye/status.json` says `Watching` with a fresh heartbeat). This keeps a shared OpenCode server, which may have started before the cockpit, able to capture the supervised session. The settings it uses are:
 
 - `workspace`: the project being supervised.
 - `state`: its private watch journal.

@@ -391,4 +391,3 @@ def freeze(session, plan, records, grown, unclear, *, pending=None, withheld=0, 
     result.update(proposal=key, path=str(path), changes=mission_control.render_changes(
         mission_control.diff(session, proposal)))
     return result
-

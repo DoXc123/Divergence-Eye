@@ -1,5 +1,6 @@
 """Owner messages and published review evidence can schedule, never approve, a register check."""
 import json
+import threading
 import time
 import unittest
 from unittest.mock import patch
@@ -153,6 +154,61 @@ class Supervision(Base):
         monitor.add_finding(dict(rule="Protected path", path="fees.py", message="local"), {}, monitor.revision)
         self.review(monitor, ["old"], stale=True)
         self.assertEqual(monitor.register_status()["overview"]["steps"], [])
+
+    def test_plan_change_drops_previous_reviews_even_after_restart(self):
+        self.say("Keep loan history.")
+        monitor = self.monitor()
+        monitor.scan(start_jobs=False)
+        self.review(monitor, ["one", "two", "three"])
+        self.assertIsNotNone(monitor.next_job("register"))
+        plan = dict(self.plan, version=2, vision="New loan desk")
+        self.session.approve(plan, mission.digest(plan))
+        resumed = self.monitor()
+        resumed.scan(start_jobs=False)
+        self.assertIsNone(resumed.next_job("register"))
+        self.assertEqual(resumed.register_status()["overview"]["steps"], [])
+
+    def test_failed_check_pauses_until_manual_retry_without_delaying_other_reviews(self):
+        self.say("Keep loan history.")
+        monitor = self.monitor()
+        monitor.handoffs_archived = 8
+        with patch.object(project_watch.register_check, "check", side_effect=ValueError("budget exhausted")):
+            monitor.scan()
+            self.finish(monitor)
+        self.assertEqual(monitor.retry_after, 0)
+        resumed = self.monitor()
+        resumed.scan()
+        self.assertIsNone(resumed.register_flight)
+        self.assertIsNone(resumed.next_job("register"))
+        self.assertIn("budget exhausted", resumed.register_status()["error"])
+        project_watch.save_json(resumed.request_path, dict(id="retry", register=True))
+        resumed.scan()
+        self.finish(resumed)
+        self.assertIsNone(resumed.register_status()["error"])
+        self.assertEqual(len(resumed.register_client.requests), 1)
+
+    def test_revoking_sharing_during_a_check_prevents_retry_and_proposal(self):
+        self.say("Grace is 3 days.")
+        started, release = threading.Event(), threading.Event()
+        scripted = Scripted(([fix("M1", "Grace is 3 days", "Grace is 3 days.", rule="grace")], []))
+
+        def delayed(*args, **kwargs):
+            started.set()
+            release.wait(5)
+            return scripted(*args, **kwargs)
+
+        monitor = self.monitor(delayed)
+        monitor.handoffs_archived = 8
+        monitor.scan()
+        self.assertTrue(started.wait(5))
+        monitor.settings_path = monitor.folder / "settings.json"
+        project_watch.save_json(monitor.settings_path, dict(id="off", settings={}))
+        monitor.scan(start_jobs=False)
+        release.set()
+        self.finish(monitor)
+        self.assertEqual(project_amendment.proposals(self.session), [])
+        self.assertIsNone(monitor.next_job("register"))
+        self.assertNotIn("through", monitor.register_state)
 
     def test_deviation_only_prompts_register_and_approval_stays_manual(self):
         self.say("Grace is 3 days.")

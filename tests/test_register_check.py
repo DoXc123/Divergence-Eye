@@ -115,6 +115,14 @@ class Base(unittest.TestCase):
 
 
 class Project(Base):
+    def test_owner_messages_over_limit_do_not_send_or_advance_the_cursor(self):
+        self.say("Keep the full loan history.")
+        client = Scripted()
+        with self.assertRaisesRegex(ValueError, "Owner messages alone"):
+            register_check.check(self.session, client, ["*"], tokens=1)
+        self.assertEqual(client.requests, [])
+        self.assertEqual(register_build.progress(self.session), (0, None))
+
     def test_a_correction_waits_for_the_owner_and_the_rolling_build_continues_after_it(self):
         self.say("Grace is 3 days.")
         self.say("Noted.", "Stop")
