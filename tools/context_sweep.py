@@ -26,6 +26,8 @@ DATA = Path(".eye/context-sweep")
 CAPS = (("cap-32k", 32_000), ("cap-200k", 200_000), ("cap-1m", 1_000_000), ("open", 3_200_000))
 ARMS = tuple(name for name, _ in CAPS) + ("compact", "hybrid")
 EXTRA_ARMS = ("compact-hybrid", "register-reopen", "register-latest")
+# Research-only arms. register-latest scored 44/48 against the register's 45/48, so the product does not use it.
+# It stays runnable so the saved result can be reproduced.
 CHOICES = ARMS + EXTRA_ARMS
 TAIL = 10
 REOPEN_BUDGET = 2_000

@@ -382,6 +382,26 @@ function entries(monitor) {
   return Object.entries(monitor.coverage || {}).map(([path, item]) => [path, item.outcome, item.reason]);
 }
 
+function acceptanceLines(row) {
+  const evidence = row?.evidence || {};
+  const lines = [];
+  for (const [id, missing] of Object.entries(evidence.blocked || {})) {
+    const status = evidence.milestones?.[id] || "not verified";
+    lines.push(`Blocked · ${id} (${status}) · needs ${missing.join(", ") || "a verified dependency"}`);
+  }
+  for (const path of evidence.checks?.changed || []) lines.push(`Protected check changed · ${path}`);
+  const budgets = evidence.budgets;
+  if (budgets) {
+    const money = value => `$${((value || 0) / 1e6).toFixed(2)}`;
+    lines.push(`Leases · ${budgets.open_leases} open of ${budgets.leases} · ` +
+      `${money(budgets.open)} promised of ${money(budgets.total)}`);
+    const review = budgets.review;
+    if (review) lines.push(`Review budget · ${money(review.remaining)} of ${money(review.limit)} left` +
+      (review.overrun ? ` · ${money(review.overrun)} over` : ""));
+  }
+  return lines;
+}
+
 function renderAcceptance(next) {
   const row = next.acceptance;
   const fresh = row?.freshness;
@@ -401,6 +421,7 @@ function renderAcceptance(next) {
   get("acceptance-summary").textContent = row
     ? summary.join(" · ")
     : "Review the candidate and its evidence, then record a decision.";
+  get("acceptance-detail").replaceChildren(...acceptanceLines(row).map(line => node("p", line, "row-detail")));
   const blockers = row?.blockers || [];
   get("acceptance-blockers").replaceChildren(...blockers.map(item => node("li", item)));
   get("acceptance-form").hidden = !next.project;
