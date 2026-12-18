@@ -632,7 +632,7 @@ def manifest(cap):
                        for name, tokens in SIZES.items()})
 
 
-def run(out, cap):
+def run(out, cap, order=tuple(SIZES)):
     out.mkdir(parents=True, exist_ok=True)
     plan = manifest(cap)
     if (out / "plan.json").exists():
@@ -643,7 +643,7 @@ def run(out, cap):
         mission.atomic(out / "plan.json", json.dumps(plan, indent=1) + "\n")
     (out / "runs").mkdir(exist_ok=True)
     ledger, key, flight = RunLedger(out, cap), project_review.model_key(), Flight(INFLIGHT_TOKENS)
-    for size_name in SIZES:  # Small first, so a fault in the harness costs little.
+    for size_name in order:
         with ThreadPoolExecutor(WORKERS) as pool:
             for future in [pool.submit(unit, out, ledger, key, flight, family, size_name) for family in FAMILIES]:
                 future.result()
@@ -788,6 +788,7 @@ def main(argv=None):
     parser.add_argument("--out", type=Path)
     parser.add_argument("--cap-usd", type=float, default=CAP_USD)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--order", default=",".join(SIZES), help="sizes in the order to run them, such as 1m,2m,3m,300k")
     args = parser.parse_args(argv)
     if args.mode == "selftest":
         print("ok", selftest())
@@ -797,7 +798,10 @@ def main(argv=None):
         if not args.live:
             parser.error("add --live to send paid requests")
         try:
-            run(out, args.cap_usd)
+            order = tuple(args.order.split(","))
+            if sorted(order) != sorted(SIZES):
+                parser.error(f"name each of {', '.join(SIZES)} once")
+            run(out, args.cap_usd, order)
         except Halt as reason:
             print(f"Stopped: {reason}. Finished runs are saved", flush=True)
     print(json.dumps(score(out), indent=1))
