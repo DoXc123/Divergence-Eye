@@ -391,9 +391,12 @@ def grade(case, book, upto):
                                     "exception missing" if now["exception"] and not excepted else "right")
     decoys = sum(any(has(text, rules[event["rule"]]["values"][2]) for text in texts)
                  for event in case["events"] if event["kind"] in ("decline", "muse", "quote") and event["first"] < upto)
+    # Drift: governing text about nothing the owner decided, or a placeholder in place of a rule.
+    placeholders = sum(len(re.findall(r"[a-z]+", text.lower())) < 3 for text in texts)
     invented = sum(not any(topical(rule, text) or has(text, rule["marker"]) for rule in rules) for text in texts)
     return dict(outcome=outcome, right=sum(value == "right" for value in outcome.values()), rules=len(outcome),
-                decoys=decoys, invented=invented, entries=len(texts))
+                decoys=decoys, invented=invented, placeholders=placeholders, undecided=invented - placeholders,
+                entries=len(texts))
 
 
 # ---- the two readers --------------------------------------------------------------------------------------------
@@ -667,6 +670,13 @@ def costs(out):
 def score(out):
     rows = [json.loads(path.read_text()) for path in sorted(out.glob("runs/*.json"))]
     spend = costs(out)
+    cases = {}
+    for row in rows:  # Grade the saved registers again, so a grading change applies to every run.
+        if not row.get("error"):
+            key = (row["family"], row["size"])
+            case = cases.get(key) or cases.setdefault(key, scenario(row["family"], SIZES[row["size"]]))
+            upto = case["x"] if row["cell"].startswith("create") else len(case["messages"])
+            row.update(grade(case, row["register"], upto))
     table = {}
     for size_name in SIZES:
         for cell in CELLS:
@@ -685,6 +695,7 @@ def score(out):
                 runs=len(done), errors=len(picked) - len(done), right=sum(row["right"] for row in done), rules=rules,
                 percent=round(100 * sum(row["right"] for row in done) / rules, 1) if rules else None,
                 decoys=sum(row["decoys"] for row in done), invented=sum(row["invented"] for row in done),
+                undecided=sum(row["undecided"] for row in done), placeholders=sum(row["placeholders"] for row in done),
                 by_pattern={key: f"{a}/{b}" for key, (a, b) in sorted(by_pattern.items())},
                 **cost_of([spend.get(f"{row['family']}-{size_name}-{cell}", {}) for row in picked]),
                 median_seconds=sorted(row["seconds"] for row in done)[len(done) // 2] if done else None)
