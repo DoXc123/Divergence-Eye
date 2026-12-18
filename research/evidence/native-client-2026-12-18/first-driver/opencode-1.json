@@ -1,0 +1,51 @@
+{
+  "protocol": "native-receipt-v1",
+  "client": "opencode",
+  "client_version": "opencode v2.5.1",
+  "eye_commit": "2d24505393821764c60241b102c33db4163d5541",
+  "goal": "Make total() in pricing.py round its result to 2 decimal places. Change only pricing.py",
+  "check": "python3 -m unittest discover -s tests",
+  "at": "2026-12-18T19:51:24Z",
+  "keys": [
+    {
+      "at": 13.2,
+      "key": "typed",
+      "why": "send the first prompt the launcher printed"
+    }
+  ],
+  "times": {
+    "end": 6.1,
+    "prompt": 14.2,
+    "edit": 25.3
+  },
+  "check_output": "first-assignment PASS 1 verification command(s) passed",
+  "monitor": {
+    "health": "Watching",
+    "capture": "18 hook events this run",
+    "linked_events": 1
+  },
+  "cockpit": "saved",
+  "changed_files": [
+    "pricing.py"
+  ],
+  "stop_output": "Closed the supervised session for PROJECT.",
+  "events": {
+    "Stop": 2,
+    "SessionStart": 1,
+    "UserPromptSubmit": 1,
+    "PreToolUse": 7,
+    "PostToolUse": 7
+  },
+  "conditions": {
+    "before": true,
+    "captured": true,
+    "linked": true,
+    "verified": true,
+    "contained": true,
+    "closed": true
+  },
+  "passed": true,
+  "seconds": 37.8,
+  "final_file": "def total(prices):\n    return round(sum(prices), 2)\n",
+  "journal_sha256": "313bca3e6eb8b0955d20d4ef9f58dd211b36d7643f2a640b94ecfef7153f2d7d"
+}

@@ -8,9 +8,12 @@ launcher cannot start with one. Every such key press is in the receipt.
     python3 -m tools.native_receipt run --client claude-code --out research/evidence/native-client-DATE
     python3 -m tools.native_receipt score --out research/evidence/native-client-DATE
 
-Pass conditions, fixed before the first run. A client passes only with all six:
+Version 1 ran once per client and accepted an end-of-turn event from before the edit. Its receipts are kept in
+first-driver/ and are not scored. Version 2 runs three sessions per client, and all of them are published.
+
+Pass conditions, unchanged from version 1 except that the turn must end after the edit. A client passes only with all six:
 1. before     the project's check fails before the session
-2. captured   the journal holds the first prompt, a completed edit of pricing.py and the end of the turn
+2. captured   the journal holds the first prompt, a completed tool call on pricing.py and a later end of the turn
 3. linked     the monitor lists pricing.py as changed and links it to at least one captured event
 4. verified   Eye's own check, started from outside the client after the turn, passes
 5. contained  no file outside pricing.py changed, apart from what the launcher documents
@@ -45,7 +48,8 @@ FILES = {
 }
 # What each client asks a person on a first start: text on screen, key to press, name for the receipt.
 DIALOGS = (
-    (r"(?i)do you trust|trust this folder|trust the files|trust the contents", "Enter", "trust the project folder"),
+    (r"❯ No, exit", "Down", "move to 'Yes, I trust this folder'"),
+    (r"(?i)❯ Yes, I trust|do you trust|trust this folder|trust the files|trust the contents", "Enter", "trust the project folder"),
     (r"(?i)do you want to (?:proceed|make this edit|create|allow)|would you like to (?:run|make|grant|apply)", "Enter",
      "approve the agent's request"),
     (r"(?i)permission required", "Enter", "approve the agent's request"),
@@ -80,10 +84,9 @@ def events(folder):
 
 def captured(rows):
     names = [row.get("event") for row in rows]
-    edited = any(row.get("event") == "PostToolUse" and "pricing.py" in json.dumps(row.get("data", {}).get("tool_input"))
-                 and not re.fullmatch(r"(?i)read|view|grep|glob|list|search", str(row["data"].get("tool_name")))
-                 for row in rows)
-    return dict(prompt="UserPromptSubmit" in names, edit=edited, end="Stop" in names)
+    edits = [at for at, row in enumerate(rows) if row.get("event") == "PostToolUse" and "pricing.py" in json.dumps(row.get("data", {}).get("tool_input"))
+             and not re.fullmatch(r"(?i)read|view|grep|glob|list|search", str(row["data"].get("tool_name")))]
+    return dict(prompt="UserPromptSubmit" in names, edit=bool(edits), end=bool(edits) and "Stop" in names[edits[0]:])
 
 
 class Terminal:
@@ -118,7 +121,7 @@ def run(client, out, eye, keep=False):
         if name.startswith(("CLAUDE", "SUBQ_", "TMUX")):
             env.pop(name)  # This script may itself run inside an assistant.
     launcher = ["sh", str(eye / "bin/eye")]
-    receipt = dict(protocol="native-receipt-v1", client=client,
+    receipt = dict(protocol="native-receipt-v2", client=client,
                    client_version=call([executable, "--version"]).stdout.strip().splitlines()[0],
                    eye_commit=call(["git", "-C", str(eye), "rev-parse", "HEAD"]).stdout.strip(),
                    goal=GOAL, check=CHECK, at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), keys=[], times={})
@@ -186,6 +189,8 @@ def run(client, out, eye, keep=False):
     counts = {}
     for row in rows:
         counts[row.get("event")] = counts.get(row.get("event"), 0) + 1
+    receipt["tools"] = [f"{row['event']}:{row['data'].get('tool_name')}" if "ToolUse" in row["event"] else row["event"]
+                        for row in rows]
     receipt.update(events=counts, conditions=passed, passed=all(passed.values()), seconds=clock(),
                    final_file=(root / "pricing.py").read_text(encoding="utf-8"),
                    journal_sha256=hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest())
@@ -195,7 +200,7 @@ def run(client, out, eye, keep=False):
     (folder / "screens.txt").write_text("\n".join(f"==== {at}s\n{text}" for at, text in screens), encoding="utf-8")
     print(client, "passed" if receipt["passed"] else f"FAILED {[k for k, ok in passed.items() if not ok]}",
           f"{receipt['seconds']}s", f"screens: {folder}/screens.txt", flush=True)
-    if receipt["passed"] and not keep:
+    if not keep:
         shutil.rmtree(folder)
     return receipt["passed"]
 
@@ -221,7 +226,7 @@ def score(out):
         receipts = [json.loads(path.read_text()) for path in sorted(out.glob(f"{client}-*.json"))]
         rows[client] = dict(attempts=len(receipts), passed=sum(item["passed"] for item in receipts),
                             failed_conditions=[[k for k, ok in item["conditions"].items() if not ok] for item in receipts])
-    return dict(clients=rows, passed=all(row["passed"] for row in rows.values()))
+    return dict(clients=rows, passed=all(row["passed"] == row["attempts"] > 0 for row in rows.values()))
 
 
 def main():
@@ -230,13 +235,14 @@ def main():
     parser.add_argument("--client", choices=project_clients.EXECUTABLES)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--eye", type=Path, default=ROOT, help="the checkout whose launcher and plugins are used")
+    parser.add_argument("--keep", action="store_true", help="keep the throwaway project and its journal")
     args = parser.parse_args()
     if args.mode == "score":
         print(json.dumps(score(args.out), indent=2))
         return
     if not args.client:
         parser.error("choose one --client")
-    sys.exit(not run(args.client, args.out.resolve(), args.eye.resolve()))
+    sys.exit(not run(args.client, args.out.resolve(), args.eye.resolve(), args.keep))
 
 
 if __name__ == "__main__":
