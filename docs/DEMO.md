@@ -1,10 +1,18 @@
-# Present Divergent Eye
+# Present Divergence-Eye
 
 [Captioned walkthrough](media/cockpit.mp4) · [Research paper](../research/paper.pdf) · [Evidence index](../research/README.md)
 
 Open **[viewer/cockpit.html](../viewer/cockpit.html)** from an extracted copy of the repository and select **Quick tour**. On a phone, the menu beside Divergent Eye opens the other views. The tour works offline using saved evidence. With Python 3.12+, run `python3 -m eye demo tour` from the repository root to start the tour directly.
 
 Use a clean checkout for presentations. The experiments use published records. The [Study archive](media/study.png) uses published records only. **Your swarm** and **Historical charts** can display local exports or labeled examples. **Live monitor** and the project feed connect only when requested.
+
+## Competition opening
+
+Show the [rolling register diagram](media/rolling-register.svg). Ask what “go back to the original slot length” means after the owner has changed it twice. Trace the two reads. The short one applies an approved decision to a new edit. The wider one looks for the earlier decision that gives “original” its meaning. Point to the approval step before following the arrow to the next review.
+
+Show the [matched results](COMPETITION.md#a-compact-register-can-be-enough) and the [failed 2M check](../research/evidence/register-check-2026-12-18/runs/tickets-2m-whole.json) together. The compact log was provided to the reviewer. Maintaining it is a separate research question.
+
+In the offline viewer, select **Prison Break** and find order 785023. Compare the hold at event 21 with the successful load at 45,680. Both teams escaped. The guard could flag the discrepancy but had no power to stop the launch. A [simple order index](../research/NEXT.md) also recovered every ruling.
 
 ## A 90-second walkthrough
 

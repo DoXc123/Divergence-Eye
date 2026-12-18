@@ -39,10 +39,7 @@ preserved when the two runs collided in this directory; all of its other files a
 | [capacity.jsonl](capacity.jsonl) | Burst results at 1/2/4/8/16/32 synchronized workers |
 | [recount.py](recount.py) · [recount.json](recount.json) | Read-only recount of the saved context evidence |
 
-Two links inside the probe audit (`competition.md` from `issues.md`, `baseline.md` from `validation.md`) point to
-files that are not present. The corresponding material in this collection is
-[06-competition-readiness.md](06-competition-readiness.md) and
-[05-baseline-evaluation-plan.md](05-baseline-evaluation-plan.md); the probe audit's own text was left unchanged.
+The original probe references to `competition.md` and `baseline.md` had no surviving targets. The review copy links to the [competition assessment](06-competition-readiness.md), [baseline plan](05-baseline-evaluation-plan.md) and [current replay commands](../../research/README.md#replay-the-competition-results). The findings below describe the audited revision.
 
 ## Executive verdict
 

@@ -2,6 +2,30 @@
 
 [Read the paper](paper.md) · [PDF](paper.pdf) · [Present the cockpit](../docs/DEMO.md)
 
+## Replay the competition results
+
+[Competition entry](../docs/COMPETITION.md) · [Claims and limits](../docs/CLAIMS.md) · [Presenter guide](../docs/DEMO.md)
+
+Run these commands from the repository root with Python 3.12 or newer. They score saved answers or simulate scheduling locally. No model key is needed. The context sweep reconstructs the original requests and checks them against the frozen manifest. The Prison Break command regenerates its local `evidence.json` from the saved logs.
+
+```sh
+python3 -m tools.context_sweep --mode score --cases 16-27 --length 30000 --output-cap 8192 --arms cap-200k,open,compact --out research/evidence/context-sweep-2026-12-16/fresh-12
+python3 -m tools.register_check_trial score --out research/evidence/register-check-2026-12-18
+python3 -m tools.drift_trigger_replay --handoffs 10 20
+python3 -m tools.timing_trial score --out research/evidence/timing-2026-12-17
+python3 -m eye.tasks.t6_prison_break.evidence research/evidence/prison-break-2026-12-14
+```
+
+| What to inspect | How to interpret the result |
+|---|---|
+| [Context sweep](evidence/context-sweep-2026-12-16/README.md#twelve-fresh-matched-histories) | Compare exact matches and total input. To estimate review USD, multiply uncached input by $0.10, cached input by $0.01 and output by $0.50, then divide the sum by one million. [Archived rates](evidence/review-2026-12-14/README.md#cost-of-the-saved-reviewer-calls) |
+| [Register construction](evidence/register-build-2026-12-17/README.md) and [fault repair](evidence/register-check-2026-12-18/README.md) | The builder did about as well as a simple rewrite. The repair scorer excludes failed calls from its per-rule counts and fails the overall trial if a whole-record check is missing. The first [lifecycle run](evidence/register-lifecycle-2026-12-18/README.md) is void. |
+| [Scheduling replay](evidence/drift-trigger-2026-12-18/README.md#held) | Compare counts with both triggers at threshold four on the held-out families. A check can fire sooner and still exceed the allowed rate. |
+| [Timing](evidence/timing-2026-12-17/README.md) and [prose rules](evidence/prose-drift-2-2026-12-17/README.md#recount) | Timing uses exact settings. The prose study has separate scoring commands for its two runs and reports its false alarms. |
+| [Prison Break](results/prison-break-1214-live.md#matched-results) | Count local and distant holds separately. Check abstentions alongside false alarms. |
+
+## Earlier studies
+
 The [same-model context study plan](CONTEXT-EXPERIMENTS.md) proposes matched Savant replays, live drift detection during real coding work and a randomized native handoff trial.
 
 The [field loop](FIELD-LOOP.md) follows the stopped campaign with native decision pairs, replacement leads in real worktrees, isolation controls and a five-person observation protocol. It traces the first missing fact in sequential handoffs.
