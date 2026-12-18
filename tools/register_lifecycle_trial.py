@@ -49,8 +49,10 @@ GROWTH = 1.2              # Savant reads about 4M tokens. 3M grown by a fifth st
 WINDOW, PART, FOUND = 200_000, 150_000, 30_000
 QUERIES, HITS = 6, 4
 CAP_USD = 60.0
-WORKERS = 4
-INFLIGHT_TOKENS = 3_500_000
+WORKERS = 8               # One per project. Within a project, the creates and then the updates run side by side.
+INFLIGHT_TOKENS = 4_000_000    # Savant refuses about 4.4M input tokens in flight.
+MINUTE_TOKENS = 4_500_000      # SubQ allows 5M input tokens and 250 requests a minute.
+MINUTE_REQUESTS = 200
 OUTPUT = 32_000
 CELLS = ("create-big", "create-small", "big-big", "big-small", "small-big", "small-small")
 PATTERNS = ("kept", "changed", "agreed", "excepted", "withdrawn", "changed-late", "reverted-late", "excepted-late",
@@ -482,13 +484,26 @@ def run_cell(case, cell, created, client, index):
 
 # ---- running and scoring ----------------------------------------------------------------------------------------
 class Flight:
-    def __init__(self, tokens):
+    """Input tokens in flight, and input tokens and requests started in the last minute, under SubQ's limits."""
+
+    def __init__(self, tokens, minute_tokens=MINUTE_TOKENS, minute_requests=MINUTE_REQUESTS):
         self.tokens, self.used, self.ready = tokens, 0, threading.Condition()
+        self.minute_tokens, self.minute_requests, self.started = minute_tokens, minute_requests, []
+
+    def room(self, amount):
+        now = time.monotonic()
+        self.started = [(at, size) for at, size in self.started if now - at < 60]
+        recent = sum(size for _, size in self.started)
+        return ((self.used == 0 or self.used + amount <= self.tokens)
+                and (not self.started or recent + amount <= self.minute_tokens)
+                and len(self.started) < self.minute_requests)
 
     def hold(self, amount):
         with self.ready:
-            self.ready.wait_for(lambda: self.used == 0 or self.used + amount <= self.tokens)
+            while not self.room(amount):
+                self.ready.wait(1.0)
             self.used += amount
+            self.started.append((time.monotonic(), amount))
 
     def release(self, amount):
         with self.ready:
@@ -505,7 +520,7 @@ class Throttled:
         self.model = client.model
 
     def __call__(self, messages, **options):
-        amount = api_tokens(sum(len(item["content"]) for item in messages)) + OUTPUT
+        amount = api_tokens(sum(len(item["content"]) for item in messages))
         self.flight.hold(amount)
         try:
             return self.client(messages, **options)
@@ -520,45 +535,56 @@ def savant(key):
 
 def unit(out, ledger, key, flight, family, size_name):
     case = scenario(family, SIZES[size_name])
-    index = None
+    shared = dict(index=None, lock=threading.Lock())
     created = {}
-    for cell in CELLS:
-        path = out / "runs" / f"{family}-{size_name}-{cell}.json"
-        if path.exists():
-            row = json.loads(path.read_text())
-            if cell.startswith("create") and not row.get("error"):
-                created[cell.split("-")[1]] = row["register"]
-            continue
-        if (out / "STOP").exists():
-            raise Halt("STOP file present")
-        creator = None if cell.startswith("create") else cell.split("-")[0]
-        name = f"{family}-{size_name}-{cell}"
-        if creator and creator not in created:
-            row = dict(family=family, size=size_name, cell=cell, error="its register was not created")
-        else:
-            if index is None and ("small" in cell):
-                index = Index(case["messages"])
-            client = Throttled(Metered(savant(key), ledger, cell, name), flight)
-            started = time.monotonic()
-            try:
-                register, stats = run_cell(case, cell, created, client, index)
-                upto = case["x"] if cell.startswith("create") else len(case["messages"])
-                row = dict(family=family, size=size_name, cell=cell, seconds=round(time.monotonic() - started, 1),
-                           register=register, stats=stats, **grade(case, register, upto))
-            except Halt:
-                raise
-            except (ValueError, OSError) as error:
-                row = dict(family=family, size=size_name, cell=cell,
-                           error=f"{type(error).__name__}: {error}"[:300])
-            if cell.startswith("create") and not row.get("error"):
-                created[cell.split("-")[1]] = row["register"]
-        row["usd"] = round(sum(item["usd"] for item in list(ledger.rows) if item.get("run") == name), 6)
-        mission.atomic(path, json.dumps(row, indent=1) + "\n")
-        print(f"{family:8} {size_name:4} {cell:12} " + (row.get("error") or
-              f"right {row['right']}/{row['rules']} decoys {row['decoys']} extra {row['invented']} "
-              f"{row['seconds']:.0f}s") + f" ${row['usd']:.3f} total ${ledger.spent():.2f}", flush=True)
-        if "HTTP 4" in row.get("error", "") and "429" not in row["error"]:
-            raise Halt(row["error"])
+    with ThreadPoolExecutor(2) as pool:
+        for future in [pool.submit(cell_run, out, ledger, key, flight, case, size_name, cell, created, shared)
+                       for cell in CELLS[:2]]:
+            future.result()
+    with ThreadPoolExecutor(4) as pool:
+        for future in [pool.submit(cell_run, out, ledger, key, flight, case, size_name, cell, created, shared)
+                       for cell in CELLS[2:]]:
+            future.result()
+
+
+def cell_run(out, ledger, key, flight, case, size_name, cell, created, shared):
+    family = case["family"]
+    path = out / "runs" / f"{family}-{size_name}-{cell}.json"
+    if path.exists():
+        row = json.loads(path.read_text())
+        if cell.startswith("create") and not row.get("error"):
+            created[cell.split("-")[1]] = row["register"]
+        return
+    if (out / "STOP").exists():
+        raise Halt("STOP file present")
+    creator = None if cell.startswith("create") else cell.split("-")[0]
+    name = f"{family}-{size_name}-{cell}"
+    if creator and creator not in created:
+        row = dict(family=family, size=size_name, cell=cell, error="its register was not created")
+    else:
+        with shared["lock"]:
+            if shared["index"] is None and "small" in cell:
+                shared["index"] = Index(case["messages"])
+        client = Throttled(Metered(savant(key), ledger, cell, name), flight)
+        started = time.monotonic()
+        try:
+            register, stats = run_cell(case, cell, created, client, shared["index"])
+            upto = case["x"] if cell.startswith("create") else len(case["messages"])
+            row = dict(family=family, size=size_name, cell=cell, seconds=round(time.monotonic() - started, 1),
+                       register=register, stats=stats, **grade(case, register, upto))
+        except Halt:
+            raise
+        except (ValueError, OSError) as error:
+            row = dict(family=family, size=size_name, cell=cell, error=f"{type(error).__name__}: {error}"[:300])
+        if cell.startswith("create") and not row.get("error"):
+            created[cell.split("-")[1]] = row["register"]
+    row["usd"] = round(sum(item["usd"] for item in list(ledger.rows) if item.get("run") == name), 6)
+    mission.atomic(path, json.dumps(row, indent=1) + "\n")
+    print(f"{family:8} {size_name:4} {cell:12} " + (row.get("error") or
+          f"right {row['right']}/{row['rules']} decoys {row['decoys']} extra {row['invented']} "
+          f"{row['seconds']:.0f}s") + f" ${row['usd']:.3f} total ${ledger.spent():.2f}", flush=True)
+    if "HTTP 4" in row.get("error", "") and "429" not in row["error"]:
+        raise Halt(row["error"])
 
 
 def manifest(cap):
