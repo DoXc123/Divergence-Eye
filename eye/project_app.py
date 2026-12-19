@@ -103,11 +103,14 @@ def arguments(commands):
     serving.add_argument("--no-cockpit", action="store_true", help="do not serve the cockpit view")
     add_cockpit_port(serving)
     opened.add_argument("--no-browser", action="store_true", help="print the cockpit URL without opening a browser")
-    imported = commands.add_parser("import", help="draft the project's rules from earlier Claude Code sessions")
+    imported = commands.add_parser("import", help="draft the project's rules from earlier sessions")
     imported.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current folder)")
     imported.add_argument("--goal", help="first task for a project without a plan (asked for when left out)")
     imported.add_argument("--check", help="command that shows the first task works (asked for when left out)")
-    imported.add_argument("--sessions", type=Path, metavar="FOLDER", help="folder with the saved .jsonl sessions")
+    imported.add_argument("--sessions", type=Path, metavar="FOLDER",
+                          help="folder with saved Claude Code or Codex .jsonl sessions")
+    imported.add_argument("--from", dest="clients", choices=tuple(project_import.CLIENTS), action="append",
+                          help="read only this client's sessions (repeatable, default: all three)")
     imported.add_argument("--share", type=project_files.scope, action="append", default=[],
                           help="send only messages that name no file outside this path (repeatable, default: all)")
     imported.add_argument("--budget-usd", type=budget, default=project_import.ALLOWANCE,
@@ -728,8 +731,8 @@ def import_sessions(args):
         first_plan(root, args.goal, args.check)
     elif not args.dry_run and (args.goal is not None or args.check is not None):
         raise ValueError("This project already has an approved plan. Run eye import without --goal and --check")
-    return project_import.run(root, folder=args.sessions, share=args.share, yes=args.yes, dry_run=args.dry_run,
-                              micros=args.budget_usd)
+    return project_import.run(root, folder=args.sessions, clients=args.clients or project_import.CLIENTS,
+                              share=args.share, yes=args.yes, dry_run=args.dry_run, micros=args.budget_usd)
 
 
 def start(args):

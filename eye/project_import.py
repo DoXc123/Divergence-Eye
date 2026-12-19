@@ -1,4 +1,4 @@
-"""Draft a project's rules from the Claude Code sessions that came before Divergence-Eye.
+"""Draft a project's rules from the Claude Code, Codex and OpenCode sessions that came before Divergence-Eye.
 
 Supervision normally learns decisions from messages captured while it runs. A project with months of work behind it
 would start with an empty register. This copies what the owner typed and the agent's last reply to each message into
@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from contextlib import closing
 from datetime import datetime
+from hashlib import sha256
+from itertools import chain
 import json
 import math
 import os
@@ -25,19 +27,30 @@ from .contract import api_tokens
 from .mission_plan import with_review_allowance
 from .watch_capture import ident, in_workspace, make_event
 
-SOURCE = "claude-code"
+CLIENTS = {"claude-code": "Claude Code", "codex": "Codex", "opencode": "OpenCode"}
+LAUNCH = "Read .eye/assignments.json and begin"  # eye open sends this, so no person wrote it.
+REPLY = re.compile(r"\s*<send_user_message_question_reply>(.*)</send_user_message_question_reply>\s*", re.S)
 ALLOWANCE = 2_000_000  # Micro-dollars. One 2M-token read costs about $0.25. Reservations are higher.
 INTERRUPTED = "[Request interrupted"
 
 
-def session_files(root, folder=None):
-    """Saved Claude Code sessions started in this project or a folder inside it."""
+def session_files(root, folder=None, clients=CLIENTS):
+    """Files that may hold sessions started in this project or a folder inside it. Each session's own folder decides."""
     if folder is not None:
         return sorted(Path(folder).expanduser().glob("*.jsonl"))
-    home = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude").expanduser() / "projects"
-    name = re.sub(r"[^A-Za-z0-9]", "-", str(root))
-    # A neighbour such as my-app-old shares the prefix. Each row's own folder decides later.
-    return sorted(path for match in (name, name + "-*") for path in home.glob(f"{match}/*.jsonl"))
+    home, env, files = Path.home(), os.environ.get, []
+    if "claude-code" in clients:
+        saved = Path(env("CLAUDE_CONFIG_DIR") or home / ".claude").expanduser() / "projects"
+        name = re.sub(r"[^A-Za-z0-9]", "-", str(root))
+        # A neighbour such as my-app-old shares the prefix.
+        files += [path for match in (name, name + "-*") for path in saved.glob(f"{match}/*.jsonl")]
+    if "codex" in clients:
+        saved = Path(env("CODEX_HOME") or home / ".codex").expanduser()
+        files += [path for place in ("sessions", "archived_sessions") for path in (saved / place).rglob("*.jsonl")]
+    if "opencode" in clients:
+        store = Path(env("XDG_DATA_HOME") or home / ".local/share").expanduser() / "opencode/opencode.db"
+        files += [store] if store.is_file() else []
+    return sorted(files)
 
 
 def _rows(path):
@@ -71,7 +84,7 @@ def _typed(origin, text):
     """Whether a person wrote this. Hooks, commands, summaries and notifications share the same role."""
     if isinstance(origin, dict):
         return origin.get("kind") == "human"
-    return not text.lstrip().startswith("<") and not text.startswith(INTERRUPTED)
+    return not text.lstrip().startswith(("<", "# AGENTS.md")) and not text.startswith(INTERRUPTED)
 
 
 def _parts(row):
@@ -103,39 +116,114 @@ def _parts(row):
         yield "owner", text
 
 
-def events(root, files):
-    """Owner messages, each after the agent's last reply before it, oldest first, as journal rows."""
+def _claude(rows, root):
+    for row in rows:
+        if in_workspace(row.get("cwd"), root):
+            yield "claude-code", row.get("sessionId"), row.get("uuid"), _time(row), list(_parts(row))
+
+
+def _codex_parts(payload):
+    text = _text([dict(part, type="text") for part in payload.get("content") or [] if isinstance(part, dict)])
+    if payload["role"] == "assistant":
+        yield "agent", text
+    elif reply := REPLY.fullmatch(text):
+        # The agent wrote the question, so only the answer counts as the owner's words.
+        try:
+            answers = json.loads(reply[1])
+        except ValueError:
+            return
+        for item in answers if isinstance(answers, list) else []:
+            if isinstance(item, dict) and isinstance(item.get("answer"), str):
+                yield "agent", str(item.get("question") or "")
+                yield "owner", item["answer"]
+    else:
+        about = payload.get("internal_chat_message_metadata_passthrough")
+        kinds = about.get("content_item_kinds") if isinstance(about, dict) else None
+        # Codex labels what it adds itself, such as AGENTS.md. Older sessions carry no label.
+        if (not isinstance(kinds, list) or set(kinds) <= {"user.text", "unknown"}) and _typed(None, text):
+            yield "owner", text
+
+
+def _codex(rows, root):
+    about = next(rows).get("payload")
+    # Subagents, side chats and scripted runs are not the owner talking to the project's agent.
+    if not isinstance(about, dict) or about.get("source") not in ("cli", "vscode") \
+            or about.get("thread_source") not in (None, "user") or not in_workspace(about.get("cwd"), root):
+        return
+    session = about.get("id") or about.get("session_id")
+    for place, row in enumerate(rows):
+        payload = row.get("payload")
+        if row.get("type") == "response_item" and isinstance(payload, dict) and payload.get("type") == "message" \
+                and payload.get("role") in ("user", "assistant"):
+            yield "codex", session, payload.get("id") or f"{session}:{place}", _time(row), list(_codex_parts(payload))
+
+
+def _opencode(path, root):
+    with closing(sqlite3.connect(path.absolute().as_uri() + "?mode=ro", uri=True, timeout=5)) as db:
+        sessions = [key for key, folder in db.execute("SELECT id, directory FROM session_v2 WHERE parent_id IS NULL")
+                    if in_workspace(folder, root)]
+        for session in sessions:
+            for key, kind, at, data in db.execute(
+                    "SELECT id, type, time_created, data FROM session_message WHERE session_id=? "
+                    "AND type IN ('user', 'assistant') ORDER BY seq", (session,)).fetchall():
+                if kind == "user":
+                    text = json.loads(data).get("text")
+                    parts = [("owner", text)] if isinstance(text, str) and _typed(None, text) else []
+                else:
+                    parts = [("agent", _text([json.loads(part) for part, in db.execute(
+                        "SELECT data FROM session_part WHERE message_id=? AND type='text' ORDER BY ordinal", (key,))]))]
+                # A forked session repeats earlier messages under new IDs.
+                body = json.dumps([at, parts], ensure_ascii=False)
+                yield "opencode", session, sha256(body.encode()).hexdigest()[:32], at / 1000, parts
+
+
+def _messages(path, root):
+    if path.suffix == ".db":
+        return _opencode(path, root)
+    rows = _rows(path)
+    first = next(rows, None)
+    if first is None:
+        return iter(())
+    rows = chain([first], rows)
+    return _codex(rows, root) if first.get("type") == "session_meta" else _claude(rows, root)
+
+
+def events(root, files, unread=None):
+    """Owner messages, each after the agent's last reply before it, oldest first, as journal rows.
+
+    Names of session files that could not be read are added to `unread`."""
     found, seen = [], set()
     for path in files:
-        for place, row in enumerate(_rows(path)):
-            key, at = row.get("uuid"), _time(row)
-            session = ident(row.get("sessionId"))
-            # A resumed session repeats earlier rows under the same ID.
-            if not isinstance(key, str) or key in seen or at is None or not session \
-                    or not in_workspace(row.get("cwd"), root):
-                continue
-            parts = [(who, text) for who, text in _parts(row) if text.strip()]
-            if parts:
-                seen.add(key)
-                found.append((at, str(path), place, session, key, parts))
+        try:
+            for place, (source, session, key, at, parts) in enumerate(list(_messages(path, root))):
+                session = ident(session)
+                parts = [(who, text) for who, text in parts if text.strip() and not text.startswith(LAUNCH)]
+                # A resumed session repeats earlier rows under the same ID.
+                if parts and isinstance(key, str) and key not in seen and at is not None and session:
+                    seen.add(key)
+                    found.append((at, str(path), place, source, session, key, parts))
+        except (OSError, sqlite3.Error, ValueError, TypeError, AttributeError):
+            if unread is None:
+                raise
+            unread.append(path.name)
     found.sort(key=lambda item: item[:3])
     journal, replies = [], {}
 
-    def add(session, key, name, field, text, at):
-        event = make_event(SOURCE, session, name, {field: text})
+    def add(source, session, key, name, field, text, at):
+        event = make_event(source, session, name, {field: text})
         event.update(received_at=at, imported=True)
         if name == "Stop":
             event["data"]["handoff_deferred"] = True  # Old work is not a handoff to review now.
         journal.append((event, f"import:{key}:{name}"))
 
-    for at, _, _, session, key, parts in found:
+    for at, _, _, source, session, key, parts in found:
         for number, (who, text) in enumerate(parts):
             if who == "agent":
                 replies[session] = (f"{key}:{number}", text, at)
                 continue
             if reply := replies.pop(session, None):
-                add(session, reply[0], "Stop", "last_assistant_message", reply[1], reply[2])
-            add(session, f"{key}:{number}", "UserPromptSubmit", "prompt", text, at)
+                add(source, session, reply[0], "Stop", "last_assistant_message", reply[1], reply[2])
+            add(source, session, f"{key}:{number}", "UserPromptSubmit", "prompt", text, at)
     return journal
 
 
@@ -162,7 +250,9 @@ def describe(journal):
     tokens = sum(api_tokens(len(text[:longest[event["event"]]].encode()) + 40) for event, _ in journal
                  for text in (event["data"].get("prompt") or event["data"]["last_assistant_message"],))
     day = lambda event: datetime.fromtimestamp(event["received_at"]).date().isoformat()
-    return dict(sessions=len({event["session"] for event in owners}), owner_messages=len(owners),
+    sessions = {(event["source"], event["session"]) for event in owners}
+    return dict(sessions=len(sessions), owner_messages=len(owners),
+                clients={name: count for name in CLIENTS if (count := sum(source == name for source, _ in sessions))},
                 agent_messages=len(journal) - len(owners), tokens=min(tokens, register_check.TOKENS),
                 first=day(owners[0]) if owners else None, last=day(owners[-1]) if owners else None)
 
@@ -243,17 +333,21 @@ def agreed(question):
     return sys.stdin.isatty() and input(f"{question} [y/N] ").strip().lower() in ("y", "yes")
 
 
-def run(root, *, folder=None, share=(), yes=False, dry_run=False, micros=ALLOWANCE, client=None):
+def run(root, *, folder=None, clients=CLIENTS, share=(), yes=False, dry_run=False, micros=ALLOWANCE, client=None):
     """Import past sessions, draft the register and offer it for approval. Returns a process exit code."""
     live, old = captured(root)
     if live:
         raise ValueError("This project already has messages from supervised sessions, so older ones would be read out "
                          "of order. Build the register from what was captured with eye mission register --build")
-    journal = events(root, session_files(root, folder))
+    unread = []
+    journal = events(root, session_files(root, folder, clients), unread)
     found = describe(journal)
+    if unread:
+        print(f"Left out {len(unread)} session file(s) that could not be read: {', '.join(sorted(set(unread))[:3])}")
     if not found["owner_messages"]:
-        raise ValueError(f"No saved Claude Code messages found for {root}. Use --sessions FOLDER if they are elsewhere")
-    print(f"Found {found['owner_messages']:,} of your messages in {found['sessions']} Claude Code session(s), "
+        raise ValueError(f"No saved messages from {', '.join(CLIENTS[name] for name in clients)} found for {root}. Use --sessions FOLDER if they are elsewhere")
+    print(f"Found {found['owner_messages']:,} of your messages in "
+          f"{' and '.join(f'{count} {CLIENTS[name]}' for name, count in found['clients'].items())} session(s), "
           f"{found['first']} to {found['last']}.")
     print(f"One Savant read: about {found['tokens']:,} tokens, roughly ${cost(found['tokens']):.2f} at list price.",
           flush=True)
