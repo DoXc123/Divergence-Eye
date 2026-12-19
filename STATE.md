@@ -33,7 +33,7 @@ the [synthetic replay](research/evidence/drift-trigger-2026-12-18/README.md) mis
 The graph and impact review have offline tests only.
 The lifecycle trial is finished and passes its preset marks (258 against 226 of 270 on matched projects). `eye import`
 reads old Claude Code, Codex and OpenCode sessions into a first register. `eye xray` reads the repository for broken
-rules and contradictions ([33 of 33 planted](research/evidence/xray-2026-12-19/README.md)).
+rules and contradictions ([33 of 33 planted](research/evidence/xray-2026-12-19/README.md), and one real mistake in our own docs).
 Reported on 19 December in `research/evidence/`: `cold-review`, `cold-review-ended` (both marks failed),
 `mixed-review` (both passed). Tests on a private project were stopped and are withheld. `small-context-creation` is written but paused, not run.
 

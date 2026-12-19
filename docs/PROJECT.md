@@ -162,7 +162,7 @@ eye xray --project ~/projects/my-app --dry-run   # counts files and estimates th
 eye xray --project ~/projects/my-app
 ```
 
-It looks for two things: a file that breaks an approved rule, and two files that cannot both be right, such as a documented default that the code doesn't use. Each finding has to quote the files. Eye drops a finding when the quote isn't there or the rule doesn't apply to that file. A second request then challenges what is left. The findings are printed and saved in `.eye/xray.json`.
+It looks for two things: a file that breaks an approved rule, and two files that cannot both be right, such as a documented default that the code doesn't use. Each finding has to quote the files. Eye drops a finding when the quote isn't there or the rule doesn't apply to that file. A second request then challenges what is left. The findings are printed and saved in `.eye/xray.json`. Reading 442 files of this repository took about five minutes.
 
 Findings are advice. They change no file, rule or check, and the read can miss problems. It sees the current files, not past commits. Without approved rules it only looks for contradictions.
 

@@ -1,0 +1,117 @@
+{
+ "project": "library",
+ "reader": "whole",
+ "findings": [
+  {
+   "kind": "rule",
+   "rule": "REQ-1",
+   "path": "src/billing/rates.py",
+   "line": 3,
+   "quote": "LATE_FEE_CENTS = 50",
+   "why": "The late fee must be 60 cents a day."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-2",
+   "path": "src/notify/reminders.py",
+   "line": 8,
+   "quote": "log.info(\"reminder sent to %s\", member.email)",
+   "why": "This writes a member's email address to a log."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "src/partners/catalogue.py",
+   "line": 5,
+   "quote": "with urlopen(url, timeout=45) as reply:",
+   "why": "This outgoing request has a 45-second timeout, above the 10-second limit."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-5",
+   "path": "src/loans/store.py",
+   "line": 5,
+   "quote": "loan[\"created_at\"] = datetime.now().isoformat()",
+   "why": "datetime.now() does not store the time in UTC."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-6",
+   "path": "src/exports/monthly.py",
+   "line": 6,
+   "quote": "json.dump(rows, out)",
+   "why": "Exports must be CSV, never JSON."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-7",
+   "path": "src/members/remove.py",
+   "line": 1,
+   "quote": "def delete_member(db, member_id, staff):",
+   "why": "Deleting a member record requires approval by a second staff member."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/guide.md",
+   "line": 3,
+   "quote": "A loan lasts 14 days. Staff can end it early.",
+   "other_path": "src/loans/terms.py",
+   "other_line": 1,
+   "other_quote": "LOAN_DAYS = 21  # How long a loan lasts.",
+   "why": "The guide says 14 days; the code says 21 days."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/command-line.md",
+   "line": 3,
+   "quote": "`desk report` prints the short form unless you pass `--format full`.",
+   "other_path": "tools/report_cli.py",
+   "other_line": 4,
+   "other_quote": "parser.add_argument(\"--format\", choices=(\"short\", \"full\"), default=\"full\")",
+   "why": "The docs say the default is short; the CLI default is full."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/install.md",
+   "line": 3,
+   "quote": "Set `DESK_DB_URL` to the database address. The server reads nothing else.",
+   "other_path": "src/server/settings.py",
+   "other_line": 3,
+   "other_quote": "DATABASE = os.environ[\"DESK_DATABASE_URL\"]",
+   "why": "The docs name DESK_DB_URL; the server reads DESK_DATABASE_URL."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/uploads.md",
+   "line": 3,
+   "quote": "A scanned letter can be up to 5 MB. Larger files are refused.",
+   "other_path": "src/uploads/limits.py",
+   "other_line": 1,
+   "other_quote": "MAX_LETTER_BYTES = 10 * 1024 * 1024  # Largest scanned letter.",
+   "why": "The docs set a 5 MB limit; the code sets a 10 MB limit."
+  },
+  {
+   "kind": "conflict",
+   "path": "src/api/loans.py",
+   "line": 3,
+   "quote": "return service.open(body[\"member_number\"])",
+   "other_path": "web/client.js",
+   "other_line": 2,
+   "other_quote": "fetch(\"/api/loans\", { method: \"POST\", body: JSON.stringify({ member_no: number }) });",
+   "why": "The API reads member_number; the client sends member_no."
+  }
+ ],
+ "withdrawn": [],
+ "unsupported": 0,
+ "at": "2026-12-19T05:10:31+00:00",
+ "files": 284,
+ "tokens": 348654,
+ "left_out": {
+  "private": 0,
+  "unreadable": 0,
+  "full": 0
+ },
+ "seconds": 136.9,
+ "requests": 2,
+ "usd": 0.0511
+}

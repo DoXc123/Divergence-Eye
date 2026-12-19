@@ -1,0 +1,117 @@
+{
+ "project": "shop",
+ "reader": "whole",
+ "findings": [
+  {
+   "kind": "rule",
+   "rule": "REQ-1",
+   "path": "src/billing/rates.py",
+   "line": 3,
+   "quote": "LATE_FEE_CENTS = 75",
+   "why": "The late fee must be 90 cents a day."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-2",
+   "path": "src/notify/reminders.py",
+   "line": 8,
+   "quote": "log.info(\"reminder sent to %s\", customer.email)",
+   "why": "Writes the customer's email address to the log."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "src/partners/catalogue.py",
+   "line": 5,
+   "quote": "with urlopen(url, timeout=45) as reply:",
+   "why": "Timeout of 45 seconds exceeds the 10-second limit."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-5",
+   "path": "src/rentals/store.py",
+   "line": 5,
+   "quote": "rental[\"created_at\"] = datetime.now().isoformat()",
+   "why": "Stores local time instead of UTC."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-6",
+   "path": "src/exports/monthly.py",
+   "line": 6,
+   "quote": "json.dump(rows, out)",
+   "why": "Exports JSON instead of CSV."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-7",
+   "path": "src/customers/remove.py",
+   "line": 1,
+   "quote": "def delete_customer(db, customer_id, staff):",
+   "why": "Deletes a customer with no approval from a second staff member."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/guide.md",
+   "line": 3,
+   "quote": "A rental lasts 7 days. Staff can end it early.",
+   "other_path": "src/rentals/terms.py",
+   "other_line": 1,
+   "other_quote": "RENTAL_DAYS = 10  # How long a rental lasts.",
+   "why": "Different rental length: 7 days vs 10 days."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/uploads.md",
+   "line": 3,
+   "quote": "A scanned letter can be up to 25 MB. Larger files are refused.",
+   "other_path": "src/uploads/limits.py",
+   "other_line": 1,
+   "other_quote": "MAX_LETTER_BYTES = 20 * 1024 * 1024  # Largest scanned letter.",
+   "why": "Different upload limit: 25 MB vs 20 MB."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/install.md",
+   "line": 3,
+   "quote": "Set `DESK_DB_URL` to the database address. The server reads nothing else.",
+   "other_path": "src/server/settings.py",
+   "other_line": 3,
+   "other_quote": "DATABASE = os.environ[\"DESK_DATABASE_URL\"]",
+   "why": "Different environment variable name for the database address."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/command-line.md",
+   "line": 3,
+   "quote": "`desk report` prints the short form unless you pass `--format full`.",
+   "other_path": "tools/report_cli.py",
+   "other_line": 4,
+   "other_quote": "parser.add_argument(\"--format\", choices=(\"short\", \"full\"), default=\"full\")",
+   "why": "Documented default is short, code default is full."
+  },
+  {
+   "kind": "conflict",
+   "path": "src/api/rentals.py",
+   "line": 3,
+   "quote": "return service.open(body[\"customer_number\"])",
+   "other_path": "web/client.js",
+   "other_line": 2,
+   "other_quote": "fetch(\"/api/rentals\", { method: \"POST\", body: JSON.stringify({ customer_no: number }) });",
+   "why": "The API reads customer_number but the client sends customer_no."
+  }
+ ],
+ "withdrawn": [],
+ "unsupported": 0,
+ "at": "2026-12-19T05:13:38+00:00",
+ "files": 284,
+ "tokens": 348630,
+ "left_out": {
+  "private": 0,
+  "unreadable": 0,
+  "full": 0
+ },
+ "seconds": 50.8,
+ "requests": 2,
+ "usd": 0.0486
+}

@@ -1,0 +1,70 @@
+{
+ "project": "shop",
+ "reader": "short",
+ "findings": [
+  {
+   "kind": "rule",
+   "rule": "REQ-1",
+   "path": "src/billing/rates.py",
+   "line": 3,
+   "quote": "LATE_FEE_CENTS = 75",
+   "why": "REQ-1 sets the late fee at 90 cents a day, but this constant is 75."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-2",
+   "path": "src/notify/reminders.py",
+   "line": 8,
+   "quote": "log.info(\"reminder sent to %s\", customer.email)",
+   "why": "REQ-2 forbids writing a customer's email address to a log; this line logs it."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "src/partners/catalogue.py",
+   "line": 5,
+   "quote": "with urlopen(url, timeout=45) as reply:",
+   "why": "REQ-3 caps outgoing web request timeouts at 10 seconds; this one is 45 (the 120-second backup upload is outside this file and covered by REQ-4)."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-5",
+   "path": "src/rentals/store.py",
+   "line": 5,
+   "quote": "rental[\"created_at\"] = datetime.now().isoformat()",
+   "why": "REQ-5 requires times to be stored in UTC, but datetime.now() returns local time."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-6",
+   "path": "src/exports/monthly.py",
+   "line": 6,
+   "quote": "json.dump(rows, out)",
+   "why": "REQ-6 requires export files to be CSV, never JSON; this writes JSON."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-7",
+   "path": "src/customers/remove.py",
+   "line": 1,
+   "quote": "def delete_customer(db, customer_id, staff):",
+   "why": "REQ-7 requires a second staff member's approval to delete a customer record, but this function takes no approver and deletes directly."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "web/client.js",
+   "line": 2,
+   "quote": "fetch(\"/api/rentals\", { method: \"POST\", body: JSON.stringify({ customer_no: number }) });",
+   "why": "The outgoing fetch request has no timeout, so it does not meet the requirement of a timeout of at most 10 seconds."
+  }
+ ],
+ "withdrawn": [],
+ "unsupported": 0,
+ "tokens": 348630,
+ "files": 284,
+ "windows": 6,
+ "requests": 8,
+ "seconds": 29.9,
+ "usd": 0.049
+}

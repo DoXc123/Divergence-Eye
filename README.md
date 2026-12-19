@@ -31,7 +31,7 @@ We tested this hard. Ten of our saved request logs alone hold 2,962 model reques
 | Job | What Savant did with the whole history | The catch |
 |---|---|---|
 | **Join a project that is months old** (`eye import`) | Drafted [30 of 30 rules](research/evidence/import-2026-12-19/README.md) from three projects of about 1M tokens, in two to four minutes and for about $0.10 each | In a later test, one draft in eight held only 4 of 10 rules. Read it before you approve |
-| **Find errors across a whole repo** (`eye xray`) | Found [33 of 33 planted problems](research/evidence/xray-2026-12-19/README.md) in three repos of 350K tokens, with no false alarm. 64K windows missed all 15 contradictions between distant files | It missed one real slip per repo that we had not planted and the windows reported |
+| **Find errors across a whole repo** (`eye xray`) | Found [33 of 33 planted problems](research/evidence/xray-2026-12-19/README.md) in three repos of 350K tokens and blamed none of 24 correct lookalikes. 64K windows missed all 15 contradictions between distant files. On our own repo it found [a real mistake in our docs](research/evidence/xray-2026-12-19/README.md#a-real-repository-this-one) | In two of the three repos it missed a real slip that we had not planted and the windows reported |
 | **Catch a broken rule nobody wrote down** | With rule and edit over 200K tokens apart, caught [12 of 13](research/results/detection-1214.md#corrected-retrieval-comparison). Keyword search caught 5. Against [190K windows](research/results/detection-1214.md) it was 35 of 35 to 20 | Three of seven windowed reviews were incomplete |
 | **Keep the list right as decisions change** | Left 15 of 310 decisions wrong. A 200K window with search left 50. [Why that matters](#a-wrong-list-misleads-every-later-check) | Most of the gap is “go back to the original” requests, and the long read cost four times as much |
 | **Repair a list that has gone wrong** | Fixed [40 of 40 planted faults](research/evidence/register-check-2026-12-18/README.md) at 1M tokens | 35 of 40 at 2M, where one request failed. That missed our pass mark |
@@ -99,7 +99,9 @@ Months of rules may exist only in old chats, and the code may have drifted from 
 2. **Recover the decisions.** `eye import` asks for your consent, then Savant reads up to about 2M tokens in one request. It drafts the rules in force, each with your own words and what it replaced. Look for missing rules, then approve the draft.
 3. **Spot the errors.** `eye xray` gives Savant those rules and the repo's current text files in one read. It lists files that break a rule and distant files that contradict each other, such as a guide that says 14 days and code that says 21.
 
-In a [live test](research/evidence/xray-2026-12-19/README.md) on three synthetic repos of about 350,000 tokens, one whole read found **all 33 planted problems**: 18 broken rules and 15 contradictions. It raised no false alarm on 24 correct lookalikes, at about $0.05 a repo. Windows of 64,000 tokens found the 18 broken rules but none of the 15 contradictions, because the two files were never in the same window.
+In a [live test](research/evidence/xray-2026-12-19/README.md) on three synthetic repos of about 350,000 tokens, one whole read found **all 33 planted problems**: 18 broken rules and 15 contradictions. It blamed none of 24 correct lookalikes, at about $0.05 a repo. Windows of 64,000 tokens found the 18 broken rules but none of the 15 contradictions, because the two files were never in the same window.
+
+**Then we ran it on this repository.** It read 442 files in about five minutes and reported one problem, which was [a real mistake in our own docs](research/evidence/xray-2026-12-19/README.md#a-real-repository-this-one). We have fixed it.
 
 [![Findings from eye xray. Left, three files that break an approved rule. Right, three pairs of files that contradict each other, with both lines quoted.](docs/media/xray.png)](research/evidence/xray-2026-12-19/README.md)
 
@@ -117,7 +119,7 @@ With scripted agents and no model, every event was captured. Warnings were on ti
 
 ## Technicality: built to be checked
 
-- **Tested as software.** 1,588 automated tests, with browser checks, on Python 3.12 and 3.14. The program uses only Python's standard library.
+- **Tested as software.** 1,589 automated tests, with browser checks, on Python 3.12 and 3.14. The program uses only Python's standard library.
 - **Tested as research.** In our main trials we set the pass marks before the runs. The [lifecycle trial](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) attempted all 192 planned runs and counts its 16 failures as zero.
 - **Scored twice.** Claude Sonnet 5.5 and GPT-6.2 Sol, not told which reader made a register, agreed with our scoring on [540 and 539 of 540 decisions](research/evidence/mixed-review-2026-12-19/README.md).
 - **Fast where it matters.** A wrong exact setting is caught about 0.15 seconds after the supervisor sees the file, with no model call.
@@ -183,7 +185,7 @@ Where two ways of reading are compared, SubQ Savant 1.4 was the reader in both.
 | [Write and update the list](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) | 258/270 against 226/270 | 27 matched pairs. Final: all 192 planned runs were attempted | 16 runs failed and count as zero in the preset score. Writing the first list was too close to call, 194 against 190 of 198 |
 | [Repair a faulty list](research/evidence/register-check-2026-12-18/README.md) | 40/40 faults at 1M, 35/40 at 2M | 8 synthetic projects per size | One request failed at 2M and one correct rule was changed at 1M. **Missed its pass mark** |
 | [Draft rules from old sessions](research/evidence/import-2026-12-19/README.md) | 30/30 | 3 synthetic projects of 1M tokens | In a later test, one of eight drafts held only 4 of 10 rules |
-| [Find errors in a whole repo](research/evidence/xray-2026-12-19/README.md): one read or 64K windows | 33/33 against 18/33 | 3 synthetic repos of 350K tokens, planted problems | The 15 contradictions were split across windows by design. The whole read missed one unplanted problem per repo that the windows reported |
+| [Find errors in a whole repo](research/evidence/xray-2026-12-19/README.md): one read or 64K windows | 33/33 against 18/33 | 3 synthetic repos of 350K tokens, planted problems | The 15 contradictions were split across windows by design. In two repos the whole read missed an unplanted problem that the windows reported |
 | Judge changes from a list Savant had just written | [134/160](research/evidence/cold-review-2026-12-19/README.md), then [85/160](research/evidence/cold-review-ended-2026-12-19/README.md) | 8 synthetic projects each | Rereading everything got 158 and 160. **The second test failed both its marks** |
 | [Broken rules written in prose](research/evidence/prose-drift-2-2026-12-17/README.md) | 56/60 found | 60 synthetic edits read twice, median 15 seconds | 5/60 correct edits flagged. **Missed its target** |
 | [Warning during work or finding at handoff](research/evidence/timing-2026-12-17/README.md) | Median 42 against 84 seconds | 8 Claude Code pairs, exact settings | Both ended correct. It does not compare Eye with working without Eye. Long-history reviewers [missed all 24 deadlines](research/evidence/long-watch-2026-12-15/README.md) |

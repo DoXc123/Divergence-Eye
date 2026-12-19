@@ -44,7 +44,7 @@ In the offline viewer, select **Prison Break** and find order 785023. Compare th
 
 ## Show the repository x-ray
 
-Show the [x-ray picture](media/xray.png). On the left a file breaks a rule the owner approved. On the right a guide says a loan lasts 14 days and the code says 21. Ask which short read would have held both files. Then give the limit: we placed each pair in different windows on purpose, and the whole read missed one slip per repository that we had not planted. `python3 -m tools.xray_trial show` prints the saved findings without a model. [Trial](../research/evidence/xray-2026-12-19/README.md)
+Show the [x-ray picture](media/xray.png). On the left a file breaks a rule the owner approved. On the right a guide says a loan lasts 14 days and the code says 21. Ask which short read would have held both files. Then give the limit: we placed each pair in different windows on purpose, and in two of three repositories the whole read missed a slip that we had not planted. Close with the real find: on this repository it caught [a mistake in our own plugin table](../research/evidence/xray-2026-12-19/README.md#a-real-repository-this-one). `python3 -m tools.xray_trial show` prints the saved findings without a model. [Trial](../research/evidence/xray-2026-12-19/README.md)
 
 On your own project, `eye import --dry-run` and `eye xray --dry-run` show the size and estimated cost and send nothing. The x-ray needs a saved plan first, from `eye import`, `eye setup` or `eye open`.
 

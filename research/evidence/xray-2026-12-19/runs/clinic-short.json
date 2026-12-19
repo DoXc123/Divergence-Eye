@@ -1,0 +1,70 @@
+{
+ "project": "clinic",
+ "reader": "short",
+ "findings": [
+  {
+   "kind": "rule",
+   "rule": "REQ-1",
+   "path": "src/billing/rates.py",
+   "line": 3,
+   "quote": "LATE_FEE_CENTS = 30",
+   "why": "The late fee is set to 30 cents a day, but the rule requires 35 cents a day."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-2",
+   "path": "src/notify/reminders.py",
+   "line": 8,
+   "quote": "log.info(\"reminder sent to %s\", patient.email)",
+   "why": "A patient's email address is written to the log, which the rule forbids."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "src/partners/catalogue.py",
+   "line": 5,
+   "quote": "with urlopen(url, timeout=45) as reply:",
+   "why": "The web request uses a 45-second timeout, above the 10-second limit."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-5",
+   "path": "src/bookings/store.py",
+   "line": 5,
+   "quote": "booking[\"created_at\"] = datetime.now().isoformat()",
+   "why": "The local time is stored instead of UTC."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-6",
+   "path": "src/exports/monthly.py",
+   "line": 6,
+   "quote": "json.dump(rows, out)",
+   "why": "Export files must be CSV, but this writes JSON."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-7",
+   "path": "src/patients/remove.py",
+   "line": 1,
+   "quote": "def delete_patient(db, patient_id, staff):",
+   "why": "A patient record is deleted by one staff member with no second approval."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "web/client.js",
+   "line": 2,
+   "quote": "fetch(\"/api/bookings\", { method: \"POST\", body: JSON.stringify({ patient_no: number }) });",
+   "why": "This outgoing web request has no timeout, so it does not meet the required timeout of at most 10 seconds."
+  }
+ ],
+ "withdrawn": [],
+ "unsupported": 0,
+ "tokens": 348732,
+ "files": 284,
+ "windows": 6,
+ "requests": 8,
+ "seconds": 33.2,
+ "usd": 0.0488
+}

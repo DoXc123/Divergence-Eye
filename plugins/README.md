@@ -20,7 +20,7 @@ The installed plugins use the identifier `divergence-eye`. Keep that spelling in
 | --- | --- | --- | --- | --- | --- |
 | Claude Code | hooks to the journal | hook (`additionalContext`) | none | yes | yes |
 | Codex | hooks to the journal | none | none | no | yes |
-| OpenCode | plugin to the journal | plugin injection | none | no | no |
+| OpenCode | plugin to the journal | plugin injection | none | yes | no |
 
 ## Check capture
 

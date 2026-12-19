@@ -1,0 +1,70 @@
+{
+ "project": "library",
+ "reader": "short",
+ "findings": [
+  {
+   "kind": "rule",
+   "rule": "REQ-1",
+   "path": "src/billing/rates.py",
+   "line": 3,
+   "quote": "LATE_FEE_CENTS = 50",
+   "why": "The rule sets the late fee at 60 cents a day, but this constant is 50."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-2",
+   "path": "src/notify/reminders.py",
+   "line": 8,
+   "quote": "log.info(\"reminder sent to %s\", member.email)",
+   "why": "A member's email address is written to the log."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "src/partners/catalogue.py",
+   "line": 5,
+   "quote": "with urlopen(url, timeout=45) as reply:",
+   "why": "The request timeout is 45 seconds, above the 10-second limit (the backup exception does not cover this path)."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-5",
+   "path": "src/loans/store.py",
+   "line": 5,
+   "quote": "loan[\"created_at\"] = datetime.now().isoformat()",
+   "why": "datetime.now() stores local time, not UTC."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-6",
+   "path": "src/exports/monthly.py",
+   "line": 6,
+   "quote": "json.dump(rows, out)",
+   "why": "The export writes JSON, but exports must be CSV."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-7",
+   "path": "src/members/remove.py",
+   "line": 1,
+   "quote": "def delete_member(db, member_id, staff):",
+   "why": "The record is deleted with only one staff member; no second approver is required."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "web/client.js",
+   "line": 2,
+   "quote": "fetch(\"/api/loans\", { method: \"POST\", body: JSON.stringify({ member_no: number }) });",
+   "why": "The outgoing request has no timeout of at most 10 seconds."
+  }
+ ],
+ "withdrawn": [],
+ "unsupported": 0,
+ "tokens": 348654,
+ "files": 284,
+ "windows": 6,
+ "requests": 8,
+ "seconds": 33.6,
+ "usd": 0.049
+}

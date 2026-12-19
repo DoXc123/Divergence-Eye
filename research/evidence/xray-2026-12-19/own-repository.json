@@ -1,0 +1,25 @@
+{
+ "commit": "f9e0074",
+ "model": "subq-savant-1.4",
+ "reasoning": "low",
+ "approved_rules": 0,
+ "files": 442,
+ "tokens": 635570,
+ "input_tokens": 710868,
+ "output_tokens": 33767,
+ "seconds": 322,
+ "findings": [
+  {
+   "kind": "conflict",
+   "path": "plugins/README.md",
+   "line": 23,
+   "quote": "| OpenCode | plugin to the journal | plugin injection | none | no | no |",
+   "other_path": "eye/project_clients.py",
+   "other_line": 27,
+   "other_quote": "\"steer_flag\": True,",
+   "why": "The plugin table says OpenCode does not support --steer, while the capabilities table (which the same README calls the single source) declares steer_flag true for OpenCode; the OpenCode plugin and docs/PROJECT.md also describe --steer steering."
+  }
+ ],
+ "withdrawn": [],
+ "unsupported": 0
+}
