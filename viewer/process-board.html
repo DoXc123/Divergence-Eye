@@ -43,6 +43,22 @@
         </form>
       </details>
     </section>
+    <details id="device-pairing" class="panel" hidden>
+      <summary>Pair a device <span class="muted" id="device-status"></span></summary>
+      <p>Use your SSH client to forward the same loopback port on your other device. Replace user@host with this computer’s SSH destination.</p>
+      <code id="device-tunnel"></code>
+      <p>On the other device, open <strong id="device-address"></strong> through that tunnel. Keep the desktop URL private.</p>
+      <p>Access lasts up to eight hours for this run. The device sees file names, findings, milestone status and repair results.</p>
+      <div class="inline">
+        <select id="device-mode" aria-label="Device access">
+          <option value="view">View only</option>
+          <option value="control">Allow repair requests, approved checks and stop</option>
+        </select>
+        <button type="button" id="device-issue">Create pairing code</button>
+        <button type="button" id="device-revoke" class="secondary" hidden>Revoke access</button>
+      </div>
+      <output id="pair-code"></output>
+    </details>
     <p id="message" class="message" role="status" hidden></p>
     <div id="board" class="layout" hidden>
       <aside class="panel setup" aria-labelledby="setup-title">

@@ -9,7 +9,7 @@ from tests.test_mission import milestone
 from tests.test_registry import KEEP, VOID, book
 
 
-class Repairs(unittest.TestCase):
+class RepairFixture(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -39,6 +39,8 @@ class Repairs(unittest.TestCase):
     def project(self):
         return self.enterContext(mission.project(self.root))
 
+
+class Repairs(RepairFixture):
     def test_request_binds_the_finding_revision_candidate_and_recipient(self):
         project = self.project()
         row = project_repair.request(project, "F-test")

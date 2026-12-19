@@ -697,7 +697,40 @@ function renderActivity(monitor) {
   parent.replaceChildren(...(rows.length ? rows : [node("p", empty, "empty")]));
 }
 
+function renderDevice(next) {
+  const panel = get("device-pairing");
+  const info = next.device;
+  const off = !info || info.state === "off";
+  panel.hidden = !next.live || !next.status?.run;
+  if (off && state?.device?.state !== "off") get("device-mode").value = "view";
+  if (state?.project !== next.project || state?.status?.run !== next.status?.run) {
+    panel.open = false;
+    get("device-mode").value = "view";
+    get("pair-code").textContent = "";
+  }
+  get("device-address").textContent = location.origin + "/device";
+  get("device-tunnel").textContent =
+    `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:${location.port}:127.0.0.1:${location.port} user@host`;
+  get("device-issue").hidden = !off;
+  get("device-mode").hidden = !off;
+  get("device-revoke").hidden = off;
+  const access = info?.mode === "control" ? "Control" : "View only";
+  get("device-status").textContent = off ? "" : info.state === "waiting"
+    ? `· ${access} · Code expires in ${info.seconds}s`
+    : `· ${access} · Paired for up to ${Math.ceil(info.seconds / 60)} more min`;
+  if (info?.state !== "waiting") get("pair-code").textContent = "";
+  else if (next.pair_code) get("pair-code").textContent = next.pair_code.match(/.{4}/g).join(" ");
+}
+
+get("device-issue").onclick = () => {
+  const mode = get("device-mode").value;
+  if (mode === "control" && !confirm("Allow this device to request repairs, run the plan’s checks for those requests and interrupt this session?")) return;
+  act("device", {project:state.project, run:state.status.run, operation:"issue", mode});
+};
+get("device-revoke").onclick = () => act("device", {project:state.project, operation:"revoke"}, "Device access revoked.");
+
 function render(next) {
+  renderDevice(next);
   if (loadSettings || state?.project !== next.project) {
     get("workspace-path").value = next.project || "";
     fillForm(next.preferences || {});

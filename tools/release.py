@@ -26,7 +26,7 @@ TRACKED = (
 )
 DELIVERABLES = (
     "README.md", "install.sh", "AGENTS.md", "CLAUDE.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
-    "docs/DEMO.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
+    "docs/DEMO.md", "docs/REMOTE.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
     "docs/COMPETITION.md", "docs/media/rolling-register.svg", "docs/media/competition.pdf",
     "docs/CLAIMS.md", "docs/CONTEXT-20M.md", "docs/LIVE-TRIAL.md", "docs/MODEL-EVALUATION.md",
     "docs/PROJECT-ARCHITECTURE.md", "docs/ROLLING-REGISTER.md", "docs/SCORECARD.md", "docs/SHOWCASE.md",

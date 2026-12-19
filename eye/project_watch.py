@@ -267,6 +267,7 @@ class Supervisor:
         self.reasoning = reasoning
         self.audit_sample, self.audit_budget = audit_sample, audit_budget
         self.run, self.engine = run, engine
+        self.steering = False
         self.settings_path = project_settings.session_path(run) if run else None
         self.settings_key = None
         self.settings_error = None
@@ -1422,7 +1423,7 @@ class Supervisor:
         identities = {path: project_files.identity(entry) for path, entry in (self.files or {}).items()}
         self.latest = dict(project=self.root.name, vision=state["vision"], revision=self.revision,
                            candidate=mission.digest({path: value for path, value in identities.items() if value}),
-                           captured_through=self.cursor,
+                           captured_through=self.cursor, steering=self.steering,
                            health=health, updated=mission.now(), heartbeat=time.time(), run=self.run, capture=capture,
                            review=review, remote=bool(self.client), measurements=project_measure.enabled(self.folder),
                            live_review=self.live.status(self.files) if self.live else None,

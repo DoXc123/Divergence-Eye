@@ -461,6 +461,7 @@ def run_client(root, args, supervisor, executable):
         opencode_setup(root, args.steer)
         if args.begin:
             print(START_PROMPT, flush=True)
+    supervisor.steering = bool(args.steer and not args.monitor_only)
     supervisor.scan()
     print(banner(root, supervisor.latest), flush=True)
     print(f"Project monitor {(supervisor.folder / 'monitor.html').as_uri()}", flush=True)

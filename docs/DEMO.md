@@ -123,20 +123,6 @@ Use the sandbox override only for trusted offline tests. The [coding sandbox](KN
 | Record the captioned walkthrough | `node tools/record_demo.cjs` with Playwright, Chromium and ffmpeg |
 | Build a local review ZIP from a Git checkout | `python3 -m tools.release` writes `dist/divergent-eye.zip` without local journals or viewer exports |
 
-## Viewing a private cockpit from another computer
+## Follow a private session
 
-The [public demo](https://divergence-eye.copperbud513.chatgpt.site/) is a static replay. It has no connection to a coding session. The live cockpit listens on loopback on the computer running Eye. It can change review settings, approve amendments, request checks and close a supervised session. There is no interactive terminal in the browser.
-
-If you already have SSH access to your development computer and it permits local forwarding, you can reach the same cockpit from a second computer.
-
-1. On the development computer, keep the cockpit running. Use the private URL from the launcher, or run `eye cockpit --project /path/to/project --no-open` to print it. Treat the full URL as a credential.
-2. On the second computer, use [OpenSSH local forwarding](https://man.openbsd.org/ssh.1#L). Replace both occurrences of `41237` with the printed port and `user@dev-host` with your SSH destination.
-
-   ```sh
-   ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:41237:127.0.0.1:41237 user@dev-host
-   ```
-
-3. Open the exact printed URL in the second computer’s browser, including the fragment. Eye checks the host and origin, so keep the address and port unchanged. Do not send the URL to a public service or include it in a recording.
-4. Close the browser tab and stop the forwarding command with Ctrl+C when finished. Disconnecting leaves the supervised session running. **Close session** stops supervision on the development computer.
-
-Starting a new client through the cockpit still requires a usable terminal on the development computer. On a headless host, use an existing shell there to launch the client.
+The [public demo](https://divergence-eye.copperbud513.chatgpt.site/) is a static replay. To follow your own live project, open **Pair a device** in the running desktop cockpit. [Try the two-window rehearsal or connect a phone over SSH](REMOTE.md). Keep the desktop URL private.

@@ -247,16 +247,27 @@ def statuses(session, *, monitor=None, limit=None):
     return [status(session, item["id"], monitor=monitor) for item in items]
 
 
-def pending(session):
+def _evidence(row):
+    # Match the published finding, excluding the checkout guard kept on the host.
+    return mission.digest(dict({k: v for k, v in row.items() if k != "guard"}, status="Active"))
+
+
+def pending(session, *, run=None, dismissed=()):
     """The oldest current request still waiting for a native delivery."""
     current = mission.digest(session.plan())
     for item in records(session).values():
-        if item["state"] == "requested" and item.get("revision") == current:
-            return item
+        if item["state"] != "requested" or item.get("revision") != current:
+            continue
+        if item.get("requested_run"):
+            row = finding(session.root, item["finding"])
+            if (item["requested_run"] != run or item["finding"] in dismissed or not _current(session.root, row)
+                    or item["requested_evidence"] != _evidence(row)):
+                continue
+        return item
     return None
 
 
-def request(session, ident, *, recipient=None):
+def request(session, ident, *, recipient=None, requested_run=None, evidence=None):
     plan = session.plan()
     revision = mission.digest(plan)
     row = finding(session.root, ident)
@@ -266,16 +277,23 @@ def request(session, ident, *, recipient=None):
         raise ValueError("This finding belongs to an older revision. Run a fresh review first")
     if not _current(session.root, row):
         raise ValueError("This finding is stale. Run a fresh review before requesting repair")
+    if requested_run and evidence != _evidence(row):
+        raise ValueError("The published finding has changed")
     brief = make_brief(plan, row, recipient=recipient)
-    rid = "R-" + mission.digest(dict(finding=brief["finding"], revision=revision,
-                                     candidate=brief["candidate"], recipient=brief["recipient"],
-                                     expected=brief["expected"]))[:12]
+    identity = dict(finding=brief["finding"], revision=revision, candidate=brief["candidate"],
+                    recipient=brief["recipient"], expected=brief["expected"])
+    if requested_run:
+        identity.update(run=requested_run, evidence=evidence)
+    rid = "R-" + mission.digest(identity)[:12]
     existing = records(session).get(rid)
     if existing:
         return status(session, rid)
     data = dict(action="request", repair=rid,
                 request=dict(brief, revision=revision, plan_version=plan["version"],
                              requested_by="owner"))
+    if requested_run:
+        data["request"].update(requested_by="paired device", requested_run=requested_run,
+                               requested_evidence=evidence)
     _emit(session, plan["version"], data, brief["milestones"][0] if brief["milestones"] else "")
     return status(session, rid)
 
@@ -341,7 +359,7 @@ def check(session, rid, *, executed=None):
         raise ValueError("No approved milestone covers this finding. Replan or check it manually")
     results = []
     for name in names:
-        passed, reason = session.check(name, executed=executed)
+        passed, reason = session.check(name, plan_hash=current, executed=executed)
         results.append(dict(milestone=name, passed=passed, reason=reason))
     _, proofs = session._evaluate()
     candidate = mission.digest({name: proofs[name]["fingerprint"] for name in names})

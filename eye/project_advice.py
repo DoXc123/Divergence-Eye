@@ -92,7 +92,8 @@ def take(root, database, session):
             revision = mission.digest(project.plan())
             from . import project_repair
 
-            repair = project_repair.pending(project)
+            run = state.get("run") if state.get("steering") else None
+            repair = project_repair.pending(project, run=run, dismissed=dismissed)
             if repair:
                 delivered = project_repair.deliver(project, repair["id"], channel="native",
                                                   actor=session, reference="OpenCode plugin"

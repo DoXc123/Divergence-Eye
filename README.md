@@ -84,6 +84,8 @@ You can also ask Codex, Claude Code or OpenCode to set up the project from this 
 
 Local file tracking and independent checks work with your existing client login. Optional Savant review is available from the cockpit after you approve a review budget. [Setup and troubleshooting](docs/PROJECT.md)
 
+**Away from your desk?** Choose **Pair a device** in a running cockpit to [monitor a session from your phone](docs/REMOTE.md). Access starts in view-only mode. Optional controls let you request a repair, run its approved checks or interrupt the session over a private SSH tunnel.
+
 ## What the tests show
 
 **2M tokens apart.** At gaps above 2.1 million reference tokens, whole-history review caught both planted violations with complete citation chains. One summary and four successive summaries caught both but returned one exact chain each. Hybrid retrieval (RAG) caught both but returned no exact chain, though it correctly approved both valid endings. The recent tail caught neither. Whole history also ran out of output on one valid ending. Two constructed cases cannot establish a general recall advantage. [Judgments and limits](research/evidence/compound-2026-12-16/README.md#where-the-judgments-differed)

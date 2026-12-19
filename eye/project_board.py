@@ -24,12 +24,16 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 import webbrowser
 
 from . import mission, mission_control, project_acceptance, project_amendment, project_app, project_archive, project_clients, project_files, project_measure, project_repair, project_review, project_settings
-from . import project_watch, register, registry
+from . import project_device, project_watch, register, registry
 from .mission_plan import with_review_allowance
 
 
 ASSETS = {
     "/": ("process-board.html", "text/html"),
+    "/device": ("device.html", "text/html"),
+    "/device.css": ("device.css", "text/css"),
+    "/device.js": ("device.js", "text/javascript"),
+    "/device/notify.js": ("device-notify.js", "text/javascript"),
     "/process-board.css": ("process-board.css", "text/css"),
     "/process-board.js": ("process-board.js", "text/javascript"),
 }
@@ -249,6 +253,7 @@ def configuration(data, approved_files=()):
 class Board:
     def __init__(self, path, client, terminal):
         self.root = None
+        self.device = project_device.Device()
         self.client = client or next((name for name, executable in reversed(project_app.CLIENTS.items())
                                       if shutil.which(executable)), "codex")
         # An explicit --client preselects the client for this window. It stays in
@@ -281,6 +286,7 @@ class Board:
         folder = root / ".eye"
         if folder.is_symlink() or folder.exists() and not folder.is_dir():
             raise ValueError("Use a local .eye folder without symlinks")
+        self.device.revoke()
         self.root = root
         self.last_settings = None
         self.launch_error = None
@@ -483,6 +489,7 @@ class Board:
         plan = self.plan()
         can_set_up = not plan and project_files.creatable(self.root)
         return dict(project=str(self.root), active=str(active) if active else None,
+                    device=self.device.info(self.root, monitor),
                     starting=self.launching is not None, launch_error=self.launch_error,
                     live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
                     capabilities=project_clients.table(), repairs=self.repairs(), proposals=self.proposals(),
@@ -745,9 +752,25 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(404, dict(error="Page not found"))
 
     def do_POST(self):
+        if self.path.startswith("/device/"):
+            return self.device()
         if urlsplit(self.path).path == "/api/browse":
             return self.browse()
         self.api()
+
+    def device(self):
+        if not self.local() or self.headers.get("Origin") != self.server.origin:
+            return self.send_json(403, dict(error="Use the private device address"))
+        try:
+            data = self.read_request()
+            board = self.server.board
+            result = board.device.handle(board, self.path.removeprefix("/device/"), data,
+                                         self.headers.get("X-Eye-Device", "").encode())
+        except PermissionError:
+            return self.send_json(403, dict(error="Pair again from the development computer."))
+        except (ValueError, KeyError, TypeError, OSError, sqlite3.Error, subprocess.SubprocessError):
+            return self.send_json(409, dict(error="Action unavailable. Refresh and check the running session."))
+        self.send_json(200, result)
 
     def browse(self):
         if not self.authorized() or self.headers.get("Origin") != self.server.origin:
@@ -774,23 +797,35 @@ class Handler(BaseHTTPRequestHandler):
                 if self.command == "POST":
                     command = self.update_board(board)
                 state = board.snapshot()
-                if command:
+                if self.path == "/api/device" and command:
+                    state["pair_code"] = command
+                elif command:
                     state["launch_command"] = command
         except (ValueError, OSError, TypeError, ArgumentTypeError, sqlite3.Error, subprocess.SubprocessError) as error:
             return self.send_json(400, dict(error=str(error)))
         self.send_json(200, state)
 
-    def update_board(self, board):
+    def read_request(self):
         length = int(self.headers.get("Content-Length", "0"))
         if not 0 < length <= 32_768 or self.headers.get_content_type() != "application/json":
             raise ValueError("Invalid settings request")
         data = json.loads(self.rfile.read(length))
         if not isinstance(data, dict):
             raise ValueError("Invalid settings request")
+        return data
+
+    def update_board(self, board):
+        data = self.read_request()
         if self.path == "/api/project":
             return board.select(data.get("project"))
         if board.root is None or str(board.root) != data.get("project"):
             raise ValueError("Select the workspace again before making changes")
+        if self.path == "/api/device":
+            if data.get("operation") == "revoke":
+                return board.device.revoke()
+            if data.get("operation") == "issue":
+                return board.device.issue(board, data)
+            raise ValueError("Unknown device action")
         actions = {"/api/launch": board.launch, "/api/stop": board.stop, "/api/settings": board.apply,
                    "/api/allowance": board.allowance, "/api/acceptance": board.acceptance,
                    "/api/repair": board.repair, "/api/proposal": board.proposal,
