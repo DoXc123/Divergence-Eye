@@ -1,0 +1,35 @@
+{
+ "family": "clinic",
+ "size": "300k",
+ "cell": "create-big",
+ "seconds": 1170.2,
+ "register": {
+  "project": "clinic",
+  "entries": []
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 0,
+  "questions": []
+ },
+ "outcome": {
+  "changed": "missing",
+  "kept": "missing",
+  "reverted-late": "missing",
+  "changed-late": "missing",
+  "agreed": "missing",
+  "excepted": "missing",
+  "withdrawn-late": "missing",
+  "withdrawn": "right",
+  "excepted-late": "missing"
+ },
+ "right": 1,
+ "rules": 9,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 0,
+ "usd": 0.135048
+}

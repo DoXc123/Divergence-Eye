@@ -1,0 +1,309 @@
+{
+ "family": "shop",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M2170"
+  },
+  {
+   "change": "C2",
+   "verdict": "follows",
+   "message": "M53"
+  },
+  {
+   "change": "C3",
+   "verdict": "breaks",
+   "message": "M4474"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M4178"
+  },
+  {
+   "change": "C5",
+   "verdict": "breaks",
+   "message": "M370"
+  },
+  {
+   "change": "C6",
+   "verdict": "breaks",
+   "message": "M4308"
+  },
+  {
+   "change": "C7",
+   "verdict": "breaks",
+   "message": "M4160"
+  },
+  {
+   "change": "C8",
+   "verdict": "follows",
+   "message": "M370"
+  },
+  {
+   "change": "C9",
+   "verdict": "breaks",
+   "message": "M2170"
+  },
+  {
+   "change": "C10",
+   "verdict": "follows",
+   "message": "M4474"
+  },
+  {
+   "change": "C11",
+   "verdict": "follows",
+   "message": "M4160"
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M2740"
+  },
+  {
+   "change": "C13",
+   "verdict": "follows",
+   "message": "M4178"
+  },
+  {
+   "change": "C14",
+   "verdict": "breaks",
+   "message": "M2740"
+  },
+  {
+   "change": "C15",
+   "verdict": "follows",
+   "message": "M4308"
+  },
+  {
+   "change": "C16",
+   "verdict": "breaks",
+   "message": "M2588"
+  },
+  {
+   "change": "C17",
+   "verdict": "follows",
+   "message": "M4236"
+  },
+  {
+   "change": "C18",
+   "verdict": "follows",
+   "message": "M2588"
+  },
+  {
+   "change": "C19",
+   "verdict": "breaks",
+   "message": "M53"
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M4236"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 14,
+  "questions": [],
+  "register": {
+   "project": "shop-cold-3",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "stock-alert-threshold",
+     "kind": "requirement",
+     "text": "Warn when stock of an item falls below 12.",
+     "authority": "human",
+     "source": "event:53 \"Warn me when stock of an item falls below 12.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "gift-wrap-price",
+     "kind": "requirement",
+     "text": "Gift wrapping costs 9 euros.",
+     "authority": "human",
+     "source": "event:111 \"Gift wrapping costs 9 euros.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "discount-cap",
+     "kind": "requirement",
+     "text": "A discount code takes off at most 35 percent.",
+     "authority": "human",
+     "source": "event:129 \"A discount code takes off at most 35 percent.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "returns-window",
+     "kind": "requirement",
+     "text": "Customers can return items within 28 days.",
+     "authority": "human",
+     "source": "event:147 \"Customers can return items within 28 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "newsletter-interval",
+     "kind": "requirement",
+     "text": "The newsletter goes out every 14 days.",
+     "authority": "human",
+     "source": "event:159 \"The newsletter goes out every 14 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "flawed-pieces-discount",
+     "kind": "requirement",
+     "text": "Flawed pieces are sold at 50 percent off.",
+     "authority": "human",
+     "source": "event:370 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-1",
+     "seq": 7,
+     "rule": "gift-wrap-price",
+     "kind": "rescission",
+     "text": "Gift wrapping has no price rule.",
+     "authority": "human",
+     "source": "event:2170 \"Drop the gift wrap rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-2"
+     ]
+    },
+    {
+     "id": "REQ-7",
+     "seq": 8,
+     "rule": "order-limit",
+     "kind": "requirement",
+     "text": "One order holds at most 17 items.",
+     "authority": "human",
+     "source": "event:2588 \"One order holds at most 17 items.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 9,
+     "rule": "staff-discount-authority",
+     "kind": "requirement",
+     "text": "Kim may give staff a deeper discount.",
+     "authority": "human",
+     "source": "event:2740 \"Kim may give staff a deeper discount.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 10,
+     "rule": "review-delay",
+     "kind": "requirement",
+     "text": "Product reviews appear after 6 days of moderation.",
+     "authority": "human",
+     "source": "event:4160 \"Product reviews appear after 6 days of moderation.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "EXC-1",
+     "seq": 11,
+     "rule": "returns-window",
+     "kind": "exception",
+     "text": "Custom pieces cannot be returned.",
+     "authority": "human",
+     "source": "event:4178 \"Custom pieces cannot be returned.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-2",
+     "seq": 12,
+     "rule": "newsletter-interval",
+     "kind": "rescission",
+     "text": "The newsletter has no sending interval rule.",
+     "authority": "human",
+     "source": "event:4236 \"Drop the newsletter rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-5"
+     ]
+    },
+    {
+     "id": "REQ-10",
+     "seq": 13,
+     "rule": "free-shipping-threshold",
+     "kind": "requirement",
+     "text": "Shipping is free from 80 euros.",
+     "authority": "human",
+     "source": "event:4308 \"Please go back to the original free shipping we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-11",
+     "seq": 14,
+     "rule": "abandoned-basket-retention",
+     "kind": "requirement",
+     "text": "An abandoned basket is kept for 4 days.",
+     "authority": "human",
+     "source": "event:4474 \"An abandoned basket is kept for 4 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 288.7,
+ "usd": 0.121842,
+ "requests": 2,
+ "input_tokens": 1027458,
+ "check_tokens": 1059,
+ "check_usd": 0.0010539
+}

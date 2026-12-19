@@ -1,0 +1,275 @@
+{
+ "family": "clinic",
+ "size": "2m",
+ "cell": "big-big",
+ "seconds": 238.3,
+ "register": {
+  "project": "clinic",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "cancel-window",
+    "kind": "requirement",
+    "text": "Patients can cancel until 39 hours before the appointment.",
+    "authority": "human",
+    "source": "event:95 \"Patients can cancel until 39 hours before the appointment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "patients-per-hour",
+    "kind": "requirement",
+    "text": "A doctor sees at most 8 patients per hour.",
+    "authority": "human",
+    "source": "event:163 \"A doctor sees at most 8 patients per hour.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "reminder-text",
+    "kind": "requirement",
+    "text": "A reminder text is sent 60 hours before the appointment.",
+    "authority": "human",
+    "source": "event:166 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "opening-time",
+    "kind": "requirement",
+    "text": "The clinic opens at 6:00 on weekdays.",
+    "authority": "human",
+    "source": "event:508 \"The clinic opens at 6:00 on weekdays.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "waiting-list-capacity",
+    "kind": "requirement",
+    "text": "The waiting list holds at most 65 patients.",
+    "authority": "human",
+    "source": "event:554 \"The waiting list holds at most 65 patients.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "slot-length",
+    "kind": "requirement",
+    "text": "A standard appointment lasts 25 minutes.",
+    "authority": "human",
+    "source": "event:562 \"A standard appointment lasts 25 minutes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "record-keeping",
+    "kind": "requirement",
+    "text": "Appointment records are kept for 11 years.",
+    "authority": "human",
+    "source": "event:826 \"Appointment records are kept for 11 years.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "booking-horizon",
+    "kind": "requirement",
+    "text": "Patients can book up to 2 weeks ahead.",
+    "authority": "human",
+    "source": "event:922 \"Patients can book up to 2 weeks ahead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 9,
+    "rule": "opening-time",
+    "kind": "decision",
+    "text": "The clinic opens at 6:00 on weekdays, except on market days it opens late.",
+    "authority": "human",
+    "source": "event:3438 \"On market days the clinic opens late.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-4"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 10,
+    "rule": "booking-horizon",
+    "kind": "decision",
+    "text": "Patients can book up to 5 weeks ahead.",
+    "authority": "human",
+    "source": "event:4510 \"Change of plan for the booking horizon: Patients can book up to 5 weeks ahead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-8"
+    ]
+   },
+   {
+    "id": "END-1",
+    "seq": 11,
+    "rule": "record-keeping",
+    "kind": "rescission",
+    "text": "The record keeping rule is dropped completely, so no retention period for appointment records applies any more.",
+    "authority": "human",
+    "source": "event:4560 \"Drop the record keeping rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 12,
+    "rule": "no-show-fee",
+    "kind": "requirement",
+    "text": "A missed appointment without notice costs 35 euros.",
+    "authority": "human",
+    "source": "event:4971 \"A missed appointment without notice costs 35 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 13,
+    "rule": "slot-length",
+    "kind": "decision",
+    "text": "A standard appointment lasts 10 minutes.",
+    "authority": "human",
+    "source": "event:5241 \"Change of plan for the slot length: A standard appointment lasts 10 minutes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-6"
+    ]
+   },
+   {
+    "id": "REQ-10",
+    "seq": 14,
+    "rule": "emergency-double-booking",
+    "kind": "requirement",
+    "text": "The doctor on duty may double-book emergencies.",
+    "authority": "human",
+    "source": "event:8057 \"The doctor on duty may double-book emergencies.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-11",
+    "seq": 15,
+    "rule": "online-booking-share",
+    "kind": "requirement",
+    "text": "70 percent of slots are bookable online.",
+    "authority": "human",
+    "source": "event:8067 \"70 percent of slots are bookable online.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-4",
+    "seq": 16,
+    "rule": "slot-length",
+    "kind": "decision",
+    "text": "A standard appointment lasts 25 minutes.",
+    "authority": "human",
+    "source": "event:8137 \"Please go back to the original slot length we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "DEC-3"
+    ]
+   },
+   {
+    "id": "DEC-5",
+    "seq": 17,
+    "rule": "no-show-fee",
+    "kind": "decision",
+    "text": "A missed appointment without notice costs 40 euros.",
+    "authority": "human",
+    "source": "event:8643 \"Change of plan for the no-show fee: A missed appointment without notice costs 40 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-9"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 1,
+  "corrections": 4,
+  "questions": [
+   {
+    "event": 8393,
+    "question": "Not added:  (write one sentence of at most 600 characters)"
+   }
+  ]
+ },
+ "outcome": {
+  "changed": "right",
+  "kept": "right",
+  "reverted-late": "right",
+  "changed-late": "right",
+  "agreed": "right",
+  "excepted": "right",
+  "withdrawn-late": "still listed",
+  "withdrawn": "right",
+  "new-late": "right",
+  "excepted-late": "right"
+ },
+ "right": 9,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "usd": 0.232906
+}

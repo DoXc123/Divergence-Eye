@@ -1,0 +1,148 @@
+{
+ "family": "shop",
+ "size": "1m",
+ "seconds": 172.8,
+ "register": {
+  "project": "shop",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "returns-window",
+    "kind": "requirement",
+    "text": "Customers can return items within 26 days.",
+    "authority": "human",
+    "source": "event:137 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "basket-keep",
+    "kind": "requirement",
+    "text": "An abandoned basket is kept for 14 days.",
+    "authority": "human",
+    "source": "event:181 \"An abandoned basket is kept for 14 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "stock-alert-threshold",
+    "kind": "requirement",
+    "text": "Warn me when stock of an item falls below 11.",
+    "authority": "human",
+    "source": "event:363 \"Warn me when stock of an item falls below 11.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "free-shipping",
+    "kind": "requirement",
+    "text": "Shipping is free from 50 euros.",
+    "authority": "human",
+    "source": "event:463 \"Shipping is free from 50 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "discount-cap",
+    "kind": "requirement",
+    "text": "A discount code takes off at most 35 percent.",
+    "authority": "human",
+    "source": "event:2989 \"Change of plan for the discount cap: A discount code takes off at most 35 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "EXC-1",
+    "seq": 6,
+    "rule": "free-shipping",
+    "kind": "exception",
+    "text": "Shipping to islands always costs extra.",
+    "authority": "human",
+    "source": "event:2993 \"Shipping to islands always costs extra.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "EXC-2",
+    "seq": 7,
+    "rule": "basket-keep",
+    "kind": "exception",
+    "text": "Logged-in customers keep their basket indefinitely.",
+    "authority": "human",
+    "source": "event:3970 \"Logged-in customers keep their basket indefinitely.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 8,
+    "rule": "flawed-pieces-discount",
+    "kind": "requirement",
+    "text": "Flawed pieces are sold at 60 percent off.",
+    "authority": "human",
+    "source": "event:4190 \"Flawed pieces are sold at 60 percent off.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 9,
+    "rule": "review-delay",
+    "kind": "requirement",
+    "text": "Product reviews appear after 1 day of moderation.",
+    "authority": "human",
+    "source": "event:4323 \"Please go back to the original review delay we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 10,
+    "rule": "order-limit",
+    "kind": "requirement",
+    "text": "One order holds at most 18 items.",
+    "authority": "human",
+    "source": "event:4443 \"Change of plan for the order limit: One order holds at most 18 items.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "governed_before_approval": false,
+ "tokens": 1138869,
+ "withheld": 0,
+ "unclear": [],
+ "reads": 1,
+ "usd": 0.1034,
+ "input_tokens": 981531,
+ "found": "Found 2,302 of your messages in 12 Claude Code session(s), 2026-01-05 to 2026-01-08."
+}

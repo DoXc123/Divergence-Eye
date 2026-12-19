@@ -73,11 +73,11 @@ def project(records, *, at=None, targets=None, required=(), plan_hash=None):
         raise ValueError(f"Choose a registry boundary from 1 to {boundary}")
     targets = _targets(targets)
     by_id = {entry["id"]: entry for entry in records["entries"]}
-    first_seq = {}
+    first_seq: dict[str, int] = {}
     for entry in records["entries"]:
         first_seq.setdefault(entry["rule"], entry["seq"])
 
-    states = {}
+    states: dict[str, dict[str, dict]] = {}
     for target in targets:
         for state in registry.in_force(records, at=at, target=target):
             states.setdefault(state["rule"], {})[target] = state
@@ -86,7 +86,8 @@ def project(records, *, at=None, targets=None, required=(), plan_hash=None):
     for rule in sorted(states, key=lambda name: (first_seq[name], name)):
         per_target = states[rule]
         statuses = {target: per_target[target]["status"] for target in sorted(per_target)}
-        entry_targets, exception_targets = {}, {}
+        entry_targets: dict[str, set[str]] = {}
+        exception_targets: dict[str, set[str]] = {}
         exception_parent = {}
         for target, state in per_target.items():
             for key in state["entries"]:
@@ -128,7 +129,7 @@ def starter(plan, *, plan_hash=None, targets=None):
     line back to the plan they approved.
     """
     version = plan.get("version", 1)
-    entries = []
+    entries: list[dict] = []
 
     def add(rule, text, source, **extra):
         entries.append(dict(id=f"PLAN-{len(entries) + 1}", seq=len(entries) + 1, rule=rule,
@@ -146,7 +147,7 @@ def starter(plan, *, plan_hash=None, targets=None):
         add("milestone", step["goal"], f"plan v{version} milestones[{index}].goal",
             milestone=step["id"], checks=list(step["checks"]), requires=list(step["requires"]))
     targets = _targets(targets or ["*"])
-    by_rule = {}
+    by_rule: dict[str, list[dict]] = {}
     for item in entries:
         by_rule.setdefault(item["rule"], []).append(item)
     rules = [dict(rule=rule, status="active", statuses={target: "active" for target in targets},
@@ -212,9 +213,9 @@ def plan_diff(before, after):
     removed = [item for item in before["entries"] if item["id"] not in new_ids]
     if not added and not removed:
         return None
-    targets = {_representative(scope) for records in (before, after)
+    scopes = {_representative(scope) for records in (before, after)
                for item in records["entries"] for scope in item["scope"]}
-    targets = sorted(targets) or ["*"]
+    targets = sorted(scopes) or ["*"]
     at_old = before["entries"][-1]["seq"] if before["entries"] else 0
     at_new = after["entries"][-1]["seq"] if after["entries"] else 0
 

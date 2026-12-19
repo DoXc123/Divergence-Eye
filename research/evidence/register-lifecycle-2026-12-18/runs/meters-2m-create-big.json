@@ -1,0 +1,153 @@
+{
+ "family": "meters",
+ "size": "2m",
+ "cell": "create-big",
+ "seconds": 2306.6,
+ "register": {
+  "project": "meters",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "reminder-timing",
+    "kind": "requirement",
+    "text": "A reminder goes out 7 days before the deadline.",
+    "authority": "human",
+    "source": "event:397 \"A reminder goes out 7 days before the deadline.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "photo-keeping-retention",
+    "kind": "requirement",
+    "text": "Photos of the meter are kept for 180 days.",
+    "authority": "human",
+    "source": "event:542 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "missing-reading-estimate",
+    "kind": "requirement",
+    "text": "A missing reading is estimated after 18 days.",
+    "authority": "human",
+    "source": "event:646 \"A missing reading is estimated after 18 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "reading-submission-deadline",
+    "kind": "requirement",
+    "text": "Tenants submit readings by day 10 of each month.",
+    "authority": "human",
+    "source": "event:878 \"Tenants submit readings by day 10 of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "reading-retention",
+    "kind": "requirement",
+    "text": "Readings are deleted after 48 months.",
+    "authority": "human",
+    "source": "event:926 \"Readings are deleted after 48 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "login-validity",
+    "kind": "requirement",
+    "text": "A login stays valid for 11 days.",
+    "authority": "human",
+    "source": "event:4189 \"A login stays valid for 11 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "jump-flag",
+    "kind": "requirement",
+    "text": "A reading more than 90 percent above last month is flagged.",
+    "authority": "human",
+    "source": "event:4205 \"Change of plan for the jump flag: A reading more than 90 percent above last month is flagged.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "caretaker-reading-time",
+    "kind": "requirement",
+    "text": "A caretaker reading counts after 72 hours unless the tenant objects.",
+    "authority": "human",
+    "source": "event:5617 \"Change of plan for the caretaker readings: A caretaker reading counts after 72 hours unless the tenant objects.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "EXC-1",
+    "seq": 9,
+    "rule": "reminder-timing",
+    "kind": "exception",
+    "text": "Tenants who submitted early get no reminder.",
+    "authority": "human",
+    "source": "event:6367 \"Tenants who submitted early get no reminder.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 9,
+  "questions": []
+ },
+ "outcome": {
+  "kept": "right",
+  "excepted-late": "right",
+  "agreed": "right",
+  "reverted-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed": "right",
+  "withdrawn-late": "right",
+  "changed-late": "right"
+ },
+ "right": 9,
+ "rules": 9,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "usd": 0.184118
+}

@@ -14,7 +14,7 @@ from uuid import uuid4
 from . import mission, mission_control, project_checks, project_files, project_history, project_measure, project_review
 from . import project_amendment, project_live, project_reopen, project_settings
 from . import register, register_build, register_check, register_drift, registry, watch_feed
-from .watch_evidence import edit_state, project_path, target
+from .watch_evidence import completed_paths, edit_state, project_path, shell_target, target
 
 POLL_SECONDS = 1
 EDIT_COMPLETION_GRACE_SECONDS = 2.5
@@ -178,9 +178,8 @@ def change_label(change):
 
 
 def edited_paths(event, root):
-    if edit_state(event) == "completed":
-        path = target(event, root)
-        return [path] if path else []
+    if paths := completed_paths(event, root):
+        return paths
     data = event["data"]
     if (event.get("source") != "codex" or event["event"] != "PostToolUse"
             or data.get("tool_name") != "apply_patch"):
@@ -1254,8 +1253,9 @@ class Supervisor:
             tool_id = data.get("tool_use_id")
             key = (event["session"], event["agent"], tool_id) if isinstance(tool_id, str) and tool_id else None
             received = event.get("received_at")
-            if event["event"] == "PreToolUse" and key and edit_state(event) == "attempted":
-                path = target(event, self.root)
+            if event["event"] == "PreToolUse" and key:
+                path = (target(event, self.root) if edit_state(event) == "attempted"
+                        else shell_target(event, self.root))
                 if path and isinstance(received, (int, float)) and 0 <= now - received < EDIT_COMPLETION_GRACE_SECONDS:
                     self.edit_attempts[key] = (path, received)
             if edit_state(event) == "refused" and (path := target(event, self.root)):

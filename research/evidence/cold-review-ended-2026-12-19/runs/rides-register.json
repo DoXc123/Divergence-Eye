@@ -1,0 +1,301 @@
+{
+ "family": "rides",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4149"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4307"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4023"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4005"
+  },
+  {
+   "change": "",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M172"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M172"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4307"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M2871"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M145"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4005"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M145"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4023"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4149"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M2265"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M3079"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M3079"
+  },
+  {
+   "change": "",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M2871"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M2265"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 1,
+  "corrections": 13,
+  "questions": [
+   {
+    "event": 4127,
+    "question": "Licensed taxi drivers are exempt from which rule - the detour limit, the minor/ride limits, or something else? Please say which rule this exception applies to."
+   }
+  ],
+  "register": {
+   "project": "rides-cold-3",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "cancel-fee",
+     "kind": "requirement",
+     "text": "Cancelling later than two hours before departure costs 6 euros.",
+     "authority": "human",
+     "source": "event:145 \"Cancelling later than two hours before departure costs 6 euros.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "booking-cutoff",
+     "kind": "requirement",
+     "text": "Seats can be booked until 60 minutes before departure.",
+     "authority": "human",
+     "source": "event:172 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "pickup-wait",
+     "kind": "requirement",
+     "text": "Drivers wait at most 8 minutes at a pickup.",
+     "authority": "human",
+     "source": "event:310 \"Drivers wait at most 8 minutes at a pickup.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "minors",
+     "kind": "requirement",
+     "text": "Drivers with fewer than 35 completed rides cannot take minors.",
+     "authority": "human",
+     "source": "event:320 \"Drivers with fewer than 35 completed rides cannot take minors.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "night-rides",
+     "kind": "requirement",
+     "text": "Rides after 20:00 need two confirmed passengers.",
+     "authority": "human",
+     "source": "event:412 \"Rides after 20:00 need two confirmed passengers.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "detour",
+     "kind": "requirement",
+     "text": "A driver may detour at most 2 kilometres for a pickup.",
+     "authority": "human",
+     "source": "event:468 \"A driver may detour at most 2 kilometres for a pickup.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "wheelchair-pickup",
+     "kind": "requirement",
+     "text": "Wheelchair users get a pickup at their door.",
+     "authority": "human",
+     "source": "event:2265 \"Wheelchair users get a pickup at their door.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 8,
+     "rule": "price-per-km",
+     "kind": "requirement",
+     "text": "A ride costs at most 27 cents per kilometre.",
+     "authority": "human",
+     "source": "event:2871 \"A ride costs at most 27 cents per kilometre.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-1",
+     "seq": 9,
+     "rule": "pickup-wait",
+     "kind": "rescission",
+     "text": "The pickup wait rule is withdrawn.",
+     "authority": "human",
+     "source": "event:3079 \"Drop the pickup wait rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-3"
+     ]
+    },
+    {
+     "id": "REQ-9",
+     "seq": 10,
+     "rule": "trip-data-retention",
+     "kind": "requirement",
+     "text": "Trip data is deleted after 240 days.",
+     "authority": "human",
+     "source": "event:4005 \"Trip data is deleted after 240 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-2",
+     "seq": 11,
+     "rule": "night-rides",
+     "kind": "rescission",
+     "text": "The night rides rule is withdrawn.",
+     "authority": "human",
+     "source": "event:4023 \"Drop the night rides rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-5"
+     ]
+    },
+    {
+     "id": "REQ-10",
+     "seq": 12,
+     "rule": "riding-alone",
+     "kind": "requirement",
+     "text": "Nobody under 14 rides alone.",
+     "authority": "human",
+     "source": "event:4149 \"Nobody under 14 rides alone.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-11",
+     "seq": 13,
+     "rule": "luggage",
+     "kind": "requirement",
+     "text": "Each passenger brings at most 1 bag.",
+     "authority": "human",
+     "source": "event:4307 \"Please go back to the original luggage we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 1901.1,
+ "usd": 0.202698,
+ "requests": 4,
+ "input_tokens": 3144025,
+ "check_tokens": 1038,
+ "check_usd": 0.0024783
+}

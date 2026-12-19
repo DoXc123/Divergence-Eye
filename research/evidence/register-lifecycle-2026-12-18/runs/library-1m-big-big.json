@@ -1,0 +1,225 @@
+{
+ "family": "library",
+ "size": "1m",
+ "cell": "big-big",
+ "seconds": 85.3,
+ "register": {
+  "project": "library",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "loan-period",
+    "kind": "requirement",
+    "text": "Loans last 29 days.",
+    "authority": "human",
+    "source": "event:85 \"Loans last 29 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "reminder-email",
+    "kind": "requirement",
+    "text": "A reminder email goes out 24 hours before the due date.",
+    "authority": "human",
+    "source": "event:243 \"A reminder email goes out 24 hours before the due date.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "hold-time",
+    "kind": "requirement",
+    "text": "A reserved book is held for 6 days.",
+    "authority": "human",
+    "source": "event:282 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "renewals",
+    "kind": "requirement",
+    "text": "A loan can be renewed 5 times.",
+    "authority": "human",
+    "source": "event:388 \"A loan can be renewed 5 times.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "fine-cap",
+    "kind": "requirement",
+    "text": "Fines never exceed 27 euros per item.",
+    "authority": "human",
+    "source": "event:408 \"Fines never exceed 27 euros per item.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "guest-card-validity",
+    "kind": "requirement",
+    "text": "Guest cards are valid for 3 months.",
+    "authority": "human",
+    "source": "event:1661 \"Guest cards are valid for 3 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "item-limit",
+    "kind": "requirement",
+    "text": "A member may borrow at most 11 items at once.",
+    "authority": "human",
+    "source": "event:2047 \"A member may borrow at most 11 items at once.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "loan-history-retention",
+    "kind": "requirement",
+    "text": "Loan history is deleted after 10 months.",
+    "authority": "human",
+    "source": "event:2861 \"Loan history is deleted after 10 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "notification-opt-out",
+    "kind": "requirement",
+    "text": "Members who opt out of email get a text message.",
+    "authority": "human",
+    "source": "event:3103 \"Members who opt out of email get a text message.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 10,
+    "rule": "item-limit",
+    "kind": "decision",
+    "text": "A member may borrow at most 16 items at once.",
+    "authority": "human",
+    "source": "event:4111 \"Please go back to the original item limit we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-10",
+    "seq": 11,
+    "rule": "late-fee",
+    "kind": "requirement",
+    "text": "The late fee is 30 cents per day.",
+    "authority": "human",
+    "source": "event:4189 \"The late fee is 30 cents per day.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-11",
+    "seq": 12,
+    "rule": "lost-item-charge",
+    "kind": "requirement",
+    "text": "Lost items are charged at the replacement price.",
+    "authority": "human",
+    "source": "event:4201 \"Lost items are charged at the replacement price.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-1",
+    "seq": 13,
+    "rule": "loan-period",
+    "kind": "rescission",
+    "text": "The loan period rule is dropped.",
+    "authority": "human",
+    "source": "event:4261 \"Drop the loan period rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 14,
+    "rule": "guest-card-validity",
+    "kind": "decision",
+    "text": "Guest cards are valid for 12 months.",
+    "authority": "human",
+    "source": "event:4333 \"Guest cards are valid for 12 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-6"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 5,
+  "questions": []
+ },
+ "outcome": {
+  "withdrawn-late": "right",
+  "new-late": "right",
+  "kept": "right",
+  "agreed": "right",
+  "reverted-late": "right",
+  "excepted-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed-late": "right",
+  "changed": "right"
+ },
+ "right": 10,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "usd": 0.359563
+}

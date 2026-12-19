@@ -134,6 +134,23 @@ With `--steer`, Claude receives the expected behavior, observed excerpt, and cit
 
 In **Work handed back**, look for the plan revision, review and check states, and any advisory delivered before the recorded handoff. A queued review with Savant disabled is waiting for activation. A completed review can arrive after the handoff. [Context comparison pilot](../research/evidence/project-context-2026-12-15/README.md)
 
+## Start from earlier sessions
+
+Supervision normally learns decisions from messages captured while it runs. `eye import` starts from the Claude Code sessions you already have:
+
+```sh
+eye import --project ~/projects/my-app --dry-run   # counts messages and estimates the cost, sends nothing
+eye import --project ~/projects/my-app
+```
+
+It reads the sessions saved under `~/.claude/projects` for this folder and the folders inside it, or under `--sessions FOLDER`. Only what you typed counts as yours. Tool results, hook text, summaries, notifications and subagent messages are left out. For a multiple-choice question, your answer counts as yours and the question as the agent's.
+
+After you agree, it copies those messages into the project's `.eye/watch.sqlite` and Savant reads them in one request of up to about two million tokens. If they don't fit, older agent replies are left out first. Known secret formats are redacted, which can miss some, so check that nothing private is in there. Messages that name a sensitive file, or a file outside `--share` when you set it, are not sent, and your messages over 12,000 characters are dropped; both are counted. Long agent replies are shortened to 2,000 characters instead. An empty answer is asked for once more.
+
+The result is a draft. Each rule appears with your words and what it replaced, and nothing governs until you approve it. Run the import before the first supervised session, because messages must stay in order. Codex and OpenCode sessions can't be imported yet.
+
+The first run may approve a review allowance of $2 for the project. Set another with `--budget-usd`. Use `--yes` only in scripts: it skips the question about sending, not the approval of the rules.
+
 ## Build the decision register
 
 The register holds the decisions that govern the project now, with the history behind each one. Draft new entries from what you told the coding client:

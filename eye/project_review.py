@@ -239,7 +239,7 @@ def object_schema(properties):
     return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
 
 
-FINDING_FORMAT = {
+FINDING_FORMAT: dict = {
     "type": "json_schema",
     "json_schema": {
         "name": "project_findings", "strict": True,

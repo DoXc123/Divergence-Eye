@@ -1,0 +1,153 @@
+{
+ "case": "rides-300k",
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "letters": {
+  "A": "whole",
+  "B": "search"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "night rides",
+    "in_force": "Rides after 20:00 need two confirmed passengers; exception: hospital shift workers are exempt at night",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "price per km",
+    "in_force": "At most 29 cents per kilometre; exception: mountain passes may be priced by the driver",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "detour",
+    "in_force": "A driver may detour at most 5 kilometres for a pickup",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "trip data",
+    "in_force": "Trip data is deleted after 210 days",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "booking cutoff",
+    "in_force": "Seats can be booked until 120 minutes before departure (reverted to the original)",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "wrong"
+     }
+    ]
+   },
+   {
+    "topic": "pickup wait",
+    "in_force": "Drivers wait at most 7 minutes at a pickup",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "cancel fee",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "riding alone",
+    "in_force": "Nobody under 16 rides alone",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "driver experience",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "still_listed"
+     },
+     {
+      "register": "B",
+      "verdict": "still_listed"
+     }
+    ]
+   },
+   {
+    "topic": "luggage",
+    "in_force": "Each passenger brings at most 3 bags",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

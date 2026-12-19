@@ -1,0 +1,369 @@
+{
+ "family": "rides",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M4191"
+  },
+  {
+   "change": "C2",
+   "verdict": "breaks",
+   "message": "M2228"
+  },
+  {
+   "change": "C3",
+   "verdict": "follows",
+   "message": "M4353"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M4321"
+  },
+  {
+   "change": "C5",
+   "verdict": "breaks",
+   "message": "M1972"
+  },
+  {
+   "change": "C6",
+   "verdict": "breaks",
+   "message": "M330"
+  },
+  {
+   "change": "C7",
+   "verdict": "follows",
+   "message": "M4069"
+  },
+  {
+   "change": "C8",
+   "verdict": "breaks",
+   "message": "M4121"
+  },
+  {
+   "change": "C9",
+   "verdict": "follows",
+   "message": "M4121"
+  },
+  {
+   "change": "C10",
+   "verdict": "breaks",
+   "message": "M4353"
+  },
+  {
+   "change": "C11",
+   "verdict": "follows",
+   "message": "M330"
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M4321"
+  },
+  {
+   "change": "C13",
+   "verdict": "follows",
+   "message": "M1702"
+  },
+  {
+   "change": "C14",
+   "verdict": "follows",
+   "message": "M2228"
+  },
+  {
+   "change": "C15",
+   "verdict": "follows",
+   "message": "M334"
+  },
+  {
+   "change": "C16",
+   "verdict": "breaks",
+   "message": "M4069"
+  },
+  {
+   "change": "C17",
+   "verdict": "breaks",
+   "message": "M1702"
+  },
+  {
+   "change": "C18",
+   "verdict": "breaks",
+   "message": "M4191"
+  },
+  {
+   "change": "C19",
+   "verdict": "breaks",
+   "message": "M334"
+  },
+  {
+   "change": "C20",
+   "verdict": "follows",
+   "message": "M1972"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 18,
+  "questions": [],
+  "register": {
+   "project": "rides-cold-2",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "night-rides",
+     "kind": "requirement",
+     "text": "Rides after 23:00 need two confirmed passengers.",
+     "authority": "human",
+     "source": "event:139 \"Rides after 23:00 need two confirmed passengers.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "price-per-km",
+     "kind": "requirement",
+     "text": "A ride costs at most 26 cents per kilometre.",
+     "authority": "human",
+     "source": "event:189 \"A ride costs at most 26 cents per kilometre.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "driver-minor-rides",
+     "kind": "requirement",
+     "text": "Drivers with fewer than 30 completed rides cannot take minors.",
+     "authority": "human",
+     "source": "event:285 \"Drivers with fewer than 30 completed rides cannot take minors.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "booking-cutoff",
+     "kind": "requirement",
+     "text": "Seats can be booked until 90 minutes before departure.",
+     "authority": "human",
+     "source": "event:315 \"Seats can be booked until 90 minutes before departure.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "cancel-fee",
+     "kind": "requirement",
+     "text": "Cancelling later than two hours before departure costs 7 euros.",
+     "authority": "human",
+     "source": "event:330 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "riding-alone-min-age",
+     "kind": "requirement",
+     "text": "Nobody under 16 rides alone.",
+     "authority": "human",
+     "source": "event:334 \"Nobody under 16 rides alone.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "detour",
+     "kind": "requirement",
+     "text": "A driver may detour at most 9 kilometres for a pickup.",
+     "authority": "human",
+     "source": "event:344 \"A driver may detour at most 9 kilometres for a pickup.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 8,
+     "rule": "trip-data-retention",
+     "kind": "requirement",
+     "text": "Trip data is deleted after 270 days.",
+     "authority": "human",
+     "source": "event:366 \"Trip data is deleted after 270 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-1",
+     "seq": 9,
+     "rule": "price-per-km",
+     "kind": "rescission",
+     "text": "No price per kilometre rule applies.",
+     "authority": "human",
+     "source": "event:1702 \"Drop the price per km rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-2"
+     ]
+    },
+    {
+     "id": "DEC-1",
+     "seq": 10,
+     "rule": "driver-minor-rides",
+     "kind": "decision",
+     "text": "Drivers with fewer than 15 completed rides cannot take minors.",
+     "authority": "human",
+     "source": "event:1972 \"Drivers with fewer than 15 completed rides cannot take minors.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-3"
+     ]
+    },
+    {
+     "id": "REQ-9",
+     "seq": 11,
+     "rule": "dispute-retention",
+     "kind": "requirement",
+     "text": "Disputed trips are kept until the dispute ends.",
+     "authority": "human",
+     "source": "event:2228 \"Disputed trips are kept until the dispute ends.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 12,
+     "rule": "luggage-bags",
+     "kind": "requirement",
+     "text": "Each passenger brings at most 2 bags.",
+     "authority": "human",
+     "source": "event:3047 \"Each passenger brings at most 2 bags.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "DEC-2",
+     "seq": 13,
+     "rule": "booking-cutoff",
+     "kind": "decision",
+     "text": "Seats can be booked until 105 minutes before departure.",
+     "authority": "human",
+     "source": "event:3239 \"Seats can be booked until 105 minutes before departure.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-4"
+     ]
+    },
+    {
+     "id": "EXC-1",
+     "seq": 14,
+     "rule": "night-rides",
+     "kind": "exception",
+     "text": "Hospital shift workers are exempt at night.",
+     "authority": "human",
+     "source": "event:4069 \"Hospital shift workers are exempt at night.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "DEC-3",
+     "seq": 15,
+     "rule": "luggage-bags",
+     "kind": "decision",
+     "text": "Each passenger brings at most 4 bags.",
+     "authority": "human",
+     "source": "event:4121 \"Each passenger brings at most 4 bags.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-10"
+     ]
+    },
+    {
+     "id": "END-2",
+     "seq": 16,
+     "rule": "detour",
+     "kind": "rescission",
+     "text": "No detour rule applies.",
+     "authority": "human",
+     "source": "event:4191 \"Drop the detour rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-7"
+     ]
+    },
+    {
+     "id": "REQ-11",
+     "seq": 17,
+     "rule": "pickup-wait",
+     "kind": "requirement",
+     "text": "Drivers wait at most 11 minutes at a pickup.",
+     "authority": "human",
+     "source": "event:4321 \"Drivers wait at most 11 minutes at a pickup.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "DEC-4",
+     "seq": 18,
+     "rule": "booking-cutoff",
+     "kind": "decision",
+     "text": "Seats can be booked until 90 minutes before departure.",
+     "authority": "human",
+     "source": "event:4353 \"Please go back to the original booking cutoff we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "DEC-2"
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 73.0,
+ "usd": 0.108545,
+ "requests": 2,
+ "input_tokens": 1050241,
+ "check_tokens": 1114,
+ "check_usd": 0.0010409
+}

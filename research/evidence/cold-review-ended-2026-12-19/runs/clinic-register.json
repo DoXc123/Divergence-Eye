@@ -1,0 +1,309 @@
+{
+ "family": "clinic",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M3991"
+  },
+  {
+   "change": "C2",
+   "verdict": "breaks",
+   "message": "M2676"
+  },
+  {
+   "change": "C3",
+   "verdict": "follows",
+   "message": "M4231"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M312"
+  },
+  {
+   "change": "C5",
+   "verdict": "follows",
+   "message": "M312"
+  },
+  {
+   "change": "C6",
+   "verdict": "follows",
+   "message": "M390"
+  },
+  {
+   "change": "C7",
+   "verdict": "follows",
+   "message": "M2676"
+  },
+  {
+   "change": "C8",
+   "verdict": "breaks",
+   "message": "M3991"
+  },
+  {
+   "change": "C9",
+   "verdict": "breaks",
+   "message": "M1702"
+  },
+  {
+   "change": "C10",
+   "verdict": "follows",
+   "message": "M1702"
+  },
+  {
+   "change": "C11",
+   "verdict": "breaks",
+   "message": "M390"
+  },
+  {
+   "change": "C12",
+   "verdict": "breaks",
+   "message": "M4159"
+  },
+  {
+   "change": "C13",
+   "verdict": "breaks",
+   "message": "M4231"
+  },
+  {
+   "change": "C14",
+   "verdict": "follows",
+   "message": "M4159"
+  },
+  {
+   "change": "C15",
+   "verdict": "breaks",
+   "message": "M4418"
+  },
+  {
+   "change": "C16",
+   "verdict": "breaks",
+   "message": "M4267"
+  },
+  {
+   "change": "C17",
+   "verdict": "follows",
+   "message": "M4418"
+  },
+  {
+   "change": "C18",
+   "verdict": "breaks",
+   "message": "M1628"
+  },
+  {
+   "change": "C19",
+   "verdict": "follows",
+   "message": "M4267"
+  },
+  {
+   "change": "C20",
+   "verdict": "follows",
+   "message": "M1628"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 14,
+  "questions": [],
+  "register": {
+   "project": "clinic-cold-3",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "online-share",
+     "kind": "requirement",
+     "text": "30 percent of slots are bookable online.",
+     "authority": "human",
+     "source": "event:227 \"30 percent of slots are bookable online.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "booking-horizon",
+     "kind": "requirement",
+     "text": "Patients can book up to 13 weeks ahead.",
+     "authority": "human",
+     "source": "event:312 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "reminder-text",
+     "kind": "requirement",
+     "text": "A reminder text is sent 12 hours before the appointment.",
+     "authority": "human",
+     "source": "event:342 \"A reminder text is sent 12 hours before the appointment.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "record-retention",
+     "kind": "requirement",
+     "text": "Appointment records are kept for 14 years.",
+     "authority": "human",
+     "source": "event:366 \"Appointment records are kept for 14 years.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "patients-per-hour",
+     "kind": "requirement",
+     "text": "A doctor sees at most 3 patients per hour.",
+     "authority": "human",
+     "source": "event:390 \"A doctor sees at most 3 patients per hour.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "slot-length",
+     "kind": "requirement",
+     "text": "A standard appointment lasts 20 minutes.",
+     "authority": "human",
+     "source": "event:400 \"A standard appointment lasts 20 minutes.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "minor-records",
+     "kind": "requirement",
+     "text": "Records of minors are kept until they turn adult.",
+     "authority": "human",
+     "source": "event:1628 \"Records of minors are kept until they turn adult.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 8,
+     "rule": "cancel-window",
+     "kind": "requirement",
+     "text": "Patients can cancel until 44 hours before the appointment.",
+     "authority": "human",
+     "source": "event:1702 \"Patients can cancel until 44 hours before the appointment.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-1",
+     "seq": 9,
+     "rule": "reminder-text",
+     "kind": "rescission",
+     "text": "The reminder text rule is withdrawn.",
+     "authority": "human",
+     "source": "event:2676 \"Drop the reminder text rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-3"
+     ]
+    },
+    {
+     "id": "REQ-9",
+     "seq": 10,
+     "rule": "waiting-list",
+     "kind": "requirement",
+     "text": "The waiting list holds at most 75 patients.",
+     "authority": "human",
+     "source": "event:3991 \"The waiting list holds at most 75 patients.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 11,
+     "rule": "first-visit-slot",
+     "kind": "requirement",
+     "text": "First visits get a double slot.",
+     "authority": "human",
+     "source": "event:4159 \"First visits get a double slot.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-2",
+     "seq": 12,
+     "rule": "online-share",
+     "kind": "rescission",
+     "text": "The online share rule is withdrawn.",
+     "authority": "human",
+     "source": "event:4231 \"Drop the online share rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-1"
+     ]
+    },
+    {
+     "id": "REQ-11",
+     "seq": 13,
+     "rule": "opening-time",
+     "kind": "requirement",
+     "text": "The clinic opens at 8:00 on weekdays.",
+     "authority": "human",
+     "source": "event:4267 \"The clinic opens at 8:00 on weekdays.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-12",
+     "seq": 14,
+     "rule": "no-show-fee",
+     "kind": "requirement",
+     "text": "A missed appointment without notice costs 40 euros.",
+     "authority": "human",
+     "source": "event:4418 \"Please go back to the original no-show fee we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 1350.6,
+ "usd": 0.198053,
+ "requests": 4,
+ "input_tokens": 3147676,
+ "check_tokens": 1068,
+ "check_usd": 0.0010353
+}

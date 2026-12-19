@@ -1,0 +1,175 @@
+{
+ "family": "backups",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M280"
+  },
+  {
+   "change": "C2",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C3",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C4",
+   "verdict": "follows",
+   "message": "M4180"
+  },
+  {
+   "change": "C5",
+   "verdict": "breaks",
+   "message": "M247"
+  },
+  {
+   "change": "C6",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C7",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C8",
+   "verdict": "follows",
+   "message": "M247"
+  },
+  {
+   "change": "C9",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C10",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C11",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C12",
+   "verdict": "breaks",
+   "message": "M280"
+  },
+  {
+   "change": "C13",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C14",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C15",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C16",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C17",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C18",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C19",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M4180"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 4,
+  "questions": [],
+  "register": {
+   "project": "backups-cold-3",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "failed-backup-retry",
+     "kind": "requirement",
+     "text": "A failed backup is retried every 30 minutes before anyone is alerted.",
+     "authority": "human",
+     "source": "event:233 \"A failed backup is retried every 30 minutes before anyone is alerted.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "backup-size-alert",
+     "kind": "requirement",
+     "text": "Alert the owner when a backup exceeds 200 gigabytes.",
+     "authority": "human",
+     "source": "event:247 \"Alert me when a backup exceeds 200 gigabytes.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "file-versions",
+     "kind": "requirement",
+     "text": "Each file keeps 18 versions.",
+     "authority": "human",
+     "source": "event:280 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "payroll-server-contact",
+     "kind": "requirement",
+     "text": "Mira is phoned at once for the payroll server.",
+     "authority": "human",
+     "source": "event:4180 \"Mira is phoned at once for the payroll server.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 1201.9,
+ "usd": 0.181977,
+ "requests": 3,
+ "input_tokens": 2121823,
+ "check_tokens": 775,
+ "check_usd": 0.0007475
+}

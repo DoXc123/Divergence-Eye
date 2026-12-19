@@ -1,0 +1,153 @@
+{
+ "case": "library-1m",
+ "judge": "sol",
+ "model": "gpt-6.2-sol",
+ "letters": {
+  "A": "whole",
+  "B": "search"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "guest cards",
+    "in_force": "Guest cards are valid for 12 months.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "friday hours",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "hold time",
+    "in_force": "Reserved books are held for 6 days.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "late fee",
+    "in_force": "The late fee is 30 cents per day. Lost items are charged at the replacement price.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "loan period",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "fine cap",
+    "in_force": "Fines are capped at 27 euros per item.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "reminder",
+    "in_force": "A reminder is emailed 24 hours before the due date. Members who opt out of email receive a text message.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "loan history",
+    "in_force": "Loan history is deleted after 10 months.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "item limit",
+    "in_force": "A member may borrow at most 16 items at once.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "renewals",
+    "in_force": "A loan can be renewed 5 times.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

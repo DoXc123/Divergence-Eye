@@ -1,0 +1,153 @@
+{
+ "case": "payroll-2m",
+ "judge": "sol",
+ "model": "gpt-6.2-sol",
+ "letters": {
+  "A": "search",
+  "B": "whole"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "sick note",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "travel pay",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "winter bonus",
+    "in_force": "The winter bonus is 400 euros.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "outdated"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "payslip keeping",
+    "in_force": "Payslips are kept for 6 years.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "pay day",
+    "in_force": "Wages are paid on the 23rd of each month.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "tool allowance",
+    "in_force": "The tool allowance is 225 euros a year.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "timesheet deadline",
+    "in_force": "Timesheets are due by 11:00 on Fridays.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "advance",
+    "in_force": "An advance is at most 10 percent of monthly pay.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "holiday",
+    "in_force": "Everyone gets 31 days of paid holiday. Staff over fifty get extra days.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "overtime",
+    "in_force": "Overtime is paid at 190 percent. Sunday work is paid at double the regular rate.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

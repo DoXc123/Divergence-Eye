@@ -97,7 +97,7 @@ The cockpit finding shows the effective rule and its source, the observed effect
 | [Planning interview](../eye/project_planner.py) and [advisory delivery](../eye/project_advice.py) | Draft and critique with resumable state, guarded delivery with receipts | A next-revision planner that preserves the active plan inputs, and owner-approved repair delivery through the supported client capability |
 | [Checks](../eye/project_checks.py) and [acceptance](../eye/project_acceptance.py) | Candidate-bound receipts, coverage, warning state and acceptance freshness | Link the owner decision to repair evidence or the new revision. Surface unresolved drift at acceptance using existing policy. |
 
-The current planner validates initial version 1 proposals. Extend its draft and critique path to accept a base revision, while keeping version assignment, policy, approvals and registry history in host code. The current review packet includes the full approved plan. The compact path must use the scoped view plus a stable pointer to the approved plan, while the host still validates against the authoritative full snapshot. Measure the actual packet size to verify the change.
+The planner now accepts a base revision (`--revise`, `--replan-finding`), while host code keeps version assignment, policy, approvals and registry history. The review packet uses the scoped view plus a stable pointer to the approved plan, and the host still validates against the authoritative full snapshot.
 
 ## Implementation sequence and acceptance
 

@@ -43,29 +43,24 @@ select = ["E9", "F63", "F7", "F82", "F811", "F821"]
 python_version = "3.12"
 ignore_missing_imports = true
 explicit_package_bases = true
-# Imports are analyzed but their errors stay silent, so this gate covers the files below and grows over time.
+# Cover every module in the supervision, capture and register paths, including new ones.
 follow_imports = "silent"
 files = [
-    "eye/register.py",
-    "eye/register_build.py",
-    "eye/register_check.py",
-    "eye/register_drift.py",
-    "eye/project_advice.py",
-    "eye/project_app.py",
-    "eye/project_checks.py",
-    "eye/project_files.py",
-    "eye/project_history.py",
-    "eye/project_live.py",
-    "eye/project_measure.py",
-    "eye/project_planner.py",
-    "eye/project_settings.py",
-    "eye/project_watch.py",
+    "eye/__main__.py", "eye/audit.py", "eye/mission*.py", "eye/project_*.py",
+    "eye/register*.py", "eye/registry.py", "eye/watch_*.py", "eye/claude_watch.py", "eye/codex_watch.py", "eye/opencode_watch.py",
 ]
+
+[[tool.mypy.overrides]]
+module = [
+    "eye.register", "eye.register_build", "eye.register_check", "eye.register_drift", "eye.registry",
+    "eye.watch_capture", "eye.watch_evidence", "eye.watch_feed", "eye.opencode_watch", "eye.codex_watch",
+    "eye.project_advice", "eye.project_app",
+]
+check_untyped_defs = true
 
 [tool.coverage.run]
 source = ["eye", "tools"]
 
 [tool.coverage.report]
-# The suite measured 70% on 18 December 2026. The floor leaves room for small refactors without letting it fall.
-fail_under = 68
+fail_under = 69
 skip_empty = true

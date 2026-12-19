@@ -1665,6 +1665,51 @@ class ProjectAppTest(unittest.TestCase):
             self.assertTrue(receipt["git_workspace"])
             self.assertFalse(project.check("export")[0])
 
+    def test_claude_shell_edit_between_polls_gets_same_turn_advice(self):
+        monitor = project_watch.Supervisor(self.root)
+        monitor.scan()
+        database = self.folder / "watch.sqlite"
+        payload = dict(cwd=str(self.root), session_id="shell")
+        claude_watch.capture(dict(payload, hook_event_name="UserPromptSubmit", prompt="Edit"), self.root, database)
+        payload.update(tool_name="Bash", tool_use_id="one",
+                       tool_input=dict(command="sed -i 's/^old$/new/' main.js && git diff && python3 check.py"))
+        claude_watch.capture(dict(payload, hook_event_name="PreToolUse"), self.root, database)
+        self.path.write_text("new\n")
+        monitor.scan()
+        self.assertFalse(monitor.latest["changes"][-1]["events"])
+        claude_watch.capture(dict(payload, hook_event_name="PostToolUse", tool_response=dict(interrupted=False)),
+                             self.root, database)
+        monitor.scan()
+        refs = monitor.latest["changes"][-1]["events"]
+        self.assertEqual(refs, [dict(id=3, session="shell", agent="parent")])
+        with mission.project(self.root) as project:
+            state = project.snapshot()
+        monitor.add_finding(dict(rule="C1", path="main.js", message="Check region", quote="new",
+                                 evidence="working tree", events=refs),
+                            {"main.js": project_files.identity(monitor.files["main.js"])}, state["plan_hash"])
+        monitor.publish(state, "Watching")
+        self.assertIn("main.js", project_advice.take(self.root, database, "shell"))
+        self.assertIsNone(project_advice.take(self.root, database, "shell"))
+
+    def test_shell_attribution_requires_literal_local_completed_edit(self):
+        data = dict(tool_name="Bash", cwd_relative="src", tool_response=dict(interrupted=False))
+        event = dict(source="claude-code", event="PostToolUse", data=data)
+        command = "sed -i 's/a/b/' main.js"
+        for cmd in ("false && " + command, command + " other", command + ".bak*", command + " > out",
+                    "sed -i 's/a/b/' ../../outside", "sed -i 's/a/b/' $file", "cat main.js"):
+            data["tool_input"] = dict(command=cmd)
+            self.assertEqual(project_watch.edited_paths(event, self.root), [], cmd)
+        data["tool_input"] = dict(command=command)
+        self.assertEqual(project_watch.edited_paths(event, self.root), ["src/main.js"])
+        diff = dict(changedFiles=[str(self.path), "../outside", "/outside", "second.js", "second.js", None])
+        data["tool_response"]["bashEditDiff"] = diff
+        self.assertEqual(project_watch.edited_paths(event, self.root), ["main.js", "second.js"])
+        diff["changedFiles"] = []
+        self.assertEqual(project_watch.edited_paths(event, self.root), [])
+        for response in ({}, dict(interrupted=True), dict(interrupted=False, exitCode=1)):
+            data["tool_response"] = response
+            self.assertEqual(project_watch.edited_paths(event, self.root), [])
+
     def test_codex_patch_attribution_links_each_changed_path_to_handoff(self):
         monitor = project_watch.Supervisor(self.root)
         monitor.scan()

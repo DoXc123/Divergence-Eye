@@ -1,0 +1,117 @@
+{
+ "family": "shop",
+ "arm": "search-ledger",
+ "result": [
+  {
+   "rule": "gift-wrapping-price",
+   "state": "withdrawn",
+   "statement": "The gift wrap rule is dropped and no longer applies.",
+   "exceptions": [],
+   "message": "M4265",
+   "quote": "Drop the gift wrap rule completely, we no longer need it."
+  },
+  {
+   "rule": "returns-window",
+   "state": "in_force",
+   "statement": "Customers can return items within 26 days.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "abandoned-basket-retention",
+   "state": "in_force",
+   "statement": "An abandoned basket is kept for 14 days.",
+   "exceptions": [
+    "Logged-in customers keep their basket indefinitely."
+   ],
+   "message": "M3981",
+   "quote": "Logged-in customers keep their basket indefinitely."
+  },
+  {
+   "rule": "discount-cap",
+   "state": "in_force",
+   "statement": "A discount code takes off at most 35 percent.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "newsletter-frequency",
+   "state": "withdrawn",
+   "statement": "The newsletter frequency rule is dropped and no longer applies.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "stock-alert-threshold",
+   "state": "in_force",
+   "statement": "Warn when stock of an item falls below 11.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "review-moderation-delay",
+   "state": "in_force",
+   "statement": "Product reviews appear after 2 days of moderation.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "free-shipping-threshold",
+   "state": "in_force",
+   "statement": "Shipping is free from 50 euros.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "order-item-limit",
+   "state": "in_force",
+   "statement": "One order holds at most 18 items.",
+   "exceptions": [],
+   "message": "M4456",
+   "quote": "Change of plan for the order limit: One order holds at most 18 items."
+  },
+  {
+   "rule": "island-shipping-surcharge",
+   "state": "in_force",
+   "statement": "Shipping to islands always costs extra.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "flawed-pieces-discount",
+   "state": "in_force",
+   "statement": "Flawed pieces are sold at 60 percent off.",
+   "exceptions": [],
+   "message": "M4201",
+   "quote": "Flawed pieces are sold at 60 percent off."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "excepted": "right",
+  "changed": "right",
+  "agreed": "right",
+  "kept": "right",
+  "withdrawn-late": "right",
+  "changed-late": "right",
+  "withdrawn": "right",
+  "reverted-late": "outdated",
+  "new-late": "right",
+  "excepted-late": "right"
+ },
+ "right": 9,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "seconds": 154.2
+}

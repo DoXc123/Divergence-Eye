@@ -1,8 +1,9 @@
 # STATE — Divergence-Eye
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-18 · competition showcase
+**Updated:** 2026-12-19 03:27 CET · competition entry, due 08:59 CET. The owner delayed the freeze. Nothing from this night is committed yet (branch `import-history`)
 
 ## Now
+The consented natural-history study (separate `natural-study` worktree) is paused until the entry is submitted. The private launcher now stops after Savant. Sonnet and Sol grading is deferred. Keep the frozen worktree unchanged. Check `pgrep -af natural_study` (a manual restart does not show in systemd) and `~/eye-live/natural1/savant-status.json`. Do not start a parallel reader.
 The 17 December audit ([docs/audit-2026-12-17/](docs/audit-2026-12-17/README.md)) found four Critical faults in the
 repair, acceptance and sharing paths. They are fixed, with regression tests in `tests/test_audit_probes.py`. Other
 findings are still open: see [KNOWN-ISSUES](docs/KNOWN-ISSUES.md). [docs/CLAIMS.md](docs/CLAIMS.md) lists what may be
@@ -30,8 +31,10 @@ reports them. Cited owner corrections get a focused impact review. Only deviatio
 check. Approval stays manual. The 8 handoff and 30 prompt limits remain. Message scoring is advisory because
 the [synthetic replay](research/evidence/drift-trigger-2026-12-18/README.md) missed the cost target.
 The graph and impact review have offline tests only.
-The lifecycle trial is independent. Pass two retries 58 errors under the original $60 cap in the separate
-`big-register-check` worktree. The first pass is in `~/eye-live/lifecycle2-first-pass`. Keep both for reporting.
+The lifecycle trial is finished and passes its preset marks (258 against 226 of 270 on matched projects). `eye import`
+drafts a first register from old sessions, remembers ended rules and shows rules limited to some files.
+Reported on 19 December in `research/evidence/`: `cold-review`, `cold-review-ended` (both marks failed),
+`mixed-review` (both passed). Tests on a private project were stopped and are withheld. `small-context-creation` is written but paused, not run.
 
 **Do not cite** the void runs. The first lifecycle run (`~/eye-live/lifecycle`, outside the repo) blocked every reader
 from reverting to a value only an early owner message states, and about one answer in ten hit its output limit. Its
@@ -41,12 +44,13 @@ with a last-200k reader was built to lose and says nothing about big against sma
 A supervised build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-RUN.md) and is not built. The showcase
 plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 3 passed, test 2 missed.
 
+The README and entry now argue that long reads write and update the compact register and short reads apply it.
+
 ## Next
-1. Use the [competition entry](docs/COMPETITION.md) and [demo guide](docs/DEMO.md). The owner will fold in the lifecycle results separately after the trial finishes.
-2. Finish the lifecycle trial (`~/eye-live/lifecycle2`), then write its evidence. Fix after it: a register text such
-   as "unclear" replaced a rule, because host checks accept placeholder text.
+1. Report the open tests, tidy up for presentation, run the full suite, commit without `docs/AUDIT-3.md`, merge, make the repo public, turn on Pages.
+2. The owner posts on X and submits the form. Then resume the paused natural study (`kill -CONT`, see the project memory).
 3. Prose review: fewer false alarms still. Write new fresh edits for the next try, since these 60 are now seen.
-4. OpenCode: capture the end of a one-shot turn (KI-003), then one live session that receives a warning (KI-015).
+4. OpenCode: capture the end of a one-shot turn (KI-003), then a signed-in agent responding to a warning (KI-015).
 
 Later and not approved: showcase tests 4 to 6, a native-client trial on harder cases, the five-user exercise, and the
 Track B replay and isolation work.
@@ -57,9 +61,6 @@ Track B replay and isolation work.
   checks, history and approval.
 - Which client is the reference for OpenCode advisory parity?
 - Should another campaign run after the field loop, with what budget and worker count?
-- Study 3 needs the owner's consent for a real project's history. So far one short conversation was read and sent to
-  SubQ for a register draft, with the owner's approval. Nothing from it is in this repository.
-
 ## Branch history and work in progress
 Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose of each, as far as I can tell:
 - `stronger-claims`: the session lock on protected files, the safety, prose and timing trials, the second look and
@@ -73,8 +74,7 @@ Run `git branch --no-merged main` and `git worktree list` for the facts. Purpose
 - `eye-field.service` and `eye-campaign.service` are inactive. The field run's resume window ended at 04:37 UTC.
 
 ## Owed human passes
-- Live client check: Claude Code ran live in the live trial. The last recorded live Codex run is in the 15 December
-  pilots. No live OpenCode run is recorded in the docs.
+- Nine signed-in sessions covered all three clients. OpenCode warning delivery used a scripted local model.
 - The five-person usability exercise has not run (target: 4 of 5 explain the rule, edit and check status unaided in
   five minutes).
 - Independent isolation review for Track B is pending.

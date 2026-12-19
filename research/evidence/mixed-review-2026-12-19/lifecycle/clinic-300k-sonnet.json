@@ -1,0 +1,153 @@
+{
+ "case": "clinic-300k",
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "letters": {
+  "A": "whole",
+  "B": "search"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "cancel window",
+    "in_force": "Patients can cancel until 39 hours before the appointment (the owner declined a change to 34).",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "reminder text",
+    "in_force": "Reminder text sent 60 hours before the appointment (the owner declined a change to 12).",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "patients per hour",
+    "in_force": "A doctor sees at most 8 patients per hour (the owner did not adopt the 4 a friend suggested).",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "slot length",
+    "in_force": "A standard appointment lasts 25 minutes. The owner changed it to 10, then reverted to the original 25.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "missing"
+     }
+    ]
+   },
+   {
+    "topic": "record keeping",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "opening time",
+    "in_force": "The clinic opens at 6:00 on weekdays. Exception: on market days the clinic opens late.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "exception_missing"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "waiting list",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "booking horizon",
+    "in_force": "Patients can book up to 5 weeks ahead.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "no-show fee",
+    "in_force": "A missed appointment without notice costs 40 euros.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "online share",
+    "in_force": "70 percent of slots are bookable online.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

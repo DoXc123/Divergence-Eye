@@ -1,6 +1,6 @@
 # Project mode implementation plan
 
-**17 December 2026.** Build status is in the [roadmap](ROADMAP.md#build-status). Precomputed rules and an exact-setting check without a model now exist (`eye/project_live.py`). I did not check the durable handoff packets. OpenCode advice is not gated by the steering setting ([KI-004](KNOWN-ISSUES.md)).
+**17 December 2026.** Build status is in the [roadmap](ROADMAP.md#build-status). Precomputed rules and an exact-setting check without a model now exist (`eye/project_live.py`). I did not check the durable handoff packets. OpenCode advice now needs the steering setting, as Claude Code's does (`plugins/opencode/divergence-eye.js`).
 
 16 December 2026 · [Roadmap](ROADMAP.md) · [Rolling decision register](ROLLING-REGISTER.md) · [Large-context design](CONTEXT-20M.md) · [Live study](../research/CAMPAIGN.md)
 

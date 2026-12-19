@@ -19,7 +19,7 @@ Scores are re-derived, not self-assigned: each item below names the evidence tha
 - `sh bin/eye verify` passes offline; `sh bin/eye audit --example --no-open` works.
 - `python3 -m unittest discover -s tests`: 1364 tests, 4 errors, 1 skipped in a plain checkout (all 4 in `tests/test_cc_swarm.py`, environment-dependent: CLI/sandbox).
 - `.github/workflows/evidence.yml` already runs fixture checks, `eye verify`, project-context and native-project trials, mission stress, `node --check`, a Playwright cockpit check and the full suite with `EYE_SANDBOX=none`.
-- Matched context evidence exists: 200K 6/24 vs open 23/24 vs register 23/24 (~51K input); padding sweep 4/6→0/6→0/6 at 0.3M/0.9M/1.7M; bounded reopening 23/24, unbounded 20/24.
+- Matched context evidence exists: 200K 6/24 vs open 23/24 vs register 23/24 (~51K input); padding sweep 4/6→0/6→0/6 at 0.9M/2.6M/5.2M (on one history, 2/2→0/2→1/2 at 0.3M/0.9M/1.7M); bounded reopening 23/24, unbounded 20/24.
 
 ---
 

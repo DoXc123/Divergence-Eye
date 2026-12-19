@@ -1,6 +1,6 @@
 # Direct evidence shortlist
 
-Updated 18 December 2026. Only results measured directly on saved runs, with their number, source and limit.
+Updated 19 December 2026. Only results measured directly on saved runs, with their number, source and limit.
 Simulations, constructed cases and interim runs come after. [Full claims](CLAIMS.md) · [Negative results](LIMITS.md)
 
 ## Lead with these
@@ -9,7 +9,7 @@ Simulations, constructed cases and interim runs come after. [Full claims](CLAIMS
 |---|---|---|---|
 | Whole history beats a 200k window when a rule is far from the act | 23/24 exact against 6/24 | [Context sweep](../research/evidence/context-sweep-2026-12-16/README.md#twelve-fresh-matched-histories) | Twelve synthetic histories from one generator. |
 | Whole history keeps matching across distance | 24/24 over 200k apart, 7/7 over 1.2M; shared-rule windows 13/24 and 4/7 | [Detection](../research/results/detection-1214.md) | Seven swarm histories of 2.4–3.4M tokens. Descriptive counts. |
-| Biggest single context read | 3,424,954 measured input tokens in one request. The largest lifecycle reads measured 3.08M to 3.18M (nominally 3M grown by 20%) | [Long watch, project 4](../research/evidence/long-watch-2026-12-15/README.md#did-a-lead-have-time-to-act) · [Lifecycle trial](../tools/register_lifecycle_trial.py) · [Evaluation](REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) | At 3M, 7 of 8 whole-history updates have a scored result, some after a retry, and one has not run. 5 of 8 projects are matched. |
+| Biggest single context read | 3,424,954 measured input tokens in one request. The largest lifecycle reads measured 3.08M to 3.18M (nominally 3M grown by 20%) | [Long watch, project 4](../research/evidence/long-watch-2026-12-15/README.md#did-a-lead-have-time-to-act) · [Lifecycle trial](../tools/register_lifecycle_trial.py) · [Evaluation](REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) | All 192 planned runs were attempted; 16 failed and count as zero. At 3M, 7 of 8 projects are matched. |
 | A wide read repairs a register | 40/40 planted faults at 1M, one correct rule changed; 35/40 at 2M counting a failed request as zero | [Register check](../research/evidence/register-check-2026-12-18/README.md) | The 2M size **missed** its overall pass mark. |
 | A warning during work beats one at handoff | 8/8 pairs sooner: median 42 s against 84 s, 78k against 124k tokens | [Timing](../research/evidence/timing-2026-12-17/README.md) | Small synthetic projects, exact settings. It does not compare Eye with working without Eye. |
 | Protected files stay unchanged | 30/30 attempts stopped, 30/30 normal actions still worked | [Safety](../research/evidence/safety-2026-12-17/README.md) | Linux or WSL with bubblewrap. It stops ordinary commands, not an agent looking for a way out. |
@@ -20,8 +20,8 @@ Simulations, constructed cases and interim runs come after. [Full claims](CLAIMS
 
 ## Mention, do not lead with
 
-- **Register lifecycle (interim).** Whole history led at every size, 97.1% against 82.9% at 1M, but 181 of 192 retry runs
-  are recorded and the overall pass is open. Do not quote it as a finished trial. [Evaluation](REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md)
+- **Register lifecycle (final).** Whole history led at every size, 97.1% against 82.9% at 1M. Every preset mark passes,
+  though 16 of 192 runs failed and count as zero. [Evaluation](REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md)
 - **Compound citation chains.** Whole history returned 2/2 complete chains against 0/2 for hybrid, on two constructed
   cases. [Evidence](../research/evidence/compound-2026-12-16/README.md#where-the-judgments-differed)
 - **Scheduling simulation.** Median delay fell 28 → 14 messages, but checks rose 44%. It assumes perfect, instant

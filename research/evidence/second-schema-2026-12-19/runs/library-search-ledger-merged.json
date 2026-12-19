@@ -1,0 +1,123 @@
+{
+ "family": "library",
+ "arm": "search-ledger-merged",
+ "result": [
+  {
+   "exceptions": [],
+   "message": "M4261",
+   "quote": "Drop the loan period rule completely, we no longer need it.",
+   "rule": "loan-period",
+   "state": "withdrawn",
+   "statement": "The loan period rule is no longer in effect."
+  },
+  {
+   "exceptions": [],
+   "message": "M2047",
+   "quote": "Change of plan for the item limit: A member may borrow at most 11 items at once.",
+   "rule": "item-limit",
+   "state": "in_force",
+   "statement": "A member may borrow at most 11 items at once."
+  },
+  {
+   "rule": "loan-history-retention",
+   "state": "in_force",
+   "statement": "Loan history is deleted after 10 months.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "due-date-reminder",
+   "state": "in_force",
+   "statement": "A reminder email goes out 24 hours before the due date.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "friday-closing",
+   "state": "withdrawn",
+   "statement": "The Friday closing hours rule is no longer in effect.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "reserved-hold",
+   "state": "in_force",
+   "statement": "A reserved book is held for 6 days.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "loan-renewals",
+   "state": "in_force",
+   "statement": "A loan can be renewed 5 times.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "fine-cap",
+   "state": "in_force",
+   "statement": "Fines never exceed 27 euros per item.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "exceptions": [],
+   "message": "M4333",
+   "quote": "Change of plan for the guest cards: Guest cards are valid for 12 months.",
+   "rule": "guest-card-validity",
+   "state": "in_force",
+   "statement": "Guest cards are valid for 12 months."
+  },
+  {
+   "rule": "email-opt-out-notification",
+   "state": "in_force",
+   "statement": "Members who opt out of email get a text message.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "exceptions": [],
+   "message": "M4189",
+   "quote": "The late fee is 30 cents per day.",
+   "rule": "late-fee",
+   "state": "in_force",
+   "statement": "The late fee is 30 cents per day."
+  },
+  {
+   "exceptions": [],
+   "message": "M4201",
+   "quote": "Lost items are charged at the replacement price.",
+   "rule": "lost-item-charge",
+   "state": "in_force",
+   "statement": "Lost items are charged at the replacement price."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "withdrawn-late": "right",
+  "new-late": "right",
+  "kept": "right",
+  "agreed": "right",
+  "reverted-late": "outdated",
+  "excepted-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed-late": "right",
+  "changed": "right"
+ },
+ "right": 9,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "seconds": 110.9
+}

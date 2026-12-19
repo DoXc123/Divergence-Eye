@@ -3,7 +3,8 @@
 This is the product architecture in one trial, in three stages on the same project:
 
     1. build   a whole read of the project at 1.5M writes the register
-    2. update  the rolling build reads only the new messages up to 2.5M and reports what it changed
+    2. update  the rolling build reads only the new messages up to 2.5M, in a few large parts, and reports what
+               it changed
     3. audit   a whole read of 2.5M checks the combined register against the full conversation
 
 Eight synthetic projects, each with five planted faults and four rules that are already right (the families and
@@ -42,6 +43,7 @@ WORKERS = 4
 ARMS = ("combined", "register-only", "check-only")
 FAULTS = 5
 RIGHT = 4
+UPDATE_CHUNK, UPDATE_OWNERS = 500_000, 25  # the rolling update reads the new messages in a few large parts, not many small ones
 
 
 def cut(messages, tokens):
@@ -68,8 +70,10 @@ def delta(before, after):
 
 def update(records, messages, client, vision):
     started = time.monotonic()
-    grown, unclear = register_build.draft(records, messages, client, vision=vision)
-    return grown, dict(calls=len(list(register_build.chunks(messages))), unclear=len(unclear),
+    parts = list(register_build.chunks(messages, size=UPDATE_CHUNK, owners=UPDATE_OWNERS))
+    grown, unclear = register_build.draft(records, messages, client, vision=vision, size=UPDATE_CHUNK,
+                                          owners=UPDATE_OWNERS)
+    return grown, dict(calls=len(parts), unclear=len(unclear),
                        changes=delta(records, grown), seconds=round(time.monotonic() - started, 1))
 
 
@@ -142,29 +146,31 @@ def score(out):
     return dict(table=table, marks=result, passed=len(result) == 4 and all(result.values()))
 
 
-def manifest(cap):
+def manifest(cap, families):
     import subprocess
 
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                           cwd=Path(__file__).resolve().parent).stdout.strip()
     return dict(protocol="register-audit-v1", model=project_review.MODEL, commit=head, cap_usd=cap,
                 reasoning=register_check.REASONING, build_at=BUILD_AT, audit_at=AUDIT_AT, read=READ,
+                update_chunk=UPDATE_CHUNK, update_owners=UPDATE_OWNERS,
                 prompt=mission.digest(register_check.ROLE),
-                cases={spec["name"]: mission.digest(scenario(spec, AUDIT_AT)) for spec in FAMILIES})
+                cases={spec["name"]: mission.digest(scenario(spec, AUDIT_AT)) for spec in families})
 
 
 def run(out, cap, family=None, arm=None):
-    out.mkdir(parents=True, exist_ok=True)
-    plan = manifest(cap)
-    if (out / "plan.json").exists():
-        saved = json.loads((out / "plan.json").read_text())
-        if {k: saved[k] for k in ("prompt", "cases")} != {k: plan[k] for k in ("prompt", "cases")}:
-            raise SystemExit("The prompt or cases changed since this folder was started. Use a new --out")
-    else:
-        mission.atomic(out / "plan.json", json.dumps(plan, indent=1) + "\n")
     families = [spec for spec in FAMILIES if family is None or spec["name"] == family]
     if not families:
         raise SystemExit(f"No family named {family}")
+    out.mkdir(parents=True, exist_ok=True)
+    plan = manifest(cap, families)
+    if (out / "plan.json").exists():
+        saved = json.loads((out / "plan.json").read_text())
+        keys = ("prompt", "cases", "update_chunk", "update_owners")
+        if {k: saved.get(k) for k in keys} != {k: plan[k] for k in keys}:
+            raise SystemExit("The prompt, cases or update chunking changed since this folder was started. Use a new --out")
+    else:
+        mission.atomic(out / "plan.json", json.dumps(plan, indent=1) + "\n")
     ledger = Ledger(out, cap)
     key = project_review.model_key()
     (out / "runs").mkdir(parents=True, exist_ok=True)

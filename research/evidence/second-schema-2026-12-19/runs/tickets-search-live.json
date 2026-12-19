@@ -1,0 +1,283 @@
+{
+ "family": "tickets",
+ "arm": "search-live",
+ "result": {
+  "project": "tickets",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "members-discount",
+    "kind": "requirement",
+    "text": "Members get 35 percent off.",
+    "authority": "human",
+    "source": "event:85 \"Members get 35 percent off.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "ticket-resale-window",
+    "kind": "requirement",
+    "text": "Tickets can be resold up to 31 hours before the concert.",
+    "authority": "human",
+    "source": "event:101 \"Tickets can be resold up to 31 hours before the concert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "booking-fee",
+    "kind": "requirement",
+    "text": "Each order has a booking fee of 100 cents.",
+    "authority": "human",
+    "source": "event:186 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "presale-lead-time",
+    "kind": "requirement",
+    "text": "Presale opens 7 days before general sale.",
+    "authority": "human",
+    "source": "event:210 \"Presale opens 7 days before general sale.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "refund-window",
+    "kind": "requirement",
+    "text": "Tickets are refunded in full until 11 days before the concert.",
+    "authority": "human",
+    "source": "event:346 \"Tickets are refunded in full until 11 days before the concert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "latecomer-admission",
+    "kind": "requirement",
+    "text": "Latecomers are admitted after 18 minutes.",
+    "authority": "human",
+    "source": "event:386 \"Latecomers are admitted after 18 minutes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "doors-open-time",
+    "kind": "requirement",
+    "text": "Doors open 90 minutes before the concert.",
+    "authority": "human",
+    "source": "event:414 \"Doors open 90 minutes before the concert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "student-door-price",
+    "kind": "requirement",
+    "text": "Students pay 13 euros at the door.",
+    "authority": "human",
+    "source": "event:460 \"Students pay 13 euros at the door.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 9,
+    "rule": "members-discount",
+    "kind": "decision",
+    "text": "Members get 40 percent off.",
+    "authority": "human",
+    "source": "event:1570 \"Members get 40 percent off.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "END-1",
+    "seq": 10,
+    "rule": "ticket-resale-window",
+    "kind": "rescission",
+    "text": "The resale rule is dropped completely and nothing replaces it.",
+    "authority": "human",
+    "source": "event:1662 \"Drop the resale rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 11,
+    "rule": "doors-open-time",
+    "kind": "decision",
+    "text": "Doors open 75 minutes before the concert.",
+    "authority": "human",
+    "source": "event:2378 \"Change of plan for the doors: Doors open 75 minutes before the concert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 12,
+    "rule": "seat-hold-release",
+    "kind": "requirement",
+    "text": "A reserved seat is released after 10 minutes without payment.",
+    "authority": "human",
+    "source": "event:2853 \"A reserved seat is released after 10 minutes without payment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-10",
+    "seq": 13,
+    "rule": "presale-access",
+    "kind": "requirement",
+    "text": "Patrons get presale access every time.",
+    "authority": "human",
+    "source": "event:2963 \"Patrons get presale access every time.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 14,
+    "rule": "ticket-resale-window",
+    "kind": "decision",
+    "text": "Tickets can be resold up to 31 hours before the concert.",
+    "authority": "human",
+    "source": "event:101 \"Tickets can be resold up to 31 hours before the concert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "END-1"
+    ]
+   },
+   {
+    "id": "REQ-11",
+    "seq": 15,
+    "rule": "order-size",
+    "kind": "requirement",
+    "text": "An order has at most 12 tickets.",
+    "authority": "human",
+    "source": "event:4011 \"An order has at most 12 tickets.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-4",
+    "seq": 16,
+    "rule": "seat-hold-release",
+    "kind": "decision",
+    "text": "A reserved seat is released after 25 minutes without payment.",
+    "authority": "human",
+    "source": "event:4375 \"A reserved seat is released after 25 minutes without payment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-9"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 17,
+    "rule": "latecomer-admission",
+    "kind": "exception",
+    "text": "Latecomers to the opera wait for the interval.",
+    "authority": "human",
+    "source": "event:4473 \"Latecomers to the opera wait for the interval.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-2",
+    "seq": 18,
+    "rule": "student-door-price",
+    "kind": "rescission",
+    "text": "No student price rule remains; nothing replaces it.",
+    "authority": "human",
+    "source": "event:4526 \"Drop the student price rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-8"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 4,
+  "queries": 10,
+  "found_tokens": 17859,
+  "unclear": 0,
+  "corrections": 5,
+  "questions": []
+ },
+ "outcome": {
+  "reverted-late": "outdated",
+  "kept": "right",
+  "new-late": "right",
+  "changed": "right",
+  "changed-late": "right",
+  "agreed": "right",
+  "excepted": "right",
+  "withdrawn-late": "right",
+  "withdrawn": "still listed",
+  "excepted-late": "right"
+ },
+ "right": 8,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 11,
+ "seconds": 152.6
+}

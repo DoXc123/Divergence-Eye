@@ -26,6 +26,7 @@ REASONING = "medium"
 OWNER_CHARS = 12_000
 AGENT_HEAD, AGENT_TAIL = 600, 1_400
 TEXT_CHARS = 600
+NOTHING_TO_END = "there is no active rule with this key to withdraw"
 ACTIONS = ("set", "exception", "withdraw", "end_exception")
 PREFIX = dict(requirement="REQ", decision="DEC", exception="EXC", rescission="END")
 NUMBERS = dict(zip("one two three four five six seven eight nine ten eleven twelve".split(), range(1, 13)),
@@ -118,7 +119,7 @@ def live(records, rule, scope=None):
 
 def current(records):
     """What the model sees: each live entry with its exceptions."""
-    rows = []
+    rows: list[dict] = []
     for rule in dict.fromkeys(item["rule"] for item in records["entries"]):
         entries, exceptions = live(records, rule)
         rows.extend(dict(id=item["id"], rule=rule, scope=item["scope"], text=item["text"],
@@ -172,6 +173,11 @@ def add(records, decision, messages):
     text = _flat(decision["text"])
     if not 1 <= len(text) <= TEXT_CHARS or not text.isprintable():
         raise ValueError(f"write one sentence of at most {TEXT_CHARS} characters")
+    if text.casefold().strip(" .?![]()") in {"", "unclear", "unknown", "tbd", "n/a", "undecided", "not specified"}:
+        raise ValueError("state the decision or ask the owner instead of using a placeholder")
+    if action in ("set", "exception") and re.search(r"(?<!not )\bonly\b", quote, re.I) and not re.search(
+            r"\bonly\b", text, re.I):
+        raise ValueError("preserve 'only' from the owner's restriction or ask the owner")
     entries = list(records["entries"])
     event = f"event:{row['seq']}"
     source = f'{event} "{quote[:240]}"'
@@ -190,7 +196,7 @@ def add(records, decision, messages):
         append("rescission", text, supersedes=[ended["id"]], scope=ended["scope"])
     elif action == "withdraw":
         if not active:
-            raise ValueError("there is no active rule with this key to withdraw")
+            raise ValueError(NOTHING_TO_END)
         append("rescission", text, supersedes=[item["id"] for item in active])
     else:
         known = [row["text"], context["text"] if context else "", *(item["text"] for item in governing + exceptions)]
@@ -218,14 +224,22 @@ def add(records, decision, messages):
             append("decision" if governing else "requirement", text, supersedes=replaced)
             if decision["keeps_exceptions"]:
                 # Replacing a rule would silently end its exceptions.
+                old_text = " ".join(old["text"] for old in active)
+                replaced_values = set(_unsupported(old_text, text))
                 for item in exceptions:
+                    # An exception that explicitly mentions a replaced value may
+                    # need a new decision. Never rewrite its source ourselves.
+                    stale = replaced_values.intersection(_unsupported(item["text"], text))
+                    if stale:
+                        raise ValueError(f"ask the owner about {item['id']} before carrying over a replaced value")
                     append("exception", item["text"], scope=scope if moved else item["scope"], source=item["source"])
     return registry.validate(dict(records, entries=entries))
 
 
 def chunks(messages, size=CHUNK_BYTES, owners=CHUNK_OWNER_MESSAGES):
     """Split in order. Each part repeats the last agent message before it, which a short reply may answer."""
-    part, used, count, previous = [], 0, 0, None
+    part: list[dict] = []
+    used, count, previous = 0, 0, None
     for row in messages:
         cost = len(mission.canonical(row).encode())
         if part and (used + cost > size or (row["who"] == "owner" and count == owners)):
@@ -370,7 +384,7 @@ def freeze(session, plan, records, grown, unclear, *, pending=None, withheld=0, 
     root, revision = session.root, mission.digest(plan)
     old = {item["id"] for item in (plan.get("registry") or seed(plan, root.name))["entries"]}
     added = [item for item in grown["entries"] if item["id"] not in old]
-    result = dict(added=added, proposal=None)
+    result: dict = dict(added=added, proposal=None)
     if not added or grown["entries"] == records["entries"]:
         return result
     proposal = validate(dict(plan, version=plan["version"] + 1, constraints=plan["constraints"]

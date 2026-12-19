@@ -1,0 +1,238 @@
+{
+ "family": "payroll",
+ "size": "3m",
+ "cell": "big-big",
+ "seconds": 9178.9,
+ "register": {
+  "project": "payroll",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "overtime-pay",
+    "kind": "requirement",
+    "text": "Overtime is paid at 190 percent.",
+    "authority": "human",
+    "source": "event:471 \"Overtime is paid at 190 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "holiday-days",
+    "kind": "requirement",
+    "text": "Everyone gets 31 days of paid holiday.",
+    "authority": "human",
+    "source": "event:927 \"Everyone gets 31 days of paid holiday.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "advance-limit",
+    "kind": "requirement",
+    "text": "An advance is at most 10 percent of monthly pay.",
+    "authority": "human",
+    "source": "event:1053 \"An advance is at most 10 percent of monthly pay.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "payslip-retention",
+    "kind": "requirement",
+    "text": "Payslips are kept for 6 years.",
+    "authority": "human",
+    "source": "event:1080 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "sick-note",
+    "kind": "requirement",
+    "text": "A sick note is needed after 3 days.",
+    "authority": "human",
+    "source": "event:1296 \"A sick note is needed after 3 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "extra-holiday-days",
+    "kind": "requirement",
+    "text": "Staff over fifty get extra days.",
+    "authority": "human",
+    "source": "event:4342 \"Staff over fifty get extra days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "travel-pay",
+    "kind": "requirement",
+    "text": "Travel pay is no longer paid.",
+    "authority": "human",
+    "source": "event:5548 \"Drop the travel pay rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "winter-bonus",
+    "kind": "requirement",
+    "text": "The winter bonus is 400 euros.",
+    "authority": "human",
+    "source": "event:6122 \"The winter bonus is 400 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "tool-allowance",
+    "kind": "requirement",
+    "text": "The tool allowance is 375 euros a year.",
+    "authority": "human",
+    "source": "event:9167 \"The tool allowance is 375 euros a year.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-10",
+    "seq": 10,
+    "rule": "pay-day",
+    "kind": "requirement",
+    "text": "Wages are paid on day 27 of each month.",
+    "authority": "human",
+    "source": "event:9839 \"Wages are paid on day 27 of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-1",
+    "seq": 11,
+    "rule": "sick-note",
+    "kind": "rescission",
+    "text": "The sick note rule is dropped completely and nothing replaces it.",
+    "authority": "human",
+    "source": "event:12215 \"Drop the sick note rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-5"
+    ]
+   },
+   {
+    "id": "REQ-11",
+    "seq": 12,
+    "rule": "timesheet-deadline",
+    "kind": "requirement",
+    "text": "Timesheets are due by 11:00 on Fridays.",
+    "authority": "human",
+    "source": "event:12277 \"Timesheets are due by 11:00 on Fridays.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-12",
+    "seq": 13,
+    "rule": "sunday-pay",
+    "kind": "requirement",
+    "text": "Sunday work is paid at double.",
+    "authority": "human",
+    "source": "event:12325 \"Sunday work is paid at double.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 14,
+    "rule": "tool-allowance",
+    "kind": "decision",
+    "text": "The tool allowance is 225 euros a year.",
+    "authority": "human",
+    "source": "event:12937 \"Please go back to the original tool allowance we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-9"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 15,
+    "rule": "pay-day",
+    "kind": "decision",
+    "text": "Wages are paid on day 23 of each month.",
+    "authority": "human",
+    "source": "event:13205 \"Wages are paid on day 23 of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-10"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 5,
+  "questions": []
+ },
+ "outcome": {
+  "excepted-late": "right",
+  "changed-late": "right",
+  "new-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed": "right",
+  "withdrawn-late": "right",
+  "kept": "right",
+  "reverted-late": "right",
+  "agreed": "right"
+ },
+ "right": 10,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 11,
+ "usd": 0.370276
+}

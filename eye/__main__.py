@@ -21,7 +21,7 @@ def main():
     project_app.arguments(commands)
     project_board.arguments(commands)
     args = parser.parse_args()
-    if args.command in {"setup", "start", "stop", "status", "review", "measure", "open"}:
+    if args.command in {"setup", "start", "stop", "status", "review", "measure", "open", "import"}:
         raise SystemExit(project_app.run(args, parser))
     if args.command == "cockpit":
         raise SystemExit(project_board.run(args, parser))

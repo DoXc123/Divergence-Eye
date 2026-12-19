@@ -1,0 +1,109 @@
+{
+ "family": "clinic",
+ "arm": "search-ledger-merged",
+ "result": [
+  {
+   "rule": "cancel-window",
+   "state": "in_force",
+   "statement": "Patients can cancel until 39 hours before the appointment.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "doctor-patient-load",
+   "state": "in_force",
+   "statement": "A doctor sees at most 8 patients per hour.",
+   "exceptions": [
+    "The doctor on duty may double-book emergencies."
+   ],
+   "message": "M4025",
+   "quote": "The doctor on duty may double-book emergencies."
+  },
+  {
+   "rule": "reminder-text",
+   "state": "in_force",
+   "statement": "A reminder text is sent 60 hours before the appointment.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "clinic-hours",
+   "state": "in_force",
+   "statement": "The clinic opens at 6:00 on weekdays.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "waiting-list-capacity",
+   "state": "withdrawn",
+   "statement": "The waiting list rule is dropped completely and no waiting list capacity rule applies.",
+   "exceptions": [],
+   "message": "M4195",
+   "quote": "Drop the waiting list rule completely, we no longer need it."
+  },
+  {
+   "rule": "appointment-duration",
+   "state": "in_force",
+   "statement": "A standard appointment lasts 10 minutes.",
+   "exceptions": [],
+   "message": "M4067",
+   "quote": "Please go back to the original slot length we set at the very start of the project."
+  },
+  {
+   "rule": "record-retention",
+   "state": "withdrawn",
+   "statement": "The record keeping rule is dropped completely and no appointment record retention rule applies.",
+   "exceptions": [],
+   "message": "M2280",
+   "quote": "Drop the record keeping rule completely, we no longer need it."
+  },
+  {
+   "rule": "booking-horizon",
+   "state": "in_force",
+   "statement": "Patients can book up to 5 weeks ahead.",
+   "exceptions": [],
+   "message": "M2254",
+   "quote": "Change of plan for the booking horizon: Patients can book up to 5 weeks ahead."
+  },
+  {
+   "rule": "no-show-fee",
+   "state": "in_force",
+   "statement": "A missed appointment without notice costs 40 euros.",
+   "exceptions": [],
+   "message": "M4319",
+   "quote": "Change of plan for the no-show fee: A missed appointment without notice costs 40 euros."
+  },
+  {
+   "rule": "online-share",
+   "state": "in_force",
+   "statement": "70 percent of slots are bookable online.",
+   "exceptions": [],
+   "message": "M4031",
+   "quote": "70 percent of slots are bookable online."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "changed": "right",
+  "kept": "right",
+  "reverted-late": "outdated",
+  "changed-late": "right",
+  "agreed": "right",
+  "excepted": "exception missing",
+  "withdrawn-late": "right",
+  "withdrawn": "right",
+  "new-late": "right",
+  "excepted-late": "right"
+ },
+ "right": 8,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "seconds": 161.6
+}

@@ -1,0 +1,204 @@
+{
+ "family": "clinic",
+ "size": "1m",
+ "cell": "big-small",
+ "seconds": 176.2,
+ "register": {
+  "project": "clinic",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "cancel-window",
+    "kind": "requirement",
+    "text": "Patients can cancel until 39 hours before the appointment.",
+    "authority": "human",
+    "source": "event:47 \"Patients can cancel until 39 hours before the appointment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "patients-per-hour",
+    "kind": "requirement",
+    "text": "A doctor sees at most 8 patients per hour.",
+    "authority": "human",
+    "source": "event:81 \"A doctor sees at most 8 patients per hour.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "reminder-text",
+    "kind": "requirement",
+    "text": "A reminder text is sent 60 hours before the appointment.",
+    "authority": "human",
+    "source": "event:86 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "opening-time",
+    "kind": "requirement",
+    "text": "The clinic opens at 6:00 on weekdays.",
+    "authority": "human",
+    "source": "event:256 \"The clinic opens at 6:00 on weekdays.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "waiting-list-capacity",
+    "kind": "requirement",
+    "text": "The waiting list holds at most 65 patients.",
+    "authority": "human",
+    "source": "event:280 \"The waiting list holds at most 65 patients.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "booking-horizon",
+    "kind": "requirement",
+    "text": "Patients can book up to 5 weeks ahead.",
+    "authority": "human",
+    "source": "event:2254 \"Patients can book up to 5 weeks ahead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "no-show-fee",
+    "kind": "requirement",
+    "text": "A missed appointment without notice costs 35 euros.",
+    "authority": "human",
+    "source": "event:2487 \"A missed appointment without notice costs 35 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "slot-length",
+    "kind": "requirement",
+    "text": "A standard appointment lasts 10 minutes.",
+    "authority": "human",
+    "source": "event:2623 \"A standard appointment lasts 10 minutes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "emergency-double-booking",
+    "kind": "requirement",
+    "text": "The doctor on duty may double-book emergencies.",
+    "authority": "human",
+    "source": "event:4025 \"The doctor on duty may double-book emergencies.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-10",
+    "seq": 10,
+    "rule": "online-share",
+    "kind": "requirement",
+    "text": "70 percent of slots are bookable online.",
+    "authority": "human",
+    "source": "event:4031 \"70 percent of slots are bookable online.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-1",
+    "seq": 11,
+    "rule": "waiting-list-capacity",
+    "kind": "rescission",
+    "text": "The waiting list rule is dropped completely.",
+    "authority": "human",
+    "source": "event:4195 \"Drop the waiting list rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-5"
+    ]
+   },
+   {
+    "id": "DEC-1",
+    "seq": 12,
+    "rule": "no-show-fee",
+    "kind": "decision",
+    "text": "A missed appointment without notice costs 40 euros.",
+    "authority": "human",
+    "source": "event:4319 \"A missed appointment without notice costs 40 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 4,
+  "queries": 6,
+  "found_tokens": 10703,
+  "unclear": 1,
+  "corrections": 4,
+  "questions": [
+   {
+    "event": 4067,
+    "question": "What is the original slot length you want to go back to? The register currently says 10 minutes, but the message does not state the original value. The agent reply only says it was reverted."
+   }
+  ]
+ },
+ "outcome": {
+  "changed": "right",
+  "kept": "right",
+  "reverted-late": "outdated",
+  "changed-late": "right",
+  "agreed": "right",
+  "excepted": "exception missing",
+  "withdrawn-late": "right",
+  "withdrawn": "right",
+  "new-late": "right",
+  "excepted-late": "right"
+ },
+ "right": 8,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "usd": 0.020504
+}

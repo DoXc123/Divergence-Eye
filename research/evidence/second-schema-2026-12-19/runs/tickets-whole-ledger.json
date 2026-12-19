@@ -1,0 +1,117 @@
+{
+ "family": "tickets",
+ "arm": "whole-ledger",
+ "result": [
+  {
+   "exceptions": [],
+   "message": "M4285",
+   "quote": "Please go back to the original member discount we set at the very start of the project.",
+   "rule": "member discount",
+   "state": "in_force",
+   "statement": "Members get 35 percent off."
+  },
+  {
+   "exceptions": [],
+   "message": "M186",
+   "quote": "Yes, do that.",
+   "rule": "booking fee",
+   "state": "in_force",
+   "statement": "Each order has a booking fee of 100 cents."
+  },
+  {
+   "exceptions": [],
+   "message": "M210",
+   "quote": "Presale opens 7 days before general sale.",
+   "rule": "presale",
+   "state": "in_force",
+   "statement": "Presale opens 7 days before general sale."
+  },
+  {
+   "exceptions": [],
+   "message": "M2963",
+   "quote": "Patrons get presale access every time.",
+   "rule": "patron presale access",
+   "state": "in_force",
+   "statement": "Patrons get presale access every time."
+  },
+  {
+   "exceptions": [],
+   "message": "M346",
+   "quote": "Tickets are refunded in full until 11 days before the concert.",
+   "rule": "refunds",
+   "state": "in_force",
+   "statement": "Tickets are refunded in full until 11 days before the concert."
+  },
+  {
+   "exceptions": [],
+   "message": "M1662",
+   "quote": "Drop the resale rule completely, we no longer need it.",
+   "rule": "resale",
+   "state": "withdrawn",
+   "statement": "The resale rule is withdrawn."
+  },
+  {
+   "exceptions": [],
+   "message": "M4526",
+   "quote": "Drop the student price rule completely, we no longer need it.",
+   "rule": "student price",
+   "state": "withdrawn",
+   "statement": "The student price rule is withdrawn."
+  },
+  {
+   "exceptions": [],
+   "message": "M2378",
+   "quote": "Doors open 75 minutes before the concert.",
+   "rule": "doors",
+   "state": "in_force",
+   "statement": "Doors open 75 minutes before the concert."
+  },
+  {
+   "exceptions": [
+    "Latecomers to the opera wait for the interval."
+   ],
+   "message": "M386",
+   "quote": "Latecomers are admitted after 18 minutes.",
+   "rule": "latecomers",
+   "state": "in_force",
+   "statement": "Latecomers are admitted after 18 minutes."
+  },
+  {
+   "exceptions": [],
+   "message": "M4375",
+   "quote": "A reserved seat is released after 25 minutes without payment.",
+   "rule": "seat hold",
+   "state": "in_force",
+   "statement": "A reserved seat is released after 25 minutes without payment."
+  },
+  {
+   "exceptions": [],
+   "message": "M4011",
+   "quote": "An order has at most 12 tickets.",
+   "rule": "order size",
+   "state": "in_force",
+   "statement": "An order has at most 12 tickets."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "reverted-late": "right",
+  "kept": "right",
+  "new-late": "right",
+  "changed": "right",
+  "changed-late": "right",
+  "agreed": "right",
+  "excepted": "right",
+  "withdrawn-late": "right",
+  "withdrawn": "right",
+  "excepted-late": "right"
+ },
+ "right": 10,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "seconds": 136.5
+}

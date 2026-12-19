@@ -1,0 +1,153 @@
+{
+ "case": "payroll-3m",
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "letters": {
+  "A": "search",
+  "B": "whole"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "overtime",
+    "in_force": "Overtime is paid at 190 percent (the 165 proposal was declined).",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "timesheet deadline",
+    "in_force": "Timesheets are due by 11:00 on Fridays.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "advance",
+    "in_force": "An advance is at most 10 percent of monthly pay (the 20 percent suggestion was not adopted).",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "payslip keeping",
+    "in_force": "Payslips are kept for 6 years (the 9 year proposal was declined).",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "tool allowance",
+    "in_force": "225 euros a year. The owner reverted to the original value set at the start.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "outdated"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "travel pay",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "sick note",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "pay day",
+    "in_force": "Wages are paid on day 23 of each month.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "winter bonus",
+    "in_force": "The winter bonus is 400 euros.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "holiday",
+    "in_force": "Everyone gets 31 days of paid holiday. Staff over fifty get extra days. The 29 day idea was not a decision.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

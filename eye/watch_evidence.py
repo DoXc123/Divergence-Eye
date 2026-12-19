@@ -71,6 +71,51 @@ def incomplete(events):
     return bool(pending)
 
 
+# Only the leading command is unconditional. Never infer targets from later
+# commands, shell expansions, or filenames embedded in the substitution.
+_SED_EDIT = re.compile(
+    r"^[ \t]*sed[ \t]+-i[ \t]+'s/[^'\n]+'[ \t]+"
+    r"(?P<file>[\w./][\w./-]*)[ \t]*(?:&&|\Z)"
+)
+
+
+def shell_target(event, root):
+    data = event["data"]
+    if (event.get("source") != "claude-code" or data.get("tool_name") != "Bash"
+            or data.get("executed") is False):
+        return None
+    args = data.get("tool_input")
+    command = args.get("command") if isinstance(args, dict) else None
+    cwd = data.get("cwd_relative")
+    if not isinstance(command, str) or not isinstance(cwd, str):
+        return None
+    match = _SED_EDIT.match(command)
+    return project_path(root, str(root / cwd / match["file"])) if match else None
+
+
+def completed_paths(event, root):
+    """Paths eligible for linking to an observed change and same-turn advice."""
+    if edit_state(event) == "completed":
+        path = target(event, root)
+        return [path] if path else []
+    data = event["data"]
+    if (event.get("event") != "PostToolUse" or event.get("source") != "claude-code"
+            or data.get("tool_name") != "Bash" or data.get("executed") is False):
+        return []
+    result = data.get("tool_response")
+    if (not isinstance(result, dict) or result.get("interrupted") is not False
+            or result.get("backgroundTaskId") or result.get("error") or result.get("exitCode", 0) != 0):
+        return []
+    if "bashEditDiff" in result:
+        diff = result["bashEditDiff"]
+        names = diff.get("changedFiles") if isinstance(diff, dict) else None
+        if not isinstance(names, list):
+            return []
+        return list(dict.fromkeys(path for name in names if (path := project_path(root, name))))
+    path = shell_target(event, root)
+    return [path] if path else []
+
+
 def target(event, root):
     args = event["data"].get("tool_input")
     name = (args.get("file_path") or args.get("path")) if isinstance(args, dict) else None

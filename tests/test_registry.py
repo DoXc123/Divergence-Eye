@@ -35,6 +35,17 @@ class Supersession(unittest.TestCase):
         self.assertEqual(registry.resolve(records, "retention", at=2, target="app/a.py")["entries"], ["REQ-1"])
         self.assertEqual(registry.resolve(records, "retention", at=2)["entries"], ["REQ-1"])
 
+    def test_governing_lists_rules_limited_to_some_files(self):
+        narrow = entry("DEC-2", 2, "retention", "Test fixtures may be deleted.",
+                       kind="decision", scope=["tests/"], supersedes=["REQ-1"])
+        only = entry("REQ-3", 3, "naming", "Use snake case.", scope=["app/a.py", "app/b.py"])
+        ended = entry("DEC-4", 4, "naming", "No naming rule.", kind="rescission", scope=["app/b.py"], supersedes=["REQ-3"])
+        ids = lambda *entries: [item["id"] for item in registry.governing(book(*entries))]
+        self.assertEqual(ids(KEEP, narrow, only), ["REQ-1", "DEC-2", "REQ-3"])
+        self.assertEqual(ids(KEEP, narrow, only, ended), ["REQ-1", "DEC-2", "REQ-3"])
+        self.assertEqual(ids(KEEP, VOID), ["DEC-1"])
+        self.assertEqual(registry.governing(dict(project="invoices", entries=[])), [])
+
     def test_rescinded_rule_is_reported_as_withdrawn(self):
         gone = entry("DEC-3", 2, "retention", "Retention no longer applies.",
                      kind="rescission", supersedes=["REQ-1"])

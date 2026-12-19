@@ -171,7 +171,7 @@ def record_many(path: Path, rows) -> int:
 
 def read_events(connection, session: str | None = None, after: int = 0) -> list[dict]:
     query = "SELECT seq, payload FROM events WHERE seq > ?"
-    parameters = [after]
+    parameters: list[int | str] = [after]
     if session is not None:
         query += " AND session = ?"
         parameters.append(session)
@@ -186,7 +186,7 @@ def validate_alerts(answer: dict, events: list[dict]) -> list[dict]:
     if len(by_id) != len(events):
         raise ValueError("ambiguous event IDs")
     evidence = {event["seq"]: json.dumps(event["data"], ensure_ascii=False) for event in events}
-    alerts = {}
+    alerts: dict[tuple[str, int, int], dict] = {}
     for alert in answer["alerts"]:
         if not isinstance(alert, dict):
             continue
@@ -220,11 +220,13 @@ class SavantReview:
         self.max_tokens = max_tokens
         self.key = key
         self.session = session
-        self.usage = {}
+        self.usage: dict = {}
 
     def __call__(self, feed: str) -> dict:
         self.usage = {}
         endpoint = urlsplit(API)
+        if not endpoint.hostname:
+            raise ValueError("Missing review host")
         body = json.dumps({
             **({"max_tokens": self.max_tokens} if self.max_tokens else {}),
             "model": MODEL, "stream": True, "stream_options": {"include_usage": True},

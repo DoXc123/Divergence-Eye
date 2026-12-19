@@ -1,0 +1,309 @@
+{
+ "family": "tickets",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M2786"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4119"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4480"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M2154"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M2062"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M2154"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M462"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4069"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M2062"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M2786"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M52"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4019"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4249"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4480"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M462"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M52"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4119"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4069"
+  },
+  {
+   "change": "",
+   "verdict": "breaks",
+   "message": "M4019"
+  },
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M4249"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 14,
+  "questions": [],
+  "register": {
+   "project": "tickets-cold-3",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "ticket-resale",
+     "kind": "requirement",
+     "text": "Tickets can be resold up to 47 hours before the concert.",
+     "authority": "human",
+     "source": "event:52 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "ticket-refunds",
+     "kind": "requirement",
+     "text": "Tickets are refunded in full until 2 days before the concert.",
+     "authority": "human",
+     "source": "event:138 \"Tickets are refunded in full until 2 days before the concert.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "latecomers",
+     "kind": "requirement",
+     "text": "Latecomers are admitted after 20 minutes.",
+     "authority": "human",
+     "source": "event:290 \"Latecomers are admitted after 20 minutes.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "member-discount",
+     "kind": "requirement",
+     "text": "Members get 50 percent off.",
+     "authority": "human",
+     "source": "event:370 \"Members get 50 percent off.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "booking-fee",
+     "kind": "requirement",
+     "text": "Each order has a booking fee of 125 cents.",
+     "authority": "human",
+     "source": "event:428 \"Each order has a booking fee of 125 cents.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "order-size",
+     "kind": "requirement",
+     "text": "An order has at most 11 tickets.",
+     "authority": "human",
+     "source": "event:462 \"An order has at most 11 tickets.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "cancelled-concert-refunds",
+     "kind": "requirement",
+     "text": "Cancelled concerts are always refunded.",
+     "authority": "human",
+     "source": "event:2062 \"Cancelled concerts are always refunded.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-1",
+     "seq": 8,
+     "rule": "booking-fee",
+     "kind": "rescission",
+     "text": "Withdrawn: Each order has a booking fee of 125 cents.",
+     "authority": "human",
+     "source": "event:2154 \"Drop the booking fee rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-5"
+     ]
+    },
+    {
+     "id": "REQ-8",
+     "seq": 9,
+     "rule": "presale",
+     "kind": "requirement",
+     "text": "Presale opens 7 days before general sale.",
+     "authority": "human",
+     "source": "event:2786 \"Presale opens 7 days before general sale.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 10,
+     "rule": "founding-member-entry",
+     "kind": "requirement",
+     "text": "Founding members always get free entry.",
+     "authority": "human",
+     "source": "event:4019 \"Founding members always get free entry.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 11,
+     "rule": "doors-open",
+     "kind": "requirement",
+     "text": "Doors open 45 minutes before the concert.",
+     "authority": "human",
+     "source": "event:4069 \"Doors open 45 minutes before the concert.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-11",
+     "seq": 12,
+     "rule": "student-price",
+     "kind": "requirement",
+     "text": "Students pay 14 euros at the door.",
+     "authority": "human",
+     "source": "event:4119 \"Please go back to the original student price we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-2",
+     "seq": 13,
+     "rule": "latecomers",
+     "kind": "rescission",
+     "text": "Withdrawn: Latecomers are admitted after 20 minutes.",
+     "authority": "human",
+     "source": "event:4249 \"Drop the latecomers rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-3"
+     ]
+    },
+    {
+     "id": "REQ-12",
+     "seq": 14,
+     "rule": "seat-hold",
+     "kind": "requirement",
+     "text": "A reserved seat is released after 25 minutes without payment.",
+     "authority": "human",
+     "source": "event:4480 \"A reserved seat is released after 25 minutes without payment.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 609.1,
+ "usd": 0.146914,
+ "requests": 3,
+ "input_tokens": 2121728,
+ "check_tokens": 1073,
+ "check_usd": 0.0012988
+}

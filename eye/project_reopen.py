@@ -157,7 +157,8 @@ def build(root, database=None, *, through=None, scope=None, include_conversation
                 data = {key: data[key] for key in SHARED_FIELDS if key in data}
             count = admit(dict(id=f"watch:{seq}", source="watch", seq=seq, at=event.get("received_at"),
                                session=event.get("session", ""), event=event.get("event", ""), task="",
-                               paths=paths, text=redact(json.dumps(data, ensure_ascii=False, sort_keys=True))),
+                               paths=paths, # Redacting the encoded record could remove a closing quote and lose the message.
+                               text=json.dumps(redact(data), ensure_ascii=False, sort_keys=True)),
                           data, count)
     return Records(records, withheld=withheld, partial=partial)
 

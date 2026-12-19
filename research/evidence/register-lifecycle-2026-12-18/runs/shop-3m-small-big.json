@@ -1,0 +1,7 @@
+{
+ "family": "shop",
+ "size": "3m",
+ "cell": "small-big",
+ "error": "IncompleteSavantResponse: The Savant stream ended before its completion marker",
+ "usd": 1.43621
+}

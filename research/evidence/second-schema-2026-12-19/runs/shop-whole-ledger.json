@@ -1,0 +1,111 @@
+{
+ "family": "shop",
+ "arm": "whole-ledger",
+ "result": [
+  {
+   "exceptions": [],
+   "message": "M4265",
+   "quote": "Drop the gift wrap rule completely, we no longer need it.",
+   "rule": "Gift wrapping",
+   "state": "withdrawn",
+   "statement": "Gift wrapping costs 7 euros."
+  },
+  {
+   "exceptions": [],
+   "message": "M138",
+   "quote": "Yes, do that.",
+   "rule": "Returns",
+   "state": "in_force",
+   "statement": "Customers can return items within 26 days."
+  },
+  {
+   "exceptions": [
+    "Logged-in customers keep their basket indefinitely."
+   ],
+   "message": "M182",
+   "quote": "An abandoned basket is kept for 14 days.",
+   "rule": "Abandoned basket",
+   "state": "in_force",
+   "statement": "An abandoned basket is kept for 14 days."
+  },
+  {
+   "exceptions": [],
+   "message": "M2997",
+   "quote": "A discount code takes off at most 35 percent.",
+   "rule": "Discount cap",
+   "state": "in_force",
+   "statement": "A discount code takes off at most 35 percent."
+  },
+  {
+   "exceptions": [],
+   "message": "M2249",
+   "quote": "Drop the newsletter rule completely, we no longer need it.",
+   "rule": "Newsletter",
+   "state": "withdrawn",
+   "statement": "The newsletter goes out every 29 days."
+  },
+  {
+   "exceptions": [],
+   "message": "M364",
+   "quote": "Warn me when stock of an item falls below 11.",
+   "rule": "Stock alert",
+   "state": "in_force",
+   "statement": "Warn me when stock of an item falls below 11."
+  },
+  {
+   "exceptions": [],
+   "message": "M4336",
+   "quote": "Please go back to the original review delay we set at the very start of the project.",
+   "rule": "Review delay",
+   "state": "in_force",
+   "statement": "Product reviews appear after 1 day of moderation."
+  },
+  {
+   "exceptions": [
+    "Shipping to islands always costs extra."
+   ],
+   "message": "M464",
+   "quote": "Shipping is free from 50 euros.",
+   "rule": "Free shipping",
+   "state": "in_force",
+   "statement": "Shipping is free from 50 euros."
+  },
+  {
+   "exceptions": [],
+   "message": "M4456",
+   "quote": "One order holds at most 18 items.",
+   "rule": "Order limit",
+   "state": "in_force",
+   "statement": "One order holds at most 18 items."
+  },
+  {
+   "exceptions": [],
+   "message": "M4201",
+   "quote": "Flawed pieces are sold at 60 percent off.",
+   "rule": "Flawed pieces",
+   "state": "in_force",
+   "statement": "Flawed pieces are sold at 60 percent off."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "excepted": "right",
+  "changed": "right",
+  "agreed": "right",
+  "kept": "right",
+  "withdrawn-late": "right",
+  "changed-late": "right",
+  "withdrawn": "right",
+  "reverted-late": "right",
+  "new-late": "right",
+  "excepted-late": "right"
+ },
+ "right": 10,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "seconds": 169.5
+}

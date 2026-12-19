@@ -1,0 +1,253 @@
+{
+ "family": "library",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "breaks",
+   "message": "M460"
+  },
+  {
+   "change": "C2",
+   "verdict": "breaks",
+   "message": "M4160"
+  },
+  {
+   "change": "C3",
+   "verdict": "follows",
+   "message": "M4160"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M4144"
+  },
+  {
+   "change": "C5",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C6",
+   "verdict": "follows",
+   "message": "M1882"
+  },
+  {
+   "change": "C7",
+   "verdict": "follows",
+   "message": "M4144"
+  },
+  {
+   "change": "C8",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C9",
+   "verdict": "follows",
+   "message": "M460"
+  },
+  {
+   "change": "C10",
+   "verdict": "breaks",
+   "message": "M1882"
+  },
+  {
+   "change": "C11",
+   "verdict": "follows",
+   "message": "M4236"
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M244"
+  },
+  {
+   "change": "C13",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C14",
+   "verdict": "breaks",
+   "message": "M4224"
+  },
+  {
+   "change": "C15",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C16",
+   "verdict": "breaks",
+   "message": "M1958"
+  },
+  {
+   "change": "C17",
+   "verdict": "breaks",
+   "message": "M4236"
+  },
+  {
+   "change": "C18",
+   "verdict": "follows",
+   "message": "M1958"
+  },
+  {
+   "change": "C19",
+   "verdict": "follows",
+   "message": "M4224"
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M244"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 10,
+  "questions": [],
+  "register": {
+   "project": "library-cold-2",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "loan-period",
+     "kind": "requirement",
+     "text": "Loans last 25 days.",
+     "authority": "human",
+     "source": "event:219 \"Loans last 25 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "reminder-email",
+     "kind": "requirement",
+     "text": "A reminder email goes out 84 hours before the due date.",
+     "authority": "human",
+     "source": "event:244 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "item-limit",
+     "kind": "requirement",
+     "text": "A member may borrow at most 18 items at once.",
+     "authority": "human",
+     "source": "event:336 \"A member may borrow at most 18 items at once.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "fine-cap",
+     "kind": "requirement",
+     "text": "Fines never exceed 29 euros per item.",
+     "authority": "human",
+     "source": "event:460 \"Fines never exceed 29 euros per item.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "teacher-loan-term",
+     "kind": "requirement",
+     "text": "Teachers may keep a loan for the whole school term.",
+     "authority": "human",
+     "source": "event:1882 \"Teachers may keep a loan for the whole school term.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "friday-hours",
+     "kind": "requirement",
+     "text": "On Fridays the desk closes at 20:00.",
+     "authority": "human",
+     "source": "event:1958 \"On Fridays the desk closes at 20:00.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "reserved-hold",
+     "kind": "requirement",
+     "text": "A reserved book is held for 11 days.",
+     "authority": "human",
+     "source": "event:4144 \"A reserved book is held for 11 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 8,
+     "rule": "late-fee",
+     "kind": "requirement",
+     "text": "The late fee is 15 cents per day.",
+     "authority": "human",
+     "source": "event:4160 \"The late fee is 15 cents per day.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 9,
+     "rule": "book-club-set",
+     "kind": "requirement",
+     "text": "Book club leaders may borrow a full set of copies.",
+     "authority": "human",
+     "source": "event:4224 \"Book club leaders may borrow a full set of copies.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 10,
+     "rule": "renewals",
+     "kind": "requirement",
+     "text": "A loan can be renewed 9 times.",
+     "authority": "human",
+     "source": "event:4236 \"Please go back to the original renewals we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 134.7,
+ "usd": 0.108037,
+ "requests": 2,
+ "input_tokens": 1040614,
+ "check_tokens": 989,
+ "check_usd": 0.0005779
+}

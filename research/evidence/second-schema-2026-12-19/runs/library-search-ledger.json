@@ -1,0 +1,26 @@
+{
+ "family": "library",
+ "arm": "search-ledger",
+ "result": [],
+ "stats": null,
+ "outcome": {
+  "withdrawn-late": "right",
+  "new-late": "missing",
+  "kept": "missing",
+  "agreed": "missing",
+  "reverted-late": "missing",
+  "excepted-late": "missing",
+  "excepted": "missing",
+  "withdrawn": "right",
+  "changed-late": "missing",
+  "changed": "missing"
+ },
+ "right": 2,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 0,
+ "seconds": 123.2
+}

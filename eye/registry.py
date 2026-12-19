@@ -101,7 +101,7 @@ def covers(scope: list[str], target: str) -> bool:
 
 def resolve(registry: dict, rule: str, *, at: int, target: str = "*") -> dict:
     """The governing state of one rule for one target, as of boundary `at`."""
-    live = {}
+    live: dict[str, dict] = {}
     exceptions = {}
     for entry in registry["entries"]:
         if entry["seq"] > at:
@@ -137,6 +137,20 @@ def in_force(registry: dict, *, at: int, target: str = "*") -> list[dict]:
     """Resolve every rule recorded by boundary `at`."""
     rules = dict.fromkeys(e["rule"] for e in registry["entries"] if e["seq"] <= at)
     return [resolve(registry, rule, at=at, target=target) for rule in rules]
+
+
+def governing(registry: dict) -> list[dict]:
+    """Every entry in force anywhere, in order, including rules limited to some files."""
+    if not registry["entries"]:
+        return []
+    at, ids = boundary(registry), set()
+    for rule in dict.fromkeys(entry["rule"] for entry in registry["entries"]):
+        scopes = {item for entry in registry["entries"] if entry["rule"] == rule for item in entry["scope"]}
+        for target in {"*"} | {item + "_" if item.endswith("/") else item for item in scopes}:
+            state = resolve(registry, rule, at=at, target=target)
+            if state["status"] == "active":
+                ids.update(state["entries"] + state["exceptions"])
+    return [entry for entry in registry["entries"] if entry["id"] in ids]
 
 
 def boundary(registry: dict) -> int:

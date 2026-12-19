@@ -1,0 +1,213 @@
+{
+ "family": "shop",
+ "size": "3m",
+ "cell": "create-small",
+ "seconds": 2750.1,
+ "register": {
+  "project": "shop",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "gift-wrapping-price",
+    "kind": "requirement",
+    "text": "Gift wrapping costs 7 euros.",
+    "authority": "human",
+    "source": "event:283 \"Gift wrapping costs 7 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "return-window",
+    "kind": "requirement",
+    "text": "Customers can return items within 26 days.",
+    "authority": "human",
+    "source": "event:410 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "abandoned-basket-retention",
+    "kind": "requirement",
+    "text": "An abandoned basket is kept for 14 days.",
+    "authority": "human",
+    "source": "event:536 \"An abandoned basket is kept for 14 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "discount-cap",
+    "kind": "requirement",
+    "text": "A discount code takes off at most 25 percent.",
+    "authority": "human",
+    "source": "event:930 \"A discount code takes off at most 25 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "newsletter-cadence",
+    "kind": "requirement",
+    "text": "The newsletter goes out every 29 days.",
+    "authority": "human",
+    "source": "event:998 \"The newsletter goes out every 29 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "stock-alert-threshold",
+    "kind": "requirement",
+    "text": "Warn when stock of an item falls below 11.",
+    "authority": "human",
+    "source": "event:1078 \"Warn me when stock of an item falls below 11.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "review-moderation-delay",
+    "kind": "requirement",
+    "text": "Product reviews appear after 1 day of moderation.",
+    "authority": "human",
+    "source": "event:1108 \"Product reviews appear after 1 days of moderation.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "free-shipping-threshold",
+    "kind": "requirement",
+    "text": "Shipping is free from 50 euros.",
+    "authority": "human",
+    "source": "event:1372 \"Shipping is free from 50 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "order-item-limit",
+    "kind": "requirement",
+    "text": "One order holds at most 32 items.",
+    "authority": "human",
+    "source": "event:5527 \"One order holds at most 32 items.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-1",
+    "seq": 10,
+    "rule": "newsletter-cadence",
+    "kind": "rescission",
+    "text": "No newsletter cadence rule remains.",
+    "authority": "human",
+    "source": "event:6735 \"Drop the newsletter rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-5"
+    ]
+   },
+   {
+    "id": "DEC-1",
+    "seq": 11,
+    "rule": "discount-cap",
+    "kind": "decision",
+    "text": "A discount code takes off at most 35 percent.",
+    "authority": "human",
+    "source": "event:8991 \"Change of plan for the discount cap: A discount code takes off at most 35 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-4"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 12,
+    "rule": "free-shipping-threshold",
+    "kind": "exception",
+    "text": "Shipping to islands always costs extra.",
+    "authority": "human",
+    "source": "event:8997 \"Shipping to islands always costs extra.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 13,
+    "rule": "review-moderation-delay",
+    "kind": "decision",
+    "text": "Product reviews appear after 2 days of moderation.",
+    "authority": "human",
+    "source": "event:9665 \"Change of plan for the review delay: Product reviews appear after 2 days of moderation.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 42,
+  "queries": 96,
+  "found_tokens": 160009,
+  "unclear": 0,
+  "corrections": 13,
+  "questions": []
+ },
+ "outcome": {
+  "excepted": "right",
+  "changed": "right",
+  "agreed": "right",
+  "kept": "right",
+  "withdrawn-late": "right",
+  "changed-late": "right",
+  "withdrawn": "right",
+  "reverted-late": "right",
+  "excepted-late": "right"
+ },
+ "right": 9,
+ "rules": 9,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "usd": 0.529847
+}

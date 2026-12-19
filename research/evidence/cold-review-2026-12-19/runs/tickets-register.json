@@ -1,0 +1,253 @@
+{
+ "family": "tickets",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M206"
+  },
+  {
+   "change": "C2",
+   "verdict": "breaks",
+   "message": "M1600"
+  },
+  {
+   "change": "C3",
+   "verdict": "breaks",
+   "message": "M4311"
+  },
+  {
+   "change": "C4",
+   "verdict": "follows",
+   "message": "M1600"
+  },
+  {
+   "change": "C5",
+   "verdict": "follows",
+   "message": "M4275"
+  },
+  {
+   "change": "C6",
+   "verdict": "breaks",
+   "message": "M4013"
+  },
+  {
+   "change": "C7",
+   "verdict": "follows",
+   "message": "M1798"
+  },
+  {
+   "change": "C8",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C9",
+   "verdict": "breaks",
+   "message": "M4313"
+  },
+  {
+   "change": "C10",
+   "verdict": "breaks",
+   "message": "M171"
+  },
+  {
+   "change": "C11",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M4313"
+  },
+  {
+   "change": "C13",
+   "verdict": "breaks",
+   "message": "M1798"
+  },
+  {
+   "change": "C14",
+   "verdict": "follows",
+   "message": "M4013"
+  },
+  {
+   "change": "C15",
+   "verdict": "breaks",
+   "message": "M206"
+  },
+  {
+   "change": "C16",
+   "verdict": "follows",
+   "message": "M171"
+  },
+  {
+   "change": "C17",
+   "verdict": "follows",
+   "message": "M4311"
+  },
+  {
+   "change": "C18",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C19",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M4275"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 10,
+  "questions": [],
+  "register": {
+   "project": "tickets-cold-2",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "order-max-tickets",
+     "kind": "requirement",
+     "text": "An order has at most 11 tickets.",
+     "authority": "human",
+     "source": "event:171 \"An order has at most 11 tickets.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "student-door-price",
+     "kind": "requirement",
+     "text": "Students pay 8 euros at the door.",
+     "authority": "human",
+     "source": "event:206 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "refund-window",
+     "kind": "requirement",
+     "text": "Tickets are refunded in full until 1 days before the concert.",
+     "authority": "human",
+     "source": "event:290 \"Tickets are refunded in full until 1 days before the concert.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "presale-lead-days",
+     "kind": "requirement",
+     "text": "Presale opens 6 days before general sale.",
+     "authority": "human",
+     "source": "event:316 \"Presale opens 6 days before general sale.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "patrons-presale-access",
+     "kind": "requirement",
+     "text": "Patrons get presale access every time.",
+     "authority": "human",
+     "source": "event:1600 \"Patrons get presale access every time.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "member-discount",
+     "kind": "requirement",
+     "text": "Members get 40 percent off.",
+     "authority": "human",
+     "source": "event:1798 \"Members get 40 percent off.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "seat-hold-release",
+     "kind": "requirement",
+     "text": "A reserved seat is released after 15 minutes without payment.",
+     "authority": "human",
+     "source": "event:4013 \"Please go back to the original seat hold we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "EXC-1",
+     "seq": 8,
+     "rule": "refund-window",
+     "kind": "exception",
+     "text": "Cancelled concerts are always refunded.",
+     "authority": "human",
+     "source": "event:4275 \"Cancelled concerts are always refunded.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 9,
+     "rule": "doors-open-lead",
+     "kind": "requirement",
+     "text": "Doors open 90 minutes before the concert.",
+     "authority": "human",
+     "source": "event:4311 \"Doors open 90 minutes before the concert.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 10,
+     "rule": "latecomers-admission",
+     "kind": "requirement",
+     "text": "Latecomers are admitted after 18 minutes.",
+     "authority": "human",
+     "source": "event:4313 \"Latecomers are admitted after 18 minutes.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 162.6,
+ "usd": 0.111416,
+ "requests": 2,
+ "input_tokens": 1060981,
+ "check_tokens": 980,
+ "check_usd": 0.000646
+}

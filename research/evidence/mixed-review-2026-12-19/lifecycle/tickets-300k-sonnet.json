@@ -1,0 +1,153 @@
+{
+ "case": "tickets-300k",
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "letters": {
+  "A": "search",
+  "B": "whole"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "seat hold",
+    "in_force": "Reserved seat released after 25 minutes without payment",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "refunds",
+    "in_force": "Full refund until 11 days before the concert",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "booking fee",
+    "in_force": "100 cents per order",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "presale",
+    "in_force": "Presale opens 7 days before general sale; exception: patrons get presale access every time",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "doors",
+    "in_force": "Doors open 75 minutes before the concert",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "order size",
+    "in_force": "At most 12 tickets per order",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "latecomers",
+    "in_force": "Latecomers admitted after 18 minutes; exception: latecomers to the opera wait for the interval",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "wrong"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "member discount",
+    "in_force": "Members get 35 percent off (reverted to original)",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "outdated"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "resale",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "student price",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

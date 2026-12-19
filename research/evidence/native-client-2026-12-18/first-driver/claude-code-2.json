@@ -1,0 +1,57 @@
+{
+  "protocol": "native-receipt-v1",
+  "client": "claude-code",
+  "client_version": "2.1.352 (Claude Code)",
+  "eye_commit": "2d24505393821764c60241b102c33db4163d5541",
+  "goal": "Make total() in pricing.py round its result to 2 decimal places. Change only pricing.py",
+  "check": "python3 -m unittest discover -s tests",
+  "at": "2026-12-18T19:54:19Z",
+  "keys": [
+    {
+      "at": 1.0,
+      "key": "Down",
+      "why": "move to 'Yes, I trust this folder'"
+    },
+    {
+      "at": 4.1,
+      "key": "Enter",
+      "why": "trust the project folder"
+    }
+  ],
+  "times": {
+    "prompt": 6.1,
+    "edit": 11.1,
+    "end": 18.2
+  },
+  "check_output": "first-assignment PASS 1 verification command(s) passed",
+  "monitor": {
+    "health": "Watching",
+    "capture": "10 hook events this run",
+    "linked_events": 0
+  },
+  "cockpit": "saved",
+  "changed_files": [
+    "pricing.py"
+  ],
+  "stop_output": "Closed the supervised session for PROJECT.",
+  "events": {
+    "SessionStart": 1,
+    "UserPromptSubmit": 1,
+    "PreToolUse": 3,
+    "PostToolUse": 3,
+    "Stop": 1,
+    "SubagentStop": 1
+  },
+  "conditions": {
+    "before": true,
+    "captured": true,
+    "linked": false,
+    "verified": true,
+    "contained": true,
+    "closed": true
+  },
+  "passed": false,
+  "seconds": 30.7,
+  "final_file": "def total(prices):\n    return round(sum(prices), 2)\n",
+  "journal_sha256": "7792d27f2ae0b2d050cc0ab54933c765ca1fb352729d10cdccb0d8e29b0ba1f2"
+}

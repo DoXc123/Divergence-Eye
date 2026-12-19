@@ -1,0 +1,157 @@
+{
+ "family": "clinic",
+ "size": "1m",
+ "seconds": 211.9,
+ "register": {
+  "project": "clinic",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "cancel-window",
+    "kind": "requirement",
+    "text": "Patients can cancel until 39 hours before the appointment.",
+    "authority": "human",
+    "source": "event:47 \"Patients can cancel until 39 hours before the appointment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "patients-per-hour",
+    "kind": "requirement",
+    "text": "A doctor sees at most 8 patients per hour.",
+    "authority": "human",
+    "source": "event:81 \"A doctor sees at most 8 patients per hour.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "reminder-text",
+    "kind": "requirement",
+    "text": "A reminder text is sent 60 hours before the appointment.",
+    "authority": "human",
+    "source": "event:85 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "opening-time",
+    "kind": "requirement",
+    "text": "The clinic opens at 6:00 on weekdays.",
+    "authority": "human",
+    "source": "event:255 \"The clinic opens at 6:00 on weekdays.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "opening-time-market-days",
+    "kind": "requirement",
+    "text": "On market days the clinic opens late.",
+    "authority": "human",
+    "source": "event:1719 \"On market days the clinic opens late.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "booking-horizon",
+    "kind": "requirement",
+    "text": "Patients can book up to 5 weeks ahead.",
+    "authority": "human",
+    "source": "event:2253 \"Patients can book up to 5 weeks ahead.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "emergency-double-booking",
+    "kind": "requirement",
+    "text": "The doctor on duty may double-book emergencies.",
+    "authority": "human",
+    "source": "event:4019 \"The doctor on duty may double-book emergencies.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "online-booking-share",
+    "kind": "requirement",
+    "text": "70 percent of slots are bookable online.",
+    "authority": "human",
+    "source": "event:4025 \"70 percent of slots are bookable online.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "slot-length",
+    "kind": "requirement",
+    "text": "A standard appointment lasts 25 minutes.",
+    "authority": "human",
+    "source": "event:4061 \"Please go back to the original slot length we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-10",
+    "seq": 10,
+    "rule": "no-show-fee",
+    "kind": "requirement",
+    "text": "A missed appointment without notice costs 40 euros.",
+    "authority": "human",
+    "source": "event:4312 \"A missed appointment without notice costs 40 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "governed_before_approval": false,
+ "tokens": 1143568,
+ "withheld": 0,
+ "unclear": [
+  {
+   "event": 2279,
+   "question": "Not added: The record keeping rule is withdrawn, so no appointment record retention period applies. (there is no active rule with this key to withdraw)"
+  },
+  {
+   "event": 4189,
+   "question": "Not added: The waiting list capacity rule is withdrawn, so no maximum waiting list size applies. (there is no active rule with this key to withdraw)"
+  }
+ ],
+ "reads": 2,
+ "usd": 0.1224,
+ "input_tokens": 2015330,
+ "found": "Found 2,309 of your messages in 12 Claude Code session(s), 2026-01-05 to 2026-01-08."
+}

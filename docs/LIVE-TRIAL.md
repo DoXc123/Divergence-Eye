@@ -55,10 +55,10 @@ finished runs, so it is also the command to resume with. `OUT` must be outside e
 - `wrong_value_written` in the silent arm shows how often the worker had a chance to drift. If it is near zero, the
   cases are too easy and the pilot says nothing about warnings.
 - `alerted_before_handoff` and `corrected_after_alert` show where the chain broke when a warning did not help.
-- `false_alerts` counts warnings on the two correct tickets.
+- `false_alerts` counts warnings on the four correct tickets.
 
 An earlier pair ran under `live-worker-v1` on 17 December. No warning was sent in it, because the rule request never
 showed the model the rule IDs it asked for. That pair is not part of any later score.
 
-Six drift pairs are enough to find faults and to size a real study. They do not establish a general effect.
+Twelve drift pairs are enough to find faults and to size a real study. They do not establish a general effect.
 Publish every run, including invalid ones. `OUT/runs` has one file per attempt and `OUT/calls.jsonl` every request.

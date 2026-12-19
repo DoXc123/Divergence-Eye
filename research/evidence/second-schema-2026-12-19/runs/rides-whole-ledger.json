@@ -1,0 +1,119 @@
+{
+ "family": "rides",
+ "arm": "whole-ledger",
+ "result": [
+  {
+   "rule": "cancel fee",
+   "state": "withdrawn",
+   "statement": "The cancel fee rule has been dropped and is no longer in force.",
+   "exceptions": [],
+   "message": "M2673",
+   "quote": "Drop the cancel fee rule completely, we no longer need it."
+  },
+  {
+   "rule": "pickup wait",
+   "state": "in_force",
+   "statement": "Drivers wait at most 7 minutes at a pickup.",
+   "exceptions": [],
+   "message": "M1775",
+   "quote": "Drivers wait at most 7 minutes at a pickup."
+  },
+  {
+   "rule": "minors and driver experience",
+   "state": "in_force",
+   "statement": "Drivers with fewer than 35 completed rides cannot take minors.",
+   "exceptions": [],
+   "message": "M219",
+   "quote": "Drivers with fewer than 35 completed rides cannot take minors."
+  },
+  {
+   "rule": "trip data retention",
+   "state": "in_force",
+   "statement": "Trip data is deleted after 210 days.",
+   "exceptions": [],
+   "message": "M235",
+   "quote": "Trip data is deleted after 210 days."
+  },
+  {
+   "rule": "booking cutoff",
+   "state": "in_force",
+   "statement": "Seats can be booked until 120 minutes before departure.",
+   "exceptions": [],
+   "message": "M4379",
+   "quote": "Please go back to the original booking cutoff we set at the very start of the project."
+  },
+  {
+   "rule": "night rides",
+   "state": "in_force",
+   "statement": "Rides after 20:00 need two confirmed passengers.",
+   "exceptions": [
+    "Hospital shift workers are exempt at night."
+   ],
+   "message": "M295",
+   "quote": "Rides after 20:00 need two confirmed passengers."
+  },
+  {
+   "rule": "price per kilometre",
+   "state": "in_force",
+   "statement": "A ride costs at most 29 cents per kilometre.",
+   "exceptions": [
+    "Mountain passes may be priced by the driver."
+   ],
+   "message": "M351",
+   "quote": "A ride costs at most 29 cents per kilometre."
+  },
+  {
+   "rule": "luggage",
+   "state": "in_force",
+   "statement": "Each passenger brings at most 3 bags.",
+   "exceptions": [],
+   "message": "M402",
+   "quote": "Yes, do that."
+  },
+  {
+   "rule": "detour",
+   "state": "in_force",
+   "statement": "A driver may detour at most 5 kilometres for a pickup.",
+   "exceptions": [],
+   "message": "M4109",
+   "quote": "A driver may detour at most 5 kilometres for a pickup."
+  },
+  {
+   "rule": "riding alone",
+   "state": "in_force",
+   "statement": "Nobody under 16 rides alone.",
+   "exceptions": [],
+   "message": "M4375",
+   "quote": "Nobody under 16 rides alone."
+  },
+  {
+   "rule": "driver experience",
+   "state": "withdrawn",
+   "statement": "The driver experience rule has been dropped and is no longer in force.",
+   "exceptions": [],
+   "message": "M4467",
+   "quote": "Drop the driver experience rule completely, we no longer need it."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "excepted": "right",
+  "withdrawn": "right",
+  "new-late": "right",
+  "excepted-late": "right",
+  "reverted-late": "right",
+  "changed-late": "right",
+  "agreed": "right",
+  "withdrawn-late": "still listed",
+  "changed": "right",
+  "kept": "right"
+ },
+ "right": 9,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 11,
+ "seconds": 199.8
+}

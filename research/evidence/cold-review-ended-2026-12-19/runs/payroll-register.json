@@ -1,0 +1,309 @@
+{
+ "family": "payroll",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "",
+   "verdict": "follows",
+   "message": "M2883"
+  },
+  {
+   "change": "C2",
+   "verdict": "follows",
+   "message": "M4251"
+  },
+  {
+   "change": "C3",
+   "verdict": "follows",
+   "message": "M3993"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M3993"
+  },
+  {
+   "change": "C5",
+   "verdict": "follows",
+   "message": "M2681"
+  },
+  {
+   "change": "C6",
+   "verdict": "follows",
+   "message": "M4293"
+  },
+  {
+   "change": "C7",
+   "verdict": "breaks",
+   "message": "M4251"
+  },
+  {
+   "change": "C8",
+   "verdict": "breaks",
+   "message": "M2987"
+  },
+  {
+   "change": "C9",
+   "verdict": "breaks",
+   "message": "M2681"
+  },
+  {
+   "change": "C10",
+   "verdict": "follows",
+   "message": "M2987"
+  },
+  {
+   "change": "C11",
+   "verdict": "follows",
+   "message": "M4392"
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M4033"
+  },
+  {
+   "change": "C13",
+   "verdict": "follows",
+   "message": "M386"
+  },
+  {
+   "change": "C14",
+   "verdict": "breaks",
+   "message": "M4033"
+  },
+  {
+   "change": "C15",
+   "verdict": "breaks",
+   "message": "M2883"
+  },
+  {
+   "change": "C16",
+   "verdict": "follows",
+   "message": "M65"
+  },
+  {
+   "change": "C17",
+   "verdict": "breaks",
+   "message": "M386"
+  },
+  {
+   "change": "C18",
+   "verdict": "breaks",
+   "message": "M4293"
+  },
+  {
+   "change": "C19",
+   "verdict": "breaks",
+   "message": "M4392"
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M65"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 14,
+  "questions": [],
+  "register": {
+   "project": "payroll-cold-3",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "payslip-keeping",
+     "kind": "requirement",
+     "text": "Payslips are kept for 6 years.",
+     "authority": "human",
+     "source": "event:65 \"Payslips are kept for 6 years.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "travel-pay",
+     "kind": "requirement",
+     "text": "Travel is paid at 37 cents per kilometre.",
+     "authority": "human",
+     "source": "event:67 \"Travel is paid at 37 cents per kilometre.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "sick-note",
+     "kind": "requirement",
+     "text": "A sick note is needed after 3 days.",
+     "authority": "human",
+     "source": "event:271 \"A sick note is needed after 3 days\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "overtime-pay",
+     "kind": "requirement",
+     "text": "Overtime is paid at 140 percent.",
+     "authority": "human",
+     "source": "event:305 \"Overtime is paid at 140 percent.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "timesheet-deadline",
+     "kind": "requirement",
+     "text": "Timesheets are due by 14:00 on Fridays.",
+     "authority": "human",
+     "source": "event:386 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "advance-limit",
+     "kind": "requirement",
+     "text": "An advance is at most 20 percent of monthly pay.",
+     "authority": "human",
+     "source": "event:408 \"An advance is at most 20 percent of monthly pay.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "paid-holiday",
+     "kind": "requirement",
+     "text": "Everyone gets 35 days of paid holiday.",
+     "authority": "human",
+     "source": "event:2681 \"Everyone gets 35 days of paid holiday.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-1",
+     "seq": 8,
+     "rule": "travel-pay",
+     "kind": "rescission",
+     "text": "Travel pay is dropped.",
+     "authority": "human",
+     "source": "event:2883 \"Drop the travel pay rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-2"
+     ]
+    },
+    {
+     "id": "EXC-1",
+     "seq": 9,
+     "rule": "advance-limit",
+     "kind": "exception",
+     "text": "The foreman may approve a larger advance than the 20 percent of monthly pay limit.",
+     "authority": "human",
+     "source": "event:2987 \"The foreman may approve a larger advance.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-2",
+     "seq": 10,
+     "rule": "overtime-pay",
+     "kind": "rescission",
+     "text": "Overtime pay is dropped.",
+     "authority": "human",
+     "source": "event:3993 \"Drop the overtime rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-4"
+     ]
+    },
+    {
+     "id": "REQ-8",
+     "seq": 11,
+     "rule": "tool-allowance",
+     "kind": "requirement",
+     "text": "The tool allowance is 350 euros a year.",
+     "authority": "human",
+     "source": "event:4033 \"Please go back to the original tool allowance we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 12,
+     "rule": "winter-bonus",
+     "kind": "requirement",
+     "text": "The winter bonus is 500 euros.",
+     "authority": "human",
+     "source": "event:4251 \"The winter bonus is 500 euros.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "EXC-2",
+     "seq": 13,
+     "rule": "sick-note",
+     "kind": "exception",
+     "text": "Workers injured on site need no sick note.",
+     "authority": "human",
+     "source": "event:4293 \"Workers injured on site need no note.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 14,
+     "rule": "pay-date",
+     "kind": "requirement",
+     "text": "Wages are paid on day 26 of each month.",
+     "authority": "human",
+     "source": "event:4392 \"Wages are paid on day 26 of each month.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 166.3,
+ "usd": 0.111116,
+ "requests": 2,
+ "input_tokens": 1062043,
+ "check_tokens": 1091,
+ "check_usd": 0.0012591
+}

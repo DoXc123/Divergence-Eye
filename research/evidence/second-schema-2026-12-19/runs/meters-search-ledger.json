@@ -1,0 +1,125 @@
+{
+ "family": "meters",
+ "arm": "search-ledger",
+ "result": [
+  {
+   "rule": "export-schedule",
+   "state": "withdrawn",
+   "statement": "No export time rule is in force.",
+   "exceptions": [],
+   "message": "M3061",
+   "quote": "Drop the export time rule completely, we no longer need it."
+  },
+  {
+   "rule": "reminder-timing",
+   "state": "in_force",
+   "statement": "A reminder goes out 7 days before the deadline.",
+   "exceptions": [
+    "Tenants who submitted early get no reminder."
+   ],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "flag-threshold",
+   "state": "in_force",
+   "statement": "A reading more than 90 percent above last month is flagged.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "photo-retention",
+   "state": "in_force",
+   "statement": "Photos of the meter are kept for 180 days.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "missing-reading-estimate",
+   "state": "withdrawn",
+   "statement": "No missing-reading estimate rule is in force.",
+   "exceptions": [],
+   "message": "M4358",
+   "quote": "Drop the estimates rule completely, we no longer need it."
+  },
+  {
+   "rule": "submission-deadline",
+   "state": "in_force",
+   "statement": "Tenants submit readings by day 10 of each month.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "caretaker-reading-counts",
+   "state": "in_force",
+   "statement": "A caretaker reading counts after 72 hours unless the tenant objects.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "readings-retention",
+   "state": "in_force",
+   "statement": "Readings are deleted after 48 months.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "login-validity",
+   "state": "in_force",
+   "statement": "A login stays valid for 27 days.",
+   "exceptions": [],
+   "message": "M4426",
+   "quote": "A login stays valid for 27 days."
+  },
+  {
+   "rule": "disputed-reading-retention",
+   "state": "in_force",
+   "statement": "Readings under dispute are kept until resolved.",
+   "exceptions": [],
+   "message": "M4071",
+   "quote": "Readings under dispute are kept until resolved."
+  },
+  {
+   "rule": "correction-window",
+   "state": "in_force",
+   "statement": "Tenants can correct a reading within 42 hours.",
+   "exceptions": [],
+   "message": "M4508",
+   "quote": "Tenants can correct a reading within 42 hours."
+  },
+  {
+   "rule": "jump-flag",
+   "state": "open_question",
+   "statement": "The jump flag value in force is not settled by the evidence shown.",
+   "exceptions": [],
+   "message": "M4259",
+   "quote": "Please go back to the original jump flag we set at the very start of the project."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "kept": "right",
+  "excepted-late": "right",
+  "agreed": "right",
+  "reverted-late": "outdated",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed": "right",
+  "withdrawn-late": "right",
+  "new-late": "right",
+  "changed-late": "right"
+ },
+ "right": 9,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "seconds": 59.0
+}

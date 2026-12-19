@@ -1,0 +1,153 @@
+{
+ "family": "rides",
+ "size": "1m",
+ "cell": "create-big",
+ "seconds": 92.6,
+ "register": {
+  "project": "rides",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "minors-completed-rides",
+    "kind": "requirement",
+    "text": "Drivers with fewer than 35 completed rides cannot take minors.",
+    "authority": "human",
+    "source": "event:219 \"Drivers with fewer than 35 completed rides cannot take minors.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "trip-data-retention",
+    "kind": "requirement",
+    "text": "Trip data is deleted after 210 days.",
+    "authority": "human",
+    "source": "event:235 \"Trip data is deleted after 210 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "late-night-rides",
+    "kind": "requirement",
+    "text": "Rides after 20:00 need two confirmed passengers.",
+    "authority": "human",
+    "source": "event:295 \"Rides after 20:00 need two confirmed passengers.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "price-per-km",
+    "kind": "requirement",
+    "text": "A ride costs at most 29 cents per kilometre.",
+    "authority": "human",
+    "source": "event:351 \"A ride costs at most 29 cents per kilometre.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "bags-per-passenger",
+    "kind": "requirement",
+    "text": "Each passenger brings at most 3 bags.",
+    "authority": "human",
+    "source": "event:402 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "detour-limit",
+    "kind": "requirement",
+    "text": "A driver may detour at most 10 kilometres for a pickup.",
+    "authority": "human",
+    "source": "event:1739 \"A driver may detour at most 10 kilometres for a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "pickup-wait",
+    "kind": "requirement",
+    "text": "Drivers wait at most 7 minutes at a pickup.",
+    "authority": "human",
+    "source": "event:1775 \"Drivers wait at most 7 minutes at a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "mountain-pass-pricing",
+    "kind": "requirement",
+    "text": "Mountain passes may be priced by the driver.",
+    "authority": "human",
+    "source": "event:3091 \"Mountain passes may be priced by the driver.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "booking-cutoff",
+    "kind": "requirement",
+    "text": "Seats can be booked until 75 minutes before departure.",
+    "authority": "human",
+    "source": "event:3177 \"Seats can be booked until 75 minutes before departure.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 9,
+  "questions": []
+ },
+ "outcome": {
+  "excepted": "right",
+  "withdrawn": "right",
+  "excepted-late": "right",
+  "reverted-late": "right",
+  "changed-late": "right",
+  "agreed": "right",
+  "withdrawn-late": "right",
+  "changed": "right",
+  "kept": "right"
+ },
+ "right": 9,
+ "rules": 9,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "usd": 0.093246
+}

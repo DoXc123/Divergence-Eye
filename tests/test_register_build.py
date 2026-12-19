@@ -79,6 +79,23 @@ class Rules(unittest.TestCase):
                                 decision("M3", "Take B", "The cap is 1000 cents.", rule="cap", context="M2"))
         self.assertEqual(len(records["entries"]), 2)
 
+    def test_placeholders_or_weakened_quotes_cannot_replace_rules(self):
+        messages = said("Only seniors pay 50 cents.")
+        records, _ = self.build(empty(), messages, decision("M1", messages[0]["text"], messages[0]["text"]))
+        for text in ("Unclear.", "[TBD]", "?", "Unknown"):
+            self.assertIn("placeholder", self.refused(said("Change it."), decision("M1", "Change it", text), records))
+        weak = decision("M1", "Only seniors pay 50 cents", "Seniors pay 50 cents.")
+        self.assertIn("preserve", self.refused(messages, weak))
+        self.assertEqual(len(records["entries"]), 1)
+
+    def test_replacing_a_value_named_in_an_exception_requires_clarification(self):
+        records, _ = self.build(empty(), said("Charge 50 cents.", "Waive the 50 cents for seniors."),
+                                decision("M1", "Charge 50 cents", "Charge 50 cents."),
+                                decision("M2", "Waive the 50 cents", "Waive the 50 cents for seniors.", action="exception"))
+        change = decision("M1", "Charge 60 cents", "Charge 60 cents.")
+        self.assertIn("EXC-1", self.refused(said("Charge 60 cents."), change, records))
+        self.assertEqual(len(records["entries"]), 2)
+
     def test_a_replacement_carries_exceptions_unless_the_owner_ended_them(self):
         messages = said("Fee is 50 cents.", "Seniors pay nothing.", "Fee is 60 cents.", "Fee is 70 cents for all.")
         first = [decision("M1", "Fee is 50 cents", "The fee is 50 cents."),

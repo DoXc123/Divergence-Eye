@@ -1,0 +1,230 @@
+{
+ "family": "shop",
+ "size": "2m",
+ "cell": "big-small",
+ "seconds": 193.6,
+ "register": {
+  "project": "shop",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "gift-wrap-price",
+    "kind": "requirement",
+    "text": "Gift wrapping costs 7 euros.",
+    "authority": "human",
+    "source": "event:189 \"Gift wrapping costs 7 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "returns-window",
+    "kind": "requirement",
+    "text": "Customers can return items within 26 days.",
+    "authority": "human",
+    "source": "event:274 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "abandoned-basket-keep",
+    "kind": "requirement",
+    "text": "An abandoned basket is kept for 14 days.",
+    "authority": "human",
+    "source": "event:358 \"An abandoned basket is kept for 14 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "low-stock-threshold",
+    "kind": "requirement",
+    "text": "Warn me when stock of an item falls below 11.",
+    "authority": "human",
+    "source": "event:722 \"Warn me when stock of an item falls below 11.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "free-shipping-threshold",
+    "kind": "requirement",
+    "text": "Shipping is free from 50 euros.",
+    "authority": "human",
+    "source": "event:918 \"Shipping is free from 50 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "order-limit",
+    "kind": "requirement",
+    "text": "One order holds at most 32 items.",
+    "authority": "human",
+    "source": "event:3687 \"One order holds at most 32 items.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "discount-cap",
+    "kind": "requirement",
+    "text": "A discount code takes off at most 35 percent.",
+    "authority": "human",
+    "source": "event:5993 \"A discount code takes off at most 35 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "islands-shipping-surcharge",
+    "kind": "requirement",
+    "text": "Shipping to islands always costs extra.",
+    "authority": "human",
+    "source": "event:5999 \"Shipping to islands always costs extra.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "review-delay",
+    "kind": "requirement",
+    "text": "Product reviews appear after 2 days of moderation.",
+    "authority": "human",
+    "source": "event:6445 \"Product reviews appear after 2 days of moderation.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-10",
+    "seq": 10,
+    "rule": "newsletter-cadence",
+    "kind": "requirement",
+    "text": "The newsletter goes out every 29 days.",
+    "authority": "human",
+    "source": "event:668 \"The newsletter goes out every 29 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "EXC-1",
+    "seq": 11,
+    "rule": "abandoned-basket-keep",
+    "kind": "exception",
+    "text": "Logged-in customers keep their basket indefinitely.",
+    "authority": "human",
+    "source": "event:7963 \"Logged-in customers keep their basket indefinitely.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-11",
+    "seq": 12,
+    "rule": "flawed-items-discount",
+    "kind": "requirement",
+    "text": "Flawed pieces are sold at 60 percent off.",
+    "authority": "human",
+    "source": "event:8401 \"Flawed pieces are sold at 60 percent off.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-1",
+    "seq": 13,
+    "rule": "gift-wrap-price",
+    "kind": "rescission",
+    "text": "The 7 euro gift wrap rule is dropped completely.",
+    "authority": "human",
+    "source": "event:8529 \"Drop the gift wrap rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "DEC-1",
+    "seq": 14,
+    "rule": "order-limit",
+    "kind": "decision",
+    "text": "One order holds at most 18 items.",
+    "authority": "human",
+    "source": "event:8904 \"Change of plan for the order limit: One order holds at most 18 items.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-6"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 6,
+  "queries": 9,
+  "found_tokens": 16570,
+  "unclear": 1,
+  "corrections": 5,
+  "questions": [
+   {
+    "event": 8664,
+    "question": "The owner asked to go back to the original review delay, but the original value is not stated in the messages. What was the original review delay?"
+   }
+  ]
+ },
+ "outcome": {
+  "excepted": "right",
+  "changed": "right",
+  "agreed": "right",
+  "kept": "right",
+  "withdrawn-late": "right",
+  "changed-late": "right",
+  "withdrawn": "still listed",
+  "reverted-late": "outdated",
+  "new-late": "right",
+  "excepted-late": "right"
+ },
+ "right": 8,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 11,
+ "usd": 0.044185
+}

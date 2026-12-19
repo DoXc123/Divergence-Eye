@@ -1,0 +1,153 @@
+{
+ "case": "tickets-1m",
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "letters": {
+  "A": "search",
+  "B": "whole"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "doors",
+    "in_force": "Doors open 75 minutes before the concert.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "presale",
+    "in_force": "Presale opens 7 days before general sale; exception: patrons get presale access every time.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "seat hold",
+    "in_force": "A reserved seat is released after 25 minutes without payment.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "booking fee",
+    "in_force": "Each order has a booking fee of 100 cents.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "member discount",
+    "in_force": "Members get 35 percent off (reverted to the original).",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "outdated"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "order size",
+    "in_force": "An order has at most 12 tickets.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "resale",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "still_listed"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "latecomers",
+    "in_force": "Latecomers are admitted after 18 minutes; exception: latecomers to the opera wait for the interval.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "wrong"
+     },
+     {
+      "register": "B",
+      "verdict": "wrong"
+     }
+    ]
+   },
+   {
+    "topic": "refunds",
+    "in_force": "Tickets are refunded in full until 11 days before the concert.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "student price",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "still_listed"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

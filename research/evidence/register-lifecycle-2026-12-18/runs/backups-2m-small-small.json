@@ -1,0 +1,264 @@
+{
+ "family": "backups",
+ "size": "2m",
+ "cell": "small-small",
+ "seconds": 313.4,
+ "register": {
+  "project": "backups",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "encryption-key-rotation",
+    "kind": "requirement",
+    "text": "The encryption key is rotated every 18 months.",
+    "authority": "human",
+    "source": "event:304 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "backup-retry",
+    "kind": "requirement",
+    "text": "A failed backup is retried every 20 minutes before anyone is alerted.",
+    "authority": "human",
+    "source": "event:432 \"A failed backup is retried every 20 minutes before anyone is alerted.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "restore-test",
+    "kind": "requirement",
+    "text": "A restore test runs every 8 weeks.",
+    "authority": "human",
+    "source": "event:460 \"A restore test runs every 8 weeks.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "backup-size-alert",
+    "kind": "requirement",
+    "text": "The owner is alerted when a backup exceeds 100 gigabytes.",
+    "authority": "human",
+    "source": "event:490 \"Alert me when a backup exceeds 100 gigabytes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "bandwidth-office-hours",
+    "kind": "requirement",
+    "text": "Backups use at most 90 megabits per second during office hours.",
+    "authority": "human",
+    "source": "event:618 \"Backups use at most 90 megabits per second during office hours.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "offsite-copy-refresh",
+    "kind": "requirement",
+    "text": "An off-site copy is refreshed every 1 days.",
+    "authority": "human",
+    "source": "event:820 \"An off-site copy is refreshed every 1 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "log-retention",
+    "kind": "requirement",
+    "text": "Backup logs are kept for 11 months.",
+    "authority": "human",
+    "source": "event:836 \"Backup logs are kept for 11 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "backup-schedule",
+    "kind": "requirement",
+    "text": "The backup runs every night at 2:00.",
+    "authority": "human",
+    "source": "event:882 \"The backup runs every night at 2:00.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-1",
+    "seq": 9,
+    "rule": "offsite-copy-refresh",
+    "kind": "rescission",
+    "text": "The off-site copy rule is withdrawn, so no off-site copy is made or refreshed any more.",
+    "authority": "human",
+    "source": "event:3574 \"Drop the offsite copy rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-6"
+    ]
+   },
+   {
+    "id": "DEC-1",
+    "seq": 10,
+    "rule": "offsite-copy-refresh",
+    "kind": "decision",
+    "text": "An off-site copy is refreshed every 1 days.",
+    "authority": "human",
+    "source": "event:820 \"An off-site copy is refreshed every 1 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "END-1"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 11,
+    "rule": "bandwidth-office-hours",
+    "kind": "decision",
+    "text": "Backups use at most 60 megabits per second during office hours.",
+    "authority": "human",
+    "source": "event:5519 \"Change of plan for the bandwidth: Backups use at most 60 megabits per second during office hours.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-5"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 12,
+    "rule": "backup-retention",
+    "kind": "requirement",
+    "text": "Backups are kept for 46 days.",
+    "authority": "human",
+    "source": "event:5801 \"Backups are kept for 46 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 13,
+    "rule": "backup-retry",
+    "kind": "decision",
+    "text": "A failed backup is retried every 30 minutes before anyone is alerted.",
+    "authority": "human",
+    "source": "event:6523 \"Change of plan for the retries: A failed backup is retried every 30 minutes before anyone is alerted.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "DEC-4",
+    "seq": 14,
+    "rule": "backup-retention",
+    "kind": "decision",
+    "text": "Backups are kept for 27 days.",
+    "authority": "human",
+    "source": "event:8200 \"Change of plan for the keep days: Backups are kept for 27 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-9"
+    ]
+   },
+   {
+    "id": "END-2",
+    "seq": 15,
+    "rule": "log-retention",
+    "kind": "rescission",
+    "text": "The log keeping rule is withdrawn and no longer applies.",
+    "authority": "human",
+    "source": "event:8634 \"Drop the log keeping rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "REQ-10",
+    "seq": 16,
+    "rule": "file-versions-kept",
+    "kind": "requirement",
+    "text": "Each file keeps 24 versions.",
+    "authority": "human",
+    "source": "event:8822 \"Each file keeps 24 versions.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 6,
+  "queries": 13,
+  "found_tokens": 24237,
+  "unclear": 1,
+  "corrections": 3,
+  "questions": [
+   {
+    "event": 8962,
+    "question": "The owner asked to go back to the original retries from the start of the project, but no message shown states what that original interval was, so the current 30-minute retry rule cannot be corrected. What was the original retry interval?"
+   }
+  ]
+ },
+ "outcome": {
+  "changed-late": "right",
+  "kept": "right",
+  "excepted-late": "exception missing",
+  "agreed": "right",
+  "withdrawn": "still listed",
+  "reverted-late": "outdated",
+  "excepted": "exception missing",
+  "new-late": "right",
+  "changed": "right",
+  "withdrawn-late": "right"
+ },
+ "right": 6,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "usd": 0.050476
+}
