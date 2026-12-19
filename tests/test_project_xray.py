@@ -170,7 +170,8 @@ class Xray(unittest.TestCase):
         self.assertEqual((view["phase"], view["files"], view["left_out"], view["last"]), ("ready", 3, 2, None))
         client = Answers(dict(findings=[conflict("guide.md", "Loans last 14 days.", "loans.py", "DAYS = 21")]),
                          verdicts("holds"))
-        with patch.object(project_xray.register_check, "client", return_value=client):
+        with patch.object(project_xray.register_check, "client", return_value=client), \
+                patch.object(project_xray.project_review, "model_key", return_value="test"):  # No key on a fresh machine.
             board.inspect(self.root, board.xray_job)
         view = board.xray_view()
         self.assertEqual((view["phase"], len(view["last"]["findings"])), ("done", 1))
