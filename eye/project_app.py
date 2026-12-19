@@ -17,7 +17,7 @@ import time
 from uuid import uuid4
 
 from . import mission, mission_control, project_clients, project_files, project_live, project_measure, project_planner
-from . import project_import, project_review, project_settings, register
+from . import project_import, project_review, project_settings, project_xray, register
 from . import project_lock, project_watch, watch_feed
 from .mission_plan import read_plan, validate, with_review_allowance
 
@@ -117,6 +117,14 @@ def arguments(commands):
                           help="most that Savant may spend on this project (default: 2)")
     imported.add_argument("--dry-run", action="store_true", help="count the messages and estimate the cost, send nothing")
     imported.add_argument("--yes", action="store_true", help="agree to send the messages without being asked")
+    xray = commands.add_parser("xray", help="find files that break an approved rule or contradict each other")
+    xray.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current folder)")
+    xray.add_argument("--share", type=project_files.scope, action="append", default=[],
+                      help="read only this file or folder/ (repeatable, default: all)")
+    xray.add_argument("--budget-usd", type=budget, default=project_xray.ALLOWANCE,
+                      help="most that Savant may spend on this project (default: 2)")
+    xray.add_argument("--dry-run", action="store_true", help="count the files and estimate the cost, send nothing")
+    xray.add_argument("--yes", action="store_true", help="agree to send the files without being asked")
     status = commands.add_parser("status", help="read the current project monitor")
     status.add_argument("--project", type=Path, default=Path.cwd())
     status.add_argument("--follow", action="store_true")
@@ -735,6 +743,14 @@ def import_sessions(args):
                               share=args.share, yes=args.yes, dry_run=args.dry_run, micros=args.budget_usd)
 
 
+def inspect_repository(args):
+    """Look for broken rules and contradictions in the current files."""
+    root = open_root(args.project)
+    if not has_plan(root):
+        raise ValueError("This project has no plan yet. Run eye import to draft rules from old sessions, or eye setup")
+    return project_xray.run(root, share=args.share, yes=args.yes, dry_run=args.dry_run, micros=args.budget_usd)
+
+
 def start(args):
     if args.client == "local":
         args.monitor_only = True
@@ -810,6 +826,8 @@ def run(args, parser):
             return open_project(args)
         if args.command == "import":
             return import_sessions(args)
+        if args.command == "xray":
+            return inspect_repository(args)
         if args.command == "start":
             return start(args)
         if args.command == "stop":
