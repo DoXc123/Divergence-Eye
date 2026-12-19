@@ -23,7 +23,7 @@ from uuid import uuid4
 from urllib.parse import unquote, urlsplit, urlunsplit
 import webbrowser
 
-from . import mission, mission_control, project_acceptance, project_amendment, project_app, project_archive, project_clients, project_files, project_measure, project_repair, project_review, project_settings
+from . import mission, mission_control, project_acceptance, project_amendment, project_app, project_archive, project_clients, project_files, project_measure, project_repair, project_review, project_settings, project_xray
 from . import project_device, project_watch, register, registry
 from .mission_plan import with_review_allowance
 
@@ -283,6 +283,7 @@ class Board:
         self.planning_client = "subq"
         self.register_view = None
         self.finding_view = None
+        self.xray_job = None
         try:
             project_review.model_key()
         except (ValueError, OSError):
@@ -312,6 +313,40 @@ class Board:
         self.launch_error = None
         self.register_view = None
         self.finding_view = None
+        self.xray_job = None
+
+    def xray(self, data):
+        """Count the files first. Only the files that were counted and shown are sent, after a second request."""
+        job = self.xray_job
+        if job and job["phase"] == "running":
+            raise ValueError("An x-ray is already running")
+        if data.get("operation") == "estimate":
+            self.xray_job = dict(phase="ready", found=project_xray.survey(self.root, ["*"]))
+            return
+        if data.get("operation") != "run" or not job or job["phase"] != "ready":
+            raise ValueError("Count the files before sending them")
+        project_review.model_key()  # A missing key is reported now, not from the background.
+        job.update(phase="running", started=time.time())
+        threading.Thread(target=self.inspect, args=(self.root, job), daemon=True, name="Divergence-Eye x-ray").start()
+
+    @staticmethod
+    def inspect(root, job):
+        try:
+            project_xray.execute(root, job["found"])
+            job["phase"] = "done"
+        except Exception as error:  # The page must never wait for a read that has ended.
+            job.update(phase="failed", error=str(error)[:400] or type(error).__name__)
+
+    def xray_view(self):
+        job = self.xray_job or {}
+        view = dict(phase=job.get("phase", "idle"), error=job.get("error"),
+                    last=project_watch.read_json(self.root / project_xray.REPORT))
+        if found := job.get("found"):
+            view.update(files=len(found["chosen"]), tokens=found["tokens"], usd=found["usd"], rules=len(found["rules"]),
+                        left_out=sum(found["left"].values()), limit=project_xray.ALLOWANCE / 1e6)
+        if job.get("phase") == "running":
+            view["seconds"] = round(time.time() - job["started"])
+        return view
 
     def browse(self, path=None):
         """List visible subfolders so the cockpit can offer a picker instead of typed paths."""
@@ -523,7 +558,7 @@ class Board:
                     acceptance=project_acceptance.read(self.root, monitor),
                     can_set_up=can_set_up, suggested_check=suggested_check(self.root) if can_set_up else "",
                     pending_allowance=pending, can_focus=bool(live and windows_focus_command()),
-                    coverage=project_watch.coverage(monitor, plan) if live else [])
+                    coverage=project_watch.coverage(monitor, plan) if live else [], xray=self.xray_view())
 
     def save_preferences(self, config):
         if config["client"] != "local":
@@ -557,10 +592,14 @@ class Board:
         pending = project_watch.read_json(project_settings.allowance_path(self.root))
         if pending and (not plan or plan["revision"] != pending["revision"]):
             raise ValueError("The plan changed since the queued approval. Approve an allowance for the current plan.")
+        if config["remote"] and not manual and plan and not pending and not plan["limit"] and allowance:
+            # The owner pressed start with this amount beside the switch for AI review.
+            self.approve_allowance(allowance, plan["revision"])
+            plan = self.plan()
         limit = pending["micros"] if pending else plan["limit"] if plan else allowance
         if config["remote"]:
             if not limit:
-                raise ValueError("Set a positive Savant review allowance")
+                raise ValueError("Set a review budget above $0 under AI review with Savant")
         if not manual:
             self.check_installation(config, plan or proposed)
         if self.root.is_dir() and any(self.root.iterdir()):
@@ -684,7 +723,7 @@ class Board:
         runtime = project_settings.runtime(config)
         if runtime["remote"]:
             if not (self.plan() or {}).get("limit"):
-                raise ValueError("Approve a positive Savant review allowance first")
+                raise ValueError("Approve a review budget above $0 under AI review with Savant first")
             project_review.model_key()
         folder = self.root / ".eye"
         if "settings" not in monitor:
@@ -865,7 +904,7 @@ class Handler(BaseHTTPRequestHandler):
                    "/api/allowance": board.allowance, "/api/acceptance": board.acceptance,
                    "/api/repair": board.repair, "/api/proposal": board.proposal,
                    "/api/register": board.register, "/api/finding": board.finding,
-                   "/api/dismiss": board.dismiss}
+                   "/api/dismiss": board.dismiss, "/api/xray": board.xray}
         if self.path == "/api/review":
             return project_app.queue_review(board.root, audit=bool(data.get("audit")), register=bool(data.get("register")))
         if self.path == "/api/focus":

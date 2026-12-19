@@ -1282,6 +1282,24 @@ class ProjectAppTest(unittest.TestCase):
             reason = mission.task(project.snapshot(), "export")["reason"]
         self.assertIn("unrelated.js", reason)
 
+    def test_starting_approves_the_budget_shown_beside_ai_review(self):
+        with mission.project(self.root) as project:
+            plan = dict(project.plan())
+            plan.pop("policy", None)
+            plan["version"] += 1
+            project.approve(plan, mission.digest(plan), accept_removals=True)
+        board = project_board.Board(self.root, "codex", None)
+        data = dict(client="codex", planning_client="subq", remote=True, review_scope="plan", allowance="0")
+        with patch.dict(os.environ, {"XDG_STATE_HOME": str(self.root.parent / "host-state")}), \
+                patch.object(project_board, "terminal_command", return_value=["true"]), \
+                patch.object(project_board.Board, "check_installation"):
+            with self.assertRaisesRegex(ValueError, "review budget above"):
+                board.launch(data)
+            board.launch(dict(data, allowance="2"))
+            board.launching.child.wait(timeout=5)
+            board.launching.directory.cleanup()
+        self.assertEqual(board.plan()["limit"], 2_000_000)
+
     def test_cockpit_dismiss_merges_review_note_requests(self):
         board = project_board.Board(self.root, "codex", None)
         board.dismiss({"finding": "F-" + "a" * 12})

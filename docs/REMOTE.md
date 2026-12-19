@@ -1,4 +1,6 @@
-# Follow a coding session from a second device
+# Follow a coding session from a second device (experimental)
+
+**What has been tested.** Pairing, revoking, alerts, repairs and interrupting pass in an automated check with two browser windows on one computer. We have not yet tried it with a physical phone.
 
 Use the private cockpit to check your own session from a phone or another computer. The [public practice site](https://divergence-eye.copperbud513.chatgpt.site/practice) is a separate, static replay. It cannot reach your project.
 
@@ -14,6 +16,14 @@ To try the alternative, choose **Compare phrases** on the desktop, then **Compar
 You can also run `node tools/check_device.cjs` from the checkout with Playwright and Chromium installed. It creates a disposable project with a seeded finding, tests the two access levels, simulates a file correction and interrupts the test supervisor. It uses no model account.
 
 ## Connect a phone or second computer
+
+**Before you start**, you need three things. This is the hard part, and Eye can't do it for you yet:
+
+- **An SSH server on the computer that runs Eye.** On Ubuntu or WSL, install it with `sudo apt install openssh-server`. A Mac has **Remote Login** in its sharing settings.
+- **A way for the phone to reach that computer.** On home Wi-Fi the computer's address can be enough. WSL usually sits behind Windows and needs extra network setup. A private network such as [Tailscale](https://tailscale.com/kb/1017/install), installed inside WSL and on the phone, avoids that.
+- **An SSH app on the phone that can forward a local port.** Not every app can, and a phone may pause the tunnel when you leave the app.
+
+If you don't already use SSH from your phone, skip this feature for now. The rehearsal above shows the same view.
 
 You need existing SSH access to the development computer with local forwarding enabled. Keep the desktop cockpit running. Use a device and SSH account you trust. The permissions below apply to the Eye interface. Your SSH account has its own permissions.
 

@@ -2,7 +2,7 @@
 
 **Keep coding agents aligned with the decisions you approved, even the ones made a million tokens ago.**
 
-Your project's real rules are buried in a conversation nobody will reread. SubQ Savant can: our largest single read was 3.42 million tokens. Divergence-Eye has it turn that history into a short list of decisions you approve, then checks each agent's edits against the list. **Long reads find and update the rules. Short reads apply them. One model does both.**
+Your project's real rules are buried in a conversation nobody will reread. SubQ Savant can: our largest single read was 3.42 million tokens. Divergence-Eye has it turn that history into a short list of decisions you approve. With AI review on, it then checks your agents' edits against the list. **Long reads find and update the rules. Short reads apply them. One model does both.**
 
 **[Open the interactive demo](https://divergence-eye.copperbud513.chatgpt.site/)**. It runs in your browser with nothing to install and no login.
 
@@ -107,19 +107,32 @@ In a [live test](research/evidence/xray-2026-12-19/README.md) on three synthetic
 
 Only your own messages can become rules. Code and documents are checked against them and never create one. `eye xray` doesn't read past commits, and its findings are advice that changes nothing. Without old sessions, `eye open` still works in any Git project and starts from the task you give it. [How import works](docs/PROJECT.md#start-from-earlier-sessions) · [How the x-ray works](docs/PROJECT.md#x-ray-the-whole-repository)
 
-### Supervise a swarm
+### Supervise a swarm (experimental)
 
-Run several agents on one project and Eye watches them together. Each event keeps the agent and session it came from, and every edit meets the same rules. Agents claim files before they work, and an overlapping claim is refused, even from another Git worktree.
+Run several agents on one project and Eye watches them together. Each event keeps the agent and session it came from, and reviewed edits are judged by the same rules. Agents claim files before they work, and an overlapping claim is refused, even from another Git worktree.
 
-With scripted agents and no model, every event was captured. Warnings were on time for all 32 planted faults at 16 agents and for 39 of 64 at 32, so plan for about 16. A claim is a record and does not stop a write, and Eye doesn't start or schedule the agents. [Measurements](docs/audit-2026-12-17/validation.md)
+With scripted agents and no model, every event was captured. Warnings were on time for all 32 planted faults at 16 agents and for 39 of 64 at 32, so plan for about 16. We have not yet supervised a large swarm of real agents. A claim is a record and does not stop a write, and Eye doesn't start or schedule the agents. [Measurements](docs/audit-2026-12-17/validation.md)
 
 ### Follow it and stay in control
 
-[Follow it from your phone](docs/REMOTE.md), protect files from agents, and have warnings reach Claude Code while it works. File tracking and your own checks run locally. Savant reads nothing until you allow it and set a budget. Our five-person usability exercise has [not been run yet](docs/USER-EXERCISE.md).
+Protect files from agents, and have warnings reach Claude Code while it works. File tracking and your own checks run locally. Savant reads nothing until you allow it and set a budget. Our five-person usability exercise has [not been run yet](docs/USER-EXERCISE.md).
+
+### How far each feature has been tested
+
+| Feature | Tested with | Status |
+|---|---|---|
+| File tracking, approved checks, plan and receipts | Real Claude Code, Codex and OpenCode sessions, plus browser checks | Working |
+| Protected files | 30 of 30 attempts stopped in real Claude Code sessions, on Linux or WSL | Working |
+| Savant review of edits | Synthetic projects. In the last prose test it flagged 5 of 60 correct edits | Working, can be wrong |
+| Warnings during work | Real Claude Code sessions on small projects. OpenCode only with a scripted model. Codex gets none | Claude Code only |
+| `eye import` | Live trials on saved Claude Code sessions. Codex and OpenCode have automated tests and a count of real sessions, not a live trial | New |
+| `eye xray` | Live on three synthetic repositories and on this one | New |
+| Swarms | Scripted agents, no model | Experimental |
+| Phone view | Two browser windows on one computer. Not yet a physical phone | Experimental |
 
 ## Technicality: built to be checked
 
-- **Tested as software.** 1,589 automated tests, with browser checks, on Python 3.12 and 3.14. The program uses only Python's standard library.
+- **Tested as software.** 1,593 automated tests, with browser checks, on Python 3.12 and 3.14. The program uses only Python's standard library.
 - **Tested as research.** In our main trials we set the pass marks before the runs. The [lifecycle trial](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) attempted all 192 planned runs and counts its 16 failures as zero.
 - **Scored twice.** Claude Sonnet 5.5 and GPT-6.2 Sol, not told which reader made a register, agreed with our scoring on [540 and 539 of 540 decisions](research/evidence/mixed-review-2026-12-19/README.md).
 - **Fast where it matters.** A wrong exact setting is caught about 0.15 seconds after the supervisor sees the file, with no model call.
@@ -152,13 +165,13 @@ curl -fsSL https://raw.githubusercontent.com/DoXc123/Divergence-Eye/main/install
 
 In your project folder, run `eye open`. Keep the terminal open. The browser takes you through three steps.
 
-1. **Start a workflow.** Choose Codex, Claude Code or OpenCode, or **Watch files locally** without a login. Give Eye a task and confirm your project’s check command. Starting saves the plan locally. You can also choose a planning interview with an assistant.
+1. **Start a workflow.** Choose Codex, Claude Code or OpenCode, or **Watch files locally** without a login. Give Eye the first task and confirm the command that tests your project. Starting saves the plan locally. You can also choose a planning interview with an assistant.
 2. **Follow the work.** The **Quick guide** takes you to file changes, check results and review notes. You can collapse it and reopen it at any time.
-3. **Connect your phone** if you want to follow along. Choose **Pair my phone** and use your existing SSH connection to forward the displayed port. Open the device address or scan its QR code, then enter the one-time pairing code. [Phone setup and troubleshooting](docs/REMOTE.md)
+3. **Connect your phone (experimental)** if you already use SSH on it. Choose **Pair my phone** and forward the displayed port. Open the device address or scan its QR code, then enter the one-time pairing code. [Phone setup and troubleshooting](docs/REMOTE.md)
 
 Run `eye open` again to return to the cockpit. It keeps your plan and any active session. Use **Close session** or `eye stop` to end supervision.
 
-**Already months into the project?** Run `eye import` first. It finds your saved Claude Code, Codex and OpenCode sessions for this folder, shows the size and estimated cost, and asks before sending anything. Savant then drafts the rules in force, each with your own words beside it, for you to approve. In a [live test on three synthetic 1M-token projects](research/evidence/import-2026-12-19/README.md) it drafted 30 of 30 rules correctly. In a [later test](research/evidence/cold-review-ended-2026-12-19/README.md) with the same request, one of eight drafts listed only 4 of 10 rules, so look for missing rules before you approve. `eye import --dry-run` only counts. Then run `eye xray` to look for files that break those rules or contradict each other.
+**Already months into the project?** Run `eye import` first. It finds your saved Claude Code, Codex and OpenCode sessions for this folder, shows the size and estimated cost, and asks before sending anything. Savant then drafts the rules in force, each with your own words beside it, for you to approve. In a [live test on three synthetic 1M-token projects](research/evidence/import-2026-12-19/README.md) it drafted 30 of 30 rules correctly. In a [later test](research/evidence/cold-review-ended-2026-12-19/README.md) with the same request, one of eight drafts listed only 4 of 10 rules, so look for missing rules before you approve. `eye import --dry-run` only counts. Then run `eye xray`, or use **X-ray this repository** in the cockpit, to look for files that break those rules or contradict each other.
 
 The installer needs no root. It puts the program in `~/.local/share/divergence-eye` and the `eye` command in `~/.local/bin`. Run the same line again to update. To remove it, delete that folder and `~/.local/bin/eye`. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted.
 
@@ -170,7 +183,7 @@ You can also ask Codex, Claude Code or OpenCode to set up the project from this 
 
 Local file tracking and independent checks work with your existing client login. Optional Savant review is available from the cockpit after you approve a review budget. [Setup and troubleshooting](docs/PROJECT.md)
 
-**Away from your desk?** Choose **Pair a device** in a running cockpit to [monitor a session from your phone](docs/REMOTE.md). Access starts in view-only mode. Optional controls let you request a repair, run its approved checks or interrupt the session over a private SSH tunnel.
+**Away from your desk? (experimental)** Choose **Pair a device** in a running cockpit to [monitor a session from your phone](docs/REMOTE.md). It needs an SSH server on your computer and an SSH app on the phone. Access starts in view-only mode. Optional controls let you request a repair, run its approved checks or interrupt the session over a private SSH tunnel.
 
 ## Results in detail
 

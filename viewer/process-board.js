@@ -75,7 +75,7 @@ function readForm() {
     protect: lines("protect"),
     share: lines("share"),
     review_scope: get("review-scope").value,
-    allowance: local ? "0" : get("allowance").value.trim(),
+    allowance: get("allowance").closest(".allowance").hidden ? "0" : get("allowance").value.trim(),
   };
 }
 
@@ -179,17 +179,20 @@ function renderControls() {
   get("init-label").hidden = !state.needs_git;
   get("init-git").required = Boolean(state.needs_git);
   get("use-interview").closest("label").hidden = local;
-  get("goal").labels[0].textContent = local ? "What are you working on?" : "What should the coding assistant do?";
-  get("check").labels[0].textContent = local ? "Which command verifies your work?" : "How should it check the work?";
+  get("goal").labels[0].textContent = local ? "What are you working on?" : "First task for your assistant";
   get("goal").hidden = get("goal").labels[0].hidden = !starter;
   get("check").hidden = get("check").labels[0].hidden = !starter;
   get("check-hint").hidden = !starter;
-  get("check-hint").textContent = (state.suggested_check ? "Check the suggested command. " : "") +
-    "Starting saves your goal and approves this command. Setup does not run it.";
+  get("check-hint").textContent = (get("check").value && get("check").value === state.suggested_check ? suggestions[state.suggested_check] || "" : "") +
+    "Eye trusts the result of this command, not the assistant’s word that the work is done. Starting approves it. Setup does not run it.";
+  get("goal-hint").hidden = !starter;
+  get("goal-hint").textContent = local ? "Eye saves it as the first step of your plan."
+    : "One sentence is enough. Eye saves it as the first step of your plan" + (state.capabilities?.[get("client").value]?.begin_prompt
+      ? ", and the assistant starts on it when the session opens. After that, chat as usual." : ". Ask the assistant to start on it, then chat as usual.");
   get("live-settings").hidden = local;
   get("launch-settings").hidden = local;
   get("ai-options").hidden = local;
-  get("allowance").closest(".allowance").hidden = local;
+  get("allowance").closest(".allowance").hidden = local || !(get("remote").checked || canSetUp && get("use-interview").checked);
   get("show-session").hidden = !currentSession || local;
   get("starter-settings").hidden = !canSetUp;
   get("starter-settings").disabled = Boolean(working || state.starting);
@@ -212,6 +215,7 @@ function renderControls() {
   get("share-explanation").textContent = defaultScope
     ? reviewFiles
       ? `SubQ receives the approved plan and can read its ${reviewFiles} listed source, documentation, and test files.`
+      : starter ? "Starting approves a plan that lists this project’s source, documentation, and test files. SubQ receives that plan and can read those files."
       : "Approve a project plan first. Its source, documentation, and test files will set the review scope."
     : "SubQ receives the approved plan and can read the files selected in Advanced settings.";
   const budget = Number(get("allowance").value) || state.plan?.limit || 0;
@@ -260,9 +264,58 @@ function renderControls() {
     ? ` · ${unsettled.length} review charge${unsettled.length === 1 ? "" : "s"} unsettled ($${dollars(reserved)})` : "";
   get("allowance-status").textContent = (pending
     ? `USD $${dollars(pending.micros)} approved for the next launch. Current allowance is $${dollars(allowance?.limit || 0)}.`
+    : allowance && !allowance.limit && !state.active ? "No budget is approved yet. Starting with AI review on approves this amount."
     : allowance
     ? `$${dollars(allowance.remaining)} available of $${dollars(allowance.limit)} on plan v${allowance.version}.`
-    : "The first plan approval includes this amount.") + charges;
+    : "The most Savant may spend on this project. Starting approves this amount.") + charges;
+}
+
+const suggestions = {
+  "npm test": "Suggested because package.json has a test script. ",
+  "python3 -m pytest": "Suggested because this project uses pytest. ",
+  "python3 -m unittest discover -s tests": "Suggested because there are Python tests in tests/. It runs all of them with Python’s built-in test runner. ",
+  "python3 -m unittest": "Suggested because there are Python test files here. It runs them with Python’s built-in test runner. ",
+  "cargo test": "Suggested because this is a Rust project. ",
+  "go test ./...": "Suggested because this is a Go project. ",
+  "make test": "Suggested because the Makefile has a test target. ",
+};
+
+function renderXray(view) {
+  const panel = get("xray-panel");
+  panel.hidden = !view || Boolean(state.needs_git);
+  if (panel.hidden) return;
+  const count = (number, word) => `${number.toLocaleString("en-US")} ${word}${number === 1 ? "" : "s"}`;
+  const running = view.phase === "running", ready = view.phase === "ready";
+  get("xray-state").textContent = running ? `Reading · ${view.seconds} s` : view.phase === "failed" ? "Stopped" : "";
+  get("xray-estimate").hidden = running || ready;
+  get("xray-estimate").textContent = view.last ? "Count files and cost again" : "Count files and cost";
+  get("xray-run").hidden = !ready;
+  get("xray-estimate").disabled = get("xray-run").disabled = Boolean(working);
+  const cost = get("xray-cost");
+  cost.hidden = !(ready || running || view.error);
+  cost.textContent = view.phase === "failed" ? view.error
+    : running ? `Savant is reading ${count(view.files, "file")}. A large project can take five minutes or more. You can keep working.`
+      : ready ? `${count(view.files, "text file")}, about ${count(view.tokens, "token")}, roughly $${view.usd.toFixed(2)}. ` +
+        (view.rules ? `They are checked against ${count(view.rules, "approved rule")}. ` : "No rules are approved yet, so it only looks for contradictions. ") +
+        (view.left_out ? `${count(view.left_out, "private, binary or very large file")} stay${view.left_out === 1 ? "s" : ""} here. ` : "") +
+        `Starting sends these files to SubQ and allows up to $${view.limit.toFixed(2)}. Known secrets are redacted, but check that nothing private is in there.` : "";
+  const list = get("xray-findings");
+  const key = view.last ? view.last.at : "";
+  list.hidden = !view.last;
+  if (list.dataset.shown === `${state.project} ${key}`) return;
+  list.dataset.shown = `${state.project} ${key}`;
+  if (!view.last) return list.replaceChildren();
+  const found = view.last.findings;
+  list.replaceChildren(row(found.length ? count(found.length, "finding") : "No problem found", "",
+    `${count(view.last.files, "file")} read on ${new Date(view.last.at).toLocaleString()}. Check each finding before you change anything. It can miss problems.`),
+  ...found.map(item => {
+    const line = item.kind === "rule"
+      ? row(`${item.path}:${item.line} breaks ${item.rule}`, "", item.text, item.quote)
+      : row(`${item.path}:${item.line} contradicts ${item.other_path}:${item.other_line}`, "", "", item.quote);
+    if (item.other_quote) line.append(node("q", item.other_quote));
+    if (item.why) line.append(node("div", item.why, "row-detail"));
+    return line;
+  }));
 }
 
 function dollars(micros) {
@@ -926,6 +979,7 @@ function render(next) {
     : preparing ? "Starting session" : next.live ? "Session needs attention"
       : next.active ? "Another project active" : "No active session";
   renderControls();
+  renderXray(next.xray);
   renderCoverage(next);
   renderPlan(next.status, next.plan);
   renderRegister(next);
@@ -1034,7 +1088,7 @@ settingsForm.addEventListener("change", event => {
   if (event.target.id === "use-interview" && event.target.checked) get("advanced").open = true;
   if (event.target.id === "remote" && get("remote").checked) {
     const budget = Number(get("allowance").value) || state?.plan?.limit || 0;
-    if (!(budget > 0)) get("advanced").open = true;
+    if (!(budget > 0)) get("allowance").value = "2";
   }
   renderControls();
 });
@@ -1094,6 +1148,8 @@ get("apply-repair").addEventListener("click", () => act("repair", {
   note: get("repair-note").value.trim(),
 }, "Repair request updated."));
 get("repair-id").addEventListener("change", () => renderRepairs(state));
+get("xray-estimate").addEventListener("click", () => act("xray", {project: state.project, operation: "estimate"}));
+get("xray-run").addEventListener("click", () => act("xray", {project: state.project, operation: "run"}));
 get("check-register").addEventListener("click", () => act("review", {project: state.project, register: true},
   "Register check queued. Corrections will appear under Amendment proposals."));
 get("approve-proposal").addEventListener("click", () => {

@@ -746,8 +746,6 @@ def import_sessions(args):
 def inspect_repository(args):
     """Look for broken rules and contradictions in the current files."""
     root = open_root(args.project)
-    if not has_plan(root):
-        raise ValueError("This project has no plan yet. Run eye import to draft rules from old sessions, or eye setup")
     return project_xray.run(root, share=args.share, yes=args.yes, dry_run=args.dry_run, micros=args.budget_usd)
 
 

@@ -21,6 +21,8 @@ Updated 19 December 2026. Every result here argues against the product or narrow
 |---|---|---|
 | Long-history reviewers missed every deadline | 0/24 warnings arrived before the decision point | [Long watch](../research/evidence/long-watch-2026-12-15/README.md) |
 | A correct answer can arrive too late | A wider read can be right and still miss the handoff it was meant to protect | [Timing study](../research/evidence/timing-2026-12-17/README.md) |
+| The phone view has not met a phone | Automated checks use two browser windows on one computer. Setup needs an SSH server and a phone app that forwards ports | [Setup](REMOTE.md) |
+| Swarm supervision used scripted agents | No model was involved. 25 of 64 warnings were late at 32 agents | [Measurements](audit-2026-12-17/validation.md) |
 | OpenCode agent response is untested | [Delivery reached a scripted model](../research/evidence/opencode-warning-2026-12-18/README.md) in a real client. A model acting on it remains untested | [KI-015](KNOWN-ISSUES.md) |
 
 ## Detection quality

@@ -141,8 +141,12 @@ async function main() {
       await page.uncheck("#use-interview");
       await page.getByText("Advanced settings", {exact: true}).click();
     } else assert((await start.boundingBox()).y < 110, "Start button belongs in the top bar");
-    await page.getByLabel("What should the coding assistant do?").fill("Preserve the expected value");
-    await page.getByLabel("How should it check the work?").fill("python3 -m unittest discover -s tests");
+    await page.getByLabel("First task for your assistant").fill("Preserve the expected value");
+    await page.getByLabel("Command that tests your project").fill("python3 -m unittest discover -s tests");
+    assert.match(await page.locator("#check-hint").textContent(), /Python tests in tests\//);
+    await page.getByRole("button", {name: "Count files and cost"}).click();
+    await page.getByText(/2 text files, about/).waitFor();
+    assert(await page.getByRole("button", {name: "Send files and start"}).isVisible(), "Nothing is sent before this step");
     await page.getByLabel("Run checks when work is handed back").check();
     await page.getByText("Advanced settings", {exact: true}).click();
     const live = page.getByLabel("Check edits during the session");
@@ -151,7 +155,9 @@ async function main() {
     const big = page.getByLabel("Check the register against the whole conversation");
     assert.equal(await big.isChecked(), false, "The whole-record check is off until the owner asks for it");
     assert.equal(await big.isDisabled(), true);
+    assert.equal(await page.getByLabel("Review budget for Savant (USD)").isVisible(), false);
     await page.getByLabel("AI review with Savant").check();
+    assert.equal(await page.getByLabel("Review budget for Savant (USD)").inputValue(), "2");
     await page.getByLabel("Include related conversations").check();
     assert.equal(await live.isDisabled(), false);
     assert.equal(await big.isDisabled(), false);
@@ -199,7 +205,7 @@ async function main() {
 
     fs.writeFileSync(stopFile, "");
     await page.getByText("No active session", {exact: true}).waitFor();
-    assert.equal(await page.getByLabel("What should the coding assistant do?").isVisible(), false);
+    assert.equal(await page.getByLabel("First task for your assistant").isVisible(), false);
     fs.unlinkSync(stopFile);
     fs.unlinkSync(clientMarker);
     await start.click();

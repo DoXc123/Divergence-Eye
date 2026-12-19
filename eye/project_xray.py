@@ -8,10 +8,9 @@ from __future__ import annotations
 
 import json
 import math
-import sys
 import time
 
-from . import mission, project_files, project_import, project_review, register_check, registry
+from . import mission, mission_control, project_files, project_import, project_review, register_check, registry
 from .contract import api_tokens
 from .mission import now
 from .watch_capture import PRIVATE_KEY, SECRET_ASSIGNMENT, TOKEN
@@ -160,16 +159,77 @@ def show(result, rules):
             print(f"    Why: {row['why']}")
 
 
-def run(root, *, share=(), yes=False, dry_run=False, micros=ALLOWANCE, client=None):
-    """Inspect the repository's current files. Returns a process exit code."""
-    with mission.project(root) as project:
-        rules = book(project.plan())
-    scope = list(share) or ["*"]
+def survey(root, scope):
+    """What a read would send. Counts and the files themselves, nothing leaves this machine."""
+    from .project_app import has_plan
+
+    plan = None
+    if has_plan(root):  # Opening the project would create its files, so a first look does not.
+        with mission.project(root) as project:
+            plan = project.plan()
     chosen, used, left = files(root, scope)
     if not chosen:
         raise ValueError(f"No text files to read in {root}")
-    print(f"{len(rules)} approved rule(s) and {len(chosen):,} text files, about {used:,} tokens in one Savant read, "
-          f"roughly ${project_import.cost(used):.2f} at list price.")
+    return dict(plan=plan, rules=book(plan or {}), chosen=chosen, tokens=used, left=left,
+                usd=round(project_import.cost(used), 4))
+
+
+def spending(root, found, micros, client):
+    """Reserve and settle against the plan's review allowance, or against this consent when there is no plan yet."""
+    plan = found["plan"]
+    if plan is not None:
+        from .project_app import active_workspace
+
+        size = len(mission.canonical(dict(rules=found["rules"], files=found["chosen"])).encode()) + 16_384
+        need = 2 * math.ceil(project_review.usd(dict(prompt_tokens=size, completion_tokens=register_check.OUTPUT)) * 1e6)
+        with mission.project(root) as project:
+            remaining = mission_control.accounting(project, plan)["remaining"]
+        if remaining < need:  # A new allowance is a new plan version, which a running session would trip over.
+            if active_workspace() == root:
+                raise ValueError("The review budget left is too small for this read. Close the session, then try again")
+            plan = project_import.fund(root, micros)
+        return plan, project_review.meter(root, mission.digest(plan), client, stage="xray")
+    open_, spent = {}, []
+
+    def reserve(body, limit):
+        amount = math.ceil(project_review.usd(dict(prompt_tokens=len(body), completion_tokens=limit)) * 1e6)
+        if sum(open_.values()) + sum(spent) + amount > micros:
+            raise ValueError("This read could cost more than the budget you allowed")
+        open_[len(spent)] = amount
+        return True
+
+    def settle(number, usage, seconds):
+        open_.clear()  # Requests run one at a time.
+        spent.append(math.ceil(project_review.usd(project_review.usage_dict(usage)) * 1e6))
+
+    return None, (reserve, settle)
+
+
+def execute(root, found, *, micros=ALLOWANCE, client=None):
+    """Send the surveyed files, check the answer and save the report. The caller has the owner's consent."""
+    if client is None:
+        client = register_check.client(project_review.model_key(), REASONING)
+    project_files.exclude_state(root)
+    plan, (reserve, settle) = spending(root, found, micros, client)
+    records = (plan or {}).get("registry") or dict(entries=[])
+    started = time.monotonic()
+    result = inspect(records, found["rules"], found["chosen"], client, reserve=reserve, settle=settle)
+    texts = {row["id"]: row["text"] for row in found["rules"]}
+    for row in result["findings"] + result["withdrawn"]:
+        if row["kind"] == "rule":
+            row["text"] = texts[row["rule"]]
+    result.update(at=now(), files=len(found["chosen"]), tokens=found["tokens"], rules=len(found["rules"]),
+                  left_out=found["left"], seconds=round(time.monotonic() - started, 1))
+    mission.atomic(root / REPORT, json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+    return result
+
+
+def run(root, *, share=(), yes=False, dry_run=False, micros=ALLOWANCE, client=None):
+    """Inspect the repository's current files. Returns a process exit code."""
+    found = survey(root, list(share) or ["*"])
+    rules, left = found["rules"], found["left"]
+    print(f"{len(rules)} approved rule(s) and {len(found['chosen']):,} text files, about {found['tokens']:,} tokens in "
+          f"one Savant read, roughly ${found['usd']:.2f} at list price.")
     reasons = (("private", "look private or are outside --share"), ("unreadable", "are binary or over 64 KB"),
                ("full", "did not fit"))
     for name, why in reasons:
@@ -186,19 +246,11 @@ def run(root, *, share=(), yes=False, dry_run=False, micros=ALLOWANCE, client=No
                                              "project?"):
         print("Nothing was sent.")
         return 0
-    if client is None:
-        client = register_check.client(project_review.model_key(), REASONING)
-    project_files.exclude_state(root)
-    plan = project_import.fund(root, micros)
-    records = plan.get("registry") or dict(entries=[])
-    reserve, settle = project_review.meter(root, mission.digest(plan), client, stage="xray")
     print("Savant is reading the whole repository. A large one can take five minutes or more.", flush=True)
-    started = time.monotonic()
-    result = inspect(records, rules, chosen, client, reserve=reserve, settle=settle)
-    result.update(at=now(), files=len(chosen), tokens=used, left_out=left, seconds=round(time.monotonic() - started, 1))
-    (root / REPORT).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    result = execute(root, found, micros=micros, client=client)
     show(result, rules)
-    print(f"\n{len(result['findings'])} finding(s) from {used:,} tokens in {math.ceil(result['seconds'])} seconds. "
-          f"The second look withdrew {len(result['withdrawn'])}. Saved in {REPORT}.")
-    print("Check each one before you change anything. This is advice, and it can miss problems.", file=sys.stdout)
+    print(f"\n{len(result['findings'])} finding(s) from {result['tokens']:,} tokens in "
+          f"{math.ceil(result['seconds'])} seconds. The second look withdrew {len(result['withdrawn'])}. "
+          f"Saved in {REPORT}.")
+    print("Check each one before you change anything. This is advice, and it can miss problems.")
     return 0

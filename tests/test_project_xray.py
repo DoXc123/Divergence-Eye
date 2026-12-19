@@ -7,7 +7,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from eye import mission, project_app, project_files, project_xray, registry
+from eye import mission, project_app, project_board, project_files, project_xray, registry
+from eye.llm_api import Usage
 from eye.swarm import Reply
 from tests import outside
 from tests.test_register_check import book
@@ -126,10 +127,57 @@ class Xray(unittest.TestCase):
             self.assertIn("Nothing was sent.", self.run_xray(client, yes=False)[1])
         self.assertEqual(client.requests, [])
 
-    def test_the_command_needs_a_plan(self):
-        with self.assertRaisesRegex(ValueError, "no plan yet"):
+    def test_a_first_look_needs_no_plan_and_leaves_no_files(self):
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
             project_app.inspect_repository(Namespace(project=self.root, share=[], yes=False, dry_run=True, budget_usd=0))
+        self.assertIn("3 text files", shown.getvalue())
         self.assertFalse((self.root / ".eye").exists())
+
+    def test_without_a_plan_the_consent_is_the_budget(self):
+        class Metered(Answers):
+            def __call__(self, messages, *, reserve, settle, **options):
+                number = reserve(json.dumps(messages).encode(), 128_000)
+                settle(number, Usage(1_000, 0, 100, 0), 1.0)
+                return super().__call__(messages)
+
+        answers = (dict(findings=[conflict("guide.md", "Loans last 14 days.", "loans.py", "DAYS = 21")]), verdicts("holds"))
+        self.run_xray(Metered(*answers))
+        self.assertEqual(len(json.loads((self.root / project_xray.REPORT).read_text())["findings"]), 1)
+        self.assertFalse(project_app.has_plan(self.root))
+        with self.assertRaisesRegex(ValueError, "more than the budget"):
+            self.run_xray(Metered(*answers), micros=1_000)
+
+    def test_a_read_within_the_budget_keeps_the_plan_and_a_running_session_is_left_alone(self):
+        self.approve()
+        self.run_xray(Answers(dict(findings=[])))
+        with mission.project(self.root) as project:
+            funded = project.plan()["version"]
+        self.run_xray(Answers(dict(findings=[])))
+        with mission.project(self.root) as project:
+            self.assertEqual(project.plan()["version"], funded)
+        (self.root / "big.md").write_text("word " * 12_000)
+        with patch.object(project_app, "active_workspace", return_value=self.root), \
+                patch.object(project_xray.mission_control, "accounting", return_value=dict(remaining=0)), \
+                self.assertRaisesRegex(ValueError, "Close the session"):
+            self.run_xray(Answers())
+
+    def test_the_cockpit_counts_first_and_shows_the_saved_findings(self):
+        board = project_board.Board(self.root, "codex", None)
+        with self.assertRaisesRegex(ValueError, "Count the files"):
+            board.xray(dict(operation="run"))
+        board.xray(dict(operation="estimate"))
+        view = board.xray_view()
+        self.assertEqual((view["phase"], view["files"], view["left_out"], view["last"]), ("ready", 3, 2, None))
+        client = Answers(dict(findings=[conflict("guide.md", "Loans last 14 days.", "loans.py", "DAYS = 21")]),
+                         verdicts("holds"))
+        with patch.object(project_xray.register_check, "client", return_value=client):
+            board.inspect(self.root, board.xray_job)
+        view = board.xray_view()
+        self.assertEqual((view["phase"], len(view["last"]["findings"])), ("done", 1))
+        board.xray(dict(operation="estimate"))
+        with patch.object(project_xray, "execute", side_effect=OSError("offline")):
+            board.inspect(self.root, board.xray_job)
+        self.assertEqual((board.xray_view()["phase"], board.xray_view()["error"]), ("failed", "offline"))
 
 
 if __name__ == "__main__":

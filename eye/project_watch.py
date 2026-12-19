@@ -218,10 +218,10 @@ def coverage(status, plan=None):
         row("drift", "Drift", False, "Off: needs Savant review")
     row("rules", "Rule breaking", protect,
         f"Watching {len(protect)} protected path(s). See launch notes for read-only locks" if protect
-        else "Off: no protected files. Add them under Protect")
+        else "Off: no protected files. Add them under Advanced settings")
     row("errors", "Errors", settings.get("auto_check"),
         "The approved checks run on every changed handoff" if settings.get("auto_check")
-        else "Off: turn on 'Run checks on handoff'")
+        else "Off: turn on 'Run checks when work is handed back'")
     if remote:
         row("alignment", "Misalignment", True, "A deep audit reads the history behind risky handoffs"
             + (" and every fourth handoff" if settings.get("audit_sample") else ""))

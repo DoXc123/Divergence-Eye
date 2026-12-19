@@ -21,7 +21,7 @@ Run this in your project or any folder inside it. From a checkout or ZIP without
 1. **Choose a workflow.** Sign in to a supported assistant and select it, or use **Watch files locally** to observe edits without a login, automatic handoffs or AI review. If Eye finds no installed assistant, it selects local monitoring.
 2. **Set your first task.** Use a folder with source, documentation or tests. Enter a goal and review the suggested check or enter your own. Starting approves the task and check locally. Setup does not run the check or contact a model. For a longer planning conversation with a service, choose **Use the planning interview instead**.
 3. **Start the session.** With an assistant, return to the terminal where you ran `eye open`. On first use of Codex, open `/hooks` to review and trust the Divergence-Eye hooks. For local monitoring, save an edit and open **Changes**. To verify the starter task yourself, run `eye mission --root . check first-assignment` from the project root in another terminal.
-4. **Pair a phone if you want.** Open **Quick guide** and choose **Pair my phone**. Use an SSH app with access to this computer to forward the port shown. Scan the address QR after connecting, then create and enter a pairing code. Start with **View only**. Never share the desktop URL. [Detailed pairing instructions](REMOTE.md)
+4. **Pair a phone if you want (experimental).** Open **Quick guide** and choose **Pair my phone**. Use an SSH app with access to this computer to forward the port shown. Scan the address QR after connecting, then create and enter a pairing code. Start with **View only**. Never share the desktop URL. [Detailed pairing instructions](REMOTE.md)
 
 Close the guide whenever you like. Reopen it from the same page. **Close session** ends supervision and leaves the guided cockpit open. Press Ctrl-C in the launcher terminal to close the cockpit. Running `eye open` again opens your existing cockpit or offers the saved plan for another session.
 
@@ -164,7 +164,9 @@ eye xray --project ~/projects/my-app
 
 It looks for two things: a file that breaks an approved rule, and two files that cannot both be right, such as a documented default that the code doesn't use. Each finding has to quote the files. Eye drops a finding when the quote isn't there or the rule doesn't apply to that file. A second request then challenges what is left. The findings are printed and saved in `.eye/xray.json`. Reading 442 files of this repository took about five minutes.
 
-Findings are advice. They change no file, rule or check, and the read can miss problems. It sees the current files, not past commits. Without approved rules it only looks for contradictions.
+The cockpit has the same read under **X-ray this repository**. It counts the files and shows the cost first, and sends them only after you choose **Send files and start**.
+
+Findings are advice. They change no file, rule or check, and the read can miss problems. It sees the current files, not past commits. Without approved rules it only looks for contradictions, and it needs no plan. Then your consent covers one read of up to $2.
 
 It leaves out files whose path looks private, binary files, files over 64 KB and, in a very large repository, files that no longer fit. All are counted. Known secret formats are redacted, which can miss some, so check that nothing private is in there. Use `--share src/` to read less. Like an import, it may approve a review allowance of $2 for the project.
 
