@@ -31,8 +31,23 @@ We tested this hard. Ten of our saved request logs alone hold 2,962 model reques
 |---|---|---|
 | **Join a project that is months old** (`eye import`) | Drafted [30 of 30 rules](research/evidence/import-2026-12-19/README.md) from three projects of about 1M tokens, in two to four minutes and for about $0.10 each | In a later test, one draft in eight held only 4 of 10 rules. Read it before you approve |
 | **Catch a broken rule nobody wrote down** | With rule and edit over 200K tokens apart, caught [12 of 13](research/results/detection-1214.md#corrected-retrieval-comparison). Keyword search caught 5. Against [190K windows](research/results/detection-1214.md) it was 35 of 35 to 20 | Three of seven windowed reviews were incomplete |
-| **Follow “go back to the original”** | Restored the right value in [27 of 27](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#where-the-lead-comes-from) matched projects. The 200K reader managed 4 | Shown each rule's past values, the short reader got [5 of the 6](research/evidence/second-schema-2026-12-19/README.md) follow-up runs that finished |
+| **Keep the list right as decisions change** | Left 15 of 310 decisions wrong. A 200K window with search left 50. [Why that matters](#a-wrong-list-misleads-every-later-check) | Most of the gap is “go back to the original” requests, and the long read cost four times as much |
 | **Repair a list that has gone wrong** | Fixed [40 of 40 planted faults](research/evidence/register-check-2026-12-18/README.md) at 1M tokens | 35 of 40 at 2M, where one request failed. That missed our pass mark |
+
+### A wrong list misleads every later check
+
+Every edit is judged against the list, so a bad update does lasting damage. We had Savant update registers twice: once with the whole history, and once through a 200K window with search. The shorter view [went wrong far more often](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#when-only-the-update-differs):
+
+| After the update | Whole history | 200K window with search |
+|---|---:|---:|
+| **Wrong decisions**, starting from the same list | **15 of 310** | 50 of 310 |
+| “Go back to the original” restored correctly, same start | **31 of 31** | 5 of 31 |
+| **[Registers holding entries nobody decided](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#entries-nobody-decided)** | **1 of 89**, inherited | 12 of 87 |
+| Of those, a real rule replaced by a placeholder such as “unclear” | **0** | 10 |
+
+In one project the owner asked, “Please add logging around the flat list so we can debug it.” The shorter view turned that one-off task into a standing rule. By the end, that register held 32 such rules, and an agent would have been checked against all of them. The whole-history reader never created one.
+
+**The limits.** All the one-off tasks that became rules came from that one project, so this shows it can happen, not how often. Shown each rule's past values, the shorter view got [5 of the 6](research/evidence/second-schema-2026-12-19/README.md) “go back” runs that finished. Divergence-Eye now refuses placeholders. Both sides are Savant, so this is about how much it could see, not about other models.
 
 ### When it reads the whole history
 
@@ -60,7 +75,7 @@ Long context or compact memory? **We use one to maintain the other.**
 - **It remembers how a rule changed.** Entries are never overwritten. A later decision replaces an earlier one by name, and an exception covers only the files you said.
 - **You stay in charge.** Savant proposes, and each rule must quote your own words. Local code rejects a number nobody wrote. Nothing governs until you approve that exact version.
 - **It knows when to doubt itself.** Repeated findings or a cited correction can send Savant back to the full history.
-- **It resists invented rules.** Whole reads added no stray entry in [89 registers](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#entries-nobody-decided), though one kept three it had inherited. Of 87 last updated by the 200K reader, 12 had some.
+- **It refuses to guess.** Local code turns down placeholders such as “unclear” and asks you instead.
 
 We also tested guards in [Prison Break](research/results/prison-break-1214-live.html), a simulated station where a hold at event 21 is broken at event 45,680. The larger-window guard caught 20 of 20 unauthorized loads and the smaller one 10. Both teams still escaped, because the guards could only watch, and a [simple lookup](research/NEXT.md) later solved the same task.
 
