@@ -32,7 +32,7 @@ Every result comes from synthetic or planted cases unless the row says otherwise
 | When | What Savant reads | What you get, and the catch |
 |---|---|---|
 | **You have no list yet**: `eye import` | Up to about 2M tokens of earlier Claude Code sessions, in one request | A draft of the rules in force, with your own words beside each one. One draft in eight was badly incomplete in a later test, so look for missing rules |
-| **Decisions have changed**: the optional whole-record check | The list and the whole shared conversation | Proposed corrections. Slower and dearer than a windowed update. At 2M tokens one of eight requests failed |
+| **Decisions have changed**: the optional whole-record check | The list and the whole shared conversation | Proposed corrections. It takes longer and costs more than a windowed update. At 2M tokens one of eight requests failed |
 | **Between long reads**: the rolling build | New messages and the list | A cheap draft until the next long read |
 | **An agent edits a file** | The changed files and the rules that apply | A quick check that needs no long read. An unusable answer has to be asked for again |
 

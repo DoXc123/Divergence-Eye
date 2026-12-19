@@ -31,7 +31,7 @@ flowchart TD
     F -.->|can trigger another long read| H
 ```
 
-The cockpit shows every box. A long read writes or repairs the register. Short reads apply it.
+The cockpit brings these together. A long read writes or repairs the register. Short reads apply it.
 
 ## Glossary
 

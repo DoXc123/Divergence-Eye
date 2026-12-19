@@ -21,6 +21,8 @@ async function check(browser, url, width, bundled) {
   async function advance(hash) {
     await page.click("#next");
     await page.waitForURL(url + "#" + hash);
+    // The address changes before the page redraws. The link moves on once it has.
+    await page.waitForFunction(step => document.querySelector("#next").hash !== "#" + step, hash);
     await checkLayout();
   }
   assert.match(await content(".plus"), /14 days/);
