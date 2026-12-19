@@ -1,6 +1,6 @@
 # Limits and negative results
 
-Updated 18 December 2026. Every result here argues against the product or narrows a claim. They stay published. A run marked void must not be quoted at all. [What the evidence supports](CLAIMS.md) · [Research archive](../research/README.md)
+Updated 19 December 2026. Every result here argues against the product or narrows a claim. They stay published. A run marked void must not be quoted at all. [What the evidence supports](CLAIMS.md) · [Research archive](../research/README.md)
 
 ## Reading and memory
 

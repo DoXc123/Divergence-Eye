@@ -1,5 +1,7 @@
 # Reviewing a 20M-token project with a 4M-token reviewer
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 **17 December 2026.** A proposal only. `eye/` has no source index and no dependency-grouped reads. The routine review request is capped at 192,000 bytes (`eye/project_review.py`, `MAX_REQUEST_BYTES`), and the campaign called running below stopped on 16 December. See claim C10 in [CLAIMS](CLAIMS.md).
 
 16 December 2026 · Proposed experiment and architecture · [Roadmap](ROADMAP.md) · [Measured pilot](../research/evidence/compound-2026-12-16/README.md)

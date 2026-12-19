@@ -30,6 +30,22 @@ rival explanation remains. **Not established** means we should not claim it.
 
 **What a wider read adds.** In the [planted-fault trial](../research/evidence/register-check-2026-12-18/README.md), whole-record checks corrected 40/40 faults at 1M and changed one correct rule. At 2M, one of eight requests failed, yielding 35/40 counting that failure. The overall trial missed its pass mark. The short reader could not see most planted decisions. The [lifecycle evaluation](REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) passes its preset marks: whole history led on matched projects at every size, 258/270 against 226/270. Failed windowed runs widen the preset lead. Among matched projects it is 8 to 14 points. Most of it comes from late requests to go back to the original value (27/27 against 4/27). The windowed reader was not shown superseded entries in its own register, and a [follow-up](../research/evidence/second-schema-2026-12-19/README.md) that showed them restored 5 of the 6 reverts that finished. Do not cite the revert gap as proof that long context is needed. Stray entries appeared in 12 of 87 registers last updated by the windowed reader and in one of 89 last updated by a whole-history read, which inherited them from a windowed register. One-off tasks became rules in one project only, so do not call invented rules common.
 
+## Statistics
+
+Judgments from one history are related, so each exact test compares whole histories or projects, not single judgments.
+
+| Comparison, Savant 1.4 on both sides | Whole history | Shorter context | Histories or projects ahead / tied / behind | Exact two-sided p |
+|---|---:|---:|---:|---:|
+| Planted violations caught, 2.4M to 3.1M tokens | 19/20 (95%) | 10/20 (50%), keyword search | 4 / 0 / 0 | 0.125 |
+| Planted violations caught, 2.4M to 3.4M tokens | 35/35 (100%) | 20/35 (57%), pooled 190K windows | 7 / 0 / 0 | 0.016 |
+| Exact broken instruction named, about 3.1M tokens | 23/24 (96%) | 6/24 (25%), newest 269K | 11 / 1 / 0 | 0.00098 |
+| Register updated from the same start, 300K to over 3M tokens | 295/310 (95%) | 260/310 (84%), 200K with search | 8 / 0 / 0 | 0.0078 |
+| Register created and updated, 300K to over 3M tokens | 258/270 (96%) | 226/270 (84%), 200K with search | 8 / 0 / 0 | 0.0078 |
+
+With only four histories, the search comparison could not fall below 0.125 even though whole history led on all four. The newest-269K reader never saw most of the rules it was asked about. The last two rows share their whole-history runs, so they are not independent. The tests were chosen after the results were known, and there is no correction for running five. Recompute them with `python3 -m tools.headline_stats`. Code scored every row. Claude Sonnet 5.5 then judged the 540 register decisions in the last row [without knowing which reader made them](../research/evidence/mixed-review-2026-12-19/README.md) and agreed with the code on all 540. GPT-6.2 Sol did the same and agreed on 539.
+
+## More on the limits
+
 **Independent scoring.** Sonnet and Sol, not told which reader made a register, [agreed with our code](../research/evidence/mixed-review-2026-12-19/README.md) on 540 and 539 of 540 register decisions.
 
 **Windowed misses.** In the 35/35 against 20/35 comparison, 9 of the 15 misses had a flag at or near the edit for another reason, and none named the broken rule. Counting any flag there gives 29/35. The windows were 190K tokens. Two of its seven histories are also in the search comparison.

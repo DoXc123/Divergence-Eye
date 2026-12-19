@@ -47,6 +47,7 @@ async function record(browser, dir) {
   await page.click("#sample-play");
   await caption("The live monitor checks local hooks. Here it replays a synthetic session.", "#pulse", 3900);
   await caption("High flags a protected file change. Review marks a later denial from the same worker.", "#flags", 4800);
+  await page.click("#more-views summary");
   await page.click('#views [href="#independent"]');
   await caption("Another worker reported no edits. Can a lead check that claim?", "#account", 3500);
   await page.click("#reveal");

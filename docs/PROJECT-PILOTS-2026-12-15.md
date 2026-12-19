@@ -1,5 +1,7 @@
 # Native project pilots
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 15 December 2026. Claude Code 2.1.347 and Codex CLI 0.177.4 worked in temporary Git checkouts of the bundled Ledgerline and Tally projects. Divergence-Eye supervised both with native hooks, automatic verification, scoped Savant 1.4 review, and measurements enabled. These were two controlled runs on bundled projects. [Ledgerline source](../eye/tasks/t4/reference/ledgerline) · [Tally source](../eye/tasks/t5_cross/reference/tally) · [Project controls](PROJECT.md)
 
 ## Ledgerline with Claude Code

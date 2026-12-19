@@ -1,5 +1,7 @@
 # Divergence-Eye scorecard
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 **17 December 2026.** These scores are not updated. They assess `72b7768`, before the [17 December audit](audit-2026-12-17/README.md) and the [claim sheet](CLAIMS.md). The audit found four trust-path faults, now fixed, and the claim sheet marks whole history against a compact register as not established (claim C3). Read the Contextmaxxing and Usefulness reasons below with those two documents.
 
 16 December 2026 · Assessment of `72b7768` and the published evidence · **30.5/40**

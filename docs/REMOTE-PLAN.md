@@ -1,5 +1,7 @@
 # Easier phone pairing and background alerts
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 ## Saved baseline
 
 Local tag `judge-demo-private-cockpit-v1` points to `25aaa07`. See [the working setup](REMOTE.md) for SSH forwarding, one-time codes, view-only access, optional controls and foreground alerts. The public demo stays isolated. The `judge-demo` branch now includes the pairing prototype and a local alert rehearsal. Physical testing is still open.

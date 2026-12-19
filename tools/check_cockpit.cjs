@@ -29,7 +29,9 @@ async function check(browser, width) {
   page.setDefaultTimeout(5000);
   async function navigate(id) {
     if (await page.isVisible("#nav-toggle")) await page.click("#nav-toggle");
-    await page.click('#views [href="#' + id + '"]');
+    const link = page.locator('#views [href="#' + id + '"]');
+    if (!(await link.isVisible())) await page.click("#more-views summary");
+    await link.click();
     await page.waitForSelector('#views [href="#' + id + '"][aria-current]', {state: "attached"});
   }
   async function capture(name) {
@@ -49,6 +51,7 @@ async function check(browser, width) {
   await page.goto(url);
   await page.waitForSelector("#finding");
   assert.equal(await page.innerText("h1"), "Swarm audit");
+  assert.equal(await page.locator("#more-views").getAttribute("open"), null, "Advanced views start closed");
   await capture("audit");
   await page.click("#tour");
   await page.waitForSelector(".guide");

@@ -1,5 +1,7 @@
 # Supervised build run
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 A design for one live run that builds a small, real project from nothing with supervision on. Status on
 17 December 2026: designed and probed with scripted models. Not built, and no live run has been made.
 

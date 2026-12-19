@@ -1,5 +1,7 @@
 # Direct evidence shortlist
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 Updated 19 December 2026. Only results measured directly on saved runs, with their number, source and limit.
 Simulations, constructed cases and interim runs come after. [Full claims](CLAIMS.md) · [Negative results](LIMITS.md)
 

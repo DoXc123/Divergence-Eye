@@ -1,5 +1,7 @@
 # Live worker trial
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 **Question:** when Divergence-Eye warns a working agent, does the file it hands back get better?
 
 This is a pilot of Study 2 in the [audit's evaluation plan](audit-2026-12-17/05-baseline-evaluation-plan.md).

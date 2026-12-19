@@ -1,5 +1,7 @@
 # Divergent Eye 2.0 audit · 15 December 2026
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 **17 December 2026.** The [readiness audit](audit-2026-12-17/README.md) came after this one. It reproduced four faults in the repair, acceptance and sharing paths that this audit did not find. They are fixed, with tests in `tests/test_audit_probes.py`. What the evidence supports is in [CLAIMS](CLAIMS.md).
 
 **The best-supported use is finding missed instructions and rechecking work after a handoff.** The current evidence does not establish an improvement in the final quality of a team's work.

@@ -1,5 +1,7 @@
 # Divergence-Eye architecture audit
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 **17 December 2026.** The [readiness audit](audit-2026-12-17/README.md) found a related coverage fault to finding 2 at a 600-token budget (a trimmed file still counted as reviewed), and four other faults in the repair, acceptance and sharing paths. They are fixed, with tests in `tests/test_audit_probes.py`. The test count and ratings below are from 15 December.
 
 15 December 2026. Scope covers the working-tree implementation of the single-workspace Claude Code and Codex supervisor, based on commit `f2d2765` with local application changes. SubQ Savant 1.4 independently reviewed selected current source files. Local checks exercised the project test suite and the cases below.

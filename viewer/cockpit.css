@@ -102,6 +102,12 @@ a { color: var(--color-foreground); }
   font-size: 11px; font-weight: 600; letter-spacing: .12em;
 }
 .demo-nav h2:first-child { margin-top: 0; }
+.demo-nav summary {
+  margin: 20px 0 0; padding: 10px 12px; border-radius: 7px; cursor: pointer;
+  color: #b6bfcd; font-size: 14px; font-weight: 500;
+}
+.demo-nav summary:hover { background: var(--color-shade); color: white; }
+.demo-nav summary + h2 { margin-top: 14px; }
 .demo-nav a {
   display: flex; gap: 12px; align-items: center; padding: 10px 12px; margin: 2px 0;
   color: #b6bfcd; border-radius: 7px; text-decoration: none; font-size: 14px; font-weight: 500;

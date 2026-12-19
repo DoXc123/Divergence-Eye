@@ -1,5 +1,7 @@
 # Score plan · Divergence-Eye → 10 / 10 / 10
 
+> **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
+
 **Date:** 2026-12-18 · **Source:** external ranking of 47 `BuiltWithSavant` repos (same rubric as the competition)
 **Current:** Usability 8 · ContextMaxing 9.5 · Originality 9 · Technicality 9 → 35.5/40 *(re-audited 18 Dec: six Wave 1 items closed or verified; ContextMaxing moved after the lifecycle comparison)*
 **Target:** Usability 10 · ContextMaxing 10 · Technicality 10 (Originality is not the bottleneck)

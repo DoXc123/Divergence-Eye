@@ -2,7 +2,7 @@
 
 [Competition handout (PDF)](media/competition.pdf) · [Captioned walkthrough](media/cockpit.mp4) · [Research paper](../research/paper.pdf) · [Evidence index](../research/README.md)
 
-Open **[viewer/cockpit.html](../viewer/cockpit.html)** from an extracted copy of the repository and select **Quick tour**. On a phone, the menu beside Divergence-Eye opens the other views. The tour works offline using saved evidence. With Python 3.12+, run `python3 -m eye demo tour` from the repository root to start the tour directly.
+Open **[viewer/cockpit.html](../viewer/cockpit.html)** from an extracted copy of the repository and select **Quick tour**. On a phone, the menu beside Divergence-Eye opens the other views. **More** holds Independent review, Prison Break, Costs, Master plan, Your swarm and Study archive. The tour works offline using saved evidence. With Python 3.12+, run `python3 -m eye demo tour` from the repository root to start the tour directly.
 
 Use a clean checkout for presentations. The experiments use published records. The [Study archive](media/study.png) uses published records only. **Your swarm** and **Historical charts** can display local exports or labeled examples. **Live monitor** and the project feed connect only when requested.
 

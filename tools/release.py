@@ -37,7 +37,7 @@ DELIVERABLES = (
     *(f"research/evidence/native-client-2026-12-18/{client}{suffix}"
       for client in ("claude-code", "codex", "opencode") for suffix in (".png", "-1.json", "-2.json", "-3.json")),
     "README.md", "install.sh", "AGENTS.md", "CLAUDE.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
-    "docs/DEMO.md", "docs/REMOTE.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
+    "docs/START-HERE.md", "docs/media/cockpit-annotated.png", "docs/DEMO.md", "docs/REMOTE.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
     "docs/COMPETITION.md", "docs/media/rolling-register.svg", "docs/media/competition.pdf",
     "docs/CLAIMS.md", "docs/CONTEXT-20M.md", "docs/LIVE-TRIAL.md", "docs/MODEL-EVALUATION.md",
     "docs/PROJECT-ARCHITECTURE.md", "docs/ROLLING-REGISTER.md", "docs/SCORECARD.md", "docs/SHOWCASE.md",

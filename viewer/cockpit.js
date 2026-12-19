@@ -200,6 +200,7 @@
       if (a === current) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    if (current.closest("details")) current.closest("details").open = true;
     document.title = current.textContent + " · Divergence-Eye";
     $("#source").textContent = "";
     $("#tour").hidden = state.view !== "demo";
