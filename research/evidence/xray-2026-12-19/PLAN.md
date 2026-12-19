@@ -1,6 +1,6 @@
 # Can one read of a repository find broken rules and contradictions?
 
-**Status: finished. [Result](README.md).** Marks were fixed and committed before the first request. `plan.json` records this file's digest.
+**Status: the first run is finished. The second is planned.** Marks were fixed and committed before the first request. `medium/plan.json` records this file's digest at that time.
 Harness: [tools/xray_trial.py](../../../tools/xray_trial.py)
 
 ## Design
@@ -27,3 +27,7 @@ A failed run counts as zero. Spending stops at $1.
 ## Limits
 
 The two files of every contradiction fall into different windows. A reader that never sees both cannot find the contradiction, so mark 3 checks that the whole read uses its reach. It is not a surprise about short windows, and a search tool could bring both files together. The repositories are synthetic, the planted problems are short and clear, and the ordinary modules are generated.
+
+## Second run, on the setting that ships
+
+The first run used medium reasoning and passed all three marks. A read of Divergence-Eye's own repository at medium reasoning then gave no answer within 15 minutes. At low reasoning the same 442 files took about five minutes. So `eye xray` now uses low reasoning, and this trial runs again at that setting with the same repositories, requests and marks. Both runs are reported. The first is in `medium/`. The second has its own $1 cap.

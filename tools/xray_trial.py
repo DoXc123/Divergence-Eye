@@ -177,11 +177,11 @@ def run(out):
     (out / "runs").mkdir(parents=True, exist_ok=True)
     if not (out / "plan.json").exists():
         mission.atomic(out / "plan.json", json.dumps(dict(
-            model=project_review.MODEL, marks=mission.digest((DATA / "PLAN.md").read_text()),
+            model=project_review.MODEL, reasoning=project_xray.REASONING, marks=mission.digest((DATA / "PLAN.md").read_text()),
             prompts=[mission.digest(project_xray.ROLE), mission.digest(project_xray.CHALLENGE)],
             cases={name: mission.digest(scenario(name)) for name in PROJECTS},
             at=time.strftime("%Y-%m-%dT%H:%M:%S%z")), indent=1) + "\n")
-    client = register_check.client(project_review.model_key())
+    client = register_check.client(project_review.model_key(), project_xray.REASONING)
     for name in PROJECTS:
         for reader, read in (("whole", whole), ("short", short)):
             path = out / "runs" / f"{name}-{reader}.json"
