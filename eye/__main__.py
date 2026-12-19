@@ -7,7 +7,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     demo = commands.add_parser("demo", help="open a local cockpit view")
     demo.add_argument("view", nargs="?", default="audit",
-                      choices=("start", "audit", "tour", "study", "mission", "v2", "independent",
+                      choices=("start", "practice", "audit", "tour", "study", "mission", "v2", "independent",
                                "warning", "shuttle", "costs", "monitor"))
     demo.add_argument("--no-open", action="store_true", help="print the file URL only")
     from . import audit, mission, project_app, project_board
@@ -26,8 +26,8 @@ def main():
     if args.command == "cockpit":
         raise SystemExit(project_board.run(args, parser))
     if args.command == "demo":
-        if args.view == "start":
-            url = (demo_data.ROOT / "viewer/start.html").as_uri()
+        if args.view in ("start", "practice"):
+            url = (demo_data.ROOT / "viewer" / f"{args.view}.html").as_uri()
         else:
             route = {"v2": "?v=2#mission", "tour": "#tour-audit"}.get(args.view, "#" + args.view)
             url = (demo_data.ROOT / "viewer/cockpit.html").as_uri() + route

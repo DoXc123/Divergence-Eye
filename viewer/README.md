@@ -2,6 +2,8 @@
 
 Open [start.html](start.html) for the short demo of the recorded incident, rule corrections, retrieval comparison and independent checks. It also opens with `eye demo start`. See [how to build a standalone copy](../docs/DEMO.md#build-a-single-file).
 
+Try [practice.html](practice.html) for a timed, randomized rehearsal. [How to interpret the results](../docs/DEMO.md#five-minute-solo-practice).
+
 ## Cockpit
 
 Open [cockpit.html](cockpit.html) from disk or run `python3 -m eye demo` from the repository root.

@@ -1,0 +1,47 @@
+[hidden], #exercise footer, #exercise #scene a { display: none !important }
+body { font-size: 16px }
+.sheet { width: min(94%, 740px); padding: clamp(24px, 6vh, 68px) 15px; margin: auto }
+.sheet h1 { margin: 10px 0 18px; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -.04em }
+.sheet > p { font-size: 18px; color: #c6d1de }
+.sheet small, #clock, #remaining { color: var(--color-accent); font: 600 16px var(--font-mono) }
+.sheet ol { padding: 18px 24px 18px 48px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px }
+.sheet li { padding: 8px 0 8px 6px }
+.sheet li::marker { color: var(--color-accent); font-family: var(--font-mono) }
+.sheet .fine { margin-top: 24px; color: var(--color-text-muted); font-size: 15px }
+#home { color: var(--color-accent) }
+.sheet summary, button { cursor: pointer }
+.sheet details { margin: 22px 0 }
+.sheet .btn, dialog .btn, .bar .btn { font-size: 15px; min-height: 44px }
+.btn.primary { background: var(--color-accent); color: #09271f; border: 0; font-weight: 650; padding-inline: 20px }
+.btn.primary:hover { background: #99f5da }
+.actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap }
+dialog { width: min(94%, 600px); padding: clamp(16px, 3vw, 30px); background: #131a23; border: 1px solid #495769; color: inherit; border-radius: 14px; max-height: 92dvh }
+dialog::backdrop { background: #02060bcc }
+dialog h2 { font-size: 22px; margin: 0 }
+dialog .help { font-weight: normal }
+#breakdown section { border-bottom: 1px solid var(--color-border); padding: 14px 0; overflow-wrap: anywhere }
+#breakdown p { margin: 4px 0 }
+.correct { color: var(--color-accent) }
+.missed { color: #ffc386 }
+#clock.urgent, #remaining.urgent { color: #ffc386 }
+#exercise .demo-nav a { font-size: 16px }
+@media (max-width: 500px) {
+  body.running .brand span { display: none }
+  .bar-in { gap: 8px }
+  .bar .btn { padding-inline: 12px }
+}
+dialog .d-bar { position: sticky; top: -1px; margin: 0; padding: 14px 0; background: #131a23; z-index: 1 }
+dialog { padding-block-start: 0 }
+dialog fieldset { border: 0; margin: 20px 0; padding: 0; min-width: 0 }
+dialog legend { font-weight: 650; padding: 0; margin-bottom: 5px }
+dialog label { display: flex; padding: 10px 6px; gap: 8px; align-items: baseline; cursor: pointer; border-radius: 6px; overflow-wrap: anywhere }
+dialog label:has(input:checked) { background: #19332f; color: var(--color-accent) }
+dialog label:hover { background: #22303b }
+dialog .actions { position: sticky; bottom: -1px; padding: 12px 0; border-top: 1px solid var(--color-border); background: #131a23 }
+dialog .help { margin-bottom: 10px }
+dialog input { accent-color: var(--color-accent) }
+dialog { padding-bottom: 0 }
+@media (max-width: 460px) {
+  dialog .actions { gap: 6px }
+  dialog .btn, dialog .btn.primary { padding-inline: 8px; font-size: 14px }
+}

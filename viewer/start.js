@@ -20,10 +20,23 @@
     $("#note").textContent = note + " ";
     const record = document.createElement("a");
     record.href = root + link;
-    record.textContent = label + " ↗";
-    $("#note").append(record);
+    record.textContent = label;
+    if (document.body.hasAttribute("data-hosted")) {
+      const details = $("#sources");
+      details.hidden = false;
+      details.open = false;
+      const evidence = {
+        "Event record": drift,
+        "Study": window.REGISTER_DEMO,
+        "Methods": audits.retrieval,
+        "Try it locally": window.HANDOFF,
+      };
+      details.querySelector("pre").textContent = JSON.stringify(evidence[label], null, 2);
+    } else {
+      $("#note").append(record);
+    }
     $("#next").href = "#" + next;
-    $("#next").textContent = action + " →";
+    $("#next").textContent = action;
   }
 
   const steps = [

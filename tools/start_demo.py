@@ -1,6 +1,7 @@
 """Build a standalone public demo from the saved evidence, without local exports."""
 import argparse
 import json
+from pathlib import Path
 
 from tools.demo_data import EVIDENCE, ROOT, read
 
@@ -34,12 +35,30 @@ def render_register():
             + json.dumps(register_example(), sort_keys=True, separators=(",", ":")) + ";\n")
 
 
-def standalone():
-    page = (VIEWER / "start.html").read_text(encoding="utf-8")
-    style = (VIEWER / "start.css").read_text(encoding="utf-8")
-    page = page.replace('<link rel="stylesheet" href="start.css">', f"<style>{style}</style>")
-    for script in ("demo-data.js", "handoff-data.js", "register-data.js", "start.js"):
+def standalone(*, practice=False, hosted=False):
+    if practice:
+        page = (VIEWER / "practice.html").read_text(encoding="utf-8")
+        styles = ("cockpit.css", "demo.css", "practice.css")
+        scripts = ("demo-data.js", "handoff.js", "demo.js", "practice.js")
+        page = page.replace('href="start.html"', 'href="./index.html"')
+    else:
+        page = (VIEWER / "start.html").read_text(encoding="utf-8")
+        styles = ("start.css",)
+        scripts = ("demo-data.js", "handoff-data.js", "register-data.js", "start.js")
+        if hosted:
+            page = page.replace("<body>", "<body data-hosted>").replace(
+                'href="https://github.com/DoXc123/Divergence-Eye">GitHub', 'href="./practice.html">Try practice')
+    for style in styles:
+        css = (VIEWER / style).read_text(encoding="utf-8")
+        page = page.replace(f'<link rel="stylesheet" href="{style}">', f"<style>{css}</style>")
+    for script in scripts:
         code = (VIEWER / script).read_text(encoding="utf-8")
+        if hosted and script == "demo-data.js":
+            data = json.loads(code.split("window.DEMO = ", 1)[1].strip().removesuffix(";"))
+            keys = ("drift", "audits")
+            if practice:
+                keys += ("steering", "invoice", "independent", "costs", "rates", "games", "handoffs")
+            code = "window.DEMO = " + json.dumps({key: data[key] for key in keys}) + ";"
         if "</script" in code.lower():
             raise ValueError(f"Unexpected HTML script terminator in {script}")
         page = page.replace(f'<script src="{script}"></script>', f"<script>{code}</script>")
@@ -49,14 +68,23 @@ def standalone():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", help="refresh the bundled register from research records")
+    parser.add_argument("--site", type=Path, help="write the two static pages for public hosting")
     args = parser.parse_args()
     saved = VIEWER / "register-data.js"
     if args.refresh:
         saved.write_text(render_register(), encoding="utf-8")
     elif saved.read_text(encoding="utf-8") != render_register():
         parser.error("Stale register. Run python3 -m tools.start_demo --refresh")
+    if args.site:
+        args.site.mkdir(parents=True, exist_ok=True)
+        for name in ("index.html", "practice.html"):
+            html = standalone(practice=name == "practice.html", hosted=True)
+            (args.site / name).write_text(html, encoding="utf-8")
+        print(args.site.resolve())
+        return
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(standalone(), encoding="utf-8")
+    OUTPUT.with_name("practice.html").write_text(standalone(practice=True), encoding="utf-8")
     print(OUTPUT)
 
 

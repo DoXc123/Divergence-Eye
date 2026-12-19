@@ -39,6 +39,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/eye-browser" playwright@1.66.0
           "$RUNNER_TEMP/eye-browser/node_modules/.bin/playwright" install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/eye-browser/node_modules" node tools/check_start.cjs
+          NODE_PATH="$RUNNER_TEMP/eye-browser/node_modules" node tools/check_practice.cjs
           NODE_PATH="$RUNNER_TEMP/eye-browser/node_modules" node tools/check_process_board.cjs
           NODE_PATH="$RUNNER_TEMP/eye-browser/node_modules" EYE_TEST_CLIENT=codex node tools/check_process_board.cjs
       - run: coverage run -m unittest discover -s tests && coverage report

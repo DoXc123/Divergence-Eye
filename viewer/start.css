@@ -105,3 +105,7 @@ button[aria-pressed=true] { border-color: var(--mint); color: var(--mint); backg
   nav a { font-size: 0 }
   nav span { font-size: 14px }
 }
+#sources { margin: 18px 0; color: var(--quiet) }
+#sources summary { color: var(--mint); cursor: pointer }
+#sources pre { padding: 18px; border: 1px solid var(--border); border-radius: 12px; max-height: 38vh; overflow: auto; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere }
+select, dialog select { appearance: none; padding-right: 36px; background: #0c131d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23b3c2d0' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 12px center / 16px no-repeat }

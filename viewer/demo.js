@@ -33,8 +33,7 @@ window.demo = (() => {
     cleanup = null;
   }
 
-  function mount(main) {
-    const key = route();
+  function mount(main, key = route()) {
     const [description, render] = pages[key];
     const step = tour.findIndex(([id]) => location.hash === "#tour-" + id);
     const next = tour[step + 1];

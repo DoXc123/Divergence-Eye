@@ -6,6 +6,17 @@ Open **[viewer/cockpit.html](../viewer/cockpit.html)** from an extracted copy of
 
 Use a clean checkout for presentations. The experiments use published records. The [Study archive](media/study.png) uses published records only. **Your swarm** and **Historical charts** can display local exports or labeled examples. **Live monitor** and the project feed connect only when requested.
 
+## Five-minute solo practice
+
+[Open a random case](https://divergence-eye.copperbud513.chatgpt.site/practice) before watching the walkthrough, or run `eye demo practice`. Start in a fresh browser window. Try your usual screen size first. Use a phone or keyboard alone on a later attempt to find layout and navigation problems.
+
+1. Start the clock. Say what you are looking for as you use the cockpit. Resist the urge to open the source.
+2. Say the rule, the problematic edit, the check results and your next action aloud before opening **Answer**. The timer continues until submission or five minutes. Flag any outside help.
+3. Review the time to find the evidence, the navigation trail and any incorrect answers. Download the JSON before retrying if you want to compare runs. The page keeps results in memory and sends no answers to a server.
+4. Repeat with a new topic. A long search for the right view suggests a navigation problem. Quick navigation followed by incorrect answers points toward unclear evidence or wording. Compare the first attempt separately from later ones.
+
+Eight rotating topics use the actual handoff renderer in a reduced cockpit. Cases vary the rule, exception, file order, invalid change and check state. Reports mark a practice success only when you opened the evidence and got all four answers right within the time limit without help. Multiple choice can cue answers. Familiarity and retries make these rehearsals unsuitable for the [five-person exercise](../research/FIELD-LOOP.md#five-person-exercise). Keep practice reports separate from human study records.
+
 ## Short demo
 
 [Watch the captioned clip](media/launch.mp4) or open [the interactive replay](../viewer/start.html) from the extracted repository. The command `eye demo start` opens the same page. Each chapter uses separate saved evidence.
@@ -17,9 +28,9 @@ Use a clean checkout for presentations. The experiments use published records. T
 
 ### Build a single file
 
-Run `sh bin/eye verify` and `python3.12 -m tools.start_demo` from the repository root. Open `dist/demo/index.html` directly or serve that one file from a static host. It includes the styles and saved data. No conversation or project export is needed. Links to the underlying records go to GitHub.
+Run `sh bin/eye verify` and `python3.12 -m tools.start_demo` from the repository root. Open `dist/demo/index.html` directly or serve that one file from a static host. It includes the styles and saved data. A second file, `dist/demo/practice.html`, runs the solo exercise. Keep the two files together so **View demo** works. No conversation or project export is needed. Links to the underlying records go to GitHub.
 
-To refresh the library example after updating the published evidence, use `python3.12 -m tools.start_demo --refresh`. With Playwright and Chromium installed, run `node tools/check_start.cjs` to test both versions offline. Run `node tools/record_start.cjs` with FFmpeg on the path to record a new clip.
+To refresh the library example after updating the published evidence, use `python3.12 -m tools.start_demo --refresh`. With Playwright and Chromium installed, run `node tools/check_start.cjs` to test both versions offline. Use `node tools/check_practice.cjs` to check the practice flow. To rebuild both hosted pages with evidence embedded in the demo, run `python3.12 -m tools.start_demo --site dist/site`. The two HTML files in that folder are the entire public build. Run `node tools/record_start.cjs` with FFmpeg on the path to record a new clip.
 
 ## Competition opening
 
@@ -111,3 +122,21 @@ Use the sandbox override only for trusted offline tests. The [coding sandbox](KN
 | Refresh screenshots | `node tools/check_cockpit.cjs --capture` |
 | Record the captioned walkthrough | `node tools/record_demo.cjs` with Playwright, Chromium and ffmpeg |
 | Build a local review ZIP from a Git checkout | `python3 -m tools.release` writes `dist/divergent-eye.zip` without local journals or viewer exports |
+
+## Viewing a private cockpit from another computer
+
+The [public demo](https://divergence-eye.copperbud513.chatgpt.site/) is a static replay. It has no connection to a coding session. The live cockpit listens on loopback on the computer running Eye. It can change review settings, approve amendments, request checks and close a supervised session. There is no interactive terminal in the browser.
+
+If you already have SSH access to your development computer and it permits local forwarding, you can reach the same cockpit from a second computer.
+
+1. On the development computer, keep the cockpit running. Use the private URL from the launcher, or run `eye cockpit --project /path/to/project --no-open` to print it. Treat the full URL as a credential.
+2. On the second computer, use [OpenSSH local forwarding](https://man.openbsd.org/ssh.1#L). Replace both occurrences of `41237` with the printed port and `user@dev-host` with your SSH destination.
+
+   ```sh
+   ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:41237:127.0.0.1:41237 user@dev-host
+   ```
+
+3. Open the exact printed URL in the second computer’s browser, including the fragment. Eye checks the host and origin, so keep the address and port unchanged. Do not send the URL to a public service or include it in a recording.
+4. Close the browser tab and stop the forwarding command with Ctrl+C when finished. Disconnecting leaves the supervised session running. **Close session** stops supervision on the development computer.
+
+Starting a new client through the cockpit still requires a usable terminal on the development computer. On a headless host, use an existing shell there to launch the client.

@@ -40,7 +40,8 @@ window.handoffView = function (scene, data) {
     const latest = new Map();
     for (const edit of data.edits) if (paths.has(edit.path)) latest.set(edit.path, edit);
     for (const edit of latest.values()) {
-      const button = add(changes, "button", edit.path + " ↓");
+      const button = add(changes, "button", edit.path);
+      button.title = "Jump to the latest edit";
       button.onclick = () => {
         const target = targets.get(edit);
         target.focus({preventScroll: true});

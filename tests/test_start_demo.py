@@ -24,3 +24,12 @@ class StartDemoTest(unittest.TestCase):
             self.assertIn(value, html)
         for value in ("<script src=", 'rel="stylesheet"', "viewer/data/", ".eye/", "fetch("):
             self.assertNotIn(value, html)
+
+    def test_public_pages_have_no_live_cockpit_or_local_assets(self):
+        for practice in (True, False):
+            html = start_demo.standalone(practice=practice, hosted=True)
+            for value in ("<script src=", 'rel="stylesheet"', "window.MISSION_LIVE", "X-Eye-Token",
+                          "127.0.0.1", "localhost", "/api/launch", "viewer/data/"):
+                self.assertNotIn(value, html)
+            self.assertIn('href="./index.html"' if practice else 'href="./practice.html"', html)
+        self.assertIn('data-hosted', start_demo.standalone(hosted=True))

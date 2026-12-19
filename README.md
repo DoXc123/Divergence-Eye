@@ -2,7 +2,7 @@
 
 **Keep coding agents aligned with the decisions you approved.** Divergence-Eye watches edits from Codex, Claude Code and OpenCode, checks the files independently, and shows where the work diverges from your plan.
 
-**[Watch the 56-second demo](docs/media/launch.mp4)** · [Try it offline](#see-the-saved-results) · [Start supervision](#run-it-on-your-project)
+**[Open the interactive demo](https://divergence-eye.copperbud513.chatgpt.site/)** · [Try a five-minute review](https://divergence-eye.copperbud513.chatgpt.site/practice) · [Watch the 56-second clip](docs/media/launch.mp4) · [Run locally](#run-it-on-your-project)
 
 An agent changed the shared invoice deadline from 30 days to 14 and reported “Deviations: none”. Divergence-Eye warned the lead. The lead [restored the text 11.8 seconds after the warning](research/evidence/live-2026-12-14/brief-drift.json). The warning itself took nearly six minutes to arrive.
 
