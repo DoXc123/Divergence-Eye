@@ -22,7 +22,8 @@ TRACKED = (
     "research/evidence/register-build-2026-12-17",
     "research/evidence/register-check-2026-12-18", "research/evidence/register-lifecycle-2026-12-18",
     "research/evidence/drift-trigger-2026-12-18", "research/evidence/prose-drift-2-2026-12-17",
-    "research/evidence/timing-2026-12-17", "research/evidence/safety-2026-12-17",    "research/evidence/import-2026-12-19", "research/evidence/second-schema-2026-12-19",
+    "research/evidence/timing-2026-12-17", "research/evidence/safety-2026-12-17",
+    "research/evidence/import-2026-12-19", "research/evidence/xray-2026-12-19", "research/evidence/second-schema-2026-12-19",
     "research/evidence/mixed-review-2026-12-19", "research/evidence/cold-review-2026-12-19",
     "research/evidence/cold-review-ended-2026-12-19",
     "research/evidence/small-context-creation-2026-12-19",
@@ -37,7 +38,7 @@ DELIVERABLES = (
     *(f"research/evidence/native-client-2026-12-18/{client}{suffix}"
       for client in ("claude-code", "codex", "opencode") for suffix in (".png", "-1.json", "-2.json", "-3.json")),
     "README.md", "install.sh", "AGENTS.md", "CLAUDE.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
-    "docs/START-HERE.md", "docs/media/cockpit-annotated.png", "docs/DEMO.md", "docs/REMOTE.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
+    "docs/START-HERE.md", "docs/media/cockpit-annotated.png", "docs/media/xray.png", "docs/DEMO.md", "docs/REMOTE.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
     "docs/COMPETITION.md", "docs/media/rolling-register.svg", "docs/media/competition.pdf",
     "docs/CLAIMS.md", "docs/CONTEXT-20M.md", "docs/LIVE-TRIAL.md", "docs/MODEL-EVALUATION.md",
     "docs/PROJECT-ARCHITECTURE.md", "docs/ROLLING-REGISTER.md", "docs/SCORECARD.md", "docs/SHOWCASE.md",

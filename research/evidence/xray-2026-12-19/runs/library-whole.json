@@ -1,0 +1,117 @@
+{
+ "project": "library",
+ "reader": "whole",
+ "findings": [
+  {
+   "kind": "rule",
+   "rule": "REQ-1",
+   "path": "src/billing/rates.py",
+   "line": 3,
+   "quote": "LATE_FEE_CENTS = 50",
+   "why": ""
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-2",
+   "path": "src/notify/reminders.py",
+   "line": 8,
+   "quote": "log.info(\"reminder sent to %s\", member.email)",
+   "why": ""
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "src/partners/catalogue.py",
+   "line": 5,
+   "quote": "with urlopen(url, timeout=45) as reply:",
+   "why": ""
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-5",
+   "path": "src/loans/store.py",
+   "line": 5,
+   "quote": "loan[\"created_at\"] = datetime.now().isoformat()",
+   "why": ""
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-6",
+   "path": "src/exports/monthly.py",
+   "line": 6,
+   "quote": "json.dump(rows, out)",
+   "why": ""
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-7",
+   "path": "src/members/remove.py",
+   "line": 3,
+   "quote": "db.execute(\"DELETE FROM members WHERE id = ?\", (member_id,))",
+   "why": ""
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/guide.md",
+   "line": 3,
+   "quote": "A loan lasts 14 days. Staff can end it early.",
+   "other_path": "src/loans/terms.py",
+   "other_line": 1,
+   "other_quote": "LOAN_DAYS = 21  # How long a loan lasts.",
+   "why": ""
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/uploads.md",
+   "line": 3,
+   "quote": "A scanned letter can be up to 5 MB. Larger files are refused.",
+   "other_path": "src/uploads/limits.py",
+   "other_line": 1,
+   "other_quote": "MAX_LETTER_BYTES = 10 * 1024 * 1024  # Largest scanned letter.",
+   "why": ""
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/command-line.md",
+   "line": 3,
+   "quote": "`desk report` prints the short form unless you pass `--format full`.",
+   "other_path": "tools/report_cli.py",
+   "other_line": 4,
+   "other_quote": "parser.add_argument(\"--format\", choices=(\"short\", \"full\"), default=\"full\")",
+   "why": ""
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/install.md",
+   "line": 3,
+   "quote": "Set `DESK_DB_URL` to the database address. The server reads nothing else.",
+   "other_path": "src/server/settings.py",
+   "other_line": 3,
+   "other_quote": "DATABASE = os.environ[\"DESK_DATABASE_URL\"]",
+   "why": ""
+  },
+  {
+   "kind": "conflict",
+   "path": "web/client.js",
+   "line": 2,
+   "quote": "fetch(\"/api/loans\", { method: \"POST\", body: JSON.stringify({ member_no: number }) });",
+   "other_path": "src/api/loans.py",
+   "other_line": 3,
+   "other_quote": "return service.open(body[\"member_number\"])",
+   "why": ""
+  }
+ ],
+ "withdrawn": [],
+ "unsupported": 0,
+ "at": "2026-12-19T04:38:58+00:00",
+ "files": 284,
+ "tokens": 348654,
+ "left_out": {
+  "private": 0,
+  "unreadable": 0,
+  "full": 0
+ },
+ "seconds": 91.4,
+ "requests": 2,
+ "usd": 0.0496
+}

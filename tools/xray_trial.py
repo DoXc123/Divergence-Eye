@@ -4,6 +4,7 @@ The plan and its marks are in research/evidence/xray-2026-12-19/PLAN.md.
 
     python3 -m tools.xray_trial run --live
     python3 -m tools.xray_trial score
+    python3 -m tools.xray_trial show      # the findings of one saved run, as eye xray prints them
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -237,11 +238,14 @@ def score(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("mode", choices=("run", "score", "size"))
+    parser.add_argument("mode", choices=("run", "score", "show", "size"))
     parser.add_argument("--live", action="store_true", help="send requests to Savant, which cost money")
     args = parser.parse_args()
     if args.mode == "score":
         print(json.dumps(score(DATA), indent=1))
+    elif args.mode == "show":
+        saved = json.loads((DATA / "runs/library-whole.json").read_text())
+        project_xray.show(saved, project_xray.book(scenario("library")))
     elif args.mode == "size":
         for title in PROJECTS:
             made = [dict(path=path, text=text) for path, text in sorted(scenario(title)["files"].items())]

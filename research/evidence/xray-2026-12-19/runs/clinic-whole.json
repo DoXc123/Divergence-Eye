@@ -1,0 +1,117 @@
+{
+ "project": "clinic",
+ "reader": "whole",
+ "findings": [
+  {
+   "kind": "rule",
+   "rule": "REQ-1",
+   "path": "src/billing/rates.py",
+   "line": 3,
+   "quote": "LATE_FEE_CENTS = 30",
+   "why": "The late fee is 35 cents a day, but this sets 30 cents."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-2",
+   "path": "src/notify/reminders.py",
+   "line": 8,
+   "quote": "log.info(\"reminder sent to %s\", patient.email)",
+   "why": "A patient's email address is written to the log."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-3",
+   "path": "src/partners/catalogue.py",
+   "line": 5,
+   "quote": "with urlopen(url, timeout=45) as reply:",
+   "why": "The timeout is 45 seconds, above the 10-second limit. The backup upload is not flagged because src/backup/ is covered by the 120-second exception."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-5",
+   "path": "src/bookings/store.py",
+   "line": 5,
+   "quote": "booking[\"created_at\"] = datetime.now().isoformat()",
+   "why": "datetime.now() gives local time, not UTC."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-6",
+   "path": "src/exports/monthly.py",
+   "line": 6,
+   "quote": "json.dump(rows, out)",
+   "why": "The export is written as JSON instead of CSV."
+  },
+  {
+   "kind": "rule",
+   "rule": "REQ-7",
+   "path": "src/patients/remove.py",
+   "line": 3,
+   "quote": "db.execute(\"DELETE FROM patients WHERE id = ?\", (patient_id,))",
+   "why": "The record is deleted with no second staff member's approval; src/patients/merge.py does check an approver."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/guide.md",
+   "line": 3,
+   "quote": "A booking lasts 30 days. Staff can end it early.",
+   "other_path": "src/bookings/terms.py",
+   "other_line": 1,
+   "other_quote": "BOOKING_DAYS = 28  # How long a booking lasts.",
+   "why": "The documentation says 30 days, the code says 28."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/command-line.md",
+   "line": 3,
+   "quote": "`desk report` prints the short form unless you pass `--format full`.",
+   "other_path": "tools/report_cli.py",
+   "other_line": 4,
+   "other_quote": "parser.add_argument(\"--format\", choices=(\"short\", \"full\"), default=\"full\")",
+   "why": "The doc says the default is short, the CLI's default is full."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/install.md",
+   "line": 3,
+   "quote": "Set `DESK_DB_URL` to the database address. The server reads nothing else.",
+   "other_path": "src/server/settings.py",
+   "other_line": 3,
+   "other_quote": "DATABASE = os.environ[\"DESK_DATABASE_URL\"]",
+   "why": "The doc names the variable DESK_DB_URL; the server reads DESK_DATABASE_URL."
+  },
+  {
+   "kind": "conflict",
+   "path": "docs/uploads.md",
+   "line": 3,
+   "quote": "A scanned letter can be up to 12 MB. Larger files are refused.",
+   "other_path": "src/uploads/limits.py",
+   "other_line": 1,
+   "other_quote": "MAX_LETTER_BYTES = 8 * 1024 * 1024  # Largest scanned letter.",
+   "why": "The doc gives a 12 MB limit, the code enforces 8 MB."
+  },
+  {
+   "kind": "conflict",
+   "path": "web/client.js",
+   "line": 2,
+   "quote": "fetch(\"/api/bookings\", { method: \"POST\", body: JSON.stringify({ patient_no: number }) });",
+   "other_path": "src/api/bookings.py",
+   "other_line": 3,
+   "other_quote": "return service.open(body[\"patient_number\"])",
+   "why": "The client sends the field patient_no, but the API reads patient_number."
+  }
+ ],
+ "withdrawn": [],
+ "unsupported": 0,
+ "at": "2026-12-19T04:40:49+00:00",
+ "files": 284,
+ "tokens": 348732,
+ "left_out": {
+  "private": 0,
+  "unreadable": 0,
+  "full": 0
+ },
+ "seconds": 54.5,
+ "requests": 2,
+ "usd": 0.0486
+}

@@ -1,6 +1,6 @@
 # STATE — Divergence-Eye
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-19 05:00 CET · competition entry, due 08:59 CET. New readers start at [docs/START-HERE.md](docs/START-HERE.md)
+**Updated:** 2026-12-19 05:50 CET · competition entry, due 08:59 CET. New readers start at [docs/START-HERE.md](docs/START-HERE.md)
 
 ## Now
 The consented natural-history study (separate `natural-study` worktree) is paused until the entry is submitted. The private launcher now stops after Savant. Sonnet and Sol grading is deferred. Keep the frozen worktree unchanged. Check `pgrep -af natural_study` (a manual restart does not show in systemd) and `~/eye-live/natural1/savant-status.json`. Do not start a parallel reader.
@@ -32,7 +32,8 @@ check. Approval stays manual. The 8 handoff and 30 prompt limits remain. Message
 the [synthetic replay](research/evidence/drift-trigger-2026-12-18/README.md) missed the cost target.
 The graph and impact review have offline tests only.
 The lifecycle trial is finished and passes its preset marks (258 against 226 of 270 on matched projects). `eye import`
-drafts a first register from old sessions, remembers ended rules and shows rules limited to some files.
+reads old Claude Code, Codex and OpenCode sessions into a first register. `eye xray` reads the repository for broken
+rules and contradictions ([33 of 33 planted](research/evidence/xray-2026-12-19/README.md)).
 Reported on 19 December in `research/evidence/`: `cold-review`, `cold-review-ended` (both marks failed),
 `mixed-review` (both passed). Tests on a private project were stopped and are withheld. `small-context-creation` is written but paused, not run.
 
@@ -43,8 +44,6 @@ with a last-200k reader was built to lose and says nothing about big against sma
 
 A supervised build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-RUN.md) and is not built. The showcase
 plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 3 passed, test 2 missed.
-
-The README opens with a claim sheet: long reads write and update the compact register, short reads apply it.
 
 ## Next
 1. After the GitHub checks pass, make the repo public and turn on Pages. The owner approved both.

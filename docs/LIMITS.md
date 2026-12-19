@@ -28,6 +28,7 @@ Updated 19 December 2026. Every result here argues against the product or narrow
 | Result | What it showed | Where |
 |---|---|---|
 | Prose-rule review missed its mark twice | 56/60 violations found and 5/60 correct edits flagged on fresh synthetic edits | [Prose drift](../research/evidence/prose-drift-2-2026-12-17/README.md) |
+| A whole-repository read missed what short windows saw | In all three synthetic repositories the windows reported a web request without a timeout, a fair finding we had not planted. The whole read did not | [Repository x-ray](../research/evidence/xray-2026-12-19/README.md) |
 | The 2M register check missed its pass mark | 35/40 faults counting one failed request as zero, and one correct rule changed at 1M. The last-200k comparison was built to lose and says nothing about big against small | [Register check](../research/evidence/register-check-2026-12-18/README.md) |
 | Guards could observe but not intervene | Both teams escaped Prison Break. A keyed lookup later recovered every ruling | [Prison Break results](../research/results/prison-break-1214-live.md) |
 | Natural drift in real projects is unmeasured | A study of one consented project is paused. Only two of 101 selected labels describe violations | [Claims](CLAIMS.md) |

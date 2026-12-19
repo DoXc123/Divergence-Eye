@@ -1,6 +1,6 @@
 # Can one read of a repository find broken rules and contradictions?
 
-**Status: planned.** Marks were fixed and committed before the first request. `plan.json` records this file's digest.
+**Status: finished. [Result](README.md).** Marks were fixed and committed before the first request. `plan.json` records this file's digest.
 Harness: [tools/xray_trial.py](../../../tools/xray_trial.py)
 
 ## Design

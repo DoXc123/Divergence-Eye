@@ -46,6 +46,7 @@ The cockpit brings these together. A long read writes or repairs the register. S
 | **Finding** | A reviewer's claim that an edit conflicts with a rule, citing both | It can be wrong. You can dismiss or dispute it |
 | **Acceptance** | Your recorded decision to take a handoff, with its files, receipts and open items | Overriding open items needs a written reason |
 | **Lease** | A time-limited record that one agent is working on certain files. Overlapping leases are refused unless the work is joint | It is a record. It does not stop a write |
+| **Repo x-ray** | `eye import` recovers the rules from old sessions. `eye xray` then reads the whole repository for files that break them or contradict each other | [33 of 33 planted problems](../research/evidence/xray-2026-12-19/README.md) on synthetic repositories. It is advice and can miss problems |
 | **Cockpit** | The browser view of rules, changes, findings and receipts | `viewer/cockpit.html` shows saved examples. `eye open` shows your project |
 
 The register's exact rules are in [`eye/registry.py`](../eye/registry.py).

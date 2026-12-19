@@ -155,7 +155,8 @@ def show(result, rules):
         else:
             print(f"\n{row['path']}:{row['line']}  contradicts {row['other_path']}:{row['other_line']}\n"
                   f"    {row['quote']}\n    {row['other_quote']}")
-        print(f"    Why: {row['why']}")
+        if row["why"]:
+            print(f"    Why: {row['why']}")
 
 
 def run(root, *, share=(), yes=False, dry_run=False, micros=ALLOWANCE, client=None):

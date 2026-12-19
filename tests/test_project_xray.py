@@ -112,6 +112,12 @@ class Xray(unittest.TestCase):
             self.assertEqual(mission.digest(dict(project.plan(), version=0, policy={})), before)
         self.assertEqual((self.root / "fees.py").read_text(), "# fees\nFEE = 50\n")
 
+    def test_a_finding_without_a_reason_prints_no_empty_line(self):
+        row = dict(kind="rule", rule="REQ-1", path="fees.py", line=2, quote="FEE = 50", why="")
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
+            project_xray.show(dict(findings=[row, dict(row, why="It says 50.")]), project_xray.book(dict(registry=self.records)))
+        self.assertEqual(shown.getvalue().count("Why:"), 1)
+
     def test_nothing_is_sent_without_consent(self):
         self.approve()
         client = Answers()

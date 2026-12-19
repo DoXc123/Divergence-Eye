@@ -42,6 +42,12 @@ Show the [matched results](COMPETITION.md#a-compact-register-can-be-enough) and 
 
 In the offline viewer, select **Prison Break** and find order 785023. Compare the hold at event 21 with the successful load at 45,680. Both teams escaped. The guard could flag the discrepancy but had no power to stop the launch. A [simple order index](../research/NEXT.md) also recovered every ruling.
 
+## Show the repository x-ray
+
+Show the [x-ray picture](media/xray.png). On the left a file breaks a rule the owner approved. On the right a guide says a loan lasts 14 days and the code says 21. Ask which short read would have held both files. Then give the limit: we placed each pair in different windows on purpose, and the whole read missed one slip per repository that we had not planted. `python3 -m tools.xray_trial show` prints the saved findings without a model. [Trial](../research/evidence/xray-2026-12-19/README.md)
+
+On your own project, `eye import --dry-run` and `eye xray --dry-run` show the size and estimated cost and send nothing. The x-ray needs a saved plan first, from `eye import`, `eye setup` or `eye open`.
+
 ## A 90-second walkthrough
 
 **Opening line** — “When a coding agent says it followed a rule, how can the lead check?”
@@ -120,6 +126,7 @@ Use the sandbox override only for trusted offline tests. The [test sandbox](KNOW
 | Open a specific view | `python3 -m eye demo audit` or another [route](../viewer/README.md) |
 | Check all views and the tour at four screen widths | `node tools/check_cockpit.cjs` with Playwright and Chromium |
 | Refresh screenshots | `node tools/check_cockpit.cjs --capture` |
+| Redraw the x-ray picture from the saved findings | `node tools/render_xray.cjs` with Playwright and Chromium |
 | Record the captioned walkthrough | `node tools/record_demo.cjs` with Playwright, Chromium and ffmpeg |
 | Build a local review ZIP from a Git checkout | `python3 -m tools.release` writes `dist/divergent-eye.zip` without local journals or viewer exports |
 

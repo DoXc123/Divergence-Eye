@@ -1,0 +1,14 @@
+{
+ "model": "subq-savant-1.4",
+ "marks": "f86d4df36860e2a28b1d152e2ed44cc129c729854a6fe3f54f45a4ca3c2c6771",
+ "prompts": [
+  "9cc5e04c9d878cf36ec8bcdf0f2d033748a7b220b404433de3b0d4fcb1c557b1",
+  "70ebd0735d1f975232884f7ec02228687fd17a9e0afdc176b83c9c83a3c0b962"
+ ],
+ "cases": {
+  "library": "bd22dea727b9f1669881a233db2a5c95b831977d4d6eaf11b73a1e3547b60040",
+  "clinic": "87470b7921ee8c2de669c2f38496fef1a2eb6a36d8f950de531d94165bd7cf40",
+  "shop": "9dfb3213d64eb28a08c18fc21764bf97c0e2d93a4a5331c69bb7f05d52fbb4b3"
+ },
+ "at": "2026-12-19T05:37:26+0100"
+}

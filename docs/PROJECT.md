@@ -136,20 +136,37 @@ In **Work handed back**, look for the plan revision, review and check states, an
 
 ## Start from earlier sessions
 
-Supervision normally learns decisions from messages captured while it runs. `eye import` starts from the Claude Code sessions you already have:
+Supervision normally learns decisions from messages captured while it runs. `eye import` starts from the Claude Code, Codex and OpenCode sessions you already have:
 
 ```sh
 eye import --project ~/projects/my-app --dry-run   # counts messages and estimates the cost, sends nothing
 eye import --project ~/projects/my-app
 ```
 
-It reads the sessions saved under `~/.claude/projects` for this folder and the folders inside it, or under `--sessions FOLDER`. Only what you typed counts as yours. Tool results, hook text, summaries, notifications and subagent messages are left out. For a multiple-choice question, your answer counts as yours and the question as the agent's.
+It reads the sessions that each client saved for this folder and the folders inside it: Claude Code under `~/.claude/projects`, Codex under `~/.codex/sessions`, and OpenCode in `~/.local/share/opencode/opencode.db`. `--from codex` reads one client only and can be repeated. `--sessions FOLDER` reads Claude Code or Codex `.jsonl` files from another place. Only what you typed counts as yours. Tool results, hook text, summaries, notifications and subagent messages are left out, and so are Codex side chats and scripted `codex exec` runs. Worktrees outside this folder are not read. For a multiple-choice question, your answer counts as yours and the question as the agent's.
 
 After you agree, it copies those messages into the project's `.eye/watch.sqlite` and Savant reads them in one request of up to about two million tokens. If they don't fit, older agent replies are left out first. Known secret formats are redacted, which can miss some, so check that nothing private is in there. Messages that name a sensitive file, or a file outside `--share` when you set it, are not sent, and your messages over 12,000 characters are dropped; both are counted. Long agent replies are shortened to 2,000 characters instead. An empty answer is asked for once more.
 
-The result is a draft. Each rule appears with your words and what it replaced, and nothing governs until you approve it. Run the import before the first supervised session, because messages must stay in order. Codex and OpenCode sessions can't be imported yet.
+The result is a draft. Each rule appears with your words and what it replaced, and nothing governs until you approve it. Run the import before the first supervised session, because messages must stay in order.
+
+The Codex and OpenCode readers follow the formats those clients used in December 2026. A session file that can't be read is named and left out.
 
 The first run may approve a review allowance of $2 for the project. Set another with `--budget-usd`. Use `--yes` only in scripts: it skips the question about sending, not the approval of the rules.
+
+## X-ray the whole repository
+
+`eye xray` gives Savant the approved rules and every text file that Git sees, in one request of up to about two million tokens:
+
+```sh
+eye xray --project ~/projects/my-app --dry-run   # counts files and estimates the cost, sends nothing
+eye xray --project ~/projects/my-app
+```
+
+It looks for two things: a file that breaks an approved rule, and two files that cannot both be right, such as a documented default that the code doesn't use. Each finding has to quote the files. Eye drops a finding when the quote isn't there or the rule doesn't apply to that file. A second request then challenges what is left. The findings are printed and saved in `.eye/xray.json`.
+
+Findings are advice. They change no file, rule or check, and the read can miss problems. It sees the current files, not past commits. Without approved rules it only looks for contradictions.
+
+It leaves out files whose path looks private, binary files, files over 64 KB and, in a very large repository, files that no longer fit. All are counted. Known secret formats are redacted, which can miss some, so check that nothing private is in there. Use `--share src/` to read less. Like an import, it may approve a review allowance of $2 for the project.
 
 ## Build the decision register
 

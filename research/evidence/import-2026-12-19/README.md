@@ -14,7 +14,7 @@
 - Nothing governed before approval.
 - `clinic` took a second request because Savant also reported two rules that had been dropped before the register existed, and our local check asked it to correct that. The import no longer lists such rules as questions for the owner. That change came after these runs.
 
-**What this does not show.** The projects are synthetic, and whole reads had already built their registers well in the [lifecycle trial](../../../docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md). There, a 200K reader with search built first registers almost as well. This tests the import path and does not compare readers.
+**What this does not show.** Only saved Claude Code sessions were used. Import from Codex and OpenCode came later and has automated tests with made-up sessions, not a live trial. The projects are synthetic, and whole reads had already built their registers well in the [lifecycle trial](../../../docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md). There, a 200K reader with search built first registers almost as well. This tests the import path and does not compare readers.
 
 ```sh
 python3 -m tools.import_trial score

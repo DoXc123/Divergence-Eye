@@ -17,6 +17,7 @@ We tested this hard. Ten of our saved request logs alone hold 2,962 model reques
 | **The whole history names the exact broken rule far more often than recent history alone: 23 of 24 against 6 of 24** | Supported | The recent-only reader, 269K tokens, never saw most of the rules. A correct short list also got 23 of 24 with about 1/720 of the input, which is why we build one | [Context sweep](research/evidence/context-sweep-2026-12-16/README.md#twelve-fresh-matched-histories) |
 | **When nobody has listed the rules, reading everything finds more broken ones than keyword search: 19 of 20 against 10 of 20** | Partial | Four histories. On twelve shorter handoffs it only tied a hybrid search | [Detection](research/results/detection-1214.md#corrected-retrieval-comparison) |
 | **A whole-history update keeps more decisions right than a 200K window with search: 295 of 310 against 260** | Partial | Most of the gap is one kind of request, “go back to the original”. It cost four times as much, and we chose this comparison after seeing the results | [Lifecycle trial](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#when-only-the-update-differs) |
+| **One read of a whole repo finds files that contradict each other: 15 of 15, against 0 of 15 in 64K windows** | Partial | Three synthetic repos. We put each pair in different windows on purpose, and search was not tested. Both readers found all 18 broken rules | [Repo x-ray](research/evidence/xray-2026-12-19/README.md) |
 | A warning during the work gets to a right result sooner than a finding at handoff | Supported | Small projects and exact settings. Reviewers reading long histories missed every deadline, so short reads do this job | [Timing](research/evidence/timing-2026-12-17/README.md) · [Long watch](research/evidence/long-watch-2026-12-15/README.md) |
 | It blocks agents' ordinary changes to files you protect | Supported | Linux or WSL with bubblewrap. It does not stop an agent that looks for a way out | [Safety](research/evidence/safety-2026-12-17/README.md) |
 | One command turns old sessions into a draft rule list | Partial | Every rule was right on three synthetic projects. In a later test one draft in eight was badly incomplete | [Import](research/evidence/import-2026-12-19/README.md) · [Later test](research/evidence/cold-review-ended-2026-12-19/README.md) |
@@ -25,11 +26,12 @@ We tested this hard. Ten of our saved request logs alone hold 2,962 model reques
 
 [All numbers with sample sizes](#results-in-detail) · [Everything that went against us](docs/LIMITS.md)
 
-## ContextMaxxing: four jobs where the long read pays off
+## ContextMaxxing: five jobs where the long read pays off
 
 | Job | What Savant did with the whole history | The catch |
 |---|---|---|
 | **Join a project that is months old** (`eye import`) | Drafted [30 of 30 rules](research/evidence/import-2026-12-19/README.md) from three projects of about 1M tokens, in two to four minutes and for about $0.10 each | In a later test, one draft in eight held only 4 of 10 rules. Read it before you approve |
+| **Find errors across a whole repo** (`eye xray`) | Found [33 of 33 planted problems](research/evidence/xray-2026-12-19/README.md) in three repos of 350K tokens, with no false alarm. 64K windows missed all 15 contradictions between distant files | It missed one real slip per repo that we had not planted and the windows reported |
 | **Catch a broken rule nobody wrote down** | With rule and edit over 200K tokens apart, caught [12 of 13](research/results/detection-1214.md#corrected-retrieval-comparison). Keyword search caught 5. Against [190K windows](research/results/detection-1214.md) it was 35 of 35 to 20 | Three of seven windowed reviews were incomplete |
 | **Keep the list right as decisions change** | Left 15 of 310 decisions wrong. A 200K window with search left 50. [Why that matters](#a-wrong-list-misleads-every-later-check) | Most of the gap is “go back to the original” requests, and the long read cost four times as much |
 | **Repair a list that has gone wrong** | Fixed [40 of 40 planted faults](research/evidence/register-check-2026-12-18/README.md) at 1M tokens | 35 of 40 at 2M, where one request failed. That missed our pass mark |
@@ -89,15 +91,25 @@ Run `eye open` in your project. Choose Codex, Claude Code or OpenCode, or watch 
 2. **What changed.** The agent's edit, linked to the rule that applies to that file.
 3. **What the check established.** The same change fails in production and passes under an exception for the sandbox. This example is synthetic and its finding is scripted.
 
-### Add it to a repo you already have: an x-ray of its decisions
+### Add it to a repo you already have: an x-ray in two reads
 
-Months of rules may exist only in old chats. Before your first supervised session, run these in the repo:
+Months of rules may exist only in old chats, and the code may have drifted from them. Before your first supervised session, run these in the repo:
 
-1. **Look first.** `eye import --dry-run` finds your saved Claude Code sessions for the folder and shows the size and estimated cost. It sends nothing.
-2. **Take the x-ray.** `eye import` asks for your consent, then Savant reads up to about 2M tokens in one request. It drafts the rules in force, each with your own words and what it replaced.
-3. **Approve and go.** Read the draft, look for missing rules and approve it. With Savant review on, new edits are then checked against it.
+1. **Look first.** `eye import --dry-run` finds your saved Claude Code, Codex and OpenCode sessions for the folder and shows the size and estimated cost. It sends nothing.
+2. **Recover the decisions.** `eye import` asks for your consent, then Savant reads up to about 2M tokens in one request. It drafts the rules in force, each with your own words and what it replaced. Look for missing rules, then approve the draft.
+3. **Spot the errors.** `eye xray` gives Savant those rules and the repo's current text files in one read. It lists files that break a rule and distant files that contradict each other, such as a guide that says 14 days and code that says 21.
 
-It reads conversations, not your code, commits or documents. Codex and OpenCode sessions can't be imported yet. Without old sessions, `eye open` still works in any Git project and starts from the task you give it. [How import works](docs/PROJECT.md#start-from-earlier-sessions)
+In a [live test](research/evidence/xray-2026-12-19/README.md) on three synthetic repos of about 350,000 tokens, one whole read found **all 33 planted problems**: 18 broken rules and 15 contradictions. It raised no false alarm on 24 correct lookalikes, at about $0.05 a repo. Windows of 64,000 tokens found the 18 broken rules but none of the 15 contradictions, because the two files were never in the same window.
+
+[![Findings from eye xray. Left, three files that break an approved rule. Right, three pairs of files that contradict each other, with both lines quoted.](docs/media/xray.png)](research/evidence/xray-2026-12-19/README.md)
+
+Only your own messages can become rules. Code and documents are checked against them and never create one. `eye xray` doesn't read past commits, and its findings are advice that changes nothing. Without old sessions, `eye open` still works in any Git project and starts from the task you give it. [How import works](docs/PROJECT.md#start-from-earlier-sessions) · [How the x-ray works](docs/PROJECT.md#x-ray-the-whole-repository)
+
+### Supervise a swarm
+
+Run several agents on one project and Eye watches them together. Each event keeps the agent and session it came from, and every edit meets the same rules. Agents claim files before they work, and an overlapping claim is refused, even from another Git worktree.
+
+With scripted agents and no model, every event was captured. Warnings were on time for all 32 planted faults at 16 agents and for 39 of 64 at 32, so plan for about 16. A claim is a record and does not stop a write, and Eye doesn't start or schedule the agents. [Measurements](docs/audit-2026-12-17/validation.md)
 
 ### Follow it and stay in control
 
@@ -105,7 +117,7 @@ It reads conversations, not your code, commits or documents. Codex and OpenCode 
 
 ## Technicality: built to be checked
 
-- **Tested as software.** 1,577 automated tests, with browser checks, on Python 3.12 and 3.14. The program uses only Python's standard library.
+- **Tested as software.** 1,588 automated tests, with browser checks, on Python 3.12 and 3.14. The program uses only Python's standard library.
 - **Tested as research.** In our main trials we set the pass marks before the runs. The [lifecycle trial](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) attempted all 192 planned runs and counts its 16 failures as zero.
 - **Scored twice.** Claude Sonnet 5.5 and GPT-6.2 Sol, not told which reader made a register, agreed with our scoring on [540 and 539 of 540 decisions](research/evidence/mixed-review-2026-12-19/README.md).
 - **Fast where it matters.** A wrong exact setting is caught about 0.15 seconds after the supervisor sees the file, with no model call.
@@ -144,7 +156,7 @@ In your project folder, run `eye open`. Keep the terminal open. The browser take
 
 Run `eye open` again to return to the cockpit. It keeps your plan and any active session. Use **Close session** or `eye stop` to end supervision.
 
-**Already months into the project?** Run `eye import` first. It finds your saved Claude Code sessions for this folder, shows the size and estimated cost, and asks before sending anything. Savant then drafts the rules in force, each with your own words beside it, for you to approve. In a [live test on three synthetic 1M-token projects](research/evidence/import-2026-12-19/README.md) it drafted 30 of 30 rules correctly. In a [later test](research/evidence/cold-review-ended-2026-12-19/README.md) with the same request, one of eight drafts listed only 4 of 10 rules, so look for missing rules before you approve. `eye import --dry-run` only counts.
+**Already months into the project?** Run `eye import` first. It finds your saved Claude Code, Codex and OpenCode sessions for this folder, shows the size and estimated cost, and asks before sending anything. Savant then drafts the rules in force, each with your own words beside it, for you to approve. In a [live test on three synthetic 1M-token projects](research/evidence/import-2026-12-19/README.md) it drafted 30 of 30 rules correctly. In a [later test](research/evidence/cold-review-ended-2026-12-19/README.md) with the same request, one of eight drafts listed only 4 of 10 rules, so look for missing rules before you approve. `eye import --dry-run` only counts. Then run `eye xray` to look for files that break those rules or contradict each other.
 
 The installer needs no root. It puts the program in `~/.local/share/divergence-eye` and the `eye` command in `~/.local/bin`. Run the same line again to update. To remove it, delete that folder and `~/.local/bin/eye`. On a first Codex launch, open `/hooks` and trust the Divergence-Eye hooks when prompted.
 
@@ -171,6 +183,7 @@ Where two ways of reading are compared, SubQ Savant 1.4 was the reader in both.
 | [Write and update the list](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) | 258/270 against 226/270 | 27 matched pairs. Final: all 192 planned runs were attempted | 16 runs failed and count as zero in the preset score. Writing the first list was too close to call, 194 against 190 of 198 |
 | [Repair a faulty list](research/evidence/register-check-2026-12-18/README.md) | 40/40 faults at 1M, 35/40 at 2M | 8 synthetic projects per size | One request failed at 2M and one correct rule was changed at 1M. **Missed its pass mark** |
 | [Draft rules from old sessions](research/evidence/import-2026-12-19/README.md) | 30/30 | 3 synthetic projects of 1M tokens | In a later test, one of eight drafts held only 4 of 10 rules |
+| [Find errors in a whole repo](research/evidence/xray-2026-12-19/README.md): one read or 64K windows | 33/33 against 18/33 | 3 synthetic repos of 350K tokens, planted problems | The 15 contradictions were split across windows by design. The whole read missed one unplanted problem per repo that the windows reported |
 | Judge changes from a list Savant had just written | [134/160](research/evidence/cold-review-2026-12-19/README.md), then [85/160](research/evidence/cold-review-ended-2026-12-19/README.md) | 8 synthetic projects each | Rereading everything got 158 and 160. **The second test failed both its marks** |
 | [Broken rules written in prose](research/evidence/prose-drift-2-2026-12-17/README.md) | 56/60 found | 60 synthetic edits read twice, median 15 seconds | 5/60 correct edits flagged. **Missed its target** |
 | [Warning during work or finding at handoff](research/evidence/timing-2026-12-17/README.md) | Median 42 against 84 seconds | 8 Claude Code pairs, exact settings | Both ended correct. It does not compare Eye with working without Eye. Long-history reviewers [missed all 24 deadlines](research/evidence/long-watch-2026-12-15/README.md) |
