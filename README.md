@@ -89,6 +89,18 @@ Run `eye open` in your project. Choose Codex, Claude Code or OpenCode, or watch 
 2. **What changed.** The agent's edit, linked to the rule that applies to that file.
 3. **What the check established.** The same change fails in production and passes under an exception for the sandbox. This example is synthetic and its finding is scripted.
 
+### Add it to a repo you already have: an x-ray of its decisions
+
+Months of rules may exist only in old chats. Before your first supervised session, run these in the repo:
+
+1. **Look first.** `eye import --dry-run` finds your saved Claude Code sessions for the folder and shows the size and estimated cost. It sends nothing.
+2. **Take the x-ray.** `eye import` asks for your consent, then Savant reads up to about 2M tokens in one request. It drafts the rules in force, each with your own words and what it replaced.
+3. **Approve and go.** Read the draft, look for missing rules and approve it. With Savant review on, new edits are then checked against it.
+
+It reads conversations, not your code, commits or documents. Codex and OpenCode sessions can't be imported yet. Without old sessions, `eye open` still works in any Git project and starts from the task you give it. [How import works](docs/PROJECT.md#start-from-earlier-sessions)
+
+### Follow it and stay in control
+
 [Follow it from your phone](docs/REMOTE.md), protect files from agents, and have warnings reach Claude Code while it works. File tracking and your own checks run locally. Savant reads nothing until you allow it and set a budget. Our five-person usability exercise has [not been run yet](docs/USER-EXERCISE.md).
 
 ## Technicality: built to be checked
