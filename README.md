@@ -28,7 +28,7 @@ Results come from synthetic or planted cases unless a row says otherwise, and th
 
 [Every number with its sample size](docs/CLAIMS.md#numbers-with-sample-sizes) · [Everything that went against us](docs/LIMITS.md)
 
-## ContextMaxxing: when the long read pays off
+## Contextmaxxing: when the long read pays off
 
 Once the list is right, a short check did as well as rereading everything. So Divergence-Eye spends a long read, up to about 2M tokens, on five jobs:
 
