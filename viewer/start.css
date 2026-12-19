@@ -1,0 +1,107 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c1016;
+  --card: #131a23;
+  --border: #2a3643;
+  --quiet: #abb9c9;
+  --mint: #65e4c3;
+  --gold: #ffc386;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: var(--bg);
+  color: #f2f6fb;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+header, main { width: min(1120px, 92%); margin: auto }
+header, .brand, nav, footer, .row, .tabs { display: flex; align-items: center; gap: 16px }
+header, footer, .row { justify-content: space-between }
+header { min-height: 78px; border-bottom: 1px solid var(--border) }
+a { color: var(--mint); text-underline-offset: .22em }
+header a, #next { text-decoration: none }
+.brand { font-size: 19px; font-weight: 720; gap: 10px; letter-spacing: -.5px; color: inherit }
+svg { fill: none; stroke: var(--mint); stroke-width: 2; stroke-linecap: round }
+nav { gap: clamp(14px, 3vw, 40px) }
+nav a { font: 14px var(--mono); color: var(--quiet); padding: 14px 0 }
+nav span, .repo { font: 600 15px system-ui, sans-serif }
+nav a[aria-current], nav a:hover, button:hover { color: var(--mint) }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+main { padding: clamp(24px, 4.5vh, 60px) 0 30px }
+p, h1, h2 { margin: 0 }
+h1 { outline: none; font-size: clamp(30px, 4vw, 53px); letter-spacing: -.045em; line-height: 1.12; margin: 10px 0 12px }
+#subtitle { color: #bcc9d8; font-size: clamp(16px, 1.6vw, 20px); margin-bottom: 28px }
+.kicker, small { font: 600 13px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .075em; color: var(--mint) }
+small { color: var(--quiet); display: block }
+#scene { display: grid; grid-template-columns: 1.23fr 1fr; gap: 20px }
+section {
+  min-width: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--card);
+  overflow-wrap: anywhere; padding: clamp(20px, 2.2vw, 30px); display: flex; flex-direction: column; gap: 18px;
+}
+h2 { font-size: 21px; letter-spacing: -.025em }
+code, time, select, .diff, .number { font-family: var(--mono) }
+code, .number, strong { color: var(--mint) }
+.gold { color: var(--gold) }
+time { color: var(--quiet); font-size: 14px }
+.diff { background: #0a1018; border-radius: 9px; overflow: hidden; border: 1px solid var(--border); font-size: 16px }
+.diff > * { display: block; padding: 13px 15px }
+.diff p { padding-left: 34px; text-indent: -18px }
+.minus { color: #ffb8ad; background: #331f25 }
+.plus { color: #97e9d4; background: #11332e }
+.detail, #note { color: var(--quiet); font-size: 15px }
+.timeline { gap: 0 }
+.timeline h2 { margin-bottom: 10px }
+.timeline a { position: relative; display: block; padding: 12px 0 12px 32px; text-decoration: none; color: var(--quiet) }
+.timeline a::before, .timeline a::after { position: absolute; content: ""; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border) }
+.timeline a:first-of-type::before { top: 24px }
+.timeline a:last-of-type::before { bottom: auto; height: 24px }
+.timeline a::after { height: 10px; width: 10px; border-radius: 50%; left: 1px; top: 18px; border: 2px solid var(--quiet); background: var(--card) }
+.timeline a[aria-current], .timeline a:hover { color: white }
+.timeline a[aria-current]::after { background: var(--mint); border-color: var(--mint); box-shadow: 0 0 0 5px #20423e }
+.timeline a[aria-current] time { color: var(--mint) }
+.timeline p { margin: 4px 0 0; font-size: 15px }
+footer { margin-top: 24px; gap: 30px }
+#note { max-width: 760px }
+#next { flex: none; background: var(--mint); color: #052d27; padding: 13px 21px; font-weight: 700; border-radius: 10px }
+#next:hover { background: #a4f5df }
+select, button { background: #0c131d; color: inherit; border: 1px solid #405064; border-radius: 8px; padding: 10px; font-size: 15px; max-width: 100%; cursor: pointer }
+select { width: 100% }
+button { flex: 1; font-family: var(--mono) }
+button[aria-pressed=true] { border-color: var(--mint); color: var(--mint); background: #183833 }
+.tabs { gap: 8px }
+.bar { display: flex; gap: 4px; margin: 8px 0 }
+.bar i { flex: 1; height: 25px; background: var(--border); border-radius: 3px }
+.bar .hit { background: currentColor }
+.number { font-size: 22px; font-weight: 700 }
+.quote { border-left: 2px solid var(--border); padding-left: 14px }
+.quote p { margin-top: 4px }
+.quote.active { border-color: var(--mint) }
+.quote.active small { color: var(--mint) }
+@media (max-width: 810px) {
+  header { flex-wrap: wrap; gap: 0; padding-top: 12px }
+  nav { order: 3; width: 100%; justify-content: space-between }
+  #scene { grid-template-columns: 1fr; gap: 14px }
+  footer { flex-direction: column-reverse; gap: 18px; align-items: stretch }
+  #next { text-align: center }
+  section { gap: 14px; padding: 16px }
+  .timeline a { padding-left: 26px }
+  .row { flex-wrap: wrap; gap: 2px 8px }
+  .diff, button { font-size: 14px }
+  .tabs { flex-wrap: wrap }
+  #subtitle { margin-bottom: 18px }
+  select { font-size: 16px }
+}
+@media (max-width: 365px) {
+  nav a, nav span { font-size: 13px }
+  nav { gap: 6px }
+}
+.distance { color: var(--quiet); font: 14px var(--mono); border-left: 2px dotted #73869d; padding: 8px 14px; margin: 9px 0 }
+.outcome { color: var(--mint); margin-top: 12px }
+.bar .selected { outline: 1px solid white; outline-offset: 1px }
+#result { display: grid; gap: 12px }
+#result h2:not(.gold) { color: var(--mint) }
+#change, #citation { display: grid; gap: 18px; font-size: 19px }
+#citation { gap: 5px }
+@media (max-width: 470px) {
+  nav a { font-size: 0 }
+  nav span { font-size: 14px }
+}

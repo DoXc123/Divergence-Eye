@@ -135,7 +135,7 @@ def private_view(data, directory):
     # No journal payload in the URL or in viewer/data. Only the local snapshot contains private text.
     body = mission.canonical(data).replace("<", "\\u003c")
     html = f"""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Before merge · Divergent Eye</title>
+<title>Before merge · Divergence-Eye</title>
 <link rel="stylesheet" href="{(VIEWER/'cockpit.css').as_uri()}">
 <link rel="stylesheet" href="{(VIEWER/'demo.css').as_uri()}">
 <main class="demonstration"><h1>Before merge</h1><div id="scene"></div></main>

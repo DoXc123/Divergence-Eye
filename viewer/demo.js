@@ -9,7 +9,7 @@ window.demo = (() => {
     warning: ["Trace a warning to the lead, then check whether the team corrected course.", warning],
     shuttle: ["Which orders were still on hold when the shuttle left?", shuttle],
     costs: ["How much did each additional detection cost?", costs],
-    mission: ["Inspect the plan, checks and corrections behind Divergent Eye’s own build.", window.missionView],
+    mission: ["Inspect the plan, checks and corrections behind Divergence-Eye’s own build.", window.missionView],
     monitor: ["Which changes need attention now? Replay five events or connect to a local session.", monitor]
   };
   const tour = [

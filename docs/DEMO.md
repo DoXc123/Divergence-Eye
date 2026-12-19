@@ -2,9 +2,24 @@
 
 [Competition handout (PDF)](media/competition.pdf) · [Captioned walkthrough](media/cockpit.mp4) · [Research paper](../research/paper.pdf) · [Evidence index](../research/README.md)
 
-Open **[viewer/cockpit.html](../viewer/cockpit.html)** from an extracted copy of the repository and select **Quick tour**. On a phone, the menu beside Divergent Eye opens the other views. The tour works offline using saved evidence. With Python 3.12+, run `python3 -m eye demo tour` from the repository root to start the tour directly.
+Open **[viewer/cockpit.html](../viewer/cockpit.html)** from an extracted copy of the repository and select **Quick tour**. On a phone, the menu beside Divergence-Eye opens the other views. The tour works offline using saved evidence. With Python 3.12+, run `python3 -m eye demo tour` from the repository root to start the tour directly.
 
 Use a clean checkout for presentations. The experiments use published records. The [Study archive](media/study.png) uses published records only. **Your swarm** and **Historical charts** can display local exports or labeled examples. **Live monitor** and the project feed connect only when requested.
+
+## Short demo
+
+[Watch the captioned clip](media/launch.mp4) or open [the interactive replay](../viewer/start.html) from the extracted repository. The command `eye demo start` opens the same page. Each chapter uses separate saved evidence.
+
+- **Replay** shows an unplanned change to the invoice brief. The 11.8 seconds measure time from warning delivery to restoration. Delivery took about 5 minutes 45 seconds. One of five alerts reached this team.
+- **Rules** shows a synthetic library register. Switch from loan length to renewals to see how a missing exception differs from a replacement. The 1,680,792 tokens come from the API usage record. One of eight checks at this size failed.
+- **Context** compares two passes over the whole history with BM25 search. Choose `c008x-026` to see a case both missed. One reviewer used more tokens and fewer calls. Unmatched findings still need grading.
+- **Merge** shows independent checks on two files. The finding is scripted. Run `sh bin/eye audit --example --no-open` to repeat both checks.
+
+### Build a single file
+
+Run `sh bin/eye verify` and `python3.12 -m tools.start_demo` from the repository root. Open `dist/demo/index.html` directly or serve that one file from a static host. It includes the styles and saved data. No conversation or project export is needed. Links to the underlying records go to GitHub.
+
+To refresh the library example after updating the published evidence, use `python3.12 -m tools.start_demo --refresh`. With Playwright and Chromium installed, run `node tools/check_start.cjs` to test both versions offline. Run `node tools/record_start.cjs` with FFmpeg on the path to record a new clip.
 
 ## Competition opening
 
@@ -28,7 +43,7 @@ In the offline viewer, select **Prison Break** and find order 785023. Compare th
 
 **Closing line** — “Reading the whole history found more planted errors. We still need evidence that warnings improve the final work.”
 
-Choose **Finish** to leave the tour. Click the Divergent Eye logo to reset to the first case.
+Choose **Finish** to leave the tour. Click the Divergence-Eye logo to reset to the first case.
 
 ## Follow-up questions
 

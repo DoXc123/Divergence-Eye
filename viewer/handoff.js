@@ -16,6 +16,38 @@ window.handoffView = function (scene, data) {
   add(scene, "p", "Captured through #" + data.through + "  ·  Review checkpoint " +
       (data.reviewed ? "#" + data.reviewed : "unavailable") + "  ·  Candidate " +
       data.candidate.slice(0, 12), "d-info");
+  // Receipts describe a checked task snapshot, even when many edits touched the same path.
+  const checks = add(scene, "section", "", "check-summary");
+  add(checks, "h2", "Independent checks");
+  if (!data.receipts.length) {
+    add(checks, "p", "No checks linked. Run your project checks on the current files before merging.");
+  }
+  const targets = new Map();
+  const receipts = [...data.receipts].sort((a, b) => Number(a.status === "verified") - Number(b.status === "verified"));
+  for (const receipt of receipts) {
+    const row = add(checks, "div", "", "check-row");
+    const verified = receipt.status === "verified";
+    add(row, "b", receipt.status, "tag " + (verified ? "ok" : "warn"));
+    const info = add(row, "div", "");
+    add(info, "b", receipt.task);
+    add(info, "p", verified ? "Passed on the saved files. Recheck after changes." :
+        receipt.status === "failed" ? "Inspect the edit and rerun the failing check." :
+        "Check the current files again before merging.");
+    if (receipt.checks.length) add(info, "code", receipt.checks.join(", "), "d-info");
+    const changes = add(row, "div", "", "d-row");
+    const paths = new Set(receipt.paths);
+    // Link each file once, to its last captured edit. This does not attribute a test failure to that edit.
+    const latest = new Map();
+    for (const edit of data.edits) if (paths.has(edit.path)) latest.set(edit.path, edit);
+    for (const edit of latest.values()) {
+      const button = add(changes, "button", edit.path + " ↓");
+      button.onclick = () => {
+        const target = targets.get(edit);
+        target.focus({preventScroll: true});
+        target.scrollIntoView({block: "center"});
+      };
+    }
+  }
   const desk = add(scene, "div", "", "desk handoffs");
   const rules = add(desk, "section", "");
   add(rules, "div", "Instruction history", "d-bar");
@@ -34,6 +66,8 @@ window.handoffView = function (scene, data) {
   if (!data.edits.length) add(list, "p", "No supported file edit captured.");
   for (const edit of data.edits) {
     const box = add(list, "article", "", "guard");
+    targets.set(edit, box);
+    box.tabIndex = -1;
     add(box, "b", "#" + edit.seq + " · " + (edit.path || "Unknown path"));
     add(box, "span", edit.state, "tag");
     add(box, "pre", JSON.stringify(edit.input, null, 2), "snippet");
@@ -48,12 +82,13 @@ window.handoffView = function (scene, data) {
       add(box, "p", "Review #" + finding.related_seq + " · " + finding.why);
       add(box, "div", "Disposition · " + (data.status === "complete" ? finding.status : data.status), "d-info");
     }
-    const receipt = data.receipts.find(r => r.paths.includes(edit.path));
-    if (receipt) {
+    const linked = receipts.filter(r => r.paths.includes(edit.path));
+    if (!linked.length) add(box, "p", "No independent check receipt linked.", "d-info");
+    for (const receipt of linked) {
       add(box, "div", "Independent check · " + receipt.status, "tag " + (receipt.status === "verified" ? "ok" : "warn"));
       add(box, "p", receipt.reason, "d-info");
       if (receipt.seq) add(box, "div", "Mission receipt #" + receipt.seq + " · " + receipt.fingerprint.slice(0, 12), "d-info");
-    } else add(box, "p", "No independent check receipt linked.", "d-info");
+    }
   }
   add(scene, "p", "Review completion alone cannot verify a change. Recheck the current files before merging.", "note");
 };

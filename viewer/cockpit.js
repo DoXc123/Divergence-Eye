@@ -1,4 +1,4 @@
-/* Divergent Eye — Cockpit. Static, file:// safe, no dependencies.
+/* Divergence-Eye — Cockpit. Static, file:// safe, no dependencies.
    Reads window.SUPERVISION (data/supervision.js, else supervision-sample.js),
    window.SHOWCASE (data/showcase.js, else showcase-sample.js) and nothing else is required. */
 (function () {
@@ -200,7 +200,7 @@
       if (a === current) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    document.title = current.textContent + " · Divergent Eye";
+    document.title = current.textContent + " · Divergence-Eye";
     $("#source").textContent = "";
     $("#tour").hidden = state.view !== "demo";
     $("#btn-panels").hidden = state.view !== "charts";
@@ -211,7 +211,7 @@
     if (state.view === "study") { window.studyArchive(main); return; }
     if (state.view === "yours") { renderYours(main); return; }
     if (state.view === "arch") { renderArch(main); return; }
-    document.title = "Historical charts · Divergent Eye";
+    document.title = "Historical charts · Divergence-Eye";
     main.appendChild(h("a", { href: "#study", class: "btn", text: "← Study archive" }));
     main.appendChild(hero());
     var stack = h("div", { class: "stack" });
@@ -765,7 +765,7 @@
   function renderArch(main) {
     main.appendChild(h("section", { class: "hero" }, [
       h("div", { class: "eyebrow" }, [h("span", { text: "Architecture" }), h("span", { text: "·" }), h("span", { text: "Python 3.12 standard library · SQLite · no framework" })]),
-      h("h1", { text: "How Divergent Eye is built" }),
+      h("h1", { text: "How Divergence-Eye is built" }),
       h("p", { class: "lede", text: "The benchmark and offline import share a transcript format. The live client plugins have their own journal and review path." })
     ]));
     var stack = h("div", { class: "stack" });

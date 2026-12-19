@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-NEEDED = ("bin", "eye", "tools", "plugins", "install.sh")
+NEEDED = ("bin", "eye", "tools", "plugins", "install.sh", "viewer/start.html")
 
 
 def git(folder, *args):
@@ -27,6 +27,7 @@ class InstallTest(unittest.TestCase):
             if origin.is_dir():
                 shutil.copytree(origin, cls.source / name, ignore=shutil.ignore_patterns("__pycache__"))
             else:
+                (cls.source / name).parent.mkdir(exist_ok=True)
                 shutil.copy2(origin, cls.source / name)
         (cls.source / ".gitignore").write_text("__pycache__/\n")
         git(cls.source, "init", "-q", "-b", "main")
@@ -52,6 +53,9 @@ class InstallTest(unittest.TestCase):
         first = self.install()
         self.assertEqual(first.returncode, 0, first.stderr)
         self.assertIn("eye open", first.stdout)
+        self.assertIn("eye demo start", first.stdout)
+        replay = subprocess.check_output([self.command, "demo", "start", "--no-open"], cwd="/", text=True)
+        self.assertEqual(replay.strip(), (self.program / "viewer/start.html").resolve().as_uri())
         self.assertIn("export PATH=", first.stdout, "the folder is not on PATH yet, so it says how to add it")
         helped = subprocess.run([str(self.command), "open", "--help"], cwd="/", capture_output=True, text=True)
         self.assertEqual(helped.returncode, 0, helped.stderr)

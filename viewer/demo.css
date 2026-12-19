@@ -156,3 +156,15 @@
 #sample-play:disabled { opacity: .6; cursor: wait; }
 #setting { display: block; margin-top: 8px; max-width: 100%; }
 #remedy { font: var(--mono); color: #d7dce4; }
+.check-summary { margin-top: 16px }
+.check-summary h2 { font-size: 18px; margin: 0 0 10px }
+.check-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, .7fr); gap: 12px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line) }
+.check-row .tag { justify-self: start }
+.check-row p { margin: 3px 0 }
+.check-row .d-row { justify-content: flex-end }
+.check-row button { max-width: 100%; overflow-wrap: anywhere }
+.handoffs article:focus { outline: 2px solid var(--mint); outline-offset: 4px }
+@media (max-width: 700px) {
+  .check-row { grid-template-columns: minmax(0, 1fr) }
+  .check-row .d-row { justify-content: flex-start }
+}

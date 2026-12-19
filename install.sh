@@ -97,6 +97,7 @@ main() {
             ;;
     esac
     say ""
+    say "Try the offline replay first:  eye demo start"
     say "Go to your project folder and run:  eye open"
 }
 

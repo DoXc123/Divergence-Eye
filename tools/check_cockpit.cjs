@@ -80,6 +80,16 @@ async function check(browser, width) {
   assert.match(await page.innerText("#scene"), /Independent check · verified/);
   assert.equal(privateReads, 0);
   await capture("handoff");
+  assert.equal(await page.locator(".check-row").count(), 2);
+  assert.match(await page.locator(".check-row").first().innerText(), /test_production.py/);
+  await page.locator(".check-row button").first().click();
+  assert.match(await page.innerText("article:focus"), /production.txt/);
+  await page.evaluate(() => {
+    const scene = document.querySelector("#scene");
+    scene.replaceChildren();
+    window.handoffView(scene, {...window.HANDOFF, receipts: []});
+  });
+  assert.match(await page.innerText(".check-summary"), /No checks linked/);
   await navigate("independent");
   assert.equal(await page.innerText("#record"), "");
   await page.click("#reveal");

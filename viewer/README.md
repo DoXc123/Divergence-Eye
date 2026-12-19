@@ -1,14 +1,17 @@
-# Divergent Eye viewer
+# Divergence-Eye viewer
+
+Open [start.html](start.html) for the short demo of the recorded incident, rule corrections, retrieval comparison and independent checks. It also opens with `eye demo start`. See [how to build a standalone copy](../docs/DEMO.md#build-a-single-file).
 
 ## Cockpit
 
 Open [cockpit.html](cockpit.html) from disk or run `python3 -m eye demo` from the repository root.
-Choose **Quick tour** for a guided visit to Swarm audit, Live monitor and Drift steering. On small screens, use the menu next to Divergent Eye.
+Choose **Quick tour** for a guided visit to Swarm audit, Live monitor and Drift steering. On small screens, use the menu next to Divergence-Eye.
 The [presentation guide](../docs/DEMO.md) includes talking points, the build replay and local monitor setup.
 
 | Route | Content |
 |---|---|
 | `#tour-audit` | Three guided stops, also available via `python3 -m eye demo tour` |
+| `#handoff` | Before merge. Inspect independent checks and jump to the last captured edit for a linked file |
 | `#audit` | Default view. Compare the same planted writes across two review methods |
 | `#independent` | Compare a claim with separately captured tool events |
 | `#warning` | Drift steering, with a timed replay, synthetic configuration pilot and matched handoffs |

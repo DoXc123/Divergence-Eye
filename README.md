@@ -2,7 +2,11 @@
 
 **Keep coding agents aligned with the decisions you approved.** Divergence-Eye watches edits from Codex, Claude Code and OpenCode, checks the files independently, and shows where the work diverges from your plan.
 
-[Competition entry signed by DoXc](docs/COMPETITION.md) · [Printable presentation (PDF)](docs/media/competition.pdf) · [Rolling register architecture](docs/ROLLING-REGISTER.md) · [Try the offline demo](#see-the-saved-results) · [Start supervision](#run-it-on-your-project) · [Reproduce the results](research/README.md#replay-the-competition-results)
+**[Watch the 56-second demo](docs/media/launch.mp4)** · [Try it offline](#see-the-saved-results) · [Start supervision](#run-it-on-your-project)
+
+An agent changed the shared invoice deadline from 30 days to 14 and reported “Deviations: none”. Divergence-Eye warned the lead. The lead [restored the text 11.8 seconds after the warning](research/evidence/live-2026-12-14/brief-drift.json). The warning itself took nearly six minutes to arrive.
+
+[Competition entry](docs/COMPETITION.md) · [Presentation (PDF)](docs/media/competition.pdf) · [Architecture](docs/ROLLING-REGISTER.md) · [Reproduce the results](research/README.md#replay-the-competition-results)
 
 ## Why it reads the whole history
 
@@ -32,9 +36,16 @@ In-session warnings have been tested live in Claude Code. On Linux and WSL with 
 
 ## See the saved results
 
-Choose **Code → Download ZIP** on GitHub and extract it, or clone the repo. Open `viewer/cockpit.html` in your browser and choose **Before merge**. Follow the approved label rule, the edited file, and two saved check results. The same change fails the production check and passes under a sandbox-only exception.
+Choose **Code → Download ZIP** on GitHub and extract it, or clone the repo. Open **`viewer/start.html`** in a browser or run `eye demo start` after installation. No login, API key or server is needed.
 
-The viewer runs offline in a desktop browser. It needs no install, coding assistant, or API key. [Watch the captioned walkthrough](docs/media/cockpit.mp4)
+1. Replay the invoice edit, warning and repair.
+2. Inspect five corrections from [one Savant request with 1,680,792 input tokens](research/evidence/register-check-2026-12-18/runs/library-2m-whole.json) on a synthetic library project.
+3. Compare two whole-history passes with BM25 search on the same 20 planted violations.
+4. Switch between production and sandbox to see which edit passed its check.
+
+For the full review, open `viewer/cockpit.html` and choose **Before merge**. Follow the approved label rule, the edited file, and two saved check results. The same change fails the production check and passes under a sandbox-only exception.
+
+[Watch the captioned walkthrough](docs/media/cockpit.mp4)
 
 [![Saved review in the Divergence-Eye viewer](docs/media/audit.png)](docs/media/cockpit.mp4)
 

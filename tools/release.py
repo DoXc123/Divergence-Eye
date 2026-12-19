@@ -67,6 +67,7 @@ DELIVERABLES = (
     "research/evidence/mission-2026-12-15/rollover.json",
     "research/evidence/mission-2026-12-15/handoff-trial.json",
     "research/README.md", "research/observation-history.md", "research/paper.md", "research/paper.pdf",
+    "docs/media/launch.mp4",
     "docs/media/study.png", "docs/media/mission.png", "docs/media/build-review.png",
     "docs/media/audit.png", "docs/media/warning.png", "docs/media/shuttle.png",
     "docs/media/independent.png", "docs/media/costs.png", "docs/media/monitor.png", "docs/media/cockpit.mp4",

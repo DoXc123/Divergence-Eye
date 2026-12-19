@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divergence-Eye · Interactive replay</title>
+  <link rel="stylesheet" href="start.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#edit">
+      <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+        <path d="M2 16Q8 6 16 6T30 16Q24 26 16 26T2 16Z"/>
+        <circle cx="16" cy="16" r="5"/><path d="M16 2v4m0 20v4"/>
+      </svg>Divergence-Eye
+    </a>
+    <nav aria-label="Demo chapters">
+      <a href="#edit">01 <span>Replay</span></a>
+      <a href="#register">02 <span>Rules</span></a>
+      <a href="#context">03 <span>Context</span></a>
+      <a href="#merge">04 <span>Merge</span></a>
+    </nav>
+    <a class="repo" href="https://github.com/DoXc123/Divergence-Eye">GitHub ↗</a>
+  </header>
+  <main>
+    <p class="kicker" id="source"></p>
+    <h1 tabindex="-1"></h1>
+    <p id="subtitle"></p>
+    <div id="scene"></div>
+    <footer>
+      <p id="note"></p>
+      <a id="next"></a>
+    </footer>
+  </main>
+  <noscript>Enable JavaScript to inspect the saved records. This replay runs offline.</noscript>
+  <script src="demo-data.js"></script>
+  <script src="handoff-data.js"></script>
+  <script src="register-data.js"></script>
+  <script src="start.js"></script>
+</body>
+</html>
