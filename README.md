@@ -1,46 +1,88 @@
 # Divergence-Eye
 
-**Keep coding agents aligned with the decisions you approved.** Divergence-Eye watches edits from Codex, Claude Code and OpenCode, checks the files independently, and shows where the work diverges from your plan.
+**Keep coding agents aligned with the decisions you approved, even the ones made a million tokens ago.**
+
+Your project's real rules are buried in a conversation nobody will reread. SubQ Savant can: our largest single read was 3.42 million tokens. Divergence-Eye has it turn that history into a short list of decisions you approve, then checks each agent's edits against the list. **Long reads find and update the rules. Short reads apply them. One model does both.**
 
 **[Open the interactive demo](https://divergence-eye.copperbud513.chatgpt.site/)**. It runs in your browser with nothing to install and no login.
 
 [Five-minute path and glossary](docs/START-HERE.md) · [Competition entry](docs/COMPETITION.md) ([PDF](docs/media/competition.pdf)) · [56-second clip](docs/media/launch.mp4) · [Run it on your project](#run-it-on-your-project)
 
-An agent can follow an old ticket perfectly and still break a rule you changed last week. The decision that settles it may sit a million tokens back. With your permission, SubQ Savant reads the project conversation, up to about two million tokens in one request, and drafts the decisions that govern now. You approve them. Each later edit is checked against that short list, and your own checks run on the files.
-
 ## Claim sheet
 
-Every result comes from synthetic or planted cases unless the row says otherwise. **Supported**, **Partial** and **Not established** mean what they mean in the [full claim sheet](docs/CLAIMS.md).
+We tested this hard. Ten of our saved request logs alone hold 2,962 model requests and 392 million input tokens. We publish the results that went against us too. Results come from synthetic or planted cases unless a row says otherwise. [What each status means](docs/CLAIMS.md)
 
 | Claim | Status | Limit | Evidence |
 |---|---|---|---|
-| When nobody has listed the rules, reading the whole history finds more broken ones than keyword search: **19 of 20 against 10 of 20** | Partial | Four histories. On twelve shorter handoffs it only tied a hybrid search | [Detection](research/results/detection-1214.md#corrected-retrieval-comparison) |
-| Updating the list from the whole history keeps more decisions right than a 200K window with search: **295 of 310 against 260** | Partial | Most of the gap is one kind of request, “go back to the original”. It cost four times as much, and we chose this comparison after seeing the results | [Lifecycle trial](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#when-only-the-update-differs) |
-| Once the list is right, rereading everything beats it | Not established | They tied at **23 of 24**, and the list used about 1/720 of the input. The list was supplied, not built by Savant | [Context sweep](research/evidence/context-sweep-2026-12-16/README.md#twelve-fresh-matched-histories) |
-| Savant also handles the short checks | Partial | In our newest test only about half were right, mostly because answers came back unusable. A full reread got them all | [Second test](research/evidence/cold-review-ended-2026-12-19/README.md) |
-| A warning during the work gets to a right result sooner than a finding at handoff | Supported | Small projects and exact settings. Reviewers reading long histories missed every deadline | [Timing](research/evidence/timing-2026-12-17/README.md) · [Long watch](research/evidence/long-watch-2026-12-15/README.md) |
-| It finds broken rules written in prose | Partial | It also flagged correct edits often enough to miss our target, twice | [Prose rules](research/evidence/prose-drift-2-2026-12-17/README.md) |
+| **The whole history names the exact broken rule far more often than recent history alone: 23 of 24 against 6 of 24** | Supported | The recent-only reader, 269K tokens, never saw most of the rules. A correct short list also got 23 of 24 with about 1/720 of the input, which is why we build one | [Context sweep](research/evidence/context-sweep-2026-12-16/README.md#twelve-fresh-matched-histories) |
+| **When nobody has listed the rules, reading everything finds more broken ones than keyword search: 19 of 20 against 10 of 20** | Partial | Four histories. On twelve shorter handoffs it only tied a hybrid search | [Detection](research/results/detection-1214.md#corrected-retrieval-comparison) |
+| **A whole-history update keeps more decisions right than a 200K window with search: 295 of 310 against 260** | Partial | Most of the gap is one kind of request, “go back to the original”. It cost four times as much, and we chose this comparison after seeing the results | [Lifecycle trial](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#when-only-the-update-differs) |
+| A warning during the work gets to a right result sooner than a finding at handoff | Supported | Small projects and exact settings. Reviewers reading long histories missed every deadline, so short reads do this job | [Timing](research/evidence/timing-2026-12-17/README.md) · [Long watch](research/evidence/long-watch-2026-12-15/README.md) |
 | It blocks agents' ordinary changes to files you protect | Supported | Linux or WSL with bubblewrap. It does not stop an agent that looks for a way out | [Safety](research/evidence/safety-2026-12-17/README.md) |
+| One command turns old sessions into a draft rule list | Partial | Every rule was right on three synthetic projects. In a later test one draft in eight was badly incomplete | [Import](research/evidence/import-2026-12-19/README.md) · [Later test](research/evidence/cold-review-ended-2026-12-19/README.md) |
+| Savant also reasons well over short inputs | Partial | Strong in four tests below. In the newest one only about half the short checks were right, mostly because answers came back unusable | [Details](#savant-is-more-than-a-long-context) |
 | It finds natural drift in real projects | Not established | Our study on one real project is paused and has no result | [Study plan](research/evidence/natural-history-2026-12-18/PLAN.md) |
 
 [All numbers with sample sizes](#results-in-detail) · [Everything that went against us](docs/LIMITS.md)
 
-## When it reads the whole history
+## ContextMaxxing: four jobs where the long read pays off
 
-**Not for every edit.** With a correct list of decisions, a short check did as well as rereading everything, at a tiny fraction of the input. So the long read is kept for the times when the list is missing, out of date or in doubt.
-
-| When | What Savant reads | What you get, and the catch |
+| Job | What Savant did with the whole history | The catch |
 |---|---|---|
-| **You have no list yet**: `eye import` | Up to about 2M tokens of earlier Claude Code sessions, in one request | A draft of the rules in force, with your own words beside each one. One draft in eight was badly incomplete in a later test, so look for missing rules |
-| **Decisions have changed**: the optional whole-record check | The list and the whole shared conversation | Proposed corrections. It takes longer and costs more than a windowed update. At 2M tokens one of eight requests failed |
-| **Between long reads**: the rolling build | New messages and the list | A cheap draft until the next long read |
-| **An agent edits a file** | The changed files and the rules that apply | A quick check that needs no long read. An unusable answer has to be asked for again |
+| **Join a project that is months old** (`eye import`) | Drafted [30 of 30 rules](research/evidence/import-2026-12-19/README.md) from three projects of about 1M tokens, in two to four minutes and for about $0.10 each | In a later test, one draft in eight held only 4 of 10 rules. Read it before you approve |
+| **Catch a broken rule nobody wrote down** | With rule and edit over 200K tokens apart, caught [12 of 13](research/results/detection-1214.md#corrected-retrieval-comparison). Keyword search caught 5. Against [190K windows](research/results/detection-1214.md) it was 35 of 35 to 20 | Three of seven windowed reviews were incomplete |
+| **Follow “go back to the original”** | Restored the right value in [27 of 27](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#where-the-lead-comes-from) matched projects. The 200K reader managed 4 | Shown each rule's past values, the short reader got [5 of the 6](research/evidence/second-schema-2026-12-19/README.md) follow-up runs that finished |
+| **Repair a list that has gone wrong** | Fixed [40 of 40 planted faults](research/evidence/register-check-2026-12-18/README.md) at 1M tokens | 35 of 40 at 2M, where one request failed. That missed our pass mark |
 
-Once you turn whole-record checks on, one runs after eight handoffs, 30 of your messages or three separate findings, or when you ask. Past about 2M tokens it keeps all your messages and the newest agent messages.
+### When it reads the whole history
 
-Savant proposes. Local code checks that each rule quotes your own words and contains no number nobody wrote. You approve the exact version. [Setup and limits](docs/PROJECT.md#start-from-earlier-sessions)
+**Not for every edit.** Once the list is right, a short check did as well as rereading everything. So Divergence-Eye spends a long read when the list is missing, out of date or in doubt: at import, when you ask, and, once you turn it on, after eight handoffs, 30 of your messages or three separate findings. A product read covers up to about 2M tokens. Past that it keeps all your messages and the newest agent messages.
+
+### Savant is more than a long context
+
+A supervisor also has to think clearly about one small edit. The same model does that work here:
+
+| Short job | Result | The catch |
+|---|---|---|
+| **Work as a coding agent** | Savant drove the real Claude Code client on [eight small projects](research/evidence/timing-2026-12-17/README.md). All 16 runs ended with the setting, the runbook and the test right | Half of them needed a warning and half a repair session, as the test intended |
+| **Judge code against rules in prose** | Found [56 of 60](research/evidence/prose-drift-2-2026-12-17/README.md) broken rules, at a median of 15 seconds per review | Flagged 5 of 60 correct edits. Our limit was 3 |
+| **Name the exact rule an edit broke** | [23 of 24](research/evidence/context-sweep-2026-12-16/README.md#twelve-fresh-matched-histories) from a list of about 4,300 tokens | The list was supplied, not built by Savant |
+| **Apply rules still in force** | [126 of 128](research/evidence/cold-review-2026-12-19/README.md) right, for under a cent in total | 8 of 32 on withdrawn rules. The [next test](research/evidence/cold-review-ended-2026-12-19/README.md) got 85 of 160, with three of eight answers unusable |
+
+So one model can read the archive, maintain the list, review the edits and do the work. We ran no other model on these jobs, so nothing here ranks Savant against one.
+
+## Originality: a decision register that rolls forward
+
+Long context or compact memory? **We use one to maintain the other.**
 
 ![Divergence-Eye architecture. Savant drafts changes from shared messages. The owner approves a version, which guides routine edit review. Findings can trigger a wider history check.](docs/media/rolling-register.svg)
+
+- **It remembers how a rule changed.** Entries are never overwritten. A later decision replaces an earlier one by name, and an exception covers only the files you said.
+- **You stay in charge.** Savant proposes, and each rule must quote your own words. Local code rejects a number nobody wrote. Nothing governs until you approve that exact version.
+- **It knows when to doubt itself.** Repeated findings or a cited correction can send Savant back to the full history.
+- **It resists invented rules.** Whole reads added no stray entry in [89 registers](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#entries-nobody-decided), though one kept three it had inherited. Of 87 last updated by the 200K reader, 12 had some.
+
+We also tested guards in [Prison Break](research/results/prison-break-1214-live.html), a simulated station where a hold at event 21 is broken at event 45,680. The larger-window guard caught 20 of 20 unauthorized loads and the smaller one 10. Both teams still escaped, because the guards could only watch, and a [simple lookup](research/NEXT.md) later solved the same task.
+
+## Usability: one command in the project you already have
+
+Run `eye open` in your project. Choose Codex, Claude Code or OpenCode, or watch files with no login at all. The cockpit answers three questions:
+
+[![Before merge, with three callouts. 1, the rules that govern. 2, the edit to production.txt. 3, the failed check.](docs/media/cockpit-annotated.png)](docs/START-HERE.md#the-cockpit-in-one-picture)
+
+1. **What rule governs.** Your own words, with later changes and exceptions.
+2. **What changed.** The agent's edit, linked to the rule that applies to that file.
+3. **What the check established.** The same change fails in production and passes under an exception for the sandbox. This example is synthetic and its finding is scripted.
+
+[Follow it from your phone](docs/REMOTE.md), protect files from agents, and have warnings reach Claude Code while it works. File tracking and your own checks run locally. Savant reads nothing until you allow it and set a budget. Our five-person usability exercise has [not been run yet](docs/USER-EXERCISE.md).
+
+## Technicality: built to be checked
+
+- **Tested as software.** 1,577 automated tests, with browser checks, on Python 3.12 and 3.14. The program uses only Python's standard library.
+- **Tested as research.** In our main trials we set the pass marks before the runs. The [lifecycle trial](docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) attempted all 192 planned runs and counts its 16 failures as zero.
+- **Scored twice.** Claude Sonnet 5.5 and GPT-6.2 Sol, not told which reader made a register, agreed with our scoring on [540 and 539 of 540 decisions](research/evidence/mixed-review-2026-12-19/README.md).
+- **Fast where it matters.** A wrong exact setting is caught about 0.15 seconds after the supervisor sees the file, with no model call.
+- **Reproducible.** [Recompute the results](research/README.md#replay-the-competition-results) from the saved answers without a model key.
 
 ## See the saved results
 
@@ -48,13 +90,7 @@ The [interactive demo](https://divergence-eye.copperbud513.chatgpt.site/) has fo
 
 **Offline**, choose **Code → Download ZIP** on GitHub, extract it and open **`viewer/start.html`**. It is the same demo. It needs no install, server, login or API key.
 
-For the full cockpit, open `viewer/cockpit.html` from the same folder. **Swarm audit** shows a rule and the edit that broke it millions of tokens later. **Before merge** shows the everyday check:
-
-[![Before merge, with three callouts. 1, the rules that govern. 2, the edit to production.txt. 3, the failed check.](docs/media/cockpit-annotated.png)](docs/START-HERE.md#the-cockpit-in-one-picture)
-
-1. **What rule governs.** Your own words, with later changes and exceptions.
-2. **What changed.** The agent's edit, linked to the rule that applies to that file.
-3. **What the check established.** The same change fails in production and passes under an exception for the sandbox. This example is synthetic and its finding is scripted.
+For the full cockpit, open `viewer/cockpit.html` from the same folder. **Swarm audit** shows a rule and the edit that broke it millions of tokens later. **Before merge** shows the [everyday check](#usability-one-command-in-the-project-you-already-have).
 
 [Watch the captioned walkthrough](docs/media/cockpit.mp4). With Python 3.12 or newer, you can also run the bundled checks from the extracted folder:
 
