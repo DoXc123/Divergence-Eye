@@ -33,7 +33,7 @@ img {width:100%; display:block}
 article:first-child h1+p strong {color:#156861}
 article:first-child main>p:last-child {padding:9pt 12pt; background:#e9f5f2; border-left:3px solid #148378}
 article:nth-child(2) {font-size:11.5pt}
-article:nth-child(3) {font-size:11pt; line-height:1.34}
+article:nth-child(3) {font-size:10.4pt; line-height:1.31}
 table {border-collapse:collapse; width:100%; margin:12pt 0; font:10.5pt/1.4 'Ubuntu Sans',sans-serif;
  font-variant-numeric:tabular-nums}
 td,th {padding:7pt; border-bottom:1px solid #c9d6df}
