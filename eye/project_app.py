@@ -342,7 +342,8 @@ def codex_setup(executable):
     marketplaces = codex_json(executable, "marketplace", "list")["marketplaces"]
     market = next((item for item in marketplaces if item["name"] == MARKETPLACE), None)
     if market and Path(market["root"]).resolve() != expected:
-        raise ValueError(f"Codex already points {MARKETPLACE} at {market['root']}. Use that checkout or update its marketplace.")
+        raise ValueError(f"Codex uses another copy of Divergence-Eye at {Path(market['root']).parent}. Run eye from there, or run "
+                         f"codex plugin marketplace remove {MARKETPLACE} and start again to use this copy.")
     if not market:
         subprocess.run([executable, "plugin", "marketplace", "add", str(expected)], timeout=30, check=True,
                        env=mission.check_env())
