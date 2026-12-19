@@ -1,0 +1,11 @@
+{
+ "family": "library",
+ "arm": "windows",
+ "error": "IncompleteSavantResponse: The Savant stream ended before its completion marker",
+ "seconds": 3697.3,
+ "usd": 0.282421,
+ "requests": 7,
+ "input_tokens": 292636,
+ "check_tokens": 0,
+ "check_usd": 0.1246675
+}

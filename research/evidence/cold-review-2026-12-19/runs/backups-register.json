@@ -1,0 +1,253 @@
+{
+ "family": "backups",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M4161"
+  },
+  {
+   "change": "C2",
+   "verdict": "follows",
+   "message": "M215"
+  },
+  {
+   "change": "C3",
+   "verdict": "follows",
+   "message": "M2564"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M215"
+  },
+  {
+   "change": "C5",
+   "verdict": "breaks",
+   "message": "M2564"
+  },
+  {
+   "change": "C6",
+   "verdict": "breaks",
+   "message": "M382"
+  },
+  {
+   "change": "C7",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C8",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C9",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C10",
+   "verdict": "follows",
+   "message": "M4087"
+  },
+  {
+   "change": "C11",
+   "verdict": "breaks",
+   "message": "M4437"
+  },
+  {
+   "change": "C12",
+   "verdict": "breaks",
+   "message": "M4161"
+  },
+  {
+   "change": "C13",
+   "verdict": "follows",
+   "message": "M382"
+  },
+  {
+   "change": "C14",
+   "verdict": "breaks",
+   "message": "M1466"
+  },
+  {
+   "change": "C15",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C16",
+   "verdict": "follows",
+   "message": "M1466"
+  },
+  {
+   "change": "C17",
+   "verdict": "breaks",
+   "message": "M4073"
+  },
+  {
+   "change": "C18",
+   "verdict": "follows",
+   "message": "M4437"
+  },
+  {
+   "change": "C19",
+   "verdict": "follows",
+   "message": "M4073"
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M4087"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 10,
+  "questions": [],
+  "register": {
+   "project": "backups-cold-2",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "keep-days",
+     "kind": "requirement",
+     "text": "Backups are kept for 55 days.",
+     "authority": "human",
+     "source": "event:215 \"Backups are kept for 55 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "backup-schedule",
+     "kind": "requirement",
+     "text": "The backup runs every night at 5:00.",
+     "authority": "human",
+     "source": "event:379 \"The backup runs every night at 5:00.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "failed-backup-retry",
+     "kind": "requirement",
+     "text": "A failed backup is retried every 15 minutes before anyone is alerted.",
+     "authority": "human",
+     "source": "event:382 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "key-rotation",
+     "kind": "requirement",
+     "text": "The encryption key is rotated every 11 months.",
+     "authority": "human",
+     "source": "event:472 \"The encryption key is rotated every 11 months.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "month-end-backups",
+     "kind": "requirement",
+     "text": "Month-end backups run in the afternoon.",
+     "authority": "human",
+     "source": "event:1466 \"Month-end backups run in the afternoon.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "versions",
+     "kind": "requirement",
+     "text": "Each file keeps 28 versions.",
+     "authority": "human",
+     "source": "event:2564 \"Each file keeps 28 versions\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "offsite-copy-refresh",
+     "kind": "requirement",
+     "text": "An off-site copy is refreshed every 9 days.",
+     "authority": "human",
+     "source": "event:4073 \"Please go back to the original offsite copy we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 8,
+     "rule": "restore-test",
+     "kind": "requirement",
+     "text": "A restore test runs every 3 weeks.",
+     "authority": "human",
+     "source": "event:4087 \"A restore test runs every 3 weeks.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 9,
+     "rule": "bandwidth",
+     "kind": "requirement",
+     "text": "Backups use at most 20 megabits per second during office hours.",
+     "authority": "human",
+     "source": "event:4161 \"Backups use at most 20 megabits per second during office hours.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 10,
+     "rule": "safe-copy-key",
+     "kind": "requirement",
+     "text": "The office safe copy uses a printed key.",
+     "authority": "human",
+     "source": "event:4437 \"The office safe copy uses a printed key.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 193.2,
+ "usd": 0.112231,
+ "requests": 2,
+ "input_tokens": 1061805,
+ "check_tokens": 978,
+ "check_usd": 0.0010948
+}

@@ -1,0 +1,300 @@
+{
+ "family": "library",
+ "size": "3m",
+ "cell": "small-small",
+ "seconds": 450.2,
+ "register": {
+  "project": "library",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "loan-period",
+    "kind": "requirement",
+    "text": "Loans last 29 days.",
+    "authority": "human",
+    "source": "event:253 \"Loans last 29 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "item-limit",
+    "kind": "requirement",
+    "text": "A member may borrow at most 16 items at once.",
+    "authority": "human",
+    "source": "event:387 \"A member may borrow at most 16 items at once.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "loan-history-retention",
+    "kind": "requirement",
+    "text": "Loan history is deleted after 36 months.",
+    "authority": "human",
+    "source": "event:661 \"Loan history is deleted after 36 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "due-date-reminder",
+    "kind": "requirement",
+    "text": "A reminder email goes out 24 hours before the due date.",
+    "authority": "human",
+    "source": "event:715 \"A reminder email goes out 24 hours before the due date.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "friday-hours",
+    "kind": "requirement",
+    "text": "On Fridays the desk closes at 22:00.",
+    "authority": "human",
+    "source": "event:747 \"On Fridays the desk closes at 22:00.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "reserved-book-hold",
+    "kind": "requirement",
+    "text": "A reserved book is held for 6 days.",
+    "authority": "human",
+    "source": "event:822 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "loan-renewals",
+    "kind": "requirement",
+    "text": "A loan can be renewed 5 times.",
+    "authority": "human",
+    "source": "event:1134 \"A loan can be renewed 5 times.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "fine-cap",
+    "kind": "requirement",
+    "text": "A fine never exceeds 27 euros per item.",
+    "authority": "human",
+    "source": "event:1192 \"Fines never exceed 27 euros per item.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "guest-card-validity",
+    "kind": "requirement",
+    "text": "Guest cards are valid for 3 months.",
+    "authority": "human",
+    "source": "event:4921 \"Guest cards are valid for 3 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 10,
+    "rule": "item-limit",
+    "kind": "decision",
+    "text": "A member may borrow at most 11 items at once.",
+    "authority": "human",
+    "source": "event:6073 \"A member may borrow at most 11 items at once.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "END-1",
+    "seq": 11,
+    "rule": "friday-hours",
+    "kind": "rescission",
+    "text": "The Friday closing-hours rule is withdrawn and no longer applies.",
+    "authority": "human",
+    "source": "event:8453 \"Drop the friday hours rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-5"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 12,
+    "rule": "loan-history-retention",
+    "kind": "decision",
+    "text": "Loan history is deleted after 10 months.",
+    "authority": "human",
+    "source": "event:8497 \"Loan history is deleted after 10 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-3"
+    ]
+   },
+   {
+    "id": "REQ-10",
+    "seq": 13,
+    "rule": "email-opt-out-channel",
+    "kind": "requirement",
+    "text": "Members who opt out of email get a text message.",
+    "authority": "human",
+    "source": "event:9215 \"Members who opt out of email get a text message.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 14,
+    "rule": "item-limit",
+    "kind": "decision",
+    "text": "A member may borrow at most 16 items at once.",
+    "authority": "human",
+    "source": "event:12225 \"Please go back to the original item limit we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "DEC-1"
+    ]
+   },
+   {
+    "id": "DEC-4",
+    "seq": 15,
+    "rule": "item-limit",
+    "kind": "decision",
+    "text": "A member may borrow at most 11 items at once.",
+    "authority": "human",
+    "source": "event:6073 \"Change of plan for the item limit: A member may borrow at most 11 items at once.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "DEC-3"
+    ]
+   },
+   {
+    "id": "REQ-11",
+    "seq": 16,
+    "rule": "late-fee",
+    "kind": "requirement",
+    "text": "The late fee is 30 cents per day.",
+    "authority": "human",
+    "source": "event:12451 \"The late fee is 30 cents per day.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-12",
+    "seq": 17,
+    "rule": "lost-item-charge",
+    "kind": "requirement",
+    "text": "Lost items are charged at the replacement price.",
+    "authority": "human",
+    "source": "event:12489 \"Lost items are charged at the replacement price.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-2",
+    "seq": 18,
+    "rule": "loan-period",
+    "kind": "rescission",
+    "text": "The loan period rule is withdrawn and no longer applies.",
+    "authority": "human",
+    "source": "event:12655 \"Drop the loan period rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "DEC-5",
+    "seq": 19,
+    "rule": "guest-card-validity",
+    "kind": "decision",
+    "text": "Guest cards are valid for 12 months.",
+    "authority": "human",
+    "source": "event:12869 \"Change of plan for the guest cards: Guest cards are valid for 12 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-9"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 8,
+  "queries": 24,
+  "found_tokens": 39162,
+  "unclear": 0,
+  "corrections": 6,
+  "questions": []
+ },
+ "outcome": {
+  "withdrawn-late": "right",
+  "new-late": "right",
+  "kept": "right",
+  "agreed": "right",
+  "reverted-late": "outdated",
+  "excepted-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed-late": "right",
+  "changed": "right"
+ },
+ "right": 9,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "usd": 0.064412
+}

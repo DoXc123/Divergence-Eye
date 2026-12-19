@@ -17,7 +17,7 @@ import time
 from uuid import uuid4
 
 from . import mission, mission_control, project_clients, project_files, project_live, project_measure, project_planner
-from . import project_review, project_settings, register
+from . import project_import, project_review, project_settings, register
 from . import project_lock, project_watch, watch_feed
 from .mission_plan import read_plan, validate, with_review_allowance
 
@@ -75,7 +75,7 @@ def arguments(commands):
                        help="run a deep audit on every fourth handoff, including apparently clean ones")
     start.add_argument("--monitor-only", action="store_true", help="run the supervisor without launching a client")
     start.add_argument("--begin", action="store_true", help="send the first assignment to the client on launch")
-    start.add_argument("--steer", action="store_true", help="offer cited, session-linked project findings to Claude Code")
+    start.add_argument("--steer", action="store_true", help="offer cited findings to Claude Code or OpenCode")
     start.add_argument("--measure", action=BooleanOptionalAction,
                        help="turn optional local workflow measurements on or off")
     opened = commands.add_parser("open", help="choose a project and assistant, then supervise in this terminal")
@@ -85,9 +85,20 @@ def arguments(commands):
     opened.add_argument("--check", help="command that shows the first task works (asked for when left out)")
     opened.add_argument("--interview", action="store_true",
                         help="plan a new project with the longer planning interview instead")
-    opened.add_argument("--no-client", action="store_true", help="supervise without starting the coding assistant")
+    opened.add_argument("--no-client", action="store_true", help="watch files locally without a client or saved remote review settings")
     opened.add_argument("--no-cockpit", action="store_true", help="do not serve the cockpit view")
     opened.add_argument("--no-browser", action="store_true", help="print the cockpit URL without opening a browser")
+    imported = commands.add_parser("import", help="draft the project's rules from earlier Claude Code sessions")
+    imported.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current folder)")
+    imported.add_argument("--goal", help="first task for a project without a plan (asked for when left out)")
+    imported.add_argument("--check", help="command that shows the first task works (asked for when left out)")
+    imported.add_argument("--sessions", type=Path, metavar="FOLDER", help="folder with the saved .jsonl sessions")
+    imported.add_argument("--share", type=project_files.scope, action="append", default=[],
+                          help="send only messages that name no file outside this path (repeatable, default: all)")
+    imported.add_argument("--budget-usd", type=budget, default=project_import.ALLOWANCE,
+                          help="most that Savant may spend on this project (default: 2)")
+    imported.add_argument("--dry-run", action="store_true", help="count the messages and estimate the cost, send nothing")
+    imported.add_argument("--yes", action="store_true", help="agree to send the messages without being asked")
     status = commands.add_parser("status", help="read the current project monitor")
     status.add_argument("--project", type=Path, default=Path.cwd())
     status.add_argument("--follow", action="store_true")
@@ -377,6 +388,7 @@ def plan_interactively(folder, args, base=None, seed=None):
         print("You can start with an imported Mission proposal using --plan.")
         return None
     models = (args.model, args.planner_model or args.model, args.critic_model or args.model)
+    clients: list[project_planner.CodexPlanner | project_review.Savant]
     if codex:
         executable = shutil.which(CLIENTS["codex"])
         if not executable:
@@ -491,10 +503,10 @@ def choose_client(root, requested):
     installed = [name for name in CLIENTS if shutil.which(CLIENTS[name])]
     if requested:
         if requested not in installed:
-            raise ValueError(f"Install {CLIENTS[requested]} before opening {root.name}")
+            raise ValueError(f"Install {CLIENTS[requested]} before opening {root.name}, or run eye open --no-client")
         return requested
     if not installed:
-        raise ValueError("Install Codex, Claude Code or OpenCode first")
+        return None
     saved = preferences.get("client")
     default = saved if saved in installed else installed[0]
     if len(installed) == 1 or not sys.stdin.isatty():
@@ -562,7 +574,7 @@ def first_plan(root, goal, check):
         return save_starter_plan(root, starter_plan(root, goal, check))
     if not sys.stdin.isatty():
         raise ValueError("This project has no plan yet. Pass --goal and --check, or run eye open in a terminal")
-    print(f"First time in {root.name}. Two questions, then your coding assistant starts.", flush=True)
+    print(f"First time in {root.name}. Set a goal and a check for this project.", flush=True)
     suggestion = suggested_check(root)
     while True:
         task = goal if goal is not None else input("What should it do first? ").strip()
@@ -586,8 +598,10 @@ def open_start_argv(root, client, preferences, *, monitor_only=False, begin=Fals
     """Build the start command from the same saved settings the cockpit shows."""
     saved = preferences or {}
     planning = saved.get("planning_client")
-    argv = ["start", "--project", str(root), "--client", client,
-            "--planning-client", planning if planning in ("subq", "codex") else "subq"]
+    argv = ["start", "--project", str(root)]
+    if client:
+        argv.extend(["--client", client])
+    argv.extend(["--planning-client", planning if planning in ("subq", "codex") else "subq"])
     argv.append("--measure" if saved.get("measure", True) else "--no-measure")
     share = [path for path in saved.get("share", []) if isinstance(path, str) and path]
     if saved.get("remote") and share:
@@ -616,7 +630,13 @@ def open_project(args):
     active = active_workspace()
     if active and active != root:
         raise ValueError(f"A supervisor is already active for {active}. Exit it first, or run eye stop.")
-    client = choose_client(root, args.client)
+    client = None if args.no_client else choose_client(root, args.client)
+    local = client is None
+    if local and args.interview:
+        raise ValueError("The interview needs a planning service. For local monitoring use --goal and --check")
+    if local and not active:
+        print("Watching files locally. No coding assistant will start. Saved remote review settings are off for this run.",
+              flush=True)
     new = active is None and not has_plan(root)
     if not new and (args.goal is not None or args.check is not None):
         raise ValueError("This project already has an approved plan. Run eye open without --goal and --check")
@@ -625,8 +645,12 @@ def open_project(args):
     preferences = project_watch.read_json(project_settings.preferences_path(root), default={}) or {}
     parser = ArgumentParser()
     arguments(parser.add_subparsers(dest="command", required=True))
-    parsed = parser.parse_args(open_start_argv(root, client, preferences, monitor_only=args.no_client,
+    if local:
+        preferences = dict(preferences, remote=False)
+    parsed = parser.parse_args(open_start_argv(root, client, preferences, monitor_only=local,
                                                begin=new and not args.interview))
+    if local:
+        parsed.client = None
     if args.no_cockpit:
         return start(parsed)
     from . import project_board
@@ -643,6 +667,19 @@ def open_project(args):
                 pass
             return 0
         return start(parsed)
+
+
+def import_sessions(args):
+    """Draft rules from past sessions, after the same first plan that eye open would save."""
+    root = open_root(args.project)
+    if active_workspace() == root:
+        raise ValueError("Exit the supervised session first, or run eye stop")
+    if not args.dry_run and not has_plan(root):
+        first_plan(root, args.goal, args.check)
+    elif not args.dry_run and (args.goal is not None or args.check is not None):
+        raise ValueError("This project already has an approved plan. Run eye import without --goal and --check")
+    return project_import.run(root, folder=args.sessions, share=args.share, yes=args.yes, dry_run=args.dry_run,
+                              micros=args.budget_usd)
 
 
 def start(args):
@@ -701,7 +738,7 @@ def queue_review(root, *, audit=False, register=False):
         raise ValueError("Enable Savant review in a running supervisor before requesting a review")
     if register and not (state.get("register_check") or {}).get("enabled"):
         raise ValueError("Turn on the whole-record register check before requesting one")
-    request = {"id": uuid4().hex[:12]}
+    request: dict[str, str | bool] = {"id": uuid4().hex[:12]}
     if audit:
         request["audit"] = True
     if register:
@@ -713,6 +750,8 @@ def run(args, parser):
     try:
         if args.command == "open":
             return open_project(args)
+        if args.command == "import":
+            return import_sessions(args)
         if args.command == "start":
             return start(args)
         if args.command == "stop":

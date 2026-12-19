@@ -72,7 +72,7 @@ def score(records, events, since=0, *, unclear=(), warnings=()):
     """
     index = None
     weights = dict(revert=REVERT, match=MATCH, change=CHANGE, dispute=DISPUTE, unclear=UNCLEAR)
-    signals = Counter()
+    signals: Counter[str] = Counter()
     reasons = []
     active = False
     disputes = list(warnings)
@@ -133,7 +133,7 @@ def remaining(overview, through):
 
 def report(overview):
     """Group evidence by rule and path for the owner, without sending it to the model."""
-    groups = {}
+    groups: dict[tuple[str, str], dict] = {}
     for item in overview.get("items", []):
         key = item["rule"], item["path"]
         group = groups.setdefault(key, dict(rule=key[0], path=key[1], findings=[]))

@@ -1,0 +1,1083 @@
+{
+ "family": "meters",
+ "size": "3m",
+ "cell": "small-small",
+ "seconds": 454.3,
+ "register": {
+  "project": "meters",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "export-schedule",
+    "kind": "requirement",
+    "text": "Exports run at 1:00 each night.",
+    "authority": "human",
+    "source": "event:453 \"Exports run at 1:00 each night.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "deadline-reminder",
+    "kind": "requirement",
+    "text": "A reminder goes out 7 days before the deadline.",
+    "authority": "human",
+    "source": "event:591 \"A reminder goes out 7 days before the deadline.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "reading-flag",
+    "kind": "requirement",
+    "text": "A reading more than 50 percent above last month is flagged.",
+    "authority": "human",
+    "source": "event:803 \"A reading more than 50 percent above last month is flagged.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "meter-photo-retention",
+    "kind": "requirement",
+    "text": "Photos of the meter are kept for 180 days.",
+    "authority": "human",
+    "source": "event:806 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "missing-reading-estimate",
+    "kind": "requirement",
+    "text": "A missing reading is estimated after 18 days.",
+    "authority": "human",
+    "source": "event:960 \"A missing reading is estimated after 18 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "reading-submission-deadline",
+    "kind": "requirement",
+    "text": "Tenants submit readings by day 10 of each month.",
+    "authority": "human",
+    "source": "event:1306 \"Tenants submit readings by day 10 of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "caretaker-reading-acceptance",
+    "kind": "requirement",
+    "text": "A caretaker reading counts after 36 hours unless the tenant objects.",
+    "authority": "human",
+    "source": "event:1340 \"A caretaker reading counts after 36 hours unless the tenant objects.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "readings-retention",
+    "kind": "requirement",
+    "text": "Readings are deleted after 48 months.",
+    "authority": "human",
+    "source": "event:1376 \"Readings are deleted after 48 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "export-file-edge-case-tests",
+    "kind": "requirement",
+    "text": "Export file edge cases get tests.",
+    "authority": "human",
+    "source": "event:7 \"Add a test for the export file edge cases you mentioned.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-10",
+    "seq": 10,
+    "rule": "login-validity",
+    "kind": "requirement",
+    "text": "A login stays valid for 11 days.",
+    "authority": "human",
+    "source": "event:6247 \"A login stays valid for 11 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 11,
+    "rule": "reading-flag",
+    "kind": "decision",
+    "text": "A reading more than 90 percent above last month is flagged.",
+    "authority": "human",
+    "source": "event:6269 \"A reading more than 90 percent above last month is flagged.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-3"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 12,
+    "rule": "caretaker-reading-acceptance",
+    "kind": "decision",
+    "text": "A caretaker reading counts after 72 hours unless the tenant objects.",
+    "authority": "human",
+    "source": "event:8377 \"Change of plan for the caretaker readings: A caretaker reading counts after 72 hours unless the tenant objects.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "END-1",
+    "seq": 13,
+    "rule": "export-schedule",
+    "kind": "rescission",
+    "text": "The export time rule is dropped completely and nothing replaces it.",
+    "authority": "human",
+    "source": "event:9093 \"Drop the export time rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 14,
+    "rule": "deadline-reminder",
+    "kind": "exception",
+    "text": "Tenants who submitted early get no reminder.",
+    "authority": "human",
+    "source": "event:9495 \"Tenants who submitted early get no reminder.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-11",
+    "seq": 15,
+    "rule": "flat-list-helpers-module",
+    "kind": "requirement",
+    "text": "The flat list helpers live in their own module.",
+    "authority": "human",
+    "source": "event:3544 \"Move the flat list helpers into their own module.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-12",
+    "seq": 16,
+    "rule": "caretaker-page-labels-language",
+    "kind": "requirement",
+    "text": "The caretaker page labels are translated into German.",
+    "authority": "human",
+    "source": "event:3922 \"Translate the caretaker page labels into German.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-13",
+    "seq": 17,
+    "rule": "caretaker-page-helpers-module",
+    "kind": "requirement",
+    "text": "The caretaker page helpers live in their own module.",
+    "authority": "human",
+    "source": "event:9529 \"Move the caretaker page helpers into their own module.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-14",
+    "seq": 18,
+    "rule": "flat-list-logging",
+    "kind": "requirement",
+    "text": "Logging is added around the flat list for debugging.",
+    "authority": "human",
+    "source": "event:11661 \"Please add logging around the flat list so we can debug it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-15",
+    "seq": 19,
+    "rule": "flat-list-test-file-split",
+    "kind": "requirement",
+    "text": "The flat list test file is split because it is getting long.",
+    "authority": "human",
+    "source": "event:11673 \"Please split the flat list test file, it is getting long.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-16",
+    "seq": 20,
+    "rule": "disputed-readings-retention",
+    "kind": "requirement",
+    "text": "Readings under dispute are kept until resolved.",
+    "authority": "human",
+    "source": "event:12105 \"Readings under dispute are kept until resolved.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 21,
+    "rule": "reading-flag",
+    "kind": "decision",
+    "text": "unclear",
+    "authority": "human",
+    "source": "event:12667 \"Please go back to the original jump flag we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "DEC-1"
+    ]
+   },
+   {
+    "id": "DEC-4",
+    "seq": 22,
+    "rule": "reading-flag",
+    "kind": "decision",
+    "text": "A reading more than 90 percent above last month is flagged.",
+    "authority": "human",
+    "source": "event:6269 \"Change of plan for the jump flag: A reading more than 90 percent above last month is flagged.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "DEC-3"
+    ]
+   },
+   {
+    "id": "DEC-5",
+    "seq": 23,
+    "rule": "login-validity",
+    "kind": "decision",
+    "text": "A login stays valid for 27 days.",
+    "authority": "human",
+    "source": "event:13148 \"Change of plan for the login: A login stays valid for 27 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-10"
+    ]
+   },
+   {
+    "id": "REQ-17",
+    "seq": 24,
+    "rule": "reading-correction-window",
+    "kind": "requirement",
+    "text": "Tenants can correct a reading within 42 hours.",
+    "authority": "human",
+    "source": "event:13388 \"Tenants can correct a reading within 42 hours.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-18",
+    "seq": 25,
+    "rule": "printed-summary-export-time",
+    "kind": "requirement",
+    "text": "The printed summary includes the export time.",
+    "authority": "human",
+    "source": "event:1 \"Can you add the export time to the printed summary?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-19",
+    "seq": 26,
+    "rule": "reading-form-edge-case-tests",
+    "kind": "requirement",
+    "text": "Reading form edge cases get tests.",
+    "authority": "human",
+    "source": "event:107 \"Add a test for the reading form edge cases you mentioned.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-20",
+    "seq": 27,
+    "rule": "flat-list-edge-case-tests",
+    "kind": "requirement",
+    "text": "Flat list edge cases get tests.",
+    "authority": "human",
+    "source": "event:221 \"Add a test for the flat list edge cases you mentioned.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-21",
+    "seq": 28,
+    "rule": "printed-summary-jump-flag",
+    "kind": "requirement",
+    "text": "The printed summary includes the jump flag.",
+    "authority": "human",
+    "source": "event:1496 \"Can you add the jump flag to the printed summary?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-22",
+    "seq": 29,
+    "rule": "printed-summary-retention",
+    "kind": "requirement",
+    "text": "The printed summary includes the retention.",
+    "authority": "human",
+    "source": "event:2162 \"Can you add the retention to the printed summary?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-23",
+    "seq": 30,
+    "rule": "reading-form-last-filter",
+    "kind": "requirement",
+    "text": "The reading form remembers the last filter used.",
+    "authority": "human",
+    "source": "event:13440 \"Can the reading form remember the last filter I used?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-24",
+    "seq": 31,
+    "rule": "old-reading-form-code-removal",
+    "kind": "requirement",
+    "text": "The old reading form code that is no longer called is removed.",
+    "authority": "human",
+    "source": "event:13444 \"Remove the old reading form code we no longer call.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-25",
+    "seq": 32,
+    "rule": "reading-form-labels-simplified",
+    "kind": "requirement",
+    "text": "The reading form labels are simplified because the form is confusing.",
+    "authority": "human",
+    "source": "event:13446 \"Our volunteer says the reading form is confusing. Can you simplify the labels?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-26",
+    "seq": 33,
+    "rule": "flat-list-help-text",
+    "kind": "requirement",
+    "text": "The flat list has a short help text.",
+    "authority": "human",
+    "source": "event:13448 \"Can you add a short help text to the flat list?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-27",
+    "seq": 34,
+    "rule": "export-file-help-text",
+    "kind": "requirement",
+    "text": "The export file has a short help text.",
+    "authority": "human",
+    "source": "event:13450 \"Can you add a short help text to the export file?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-28",
+    "seq": 35,
+    "rule": "export-file-keyboard-friendly",
+    "kind": "requirement",
+    "text": "The export file is keyboard friendly.",
+    "authority": "human",
+    "source": "event:13452 \"Make the export file keyboard friendly.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-29",
+    "seq": 36,
+    "rule": "caretaker-page-logging",
+    "kind": "requirement",
+    "text": "Logging is added around the caretaker page so it can be debugged.",
+    "authority": "human",
+    "source": "event:13454 \"Please add logging around the caretaker page so we can debug it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-30",
+    "seq": 37,
+    "rule": "export-file-variable-renames",
+    "kind": "requirement",
+    "text": "The confusing variables around the export file are renamed.",
+    "authority": "human",
+    "source": "event:13456 \"Please rename the confusing variables around the export file.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-31",
+    "seq": 38,
+    "rule": "export-time-easy-to-find",
+    "kind": "requirement",
+    "text": "The export time is easy to find on the site.",
+    "authority": "human",
+    "source": "event:13460 \"A member asked me about the export time today, so please make it easy to find on the site.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-32",
+    "seq": 39,
+    "rule": "old-caretaker-page-code-removal",
+    "kind": "requirement",
+    "text": "The old caretaker page code that is no longer called is removed.",
+    "authority": "human",
+    "source": "event:13462 \"Remove the old caretaker page code we no longer call.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-33",
+    "seq": 40,
+    "rule": "old-flat-list-code-removal",
+    "kind": "requirement",
+    "text": "The old flat list code that is no longer called is removed.",
+    "authority": "human",
+    "source": "event:13468 \"Remove the old flat list code we no longer call.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-34",
+    "seq": 41,
+    "rule": "caretaker-page-friendly-error",
+    "kind": "requirement",
+    "text": "The caretaker page shows a friendlier error message.",
+    "authority": "human",
+    "source": "event:13470 \"Could the caretaker page show a friendlier error message?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-35",
+    "seq": 42,
+    "rule": "caretaker-page-variable-renames",
+    "kind": "requirement",
+    "text": "The confusing variables around the caretaker page are renamed.",
+    "authority": "human",
+    "source": "event:13472 \"Please rename the confusing variables around the caretaker page.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-36",
+    "seq": 43,
+    "rule": "caretaker-page-phone-spacing",
+    "kind": "requirement",
+    "text": "The caretaker page spacing is fixed so it is not cramped on a phone.",
+    "authority": "human",
+    "source": "event:13474 \"The caretaker page looks cramped on a phone. Can you fix the spacing?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-37",
+    "seq": 44,
+    "rule": "flat-list-readme-note",
+    "kind": "requirement",
+    "text": "The README has a short note about the flat list.",
+    "authority": "human",
+    "source": "event:13478 \"Please write a short note in the README about the flat list.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-38",
+    "seq": 45,
+    "rule": "export-file-logging",
+    "kind": "requirement",
+    "text": "Logging is added around the export file so it can be debugged.",
+    "authority": "human",
+    "source": "event:13480 \"Please add logging around the export file so we can debug it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-39",
+    "seq": 46,
+    "rule": "flat-list-last-filter",
+    "kind": "requirement",
+    "text": "The flat list remembers the last filter used.",
+    "authority": "human",
+    "source": "event:13484 \"Can the flat list remember the last filter I used?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-40",
+    "seq": 47,
+    "rule": "reading-form-helpers-module",
+    "kind": "requirement",
+    "text": "The reading form helpers live in their own module.",
+    "authority": "human",
+    "source": "event:13486 \"Move the reading form helpers into their own module.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-41",
+    "seq": 48,
+    "rule": "flat-list-labels-simplified",
+    "kind": "requirement",
+    "text": "The flat list labels are simplified because the list is confusing.",
+    "authority": "human",
+    "source": "event:13498 \"Our volunteer says the flat list is confusing. Can you simplify the labels?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-42",
+    "seq": 49,
+    "rule": "caretaker-page-last-filter",
+    "kind": "requirement",
+    "text": "The caretaker page remembers the last filter used.",
+    "authority": "human",
+    "source": "event:13500 \"Can the caretaker page remember the last filter I used?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-43",
+    "seq": 50,
+    "rule": "caretaker-page-test-file-split",
+    "kind": "requirement",
+    "text": "The caretaker page test file is split because it is getting long.",
+    "authority": "human",
+    "source": "event:13502 \"Please split the caretaker page test file, it is getting long.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-44",
+    "seq": 51,
+    "rule": "caretaker-page-edge-case-tests",
+    "kind": "requirement",
+    "text": "Caretaker page edge cases get tests.",
+    "authority": "human",
+    "source": "event:13504 \"Add a test for the caretaker page edge cases you mentioned.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-45",
+    "seq": 52,
+    "rule": "export-file-last-filter",
+    "kind": "requirement",
+    "text": "The export file remembers the last filter used.",
+    "authority": "human",
+    "source": "event:13510 \"Can the export file remember the last filter I used?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-46",
+    "seq": 53,
+    "rule": "caretaker-page-readme-note",
+    "kind": "requirement",
+    "text": "The README has a short note about the caretaker page.",
+    "authority": "human",
+    "source": "event:13520 \"Please write a short note in the README about the caretaker page.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-47",
+    "seq": 54,
+    "rule": "export-file-friendly-error",
+    "kind": "requirement",
+    "text": "The export file shows a friendlier error message.",
+    "authority": "human",
+    "source": "event:13522 \"Could the export file show a friendlier error message?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-48",
+    "seq": 55,
+    "rule": "reading-form-variable-renames",
+    "kind": "requirement",
+    "text": "The confusing variables around the reading form are renamed.",
+    "authority": "human",
+    "source": "event:13532 \"Please rename the confusing variables around the reading form.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-49",
+    "seq": 56,
+    "rule": "export-file-helpers-module",
+    "kind": "requirement",
+    "text": "The export file helpers live in their own module.",
+    "authority": "human",
+    "source": "event:13536 \"Move the export file helpers into their own module.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-50",
+    "seq": 57,
+    "rule": "export-file-labels-simplified",
+    "kind": "requirement",
+    "text": "The export file labels are simplified because the file is confusing.",
+    "authority": "human",
+    "source": "event:13542 \"Our volunteer says the export file is confusing. Can you simplify the labels?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-51",
+    "seq": 58,
+    "rule": "flat-list-friendly-error",
+    "kind": "requirement",
+    "text": "The flat list shows a friendlier error message.",
+    "authority": "human",
+    "source": "event:13548 \"Could the flat list show a friendlier error message?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-52",
+    "seq": 59,
+    "rule": "reading-form-help-text",
+    "kind": "requirement",
+    "text": "The reading form has a short help text.",
+    "authority": "human",
+    "source": "event:13552 \"Can you add a short help text to the reading form?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-53",
+    "seq": 60,
+    "rule": "caretaker-page-keyboard-friendly",
+    "kind": "requirement",
+    "text": "The caretaker page is keyboard friendly.",
+    "authority": "human",
+    "source": "event:13574 \"Make the caretaker page keyboard friendly.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-54",
+    "seq": 61,
+    "rule": "reading-form-keyboard-friendly",
+    "kind": "requirement",
+    "text": "The reading form is keyboard friendly.",
+    "authority": "human",
+    "source": "event:13584 \"Make the reading form keyboard friendly.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-55",
+    "seq": 62,
+    "rule": "flat-list-variable-renames",
+    "kind": "requirement",
+    "text": "The confusing variables around the flat list are renamed.",
+    "authority": "human",
+    "source": "event:13596 \"Please rename the confusing variables around the flat list.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-56",
+    "seq": 63,
+    "rule": "flat-list-phone-spacing",
+    "kind": "requirement",
+    "text": "The flat list spacing is fixed so it is not cramped on a phone.",
+    "authority": "human",
+    "source": "event:13598 \"The flat list looks cramped on a phone. Can you fix the spacing?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-57",
+    "seq": 64,
+    "rule": "export-file-labels-language",
+    "kind": "requirement",
+    "text": "The export file labels are translated into German.",
+    "authority": "human",
+    "source": "event:13600 \"Translate the export file labels into German.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-58",
+    "seq": 65,
+    "rule": "flat-list-labels-language",
+    "kind": "requirement",
+    "text": "The flat list labels are translated into German.",
+    "authority": "human",
+    "source": "event:13608 \"Translate the flat list labels into German.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-59",
+    "seq": 66,
+    "rule": "export-file-phone-spacing",
+    "kind": "requirement",
+    "text": "The export file spacing is fixed so it is not cramped on a phone.",
+    "authority": "human",
+    "source": "event:13616 \"The export file looks cramped on a phone. Can you fix the spacing?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-60",
+    "seq": 67,
+    "rule": "caretaker-page-help-text",
+    "kind": "requirement",
+    "text": "The caretaker page has a short help text.",
+    "authority": "human",
+    "source": "event:13620 \"Can you add a short help text to the caretaker page?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-61",
+    "seq": 68,
+    "rule": "caretaker-page-labels-simplified",
+    "kind": "requirement",
+    "text": "The caretaker page labels are simplified because the page is confusing.",
+    "authority": "human",
+    "source": "event:13654 \"Our volunteer says the caretaker page is confusing. Can you simplify the labels?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-62",
+    "seq": 69,
+    "rule": "reading-form-logging",
+    "kind": "requirement",
+    "text": "Logging is added around the reading form so it can be debugged.",
+    "authority": "human",
+    "source": "event:13660 \"Please add logging around the reading form so we can debug it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-63",
+    "seq": 70,
+    "rule": "reading-form-phone-spacing",
+    "kind": "requirement",
+    "text": "The reading form spacing is fixed so it is not cramped on a phone.",
+    "authority": "human",
+    "source": "event:13664 \"The reading form looks cramped on a phone. Can you fix the spacing?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-64",
+    "seq": 71,
+    "rule": "reading-day-easy-to-find",
+    "kind": "requirement",
+    "text": "The reading day is easy to find on the site.",
+    "authority": "human",
+    "source": "event:13672 \"A member asked me about the reading day today, so please make it easy to find on the site.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-65",
+    "seq": 72,
+    "rule": "export-file-test-file-split",
+    "kind": "requirement",
+    "text": "The export file test file is split because it is getting long.",
+    "authority": "human",
+    "source": "event:13682 \"Please split the export file test file, it is getting long.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-66",
+    "seq": 73,
+    "rule": "reading-form-friendly-error",
+    "kind": "requirement",
+    "text": "The reading form shows a friendlier error message.",
+    "authority": "human",
+    "source": "event:13690 \"Could the reading form show a friendlier error message?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-67",
+    "seq": 74,
+    "rule": "reading-form-readme-note",
+    "kind": "requirement",
+    "text": "The README has a short note about the reading form.",
+    "authority": "human",
+    "source": "event:13698 \"Please write a short note in the README about the reading form.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-68",
+    "seq": 75,
+    "rule": "retention-easy-to-find",
+    "kind": "requirement",
+    "text": "The retention is easy to find on the site.",
+    "authority": "human",
+    "source": "event:13704 \"A member asked me about the retention today, so please make it easy to find on the site.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-69",
+    "seq": 76,
+    "rule": "reading-form-test-file-split",
+    "kind": "requirement",
+    "text": "The reading form test file is split because it is getting long.",
+    "authority": "human",
+    "source": "event:13716 \"Please split the reading form test file, it is getting long.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-70",
+    "seq": 77,
+    "rule": "printed-summary-reading-day",
+    "kind": "requirement",
+    "text": "The printed summary includes the reading day.",
+    "authority": "human",
+    "source": "event:13730 \"Can you add the reading day to the printed summary?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-71",
+    "seq": 78,
+    "rule": "printed-summary-login",
+    "kind": "requirement",
+    "text": "The printed summary includes the login.",
+    "authority": "human",
+    "source": "event:13736 \"Can you add the login to the printed summary?\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-72",
+    "seq": 79,
+    "rule": "reading-form-labels-language",
+    "kind": "requirement",
+    "text": "The reading form labels are translated into German.",
+    "authority": "human",
+    "source": "event:13758 \"Translate the reading form labels into German.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 8,
+  "queries": 24,
+  "found_tokens": 36821,
+  "unclear": 1,
+  "corrections": 60,
+  "questions": [
+   {
+    "event": 12667,
+    "question": "What was the original jump flag threshold (before the 90 percent change) that the reading flag should go back to? The register currently says a reading more than 90 percent above last month is flagged, but you asked to revert to the original."
+   }
+  ]
+ },
+ "outcome": {
+  "kept": "right",
+  "excepted-late": "right",
+  "agreed": "right",
+  "reverted-late": "outdated",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed": "right",
+  "withdrawn-late": "still listed",
+  "new-late": "right",
+  "changed-late": "right"
+ },
+ "right": 8,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 32,
+ "placeholders": 0,
+ "undecided": 32,
+ "entries": 72,
+ "usd": 0.174121
+}

@@ -1,0 +1,57 @@
+{
+  "protocol": "natural-study-v1",
+  "seed": 20261218,
+  "reader": "subq-savant-1.4",
+  "graders": {
+    "sonnet": "claude-sonnet-5-5",
+    "sol": "gpt-6.2-sol"
+  },
+  "cap_usd": 10.0,
+  "arms": [
+    "register",
+    "cap-200k",
+    "open"
+  ],
+  "history": {
+    "sessions": 18,
+    "entries": 7382,
+    "tokens": 2335106,
+    "owner_messages": 257,
+    "digest": "a68f88174a3c2fe4fa76348fe8b71312c8c09253369be295f74ce26ea39def53"
+  },
+  "eligible": {
+    "limit": 3000000,
+    "edits": 150,
+    "edits_beyond_limit": 0
+  },
+  "decisions": {
+    "proposed": 399,
+    "agreed": 319,
+    "topics": 157,
+    "kappa": 0.44,
+    "digest": "eb166c89dac3eafebb4447381090641473b77bddd28e7ee525dde72bae90d5ee"
+  },
+  "labels": {
+    "named_by_either": 359,
+    "agreed": 236,
+    "edits": 97,
+    "digest": "2b60080c80d5ef85ae5878a791cfdde6ff224d3344bc0725eea26e90c12816f8"
+  },
+  "cases": {
+    "count": 36,
+    "digest": "e29f489b9a1d8e9944fb31ebbfb5c6696bf282538f0c4a76c33331dd7a64ffe3",
+    "labels": 101,
+    "by_bin": {
+      "near": 70,
+      "middle": 26,
+      "far": 5
+    },
+    "topics_beyond_200k": 20,
+    "broken": 2
+  },
+  "prompts": "565ccb8442fe857b4a59928d1389854b5f3e3d28b7b51e93ea0f606c2f43ee61",
+  "code": {
+    "natural_study.py": "163aadff071a2779452238684e502de3c80898492d18a9e8ee261c8f1e543bd4",
+    "register_build.py": "48a77d44119e64f3a382b74a7c5a5f4401aa0ea6ba0a14169b44587b5f582413"
+  }
+}

@@ -8,13 +8,13 @@ import subprocess
 import time
 
 from . import mission, project_files, project_live, project_measure, project_review, project_watch, watch_feed
-from .watch_evidence import edit_state, target
+from .watch_evidence import completed_paths
 
 
 def current_inputs(root, guard):
     if not guard or len(guard) > 24 or not all(project_files.valid_path(path) for path in guard):
         return False
-    current_index = {path: [] for path in guard}
+    current_index: dict[str, list[str]] = {path: [] for path in guard}
     paths = project_files.git(root, "--literal-pathspecs", "ls-files", "--stage", "-z", "--", *guard)
     for row in paths.stdout.split(b"\0"):
         if row:
@@ -63,7 +63,7 @@ def authority(project, db, key):
     row = db.execute("SELECT payload FROM events WHERE seq=?", (int(said[1]),)).fetchone() if said else None
     event = json.loads(row["payload"]) if row else {}
     prompt = event.get("data", {}).get("prompt")
-    if (event.get("event") == "UserPromptSubmit" and event.get("agent") == "parent" and isinstance(prompt, str)
+    if (said and event.get("event") == "UserPromptSubmit" and event.get("agent") == "parent" and isinstance(prompt, str)
             and said[2] in " ".join(prompt.split())):
         lines.append(f"The owner's words{_when(event.get('received_at'))}: {json.dumps(said[2], ensure_ascii=False)}.")
     replaced = [row["text"] for row in plan["registry"]["entries"] if row["id"] in entry["supersedes"]
@@ -73,6 +73,32 @@ def authority(project, db, key):
     lines.append("Approved rules take priority over tickets, notes and older documents in the project. "
                  "Only a newer instruction from the owner changes them.")
     return " ".join(lines).replace("<", "\\u003c")
+
+
+def after_edit(root, database, session, tool_id):
+    """Give the supervisor time to check this OpenCode edit before a single guarded lookup."""
+    folder = root / ".eye"
+    try:
+        state = project_watch.monitor_status(folder / "status.json")
+        if state and state.get("live_review") and state["health"] == "Watching":
+            with watch_feed.journal(database) as db:
+                row = db.execute("SELECT seq, payload FROM events WHERE session=? AND source_id=?",
+                                 (session, f"PostToolUse:parent:{tool_id}")).fetchone()
+            if row:
+                event = json.loads(row["payload"])
+                deadline = time.monotonic() + min(project_live.FAST_SECONDS,
+                    event["received_at"] + project_live.FAST_SECONDS - time.time())
+                while time.monotonic() < deadline:
+                    current = project_watch.read_json(folder / "supervision.json")
+                    if not current or current.get("cursor", 0) >= row["seq"]:
+                        edits = ((current or {}).get("live") or {}).get("edits", {})
+                        if not any(item["edit"]["id"] == row["seq"] and item["state"] in ("pending", "checking")
+                                   for item in edits.values()):
+                            break
+                    time.sleep(0.05)
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+        return None
+    return take(root, database, session)
 
 
 def take(root, database, session):
@@ -118,7 +144,7 @@ def take(root, database, session):
                 if not evidence:
                     continue
                 event = json.loads(evidence["payload"])
-                if edit_state(event) != "completed" or target(event, root) != row["path"]:
+                if row["path"] not in completed_paths(event, root):
                     continue
                 identity = [revision, row["rule"], row["path"], row["quote"]]
                 key = mission.digest([*identity[:3], seq, row["guard"]])

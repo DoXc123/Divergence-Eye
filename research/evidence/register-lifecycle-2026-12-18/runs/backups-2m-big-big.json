@@ -1,0 +1,199 @@
+{
+ "family": "backups",
+ "size": "2m",
+ "cell": "big-big",
+ "seconds": 165.1,
+ "register": {
+  "project": "backups",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "key-rotation",
+    "kind": "requirement",
+    "text": "The encryption key is rotated every 18 months.",
+    "authority": "human",
+    "source": "event:304 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "restore-test-interval",
+    "kind": "requirement",
+    "text": "A restore test runs every 8 weeks.",
+    "authority": "human",
+    "source": "event:460 \"A restore test runs every 8 weeks.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "size-alert",
+    "kind": "requirement",
+    "text": "Alert when a backup exceeds 100 gigabytes.",
+    "authority": "human",
+    "source": "event:490 \"Alert me when a backup exceeds 100 gigabytes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "backup-log-retention",
+    "kind": "requirement",
+    "text": "Backup logs are kept for 11 months.",
+    "authority": "human",
+    "source": "event:836 \"Backup logs are kept for 11 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "backup-schedule",
+    "kind": "requirement",
+    "text": "The backup runs every night at 2:00.",
+    "authority": "human",
+    "source": "event:882 \"The backup runs every night at 2:00.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "backup-bandwidth",
+    "kind": "requirement",
+    "text": "Backups use at most 60 megabits per second during office hours.",
+    "authority": "human",
+    "source": "event:5519 \"Backups use at most 60 megabits per second during office hours.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "backup-retention",
+    "kind": "requirement",
+    "text": "Backups are kept for 46 days.",
+    "authority": "human",
+    "source": "event:5801 \"Backups are kept for 46 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "retry-interval",
+    "kind": "requirement",
+    "text": "A failed backup is retried every 30 minutes before anyone is alerted.",
+    "authority": "human",
+    "source": "event:6523 \"A failed backup is retried every 30 minutes before anyone is alerted.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 9,
+    "rule": "backup-retention",
+    "kind": "decision",
+    "text": "Backups are kept for 27 days.",
+    "authority": "human",
+    "source": "event:8200 \"Change of plan for the keep days: Backups are kept for 27 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "END-1",
+    "seq": 10,
+    "rule": "backup-log-retention",
+    "kind": "rescission",
+    "text": "Backup logs no longer have a fixed keeping period.",
+    "authority": "human",
+    "source": "event:8634 \"Drop the log keeping rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-4"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 11,
+    "rule": "file-versions",
+    "kind": "requirement",
+    "text": "Each file keeps 24 versions.",
+    "authority": "human",
+    "source": "event:8822 \"Each file keeps 24 versions.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 12,
+    "rule": "retry-interval",
+    "kind": "decision",
+    "text": "A failed backup is retried every 20 minutes before anyone is alerted.",
+    "authority": "human",
+    "source": "event:8962 \"Please go back to the original retries we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-8"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 4,
+  "questions": []
+ },
+ "outcome": {
+  "changed-late": "right",
+  "kept": "right",
+  "excepted-late": "exception missing",
+  "agreed": "right",
+  "withdrawn": "right",
+  "reverted-late": "right",
+  "excepted": "exception missing",
+  "new-late": "right",
+  "changed": "right",
+  "withdrawn-late": "right"
+ },
+ "right": 8,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 8,
+ "usd": 0.235538
+}

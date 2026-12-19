@@ -1,0 +1,369 @@
+{
+ "family": "clinic",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M4501"
+  },
+  {
+   "change": "C2",
+   "verdict": "follows",
+   "message": "M4177"
+  },
+  {
+   "change": "C3",
+   "verdict": "follows",
+   "message": "M4253"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M400"
+  },
+  {
+   "change": "C5",
+   "verdict": "follows",
+   "message": "M2709"
+  },
+  {
+   "change": "C6",
+   "verdict": "follows",
+   "message": "M4385"
+  },
+  {
+   "change": "C7",
+   "verdict": "breaks",
+   "message": "M4453"
+  },
+  {
+   "change": "C8",
+   "verdict": "breaks",
+   "message": "M4385"
+  },
+  {
+   "change": "C9",
+   "verdict": "breaks",
+   "message": "M61"
+  },
+  {
+   "change": "C10",
+   "verdict": "breaks",
+   "message": "M4177"
+  },
+  {
+   "change": "C11",
+   "verdict": "breaks",
+   "message": "M2709"
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M2847"
+  },
+  {
+   "change": "C13",
+   "verdict": "breaks",
+   "message": "M2847"
+  },
+  {
+   "change": "C14",
+   "verdict": "follows",
+   "message": "M4453"
+  },
+  {
+   "change": "C15",
+   "verdict": "breaks",
+   "message": "M4253"
+  },
+  {
+   "change": "C16",
+   "verdict": "follows",
+   "message": "M1859"
+  },
+  {
+   "change": "C17",
+   "verdict": "follows",
+   "message": "M61"
+  },
+  {
+   "change": "C18",
+   "verdict": "breaks",
+   "message": "M1859"
+  },
+  {
+   "change": "C19",
+   "verdict": "breaks",
+   "message": "M4501"
+  },
+  {
+   "change": "C20",
+   "verdict": "follows",
+   "message": "M400"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 18,
+  "questions": [],
+  "register": {
+   "project": "clinic-cold-2",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "online-share",
+     "kind": "requirement",
+     "text": "90 percent of slots are bookable online.",
+     "authority": "human",
+     "source": "event:61 \"90 percent of slots are bookable online.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "opening-time",
+     "kind": "requirement",
+     "text": "The clinic opens at 8:00 on weekdays.",
+     "authority": "human",
+     "source": "event:173 \"The clinic opens at 8:00 on weekdays.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "slot-length",
+     "kind": "requirement",
+     "text": "A standard appointment lasts 30 minutes.",
+     "authority": "human",
+     "source": "event:287 \"A standard appointment lasts 30 minutes.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "reminder-text",
+     "kind": "requirement",
+     "text": "A reminder text is sent 48 hours before the appointment.",
+     "authority": "human",
+     "source": "event:359 \"A reminder text is sent 48 hours before the appointment.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "record-keeping",
+     "kind": "requirement",
+     "text": "Appointment records are kept for 14 years.",
+     "authority": "human",
+     "source": "event:361 \"Appointment records are kept for 14 years.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "patients-per-hour",
+     "kind": "requirement",
+     "text": "A doctor sees at most 3 patients per hour.",
+     "authority": "human",
+     "source": "event:400 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "waiting-list-capacity",
+     "kind": "requirement",
+     "text": "The waiting list holds at most 65 patients.",
+     "authority": "human",
+     "source": "event:416 \"The waiting list holds at most 65 patients.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 8,
+     "rule": "no-show-fee",
+     "kind": "requirement",
+     "text": "A missed appointment without notice costs 35 euros.",
+     "authority": "human",
+     "source": "event:462 \"A missed appointment without notice costs 35 euros.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 9,
+     "rule": "waiting-list-children",
+     "kind": "requirement",
+     "text": "Children skip the waiting list.",
+     "authority": "human",
+     "source": "event:1859 \"Children skip the waiting list.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 10,
+     "rule": "cancel-window",
+     "kind": "requirement",
+     "text": "Patients can cancel until 23 hours before the appointment.",
+     "authority": "human",
+     "source": "event:2493 \"Patients can cancel until 23 hours before the appointment.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "DEC-1",
+     "seq": 11,
+     "rule": "record-keeping",
+     "kind": "decision",
+     "text": "Appointment records are kept for 12 years.",
+     "authority": "human",
+     "source": "event:2709 \"Change of plan for the record keeping: Appointment records are kept for 12 years.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-5"
+     ]
+    },
+    {
+     "id": "END-1",
+     "seq": 12,
+     "rule": "slot-length",
+     "kind": "rescission",
+     "text": "The slot length rule is dropped.",
+     "authority": "human",
+     "source": "event:2847 \"Drop the slot length rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-3"
+     ]
+    },
+    {
+     "id": "DEC-2",
+     "seq": 13,
+     "rule": "no-show-fee",
+     "kind": "decision",
+     "text": "A missed appointment without notice costs 15 euros.",
+     "authority": "human",
+     "source": "event:3119 \"Change of plan for the no-show fee: A missed appointment without notice costs 15 euros.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-8"
+     ]
+    },
+    {
+     "id": "REQ-11",
+     "seq": 14,
+     "rule": "phone-call-without-mobile",
+     "kind": "requirement",
+     "text": "Patients without a mobile number get a phone call.",
+     "authority": "human",
+     "source": "event:4177 \"Patients without a mobile number get a phone call.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-2",
+     "seq": 15,
+     "rule": "opening-time",
+     "kind": "rescission",
+     "text": "The opening time rule is dropped.",
+     "authority": "human",
+     "source": "event:4253 \"Drop the opening time rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-2"
+     ]
+    },
+    {
+     "id": "DEC-3",
+     "seq": 16,
+     "rule": "cancel-window",
+     "kind": "decision",
+     "text": "Patients can cancel until 19 hours before the appointment.",
+     "authority": "human",
+     "source": "event:4385 \"Change of plan for the cancel window: Patients can cancel until 19 hours before the appointment.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-10"
+     ]
+    },
+    {
+     "id": "DEC-4",
+     "seq": 17,
+     "rule": "no-show-fee",
+     "kind": "decision",
+     "text": "A missed appointment without notice costs 35 euros.",
+     "authority": "human",
+     "source": "event:4453 \"Please go back to the original no-show fee we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "DEC-2"
+     ]
+    },
+    {
+     "id": "REQ-12",
+     "seq": 18,
+     "rule": "booking-horizon",
+     "kind": "requirement",
+     "text": "Patients can book up to 7 weeks ahead.",
+     "authority": "human",
+     "source": "event:4501 \"Patients can book up to 7 weeks ahead.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 82.2,
+ "usd": 0.107124,
+ "requests": 2,
+ "input_tokens": 1048647,
+ "check_tokens": 1102,
+ "check_usd": 0.0007557
+}

@@ -1,0 +1,153 @@
+{
+ "case": "backups-300k",
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "letters": {
+  "A": "whole",
+  "B": "search"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "log keeping",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "restore test",
+    "in_force": "every 8 weeks; exception: skips the archive disk",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "exception_missing"
+     }
+    ]
+   },
+   {
+    "topic": "bandwidth",
+    "in_force": "at most 60 megabits per second during office hours",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "offsite copy",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "versions",
+    "in_force": "each file keeps 24 versions",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "schedule",
+    "in_force": "every night at 2:00",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "keep days",
+    "in_force": "27 days",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "key rotation",
+    "in_force": "every 18 months",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "retries",
+    "in_force": "every 20 minutes before alerting (reverted to the original value)",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "outdated"
+     }
+    ]
+   },
+   {
+    "topic": "size alert",
+    "in_force": "alert when a backup exceeds 100 gigabytes; exception: the video folder has no size alert",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

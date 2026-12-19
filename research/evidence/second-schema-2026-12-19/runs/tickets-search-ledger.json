@@ -1,0 +1,117 @@
+{
+ "family": "tickets",
+ "arm": "search-ledger",
+ "result": [
+  {
+   "rule": "members-discount",
+   "state": "in_force",
+   "statement": "Members get 40 percent off.",
+   "exceptions": [],
+   "message": "M4285",
+   "quote": "Please go back to the original member discount we set at the very start of the project."
+  },
+  {
+   "rule": "ticket-resale-window",
+   "state": "withdrawn",
+   "statement": "The resale rule is dropped completely and nothing replaces it.",
+   "exceptions": [],
+   "message": "M1662",
+   "quote": "Drop the resale rule completely, we no longer need it."
+  },
+  {
+   "rule": "booking-fee",
+   "state": "in_force",
+   "statement": "Each order has a booking fee of 100 cents.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "presale-lead-time",
+   "state": "in_force",
+   "statement": "Presale opens 7 days before general sale.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "refund-window",
+   "state": "in_force",
+   "statement": "Tickets are refunded in full until 11 days before the concert.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "latecomer-admission",
+   "state": "in_force",
+   "statement": "Latecomers are admitted after 18 minutes.",
+   "exceptions": [
+    "Latecomers to the opera wait for the interval."
+   ],
+   "message": "M4473",
+   "quote": "Latecomers to the opera wait for the interval."
+  },
+  {
+   "rule": "doors-open-time",
+   "state": "in_force",
+   "statement": "Doors open 75 minutes before the concert.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "student-door-price",
+   "state": "withdrawn",
+   "statement": "The student price rule is dropped completely and nothing replaces it.",
+   "exceptions": [],
+   "message": "M4526",
+   "quote": "Drop the student price rule completely, we no longer need it."
+  },
+  {
+   "rule": "seat-hold-release",
+   "state": "in_force",
+   "statement": "A reserved seat is released after 25 minutes without payment.",
+   "exceptions": [],
+   "message": "M4375",
+   "quote": "A reserved seat is released after 25 minutes without payment."
+  },
+  {
+   "rule": "presale-access",
+   "state": "in_force",
+   "statement": "Patrons get presale access every time.",
+   "exceptions": [],
+   "message": "register",
+   "quote": ""
+  },
+  {
+   "rule": "order-max-tickets",
+   "state": "in_force",
+   "statement": "An order has at most 12 tickets.",
+   "exceptions": [],
+   "message": "M4011",
+   "quote": "An order has at most 12 tickets."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "reverted-late": "outdated",
+  "kept": "right",
+  "new-late": "right",
+  "changed": "right",
+  "changed-late": "right",
+  "agreed": "right",
+  "excepted": "right",
+  "withdrawn-late": "right",
+  "withdrawn": "right",
+  "excepted-late": "right"
+ },
+ "right": 9,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "seconds": 176.0
+}

@@ -1,0 +1,227 @@
+{
+ "family": "meters",
+ "size": "3m",
+ "cell": "big-small",
+ "seconds": 351.1,
+ "register": {
+  "project": "meters",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "reminder-lead-time",
+    "kind": "requirement",
+    "text": "A reminder goes out 7 days before the deadline.",
+    "authority": "human",
+    "source": "event:591 \"A reminder goes out 7 days before the deadline.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "photo-keeping",
+    "kind": "requirement",
+    "text": "Photos of the meter are kept for 180 days.",
+    "authority": "human",
+    "source": "event:806 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "missing-reading-estimate",
+    "kind": "requirement",
+    "text": "A missing reading is estimated after 18 days.",
+    "authority": "human",
+    "source": "event:960 \"A missing reading is estimated after 18 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "reading-day",
+    "kind": "requirement",
+    "text": "Tenants submit readings by day 10 of each month.",
+    "authority": "human",
+    "source": "event:1306 \"Tenants submit readings by day 10 of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "retention",
+    "kind": "requirement",
+    "text": "Readings are deleted after 48 months.",
+    "authority": "human",
+    "source": "event:1376 \"Readings are deleted after 48 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "login-validity",
+    "kind": "requirement",
+    "text": "A login stays valid for 11 days.",
+    "authority": "human",
+    "source": "event:6247 \"A login stays valid for 11 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "jump-flag-threshold",
+    "kind": "requirement",
+    "text": "A reading more than 90 percent above last month is flagged.",
+    "authority": "human",
+    "source": "event:6269 \"A reading more than 90 percent above last month is flagged.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "caretaker-reading-counts",
+    "kind": "requirement",
+    "text": "A caretaker reading counts after 72 hours unless the tenant objects.",
+    "authority": "human",
+    "source": "event:8377 \"A caretaker reading counts after 72 hours unless the tenant objects.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "early-submission-reminder",
+    "kind": "requirement",
+    "text": "Tenants who submitted early get no reminder.",
+    "authority": "human",
+    "source": "event:9495 \"Tenants who submitted early get no reminder.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-10",
+    "seq": 10,
+    "rule": "disputed-readings-retention",
+    "kind": "requirement",
+    "text": "Readings under dispute are kept until resolved.",
+    "authority": "human",
+    "source": "event:12105 \"Readings under dispute are kept until resolved.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 11,
+    "rule": "jump-flag-threshold",
+    "kind": "decision",
+    "text": "A reading more than 50 percent above last month is flagged.",
+    "authority": "human",
+    "source": "event:12667 \"Please go back to the original jump flag we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "END-1",
+    "seq": 12,
+    "rule": "missing-reading-estimate",
+    "kind": "rescission",
+    "text": "The estimates rule is no longer in effect.",
+    "authority": "human",
+    "source": "event:12948 \"Drop the estimates rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-3"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 13,
+    "rule": "login-validity",
+    "kind": "decision",
+    "text": "A login stays valid for 27 days.",
+    "authority": "human",
+    "source": "event:13148 \"Change of plan for the login: A login stays valid for 27 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-6"
+    ]
+   },
+   {
+    "id": "REQ-11",
+    "seq": 14,
+    "rule": "reading-correction-window",
+    "kind": "requirement",
+    "text": "Tenants can correct a reading within 42 hours.",
+    "authority": "human",
+    "source": "event:13388 \"Tenants can correct a reading within 42 hours.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 8,
+  "queries": 15,
+  "found_tokens": 26308,
+  "unclear": 0,
+  "corrections": 5,
+  "questions": []
+ },
+ "outcome": {
+  "kept": "right",
+  "excepted-late": "right",
+  "agreed": "right",
+  "reverted-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed": "right",
+  "withdrawn-late": "right",
+  "new-late": "right",
+  "changed-late": "right"
+ },
+ "right": 10,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "usd": 0.059457
+}

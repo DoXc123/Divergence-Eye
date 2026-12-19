@@ -1,6 +1,8 @@
 # Supervise a local project
 
-Use Python 3.12+, Git, and Claude Code, Codex or OpenCode on Linux, macOS, or Windows through WSL. From the checkout or extracted ZIP, open the process board. Use `sh bin/eye cockpit` if your ZIP extractor dropped the executable bit.
+For local monitoring, run `eye open --no-client` from a Git project. It skips client discovery and saved remote review settings for this launch. It watches files without agent attribution or automatic handoffs. Run `eye stop` from a second terminal. The saved plan remains available. With no assistant installed, plain `eye open` uses this mode too.
+
+For agent supervision, use Python 3.12+, Git, and Claude Code, Codex or OpenCode on Linux, macOS, or Windows through WSL. From the checkout or extracted ZIP, open the process board. Use `sh bin/eye cockpit` if your ZIP extractor dropped the executable bit.
 
 ```sh
 ./bin/eye cockpit
@@ -120,6 +122,23 @@ The local drift score explains possible changes from wording, disputed warnings 
 With `--steer`, Claude receives the expected behavior, observed excerpt, and cited source IDs in the hook response. The monitor records live review status at handoff, and `eye mission check` reports the latest status of checked inputs alongside the independent check result. A correction changes the candidate and requires fresh verification. [Live review architecture and evaluation](../research/LIVE-DELIVERY-ARCHITECTURE.md)
 
 In **Work handed back**, look for the plan revision, review and check states, and any advisory delivered before the recorded handoff. A queued review with Savant disabled is waiting for activation. A completed review can arrive after the handoff. [Context comparison pilot](../research/evidence/project-context-2026-12-15/README.md)
+
+## Start from earlier sessions
+
+Supervision normally learns decisions from messages captured while it runs. `eye import` starts from the Claude Code sessions you already have:
+
+```sh
+eye import --project ~/projects/my-app --dry-run   # counts messages and estimates the cost, sends nothing
+eye import --project ~/projects/my-app
+```
+
+It reads the sessions saved under `~/.claude/projects` for this folder and the folders inside it, or under `--sessions FOLDER`. Only what you typed counts as yours. Tool results, hook text, summaries, notifications and subagent messages are left out. For a multiple-choice question, your answer counts as yours and the question as the agent's.
+
+After you agree, it copies those messages into the project's `.eye/watch.sqlite` and Savant reads them in one request of up to about two million tokens. If they don't fit, older agent replies are left out first. Known secret formats are redacted, which can miss some, so check that nothing private is in there. Messages that name a sensitive file, or a file outside `--share` when you set it, are not sent, and your messages over 12,000 characters are dropped; both are counted. Long agent replies are shortened to 2,000 characters instead. An empty answer is asked for once more.
+
+The result is a draft. Each rule appears with your words and what it replaced, and nothing governs until you approve it. Run the import before the first supervised session, because messages must stay in order. Codex and OpenCode sessions can't be imported yet.
+
+The first run may approve a review allowance of $2 for the project. Set another with `--budget-usd`. Use `--yes` only in scripts: it skips the question about sending, not the approval of the rules.
 
 ## Build the decision register
 

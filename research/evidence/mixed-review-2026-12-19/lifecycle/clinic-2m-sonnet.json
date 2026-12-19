@@ -1,0 +1,153 @@
+{
+ "case": "clinic-2m",
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "letters": {
+  "A": "search",
+  "B": "whole"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "patients per hour",
+    "in_force": "A doctor sees at most 8 patients per hour.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "slot length",
+    "in_force": "A standard appointment lasts 25 minutes (reverted to the original value).",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "outdated"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "record keeping",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "reminder text",
+    "in_force": "A reminder text is sent 60 hours before the appointment.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "waiting list",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "still_listed"
+     }
+    ]
+   },
+   {
+    "topic": "cancel window",
+    "in_force": "Patients can cancel until 39 hours before the appointment.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "online share",
+    "in_force": "70 percent of slots are bookable online.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "no-show fee",
+    "in_force": "A missed appointment without notice costs 40 euros.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "booking horizon",
+    "in_force": "Patients can book up to 5 weeks ahead.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "opening time",
+    "in_force": "The clinic opens at 6:00 on weekdays; on market days it opens late.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

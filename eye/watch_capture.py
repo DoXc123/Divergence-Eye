@@ -150,5 +150,8 @@ def capture_command(payload, workspace, source, supported):
     if name == "UserPromptSubmit" and agent:
         name = "DelegatedPrompt"
     session = native_session if source == "claude-code" else f"{source}/{native_session}"
-    return make_event(source, session, name, payload, agent=agent, parent=session if agent else None,
-                      prompt_id=payload.get("prompt_id"))
+    event = make_event(source, session, name, payload, agent=agent, parent=session if agent else None,
+                       prompt_id=payload.get("prompt_id"))
+    if source == "claude-code" and event["data"].get("tool_name") == "Bash":
+        event["data"]["cwd_relative"] = Path(payload["cwd"]).resolve().relative_to(workspace.resolve()).as_posix()
+    return event

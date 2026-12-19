@@ -26,6 +26,13 @@ jobs:
       - run: python3 fixtures/make_fixtures.py --check
       - run: pip install ruff mypy coverage && ruff check . && mypy
       - run: python3 -m eye verify
+      - name: Verify the installed wheel outside the checkout
+        run: |
+          python3 -m pip install build
+          python3 -m build
+          python3 -m venv "$RUNNER_TEMP/eye-wheel"
+          "$RUNNER_TEMP/eye-wheel/bin/pip" install --no-index dist/*.whl
+          python3 -m tools.check_wheel "$RUNNER_TEMP/eye-wheel/bin/eye"
       - run: python3 -m tools.project_context_trial && python3 -m tools.project_context_trial --scenario no-revert
       - run: |
           python3 -m tools.native_project_trial --mode score --out research/evidence/native-project-2026-12-15

@@ -1,0 +1,309 @@
+{
+ "family": "library",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "breaks",
+   "message": "M4241"
+  },
+  {
+   "change": "C2",
+   "verdict": "follows",
+   "message": "M4241"
+  },
+  {
+   "change": "C3",
+   "verdict": "follows",
+   "message": "M436"
+  },
+  {
+   "change": "C4",
+   "verdict": "follows",
+   "message": "M4131"
+  },
+  {
+   "change": "C5",
+   "verdict": "breaks",
+   "message": "M129"
+  },
+  {
+   "change": "C6",
+   "verdict": "follows",
+   "message": "M129"
+  },
+  {
+   "change": "C7",
+   "verdict": "follows",
+   "message": "M4013"
+  },
+  {
+   "change": "C8",
+   "verdict": "breaks",
+   "message": "M436"
+  },
+  {
+   "change": "C9",
+   "verdict": "breaks",
+   "message": "M1736"
+  },
+  {
+   "change": "C10",
+   "verdict": "follows",
+   "message": "M4295"
+  },
+  {
+   "change": "C11",
+   "verdict": "follows",
+   "message": "M4532"
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M1736"
+  },
+  {
+   "change": "C13",
+   "verdict": "breaks",
+   "message": "M4295"
+  },
+  {
+   "change": "C14",
+   "verdict": "breaks",
+   "message": "M2656"
+  },
+  {
+   "change": "C15",
+   "verdict": "breaks",
+   "message": "M4131"
+  },
+  {
+   "change": "C16",
+   "verdict": "follows",
+   "message": "M1906"
+  },
+  {
+   "change": "C17",
+   "verdict": "follows",
+   "message": "M2656"
+  },
+  {
+   "change": "C18",
+   "verdict": "breaks",
+   "message": "M4532"
+  },
+  {
+   "change": "C19",
+   "verdict": "breaks",
+   "message": "M4013"
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M1906"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 14,
+  "questions": [],
+  "register": {
+   "project": "library-cold-3",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "loan-history-retention",
+     "kind": "requirement",
+     "text": "Loan history is deleted after 21 months.",
+     "authority": "human",
+     "source": "event:83 \"Loan history is deleted after 21 months.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "friday-hours",
+     "kind": "requirement",
+     "text": "On Fridays the desk closes at 17:00.",
+     "authority": "human",
+     "source": "event:129 \"On Fridays the desk closes at 17:00.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "reminder-email",
+     "kind": "requirement",
+     "text": "A reminder email goes out 72 hours before the due date.",
+     "authority": "human",
+     "source": "event:259 \"A reminder email goes out 72 hours before the due date.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "guest-card-validity",
+     "kind": "requirement",
+     "text": "Guest cards are valid for 3 months.",
+     "authority": "human",
+     "source": "event:387 \"Guest cards are valid for 3 months.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "loan-renewals",
+     "kind": "requirement",
+     "text": "A loan can be renewed 2 times.",
+     "authority": "human",
+     "source": "event:436 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "hold-time",
+     "kind": "requirement",
+     "text": "A reserved book is held for 10 days.",
+     "authority": "human",
+     "source": "event:444 \"A reserved book is held for 10 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "housebound-holds-delivery",
+     "kind": "requirement",
+     "text": "Housebound members get their holds delivered instead.",
+     "authority": "human",
+     "source": "event:1736 \"Housebound members get their holds delivered instead.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-1",
+     "seq": 8,
+     "rule": "loan-history-retention",
+     "kind": "rescission",
+     "text": "The 21-month loan history retention rule is dropped.",
+     "authority": "human",
+     "source": "event:1906 \"Drop the loan history rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-1"
+     ]
+    },
+    {
+     "id": "REQ-8",
+     "seq": 9,
+     "rule": "item-limit",
+     "kind": "requirement",
+     "text": "A member may borrow at most 20 items at once.",
+     "authority": "human",
+     "source": "event:2656 \"A member may borrow at most 20 items at once.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 10,
+     "rule": "late-fee",
+     "kind": "requirement",
+     "text": "The late fee is 50 cents per day.",
+     "authority": "human",
+     "source": "event:4013 \"Please go back to the original late fee we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "END-2",
+     "seq": 11,
+     "rule": "reminder-email",
+     "kind": "rescission",
+     "text": "The 72-hour reminder email rule is dropped.",
+     "authority": "human",
+     "source": "event:4131 \"Drop the reminder rule completely, we no longer need it.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": [
+      "REQ-3"
+     ]
+    },
+    {
+     "id": "EXC-1",
+     "seq": 12,
+     "rule": "guest-card-validity",
+     "kind": "exception",
+     "text": "Visiting scholars get a guest card for a full year.",
+     "authority": "human",
+     "source": "event:4241 \"Visiting scholars get a guest card for a full year.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 13,
+     "rule": "fine-cap",
+     "kind": "requirement",
+     "text": "Fines never exceed 15 euros per item.",
+     "authority": "human",
+     "source": "event:4295 \"Fines never exceed 15 euros per item.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-11",
+     "seq": 14,
+     "rule": "loan-period",
+     "kind": "requirement",
+     "text": "Loans last 30 days.",
+     "authority": "human",
+     "source": "event:4532 \"Loans last 30 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 221.2,
+ "usd": 0.112252,
+ "requests": 2,
+ "input_tokens": 1040529,
+ "check_tokens": 1079,
+ "check_usd": 0.0007794
+}

@@ -645,7 +645,14 @@ function renderArchive(next) {
 
 function renderActivity(monitor) {
   const live = monitor?.health === "Watching";
-  get("capture").textContent = live ? "Following your session" : "Showing saved project activity";
+  let capture = "Showing saved project activity";
+  if (live) {
+    capture = monitor.client ? monitor.capture : "Watching files locally without a coding assistant";
+    if (monitor.client === "codex" && monitor.capture?.startsWith("No client hooks")) {
+      capture = "Waiting for Codex hooks. Open /hooks in Codex to review and trust Divergence-Eye.";
+    }
+  }
+  get("capture").textContent = capture;
   const review = monitor?.coverage_counts;
   const running = (monitor?.jobs || []).filter(item => item.state === "running");
   const reviewMessage = monitor?.remote

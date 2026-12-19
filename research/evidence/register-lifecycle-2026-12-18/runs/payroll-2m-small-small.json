@@ -1,0 +1,300 @@
+{
+ "family": "payroll",
+ "size": "2m",
+ "cell": "small-small",
+ "seconds": 1713.5,
+ "register": {
+  "project": "payroll",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "tool-allowance",
+    "kind": "requirement",
+    "text": "The tool allowance is 225 euros a year.",
+    "authority": "human",
+    "source": "event:153 \"The tool allowance is 225 euros a year.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "overtime-pay",
+    "kind": "requirement",
+    "text": "Overtime is paid at 190 percent.",
+    "authority": "human",
+    "source": "event:315 \"Overtime is paid at 190 percent.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "winter-bonus",
+    "kind": "requirement",
+    "text": "The winter bonus is 100 euros.",
+    "authority": "human",
+    "source": "event:463 \"The winter bonus is 100 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "paid-holiday",
+    "kind": "requirement",
+    "text": "Everyone gets 31 days of paid holiday.",
+    "authority": "human",
+    "source": "event:619 \"Everyone gets 31 days of paid holiday.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "advance-limit",
+    "kind": "requirement",
+    "text": "An advance is at most 10 percent of monthly pay.",
+    "authority": "human",
+    "source": "event:705 \"An advance is at most 10 percent of monthly pay.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "payslip-retention",
+    "kind": "requirement",
+    "text": "Payslips are kept for 6 years.",
+    "authority": "human",
+    "source": "event:722 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "travel-pay",
+    "kind": "requirement",
+    "text": "Travel is paid at 38 cents per kilometre.",
+    "authority": "human",
+    "source": "event:804 \"Travel is paid at 38 cents per kilometre.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "sick-note",
+    "kind": "requirement",
+    "text": "A sick note is needed after 3 days.",
+    "authority": "human",
+    "source": "event:868 \"A sick note is needed after 3 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "EXC-1",
+    "seq": 9,
+    "rule": "paid-holiday",
+    "kind": "exception",
+    "text": "Staff over fifty get extra days of paid holiday.",
+    "authority": "human",
+    "source": "event:2900 \"Staff over fifty get extra days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "END-1",
+    "seq": 10,
+    "rule": "travel-pay",
+    "kind": "rescission",
+    "text": "The travel pay rule is dropped, so travel is no longer paid at 38 cents per kilometre.",
+    "authority": "human",
+    "source": "event:3704 \"Drop the travel pay rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-7"
+    ]
+   },
+   {
+    "id": "DEC-1",
+    "seq": 11,
+    "rule": "winter-bonus",
+    "kind": "decision",
+    "text": "The winter bonus is 400 euros.",
+    "authority": "human",
+    "source": "event:4086 \"The winter bonus is 400 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-3"
+    ]
+   },
+   {
+    "id": "DEC-2",
+    "seq": 12,
+    "rule": "tool-allowance",
+    "kind": "decision",
+    "text": "The tool allowance is 375 euros a year.",
+    "authority": "human",
+    "source": "event:6117 \"The tool allowance is 375 euros a year.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "REQ-9",
+    "seq": 13,
+    "rule": "pay-day",
+    "kind": "requirement",
+    "text": "Wages are paid on day 27 of each month.",
+    "authority": "human",
+    "source": "event:6567 \"Wages are paid on day 27 of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-3",
+    "seq": 14,
+    "rule": "winter-bonus",
+    "kind": "decision",
+    "text": "The winter bonus is 100 euros.",
+    "authority": "human",
+    "source": "event:463 \"The winter bonus is 100 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "DEC-1"
+    ]
+   },
+   {
+    "id": "END-2",
+    "seq": 15,
+    "rule": "sick-note",
+    "kind": "rescission",
+    "text": "The sick note rule is dropped.",
+    "authority": "human",
+    "source": "event:8151 \"Drop the sick note rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-8"
+    ]
+   },
+   {
+    "id": "REQ-10",
+    "seq": 16,
+    "rule": "timesheet-deadline",
+    "kind": "requirement",
+    "text": "Timesheets are due by 11:00 on Fridays.",
+    "authority": "human",
+    "source": "event:8193 \"Timesheets are due by 11:00 on Fridays.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-11",
+    "seq": 17,
+    "rule": "sunday-work-pay",
+    "kind": "requirement",
+    "text": "Sunday work is paid at double.",
+    "authority": "human",
+    "source": "event:8225 \"Sunday work is paid at double.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-4",
+    "seq": 18,
+    "rule": "tool-allowance",
+    "kind": "decision",
+    "text": "The tool allowance is 225 euros a year.",
+    "authority": "human",
+    "source": "event:8633 \"Please go back to the original tool allowance we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "DEC-2"
+    ]
+   },
+   {
+    "id": "DEC-5",
+    "seq": 19,
+    "rule": "pay-day",
+    "kind": "decision",
+    "text": "Wages are paid on day 23 of each month.",
+    "authority": "human",
+    "source": "event:8813 \"Change of plan for the pay day: Wages are paid on day 23 of each month.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-9"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "calls": 6,
+  "queries": 16,
+  "found_tokens": 33123,
+  "unclear": 0,
+  "corrections": 6,
+  "questions": []
+ },
+ "outcome": {
+  "excepted-late": "right",
+  "changed-late": "right",
+  "new-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed": "outdated",
+  "withdrawn-late": "right",
+  "kept": "right",
+  "reverted-late": "right",
+  "agreed": "right"
+ },
+ "right": 9,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "usd": 0.112985
+}

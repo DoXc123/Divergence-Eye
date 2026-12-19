@@ -1,6 +1,6 @@
 # Does a register stay right longer when a big-context reader writes and updates it?
 
-18 December 2026. **Status: incomplete, not running now.** An [interim evaluation](../../../docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) scores the saved runs; its overall pass is open. Do not cite a final result until this README reports one.
+18 and 19 December 2026. **Status: finished. Every preset mark passes.** All 192 planned runs were attempted, 16 failed and count as zero. [Evaluation](../../../docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md)
 [Method and pass mark](../../../tools/register_lifecycle_trial.py)
 
 ## The first attempt is void
@@ -31,5 +31,17 @@ On 18 December the owner resumed `lifecycle2` with the same plan, size order and
 cost $23.84 across 882 calls. It kept 134 successful rows and retried all 58 errors: 17 failed creates, 34 updates
 blocked by those creates and 7 other failed updates. Rows were selected by error status alone. The first-pass files,
 log and retry list are preserved in `~/eye-live/lifecycle2-first-pass/`. The scoring rule counts failed updates as
-zero correct rules, so report both passes separately. The [interim evaluation](../../../docs/REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md)
-records 181 of 192 retry runs and $35.09 spent against the $60 cap.
+zero correct rules, so report both passes separately. The pass stopped at
+181 of 192 runs. The last 11 ran on 19 December with the same plan and code, which brought the cost to $36.34 of the $60 cap.
+One of them was refused with HTTP 429 and stays a failure.
+
+## Recount
+
+This folder holds the 192 saved runs, the frozen plan and the call ledger. The projects are synthetic. No model key is needed.
+
+```sh
+python3 -m tools.register_lifecycle_trial score --out research/evidence/register-lifecycle-2026-12-18   # preset marks
+python3 -m tools.lifecycle_matched                                                                      # matched projects and reverts
+```
+
+The preset scorer prints `"passed": true`.

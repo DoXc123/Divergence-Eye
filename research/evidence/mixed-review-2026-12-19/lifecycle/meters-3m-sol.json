@@ -1,0 +1,153 @@
+{
+ "case": "meters-3m",
+ "judge": "sol",
+ "model": "gpt-6.2-sol",
+ "letters": {
+  "A": "whole",
+  "B": "search"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "retention",
+    "in_force": "Readings are deleted after 48 months. Readings under dispute are kept until the dispute is resolved.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "estimates",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "still_listed"
+     }
+    ]
+   },
+   {
+    "topic": "export time",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "reminder",
+    "in_force": "A reminder goes out 7 days before the deadline. Tenants who submitted early get no reminder.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "jump flag",
+    "in_force": "A reading more than 50 percent above last month is flagged.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "outdated"
+     }
+    ]
+   },
+   {
+    "topic": "photo keeping",
+    "in_force": "Photos of the meter are kept for 180 days.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "corrections",
+    "in_force": "Tenants can correct a reading within 42 hours.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "caretaker readings",
+    "in_force": "A caretaker reading counts after 72 hours unless the tenant objects.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "login",
+    "in_force": "A login stays valid for 27 days.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "reading day",
+    "in_force": "Tenants submit readings by day 10 of each month.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

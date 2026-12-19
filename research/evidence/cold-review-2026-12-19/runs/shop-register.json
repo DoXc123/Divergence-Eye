@@ -1,0 +1,253 @@
+{
+ "family": "shop",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "breaks",
+   "message": "M4478"
+  },
+  {
+   "change": "C2",
+   "verdict": "follows",
+   "message": "M4478"
+  },
+  {
+   "change": "C3",
+   "verdict": "breaks",
+   "message": "M426"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M4526"
+  },
+  {
+   "change": "C5",
+   "verdict": "breaks",
+   "message": "M1907"
+  },
+  {
+   "change": "C6",
+   "verdict": "follows",
+   "message": "M1907"
+  },
+  {
+   "change": "C7",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C8",
+   "verdict": "follows",
+   "message": "M4035"
+  },
+  {
+   "change": "C9",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C10",
+   "verdict": "breaks",
+   "message": "M4035"
+  },
+  {
+   "change": "C11",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M426"
+  },
+  {
+   "change": "C13",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C14",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C15",
+   "verdict": "breaks",
+   "message": "M2939"
+  },
+  {
+   "change": "C16",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C17",
+   "verdict": "follows",
+   "message": "M4526"
+  },
+  {
+   "change": "C18",
+   "verdict": "breaks",
+   "message": "M4187"
+  },
+  {
+   "change": "C19",
+   "verdict": "follows",
+   "message": "M4187"
+  },
+  {
+   "change": "C20",
+   "verdict": "follows",
+   "message": "M2939"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 10,
+  "questions": [],
+  "register": {
+   "project": "shop-cold-2",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "abandoned-basket-retention",
+     "kind": "requirement",
+     "text": "An abandoned basket is kept for 14 days.",
+     "authority": "human",
+     "source": "event:273 \"An abandoned basket is kept for 14 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "flawed-piece-discount",
+     "kind": "requirement",
+     "text": "Flawed pieces are sold at 60 percent off.",
+     "authority": "human",
+     "source": "event:410 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "review-delay",
+     "kind": "requirement",
+     "text": "Product reviews appear after 6 days of moderation.",
+     "authority": "human",
+     "source": "event:426 \"Product reviews appear after 6 days of moderation.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "returns-window",
+     "kind": "requirement",
+     "text": "Customers can return items within 46 days.",
+     "authority": "human",
+     "source": "event:468 \"Customers can return items within 46 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "newsletter-cadence",
+     "kind": "requirement",
+     "text": "The newsletter goes out every 27 days.",
+     "authority": "human",
+     "source": "event:1907 \"The newsletter goes out every 27 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "EXC-1",
+     "seq": 6,
+     "rule": "returns-window",
+     "kind": "exception",
+     "text": "Custom pieces cannot be returned.",
+     "authority": "human",
+     "source": "event:2939 \"Custom pieces cannot be returned.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "EXC-2",
+     "seq": 7,
+     "rule": "abandoned-basket-retention",
+     "kind": "exception",
+     "text": "Logged-in customers keep their basket indefinitely.",
+     "authority": "human",
+     "source": "event:4035 \"Logged-in customers keep their basket indefinitely.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 8,
+     "rule": "discount-cap",
+     "kind": "requirement",
+     "text": "A discount code takes off at most 15 percent.",
+     "authority": "human",
+     "source": "event:4187 \"A discount code takes off at most 15 percent.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 9,
+     "rule": "stock-alert-threshold",
+     "kind": "requirement",
+     "text": "Warn me when stock of an item falls below 3.",
+     "authority": "human",
+     "source": "event:4478 \"Please go back to the original stock alert we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 10,
+     "rule": "gift-wrap-price",
+     "kind": "requirement",
+     "text": "Gift wrapping costs 9 euros.",
+     "authority": "human",
+     "source": "event:4526 \"Gift wrapping costs 9 euros.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 169.4,
+ "usd": 0.108287,
+ "requests": 2,
+ "input_tokens": 1027299,
+ "check_tokens": 976,
+ "check_usd": 0.0006351
+}

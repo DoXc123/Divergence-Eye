@@ -33,7 +33,7 @@ ASSETS = {
     "/process-board.css": ("process-board.css", "text/css"),
     "/process-board.js": ("process-board.js", "text/javascript"),
 }
-TERMINALS = (("xdg-terminal-exec", []), ("x-terminal-emulator", ["-e"]),
+TERMINALS: tuple[tuple[str, list[str]], ...] = (("xdg-terminal-exec", []), ("x-terminal-emulator", ["-e"]),
              ("gnome-terminal", ["--"]), ("konsole", ["-e"]), ("xfce4-terminal", ["-x"]),
              ("alacritty", ["-e"]), ("kitty", []), ("xterm", ["-e"]))
 LAUNCH_SECONDS = 15

@@ -1,0 +1,38 @@
+[
+  {
+    "client": "opencode v2.5.1",
+    "steer": false,
+    "events": [
+      "UserPromptSubmit",
+      "PreToolUse",
+      "PostToolUse"
+    ],
+    "found": true,
+    "offers": 0,
+    "request_saw_warning": [
+      false,
+      false,
+      false
+    ],
+    "passed": true
+  },
+  {
+    "client": "opencode v2.5.1",
+    "steer": true,
+    "events": [
+      "UserPromptSubmit",
+      "PreToolUse",
+      "PostToolUse",
+      "PreToolUse",
+      "PostToolUse"
+    ],
+    "found": true,
+    "offers": 1,
+    "request_saw_warning": [
+      false,
+      false,
+      true
+    ],
+    "passed": true
+  }
+]

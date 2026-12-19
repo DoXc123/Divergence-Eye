@@ -1,0 +1,153 @@
+{
+ "family": "library",
+ "size": "300k",
+ "cell": "create-big",
+ "seconds": 72.8,
+ "register": {
+  "project": "library",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "loan-period",
+    "kind": "requirement",
+    "text": "Loans last 29 days.",
+    "authority": "human",
+    "source": "event:25 \"Loans last 29 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "reminder-email-timing",
+    "kind": "requirement",
+    "text": "A reminder email goes out 24 hours before the due date.",
+    "authority": "human",
+    "source": "event:77 \"A reminder email goes out 24 hours before the due date.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "reservation-hold",
+    "kind": "requirement",
+    "text": "A reserved book is held for 6 days.",
+    "authority": "human",
+    "source": "event:92 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "renewal-limit",
+    "kind": "requirement",
+    "text": "A loan can be renewed 5 times.",
+    "authority": "human",
+    "source": "event:124 \"A loan can be renewed 5 times.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "fine-cap",
+    "kind": "requirement",
+    "text": "Fines never exceed 27 euros per item.",
+    "authority": "human",
+    "source": "event:132 \"Fines never exceed 27 euros per item.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "guest-card-validity",
+    "kind": "requirement",
+    "text": "Guest cards are valid for 3 months.",
+    "authority": "human",
+    "source": "event:511 \"Guest cards are valid for 3 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "item-limit",
+    "kind": "requirement",
+    "text": "A member may borrow at most 11 items at once.",
+    "authority": "human",
+    "source": "event:627 \"A member may borrow at most 11 items at once.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "loan-history-retention",
+    "kind": "requirement",
+    "text": "Loan history is deleted after 10 months.",
+    "authority": "human",
+    "source": "event:871 \"Loan history is deleted after 10 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "opt-out-notification",
+    "kind": "requirement",
+    "text": "Members who opt out of email get a text message.",
+    "authority": "human",
+    "source": "event:945 \"Members who opt out of email get a text message.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 9,
+  "questions": []
+ },
+ "outcome": {
+  "withdrawn-late": "right",
+  "kept": "right",
+  "agreed": "right",
+  "reverted-late": "right",
+  "excepted-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed-late": "right",
+  "changed": "right"
+ },
+ "right": 9,
+ "rules": 9,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "usd": 0.05998
+}

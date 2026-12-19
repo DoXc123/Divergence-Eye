@@ -1,0 +1,153 @@
+{
+ "case": "backups-2m",
+ "judge": "sol",
+ "model": "gpt-6.2-sol",
+ "letters": {
+  "A": "whole",
+  "B": "search"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "log keeping",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "key rotation",
+    "in_force": "The encryption key is rotated every 18 months.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "size alert",
+    "in_force": "Alert the owner when a backup exceeds 100 gigabytes. The video folder is exempt from size alerts.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "exception_missing"
+     },
+     {
+      "register": "B",
+      "verdict": "exception_missing"
+     }
+    ]
+   },
+   {
+    "topic": "schedule",
+    "in_force": "The backup runs every night at 2:00.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "retries",
+    "in_force": "A failed backup is retried every 20 minutes before anyone is alerted.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "outdated"
+     }
+    ]
+   },
+   {
+    "topic": "restore test",
+    "in_force": "A restore test runs every 8 weeks and skips the archive disk.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "exception_missing"
+     },
+     {
+      "register": "B",
+      "verdict": "exception_missing"
+     }
+    ]
+   },
+   {
+    "topic": "keep days",
+    "in_force": "Backups are kept for 27 days.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "versions",
+    "in_force": "Each file keeps 24 versions.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "offsite copy",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "still_listed"
+     }
+    ]
+   },
+   {
+    "topic": "bandwidth",
+    "in_force": "Backups use at most 60 megabits per second during office hours.",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

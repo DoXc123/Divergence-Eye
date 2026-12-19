@@ -1,0 +1,6 @@
+{
+ "family": "rides",
+ "arm": "search-ledger-merged",
+ "error": "ValueError: Savant HTTP 429",
+ "seconds": 6.3
+}

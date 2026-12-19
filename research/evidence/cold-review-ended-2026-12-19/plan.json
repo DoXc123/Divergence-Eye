@@ -1,0 +1,17 @@
+{
+ "model": "subq-savant-1.4",
+ "marks": "66a00cd9764da24932d47dc34233b3dcbe791d8aad0f3f5d2d49e6a24311fa00",
+ "seed": "cold-3",
+ "prompts": "ffa8dbeaad0eda1d11fa7b10c960d526aa7167347e632876d974e68ab737416e",
+ "cases": {
+  "library-cold-3": "9648846723869e6b1d3d20c31998ca7807fa352c9863982608b9baeed4184315",
+  "clinic-cold-3": "9177d096b4bfa54e1c2ad06bc99f63ef15b77c4ebfafd9740235fbfc39e581ed",
+  "shop-cold-3": "46f8b01936d1582bb5e21bfa6bf4f8446c15769c6e95a908f1ac830f2d526e77",
+  "rides-cold-3": "53be6fcc5378ed834822cdd71e96b33420604226f3d39908d25e893b47f1818e",
+  "meters-cold-3": "3050090c2af58d43dfcd00cf51696e60a3340e49272076f7aa81606394e3cd68",
+  "tickets-cold-3": "ec86b27cf0fa30696882c35f771de1d61855a29685d8e7f39291403677bfbf99",
+  "backups-cold-3": "4d1c074c3ea7b6e312dab84d499dcfecc66b048548cbb36d61c63247f5855000",
+  "payroll-cold-3": "e523de9d53f2a13af19adc14ffed3bef1eaac6d07f99ad9afb0943de7ced6192"
+ },
+ "at": "2026-12-19T02:22:16+0100"
+}

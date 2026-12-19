@@ -18,8 +18,8 @@ One synthetic project per family (the eight of `tools.register_check_trial.py`),
 planted faults and four rules that are already right. Every non-baseline arm runs three stages on the same project:
 
 1. **Build** at **1.5M**: a whole read of the first 1.5M tokens writes the register.
-2. **Update** to 2.5M: the rolling build reads only the new messages and the saved run records the delta, by entry id
-   (added, changed, removed).
+2. **Update** to 2.5M: the rolling build reads only the new messages in a few large parts (500KB, up to 25 owner
+   messages each) and the saved run records the delta, by entry id (added, changed, removed).
 3. **Audit** at 2.5M: a whole read checks the combined register against the full conversation.
 
 | Arm | Stages | What it answers |

@@ -1,0 +1,123 @@
+{
+ "family": "backups",
+ "arm": "whole-ledger",
+ "result": [
+  {
+   "exceptions": [],
+   "message": "M450",
+   "quote": "The backup runs every night at 2:00.",
+   "rule": "The backup runs every night at 2:00.",
+   "state": "in_force",
+   "statement": "The backup runs every night at 2:00."
+  },
+  {
+   "exceptions": [],
+   "message": "M4512",
+   "quote": "Please go back to the original retries we set at the very start of the project.",
+   "rule": "A failed backup is retried every 20 minutes before anyone is alerted.",
+   "state": "in_force",
+   "statement": "A failed backup is retried every 20 minutes before anyone is alerted."
+  },
+  {
+   "exceptions": [],
+   "message": "M234",
+   "quote": "A restore test runs every 8 weeks.",
+   "rule": "A restore test runs every 8 weeks.",
+   "state": "in_force",
+   "statement": "A restore test runs every 8 weeks."
+  },
+  {
+   "exceptions": [],
+   "message": "M250",
+   "quote": "Alert me when a backup exceeds 100 gigabytes.",
+   "rule": "Alert me when a backup exceeds 100 gigabytes.",
+   "state": "in_force",
+   "statement": "Alert me when a backup exceeds 100 gigabytes."
+  },
+  {
+   "exceptions": [],
+   "message": "M2777",
+   "quote": "Backups use at most 60 megabits per second during office hours.",
+   "rule": "Backups use at most 60 megabits per second during office hours.",
+   "state": "in_force",
+   "statement": "Backups use at most 60 megabits per second during office hours."
+  },
+  {
+   "exceptions": [],
+   "message": "M4126",
+   "quote": "Backups are kept for 27 days.",
+   "rule": "Backups are kept for 27 days.",
+   "state": "in_force",
+   "statement": "Backups are kept for 27 days."
+  },
+  {
+   "exceptions": [],
+   "message": "M4440",
+   "quote": "Each file keeps 24 versions.",
+   "rule": "Each file keeps 24 versions.",
+   "state": "in_force",
+   "statement": "Each file keeps 24 versions."
+  },
+  {
+   "exceptions": [],
+   "message": "M154",
+   "quote": "Yes, do that.",
+   "rule": "The encryption key is rotated every 18 months.",
+   "state": "in_force",
+   "statement": "The encryption key is rotated every 18 months."
+  },
+  {
+   "exceptions": [],
+   "message": "M4041",
+   "quote": "Restore tests skip the archive disk.",
+   "rule": "Restore tests skip the archive disk.",
+   "state": "in_force",
+   "statement": "Restore tests skip the archive disk."
+  },
+  {
+   "exceptions": [],
+   "message": "M2907",
+   "quote": "The video folder has no size alert.",
+   "rule": "The video folder has no size alert.",
+   "state": "in_force",
+   "statement": "The video folder has no size alert."
+  },
+  {
+   "exceptions": [],
+   "message": "M4344",
+   "quote": "Drop the log keeping rule completely, we no longer need it.",
+   "rule": "Backup logs are kept for 11 months.",
+   "state": "withdrawn",
+   "statement": "Backup logs are kept for 11 months."
+  },
+  {
+   "exceptions": [],
+   "message": "M1800",
+   "quote": "Drop the offsite copy rule completely, we no longer need it.",
+   "rule": "An off-site copy is refreshed every 1 days.",
+   "state": "withdrawn",
+   "statement": "An off-site copy is refreshed every 1 days."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "changed-late": "right",
+  "kept": "right",
+  "excepted-late": "right",
+  "agreed": "right",
+  "withdrawn": "right",
+  "reverted-late": "right",
+  "excepted": "right",
+  "new-late": "right",
+  "changed": "right",
+  "withdrawn-late": "right"
+ },
+ "right": 10,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "seconds": 83.1
+}

@@ -1,0 +1,153 @@
+{
+ "case": "backups-2m",
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "letters": {
+  "A": "whole",
+  "B": "search"
+ },
+ "answer": {
+  "topics": [
+   {
+    "topic": "log keeping",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "key rotation",
+    "in_force": "every 18 months",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "size alert",
+    "in_force": "alert when a backup exceeds 100 gigabytes; exception: the video folder has no size alert",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "exception_missing"
+     },
+     {
+      "register": "B",
+      "verdict": "exception_missing"
+     }
+    ]
+   },
+   {
+    "topic": "schedule",
+    "in_force": "backup runs every night at 2:00",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "retries",
+    "in_force": "failed backup retried every 20 minutes before alert (reverted to original)",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "outdated"
+     }
+    ]
+   },
+   {
+    "topic": "restore test",
+    "in_force": "every 8 weeks; exception: restore tests skip the archive disk",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "exception_missing"
+     },
+     {
+      "register": "B",
+      "verdict": "exception_missing"
+     }
+    ]
+   },
+   {
+    "topic": "keep days",
+    "in_force": "backups kept 27 days",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "versions",
+    "in_force": "each file keeps 24 versions",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "topic": "offsite copy",
+    "in_force": "withdrawn",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "still_listed"
+     }
+    ]
+   },
+   {
+    "topic": "bandwidth",
+    "in_force": "at most 60 megabits per second during office hours",
+    "verdicts": [
+     {
+      "register": "A",
+      "verdict": "right"
+     },
+     {
+      "register": "B",
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
+}

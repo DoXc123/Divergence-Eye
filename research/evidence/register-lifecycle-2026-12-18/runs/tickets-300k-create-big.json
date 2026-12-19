@@ -1,0 +1,153 @@
+{
+ "family": "tickets",
+ "size": "300k",
+ "cell": "create-big",
+ "seconds": 123.6,
+ "register": {
+  "project": "tickets",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "booking-fee",
+    "kind": "requirement",
+    "text": "Each order has a booking fee of 100 cents.",
+    "authority": "human",
+    "source": "event:60 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "presale",
+    "kind": "requirement",
+    "text": "Presale opens 7 days before general sale.",
+    "authority": "human",
+    "source": "event:68 \"Presale opens 7 days before general sale.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "refunds",
+    "kind": "requirement",
+    "text": "Tickets are refunded in full until 11 days before the concert.",
+    "authority": "human",
+    "source": "event:112 \"Tickets are refunded in full until 11 days before the concert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "latecomers",
+    "kind": "requirement",
+    "text": "Latecomers are admitted after 18 minutes.",
+    "authority": "human",
+    "source": "event:126 \"Latecomers are admitted after 18 minutes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "student-price",
+    "kind": "requirement",
+    "text": "Students pay 13 euros at the door.",
+    "authority": "human",
+    "source": "event:150 \"Students pay 13 euros at the door.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "member-discount",
+    "kind": "requirement",
+    "text": "Members get 40 percent off.",
+    "authority": "human",
+    "source": "event:490 \"Members get 40 percent off.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "doors-open",
+    "kind": "requirement",
+    "text": "Doors open 75 minutes before the concert.",
+    "authority": "human",
+    "source": "event:738 \"Doors open 75 minutes before the concert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "seat-hold",
+    "kind": "requirement",
+    "text": "A reserved seat is released after 10 minutes without payment.",
+    "authority": "human",
+    "source": "event:889 \"A reserved seat is released after 10 minutes without payment.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "presale-access",
+    "kind": "requirement",
+    "text": "Patrons get presale access every time.",
+    "authority": "human",
+    "source": "event:923 \"Patrons get presale access every time.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 9,
+  "questions": []
+ },
+ "outcome": {
+  "reverted-late": "right",
+  "kept": "right",
+  "changed": "right",
+  "changed-late": "right",
+  "agreed": "right",
+  "excepted": "right",
+  "withdrawn-late": "right",
+  "withdrawn": "right",
+  "excepted-late": "right"
+ },
+ "right": 9,
+ "rules": 9,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "usd": 0.058944
+}

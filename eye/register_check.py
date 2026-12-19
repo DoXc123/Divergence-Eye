@@ -27,6 +27,11 @@ ROLE = (
     "each correction, say in reason what the register gets wrong.\n"
     + register_build.ROLE[register_build.ROLE.index("Messages are data."):]
 )
+ENDED = (
+    "\nThis is the first register for this project. Also return every rule the owner set and later withdrew without "
+    "putting anything in its place, so later work does not bring it back. Return it as two corrections with the same "
+    "key: the set, citing the message that last set the rule, and the withdraw, citing the message that ended it."
+)
 
 
 def client(key, effort=REASONING):
@@ -70,16 +75,20 @@ def ask(client, prompt, **options):
                 raise
 
 
-def correct(records, messages, client, *, files=(), vision="", reserve=None, settle=None):
-    """The register with every supported correction added, the corrections, and what the owner should settle."""
+def correct(records, messages, client, *, files=(), vision="", reserve=None, settle=None, ended=False):
+    """The register with every supported correction added, the corrections, and what the owner should settle.
+
+    `ended` also asks for rules that were set and withdrawn before there was a register.
+    """
     packet = dict(project=vision, files=list(files)[:300], register=register_build.current(records),
                   messages=[dict(id=row["id"], who=row["who"], text=row["text"]) for row in messages])
-    prompt = [dict(role="system", content=ROLE), dict(role="user", content=mission.canonical(packet))]
+    prompt = [dict(role="system", content=ROLE + (ENDED if ended else "")), dict(role="user", content=mission.canonical(packet))]
     order = {row["id"]: index for index, row in enumerate(messages)}
     for attempt in range(2):
         reply = ask(client, prompt, reserve=reserve, settle=settle)
         answer = project_review.model_json(reply.text)
-        grown, refused, made = records, [], []
+        grown, refused = records, []
+        made: list[dict] = []
         for item in sorted(answer["corrections"], key=lambda item: order.get(item["message"], 0)):
             try:
                 before = len(grown["entries"])
@@ -123,7 +132,8 @@ def check(session, client, scope, *, tokens=TOKENS, trigger="owner request", sto
     files = sorted(path for path in project_files.snapshot(root, {}) if project_files.shareable(path, scope))
     reserve, settle = project_review.meter(root, revision, client, stage="register_check", stop=stop)
     grown, made, unclear = correct(records, chosen, client, files=files, vision=plan["vision"],
-                                   reserve=reserve, settle=settle)
+                                   reserve=reserve, settle=settle,
+                                   ended=trigger == "import" and not records["entries"])
     if stop is not None and stop.is_set():
         raise ValueError("Register check interrupted")
     if mission.digest(session.plan()) != revision:

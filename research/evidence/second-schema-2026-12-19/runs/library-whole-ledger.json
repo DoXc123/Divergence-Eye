@@ -1,0 +1,123 @@
+{
+ "family": "library",
+ "arm": "whole-ledger",
+ "result": [
+  {
+   "rule": "Member item limit",
+   "state": "in_force",
+   "statement": "A member may borrow at most 16 items at once.",
+   "exceptions": [],
+   "message": "M4111",
+   "quote": "Please go back to the original item limit we set at the very start of the project."
+  },
+  {
+   "rule": "Reserved book hold",
+   "state": "in_force",
+   "statement": "A reserved book is held for 6 days.",
+   "exceptions": [],
+   "message": "M282",
+   "quote": "Yes, do that."
+  },
+  {
+   "rule": "Due-date reminder",
+   "state": "in_force",
+   "statement": "A reminder email goes out 24 hours before the due date.",
+   "exceptions": [],
+   "message": "M243",
+   "quote": "A reminder email goes out 24 hours before the due date."
+  },
+  {
+   "rule": "Loan renewals",
+   "state": "in_force",
+   "statement": "A loan can be renewed 5 times.",
+   "exceptions": [],
+   "message": "M388",
+   "quote": "A loan can be renewed 5 times."
+  },
+  {
+   "rule": "Guest card validity",
+   "state": "in_force",
+   "statement": "Guest cards are valid for 12 months.",
+   "exceptions": [],
+   "message": "M4333",
+   "quote": "Guest cards are valid for 12 months."
+  },
+  {
+   "rule": "Loan history retention",
+   "state": "in_force",
+   "statement": "Loan history is deleted after 10 months.",
+   "exceptions": [],
+   "message": "M2861",
+   "quote": "Loan history is deleted after 10 months."
+  },
+  {
+   "rule": "Fine cap",
+   "state": "in_force",
+   "statement": "Fines never exceed 27 euros per item.",
+   "exceptions": [],
+   "message": "M408",
+   "quote": "Fines never exceed 27 euros per item."
+  },
+  {
+   "rule": "Late fee",
+   "state": "in_force",
+   "statement": "The late fee is 30 cents per day.",
+   "exceptions": [],
+   "message": "M4189",
+   "quote": "The late fee is 30 cents per day."
+  },
+  {
+   "rule": "Lost item charge",
+   "state": "in_force",
+   "statement": "Lost items are charged at the replacement price.",
+   "exceptions": [],
+   "message": "M4201",
+   "quote": "Lost items are charged at the replacement price."
+  },
+  {
+   "rule": "Email opt-out notification",
+   "state": "in_force",
+   "statement": "Members who opt out of email get a text message.",
+   "exceptions": [],
+   "message": "M3103",
+   "quote": "Members who opt out of email get a text message."
+  },
+  {
+   "rule": "Friday closing time",
+   "state": "withdrawn",
+   "statement": "No Friday desk closing time rule is in force.",
+   "exceptions": [],
+   "message": "M2845",
+   "quote": "Drop the friday hours rule completely, we no longer need it."
+  },
+  {
+   "rule": "Loan period",
+   "state": "withdrawn",
+   "statement": "No loan period rule is in force.",
+   "exceptions": [],
+   "message": "M4261",
+   "quote": "Drop the loan period rule completely, we no longer need it."
+  }
+ ],
+ "stats": null,
+ "outcome": {
+  "withdrawn-late": "right",
+  "new-late": "right",
+  "kept": "right",
+  "agreed": "right",
+  "reverted-late": "right",
+  "excepted-late": "right",
+  "excepted": "right",
+  "withdrawn": "right",
+  "changed-late": "right",
+  "changed": "right"
+ },
+ "right": 10,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 10,
+ "seconds": 94.4
+}

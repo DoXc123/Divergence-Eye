@@ -1,0 +1,202 @@
+{
+ "family": "rides",
+ "size": "300k",
+ "cell": "big-small",
+ "seconds": 333.3,
+ "register": {
+  "project": "rides",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "minors-ride-limit",
+    "kind": "requirement",
+    "text": "Drivers with fewer than 35 completed rides cannot take minors.",
+    "authority": "human",
+    "source": "event:69 \"Drivers with fewer than 35 completed rides cannot take minors.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "trip-data-retention",
+    "kind": "requirement",
+    "text": "Trip data is deleted after 210 days.",
+    "authority": "human",
+    "source": "event:75 \"Trip data is deleted after 210 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "night-ride-passengers",
+    "kind": "requirement",
+    "text": "Rides after 20:00 need two confirmed passengers.",
+    "authority": "human",
+    "source": "event:95 \"Rides after 20:00 need two confirmed passengers.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "price-per-km",
+    "kind": "requirement",
+    "text": "A ride costs at most 29 cents per kilometre.",
+    "authority": "human",
+    "source": "event:113 \"A ride costs at most 29 cents per kilometre.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "luggage-per-passenger",
+    "kind": "requirement",
+    "text": "Each passenger brings at most 3 bags.",
+    "authority": "human",
+    "source": "event:132 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "pickup-detour-limit",
+    "kind": "requirement",
+    "text": "A driver may detour at most 10 kilometres for a pickup.",
+    "authority": "human",
+    "source": "event:537 \"A driver may detour at most 10 kilometres for a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "pickup-wait",
+    "kind": "requirement",
+    "text": "Drivers wait at most 7 minutes at a pickup.",
+    "authority": "human",
+    "source": "event:549 \"Change of plan for the pickup wait: Drivers wait at most 7 minutes at a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "mountain-pass-pricing",
+    "kind": "requirement",
+    "text": "Mountain passes may be priced by the driver.",
+    "authority": "human",
+    "source": "event:947 \"Mountain passes may be priced by the driver.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "booking-cutoff",
+    "kind": "requirement",
+    "text": "Seats can be booked until 75 minutes before departure.",
+    "authority": "human",
+    "source": "event:977 \"Change of plan for the booking cutoff: Seats can be booked until 75 minutes before departure.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 10,
+    "rule": "pickup-detour-limit",
+    "kind": "decision",
+    "text": "A driver may detour at most 5 kilometres for a pickup.",
+    "authority": "human",
+    "source": "event:1257 \"Change of plan for the detour: A driver may detour at most 5 kilometres for a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-6"
+    ]
+   },
+   {
+    "id": "REQ-10",
+    "seq": 11,
+    "rule": "rides-alone-min-age",
+    "kind": "requirement",
+    "text": "Nobody under 16 rides alone.",
+    "authority": "human",
+    "source": "event:1339 \"Nobody under 16 rides alone.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "EXC-1",
+    "seq": 12,
+    "rule": "night-ride-passengers",
+    "kind": "exception",
+    "text": "Hospital shift workers are exempt at night.",
+    "authority": "human",
+    "source": "event:1394 \"Hospital shift workers are exempt at night.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 2,
+  "queries": 6,
+  "found_tokens": 10553,
+  "unclear": 1,
+  "corrections": 3,
+  "questions": [
+   {
+    "event": 1341,
+    "question": "You asked to go back to the original booking cutoff, but that value never appears in the shown conversation or register (REQ-9 currently says 75 minutes). What was the original booking cutoff, in minutes before departure?"
+   }
+  ]
+ },
+ "outcome": {
+  "excepted": "right",
+  "withdrawn": "right",
+  "new-late": "right",
+  "excepted-late": "right",
+  "reverted-late": "outdated",
+  "changed-late": "right",
+  "agreed": "right",
+  "withdrawn-late": "still listed",
+  "changed": "right",
+  "kept": "right"
+ },
+ "right": 8,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 11,
+ "usd": 0.0095
+}

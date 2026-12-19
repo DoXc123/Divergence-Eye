@@ -1,0 +1,24 @@
+{
+ "protocol": "second-schema-v1",
+ "model": "subq-savant-1.4",
+ "size": "1m",
+ "families": [
+  "library",
+  "clinic",
+  "shop",
+  "rides",
+  "meters",
+  "tickets",
+  "backups"
+ ],
+ "arms": [
+  "whole-ledger",
+  "search-ledger",
+  "search-live",
+  "search-history"
+ ],
+ "cap_usd": 3.0,
+ "marks": "c341ff200f8f98c6e3dab54d7e215d784ce7fd7f851f7e096654c92694643cc1",
+ "prompts": "cf8f423132d490a6287aaa37917e36d27110d8475074de49658e6898d0eb31e9",
+ "at": "2026-12-19T00:05:43+0100"
+}

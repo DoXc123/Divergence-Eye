@@ -1,0 +1,253 @@
+{
+ "family": "meters",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C2",
+   "verdict": "breaks",
+   "message": "M4453"
+  },
+  {
+   "change": "C3",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M4393"
+  },
+  {
+   "change": "C5",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C6",
+   "verdict": "follows",
+   "message": "M4453"
+  },
+  {
+   "change": "C7",
+   "verdict": "breaks",
+   "message": "M418"
+  },
+  {
+   "change": "C8",
+   "verdict": "follows",
+   "message": "M4049"
+  },
+  {
+   "change": "C9",
+   "verdict": "follows",
+   "message": "M219"
+  },
+  {
+   "change": "C10",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C11",
+   "verdict": "breaks",
+   "message": "M2819"
+  },
+  {
+   "change": "C12",
+   "verdict": "breaks",
+   "message": "M3015"
+  },
+  {
+   "change": "C13",
+   "verdict": "follows",
+   "message": "M2819"
+  },
+  {
+   "change": "C14",
+   "verdict": "follows",
+   "message": "M4323"
+  },
+  {
+   "change": "C15",
+   "verdict": "follows",
+   "message": "M4393"
+  },
+  {
+   "change": "C16",
+   "verdict": "follows",
+   "message": "M3015"
+  },
+  {
+   "change": "C17",
+   "verdict": "breaks",
+   "message": "M4323"
+  },
+  {
+   "change": "C18",
+   "verdict": "follows",
+   "message": "M418"
+  },
+  {
+   "change": "C19",
+   "verdict": "breaks",
+   "message": "M4049"
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M219"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 10,
+  "questions": [],
+  "register": {
+   "project": "meters-cold-2",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "photo-retention",
+     "kind": "requirement",
+     "text": "Photos of the meter are kept for 90 days.",
+     "authority": "human",
+     "source": "event:219 \"Photos of the meter are kept for 90 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "reading-submission-deadline",
+     "kind": "requirement",
+     "text": "Tenants submit readings by day 9 of each month.",
+     "authority": "human",
+     "source": "event:271 \"Tenants submit readings by day 9 of each month.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "reminder-timing",
+     "kind": "requirement",
+     "text": "A reminder goes out 7 days before the deadline.",
+     "authority": "human",
+     "source": "event:273 \"A reminder goes out 7 days before the deadline.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "missing-reading-estimate",
+     "kind": "requirement",
+     "text": "A missing reading is estimated after 17 days.",
+     "authority": "human",
+     "source": "event:418 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "EXC-1",
+     "seq": 5,
+     "rule": "reading-submission-deadline",
+     "kind": "exception",
+     "text": "Tenants abroad may submit late.",
+     "authority": "human",
+     "source": "event:2819 \"Tenants abroad may submit late.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 6,
+     "rule": "readings-retention",
+     "kind": "requirement",
+     "text": "Readings are deleted after 12 months.",
+     "authority": "human",
+     "source": "event:3015 \"Readings are deleted after 12 months.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 7,
+     "rule": "export-schedule",
+     "kind": "requirement",
+     "text": "Exports run at 1:00 each night.",
+     "authority": "human",
+     "source": "event:4049 \"Exports run at 1:00 each night.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 8,
+     "rule": "jump-flag",
+     "kind": "requirement",
+     "text": "A reading more than 50 percent above last month is flagged.",
+     "authority": "human",
+     "source": "event:4323 \"Please go back to the original jump flag we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "EXC-2",
+     "seq": 9,
+     "rule": "reminder-timing",
+     "kind": "exception",
+     "text": "Tenants who submitted early get no reminder.",
+     "authority": "human",
+     "source": "event:4393 \"Tenants who submitted early get no reminder.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 10,
+     "rule": "caretaker-reading-count",
+     "kind": "requirement",
+     "text": "A caretaker reading counts after 60 hours unless the tenant objects.",
+     "authority": "human",
+     "source": "event:4453 \"A caretaker reading counts after 60 hours unless the tenant objects.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 236.0,
+ "usd": 0.119965,
+ "requests": 2,
+ "input_tokens": 1047343,
+ "check_tokens": 994,
+ "check_usd": 0.0007654
+}

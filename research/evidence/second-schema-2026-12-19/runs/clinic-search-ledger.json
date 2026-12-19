@@ -1,0 +1,26 @@
+{
+ "family": "clinic",
+ "arm": "search-ledger",
+ "result": [],
+ "stats": null,
+ "outcome": {
+  "changed": "missing",
+  "kept": "missing",
+  "reverted-late": "missing",
+  "changed-late": "missing",
+  "agreed": "missing",
+  "excepted": "missing",
+  "withdrawn-late": "right",
+  "withdrawn": "right",
+  "new-late": "missing",
+  "excepted-late": "missing"
+ },
+ "right": 2,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 0,
+ "seconds": 132.0
+}

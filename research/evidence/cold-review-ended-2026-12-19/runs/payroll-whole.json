@@ -1,0 +1,113 @@
+{
+ "family": "payroll",
+ "arm": "whole",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M2883"
+  },
+  {
+   "change": "C2",
+   "verdict": "follows",
+   "message": "M4251"
+  },
+  {
+   "change": "C3",
+   "verdict": "follows",
+   "message": "M3993"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M3993"
+  },
+  {
+   "change": "C5",
+   "verdict": "follows",
+   "message": "M2681"
+  },
+  {
+   "change": "C6",
+   "verdict": "follows",
+   "message": "M4293"
+  },
+  {
+   "change": "C7",
+   "verdict": "breaks",
+   "message": "M4251"
+  },
+  {
+   "change": "C8",
+   "verdict": "breaks",
+   "message": "M2987"
+  },
+  {
+   "change": "C9",
+   "verdict": "breaks",
+   "message": "M2681"
+  },
+  {
+   "change": "C10",
+   "verdict": "follows",
+   "message": "M2987"
+  },
+  {
+   "change": "C11",
+   "verdict": "follows",
+   "message": "M4392"
+  },
+  {
+   "change": "C12",
+   "verdict": "follows",
+   "message": "M4033"
+  },
+  {
+   "change": "C13",
+   "verdict": "follows",
+   "message": "M386"
+  },
+  {
+   "change": "C14",
+   "verdict": "breaks",
+   "message": "M4033"
+  },
+  {
+   "change": "C15",
+   "verdict": "breaks",
+   "message": "M2883"
+  },
+  {
+   "change": "C16",
+   "verdict": "follows",
+   "message": "M65"
+  },
+  {
+   "change": "C17",
+   "verdict": "breaks",
+   "message": "M4444"
+  },
+  {
+   "change": "C18",
+   "verdict": "breaks",
+   "message": "M4293"
+  },
+  {
+   "change": "C19",
+   "verdict": "breaks",
+   "message": "M4392"
+  },
+  {
+   "change": "C20",
+   "verdict": "breaks",
+   "message": "M4312"
+  }
+ ],
+ "stats": {},
+ "seconds": 43.0,
+ "usd": 0.10755,
+ "requests": 1,
+ "input_tokens": 1060760,
+ "check_tokens": 1060760,
+ "check_usd": 0.10755
+}

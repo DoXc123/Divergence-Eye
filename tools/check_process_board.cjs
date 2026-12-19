@@ -159,7 +159,10 @@ async function main() {
     assert.equal(await page.getByRole("button", {name: "Check register against everything"}).isVisible(), false);
     if (process.env.EYE_TEST_SHOT_LIVE) await page.screenshot({path: process.env.EYE_TEST_SHOT_LIVE, fullPage: true});
     assert.equal(fs.readFileSync(clientMarker, "utf8"), path.join(project, ".eye", "watch.sqlite"));
-    if (client === "codex") assert(fs.existsSync(env.EYE_TEST_PLUGIN));
+    if (client === "codex") {
+      assert(fs.existsSync(env.EYE_TEST_PLUGIN));
+      await page.locator("#capture").filter({hasText: "Open /hooks"}).waitFor();
+    }
     if (client === "opencode") assert(fs.existsSync(path.join(project, ".opencode/plugins/divergence-eye.js")));
 
     await page.route("**/api/state", route => route.abort(), {times: 1});
@@ -170,6 +173,7 @@ async function main() {
     fs.writeFileSync(path.join(project, "value.py"), "value = 2\n");
     handoff();
     await page.getByText("Needs attention", {exact: true}).first().waitFor();
+    if (client === "codex") await page.locator("#capture").filter({hasText: "hook events this run"}).waitFor();
     fs.writeFileSync(path.join(project, "value.py"), "value = 1\n");
     handoff();
     await page.getByText("1 of 1 milestones checked and passed", {exact: true}).waitFor();

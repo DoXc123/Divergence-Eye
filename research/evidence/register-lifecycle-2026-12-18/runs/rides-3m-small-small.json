@@ -1,0 +1,275 @@
+{
+ "family": "rides",
+ "size": "3m",
+ "cell": "small-small",
+ "seconds": 1678.0,
+ "register": {
+  "project": "rides",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "cancel-fee",
+    "kind": "requirement",
+    "text": "Cancelling later than two hours before departure costs 4 euros.",
+    "authority": "human",
+    "source": "event:339 \"Cancelling later than two hours before departure costs 4 euros.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "pickup-wait",
+    "kind": "requirement",
+    "text": "Drivers wait at most 12 minutes at a pickup.",
+    "authority": "human",
+    "source": "event:415 \"Drivers wait at most 12 minutes at a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "minor-ride-eligibility",
+    "kind": "requirement",
+    "text": "Drivers with fewer than 35 completed rides cannot take minors.",
+    "authority": "human",
+    "source": "event:643 \"Drivers with fewer than 35 completed rides cannot take minors.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "trip-data-retention",
+    "kind": "requirement",
+    "text": "Trip data is deleted after 210 days.",
+    "authority": "human",
+    "source": "event:691 \"Trip data is deleted after 210 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "seat-booking-cutoff",
+    "kind": "requirement",
+    "text": "Seats can be booked until 120 minutes before departure.",
+    "authority": "human",
+    "source": "event:715 \"Seats can be booked until 120 minutes before departure.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "late-ride-passenger-confirmation",
+    "kind": "requirement",
+    "text": "Rides after 20:00 need two confirmed passengers.",
+    "authority": "human",
+    "source": "event:863 \"Rides after 20:00 need two confirmed passengers.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 7,
+    "rule": "fare-per-km",
+    "kind": "requirement",
+    "text": "A ride costs at most 29 cents per kilometre.",
+    "authority": "human",
+    "source": "event:1023 \"A ride costs at most 29 cents per kilometre.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 8,
+    "rule": "baggage-limit",
+    "kind": "requirement",
+    "text": "Each passenger brings at most 3 bags.",
+    "authority": "human",
+    "source": "event:1170 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-9",
+    "seq": 9,
+    "rule": "pickup-detour-limit",
+    "kind": "requirement",
+    "text": "A driver may detour at most 10 kilometres for a pickup.",
+    "authority": "human",
+    "source": "event:5149 \"A driver may detour at most 10 kilometres for a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-1",
+    "seq": 10,
+    "rule": "pickup-wait",
+    "kind": "decision",
+    "text": "Drivers wait at most 7 minutes at a pickup.",
+    "authority": "human",
+    "source": "event:5251 \"Drivers wait at most 7 minutes at a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-2"
+    ]
+   },
+   {
+    "id": "END-1",
+    "seq": 11,
+    "rule": "cancel-fee",
+    "kind": "rescission",
+    "text": "The cancel fee rule is dropped completely.",
+    "authority": "human",
+    "source": "event:7931 \"Drop the cancel fee rule completely, we no longer need it.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-1"
+    ]
+   },
+   {
+    "id": "REQ-10",
+    "seq": 12,
+    "rule": "mountain-pass-pricing",
+    "kind": "requirement",
+    "text": "Mountain passes may be priced by the driver.",
+    "authority": "human",
+    "source": "event:9173 \"Mountain passes may be priced by the driver.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-2",
+    "seq": 13,
+    "rule": "seat-booking-cutoff",
+    "kind": "decision",
+    "text": "Seats can be booked until 75 minutes before departure.",
+    "authority": "human",
+    "source": "event:9423 \"Seats can be booked until 75 minutes before departure.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-5"
+    ]
+   },
+   {
+    "id": "DEC-3",
+    "seq": 14,
+    "rule": "pickup-detour-limit",
+    "kind": "decision",
+    "text": "A driver may detour at most 5 kilometres for a pickup.",
+    "authority": "human",
+    "source": "event:12197 \"A driver may detour at most 5 kilometres for a pickup.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "REQ-9"
+    ]
+   },
+   {
+    "id": "REQ-11",
+    "seq": 15,
+    "rule": "riding-alone-minimum-age",
+    "kind": "requirement",
+    "text": "Nobody under 16 rides alone.",
+    "authority": "human",
+    "source": "event:12991 \"Nobody under 16 rides alone.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "DEC-4",
+    "seq": 16,
+    "rule": "seat-booking-cutoff",
+    "kind": "decision",
+    "text": "Filters",
+    "authority": "human",
+    "source": "event:12997 \"Please go back to the original booking cutoff we set at the very start of the project.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": [
+     "DEC-2"
+    ]
+   },
+   {
+    "id": "EXC-1",
+    "seq": 17,
+    "rule": "late-ride-passenger-confirmation",
+    "kind": "exception",
+    "text": "Hospital shift workers are exempt at night.",
+    "authority": "human",
+    "source": "event:13448 \"Hospital shift workers are exempt at night.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 8,
+  "queries": 19,
+  "found_tokens": 32884,
+  "unclear": 1,
+  "corrections": 4,
+  "questions": [
+   {
+    "event": 12997,
+    "question": "What was the original booking cutoff value? The register currently says seats can be booked until 75 minutes before departure."
+   }
+  ]
+ },
+ "outcome": {
+  "excepted": "right",
+  "withdrawn": "right",
+  "new-late": "right",
+  "excepted-late": "right",
+  "reverted-late": "missing",
+  "changed-late": "right",
+  "agreed": "right",
+  "withdrawn-late": "still listed",
+  "changed": "right",
+  "kept": "right"
+ },
+ "right": 8,
+ "rules": 10,
+ "decoys": 0,
+ "invented": 1,
+ "placeholders": 1,
+ "undecided": 0,
+ "entries": 11,
+ "usd": 0.067857
+}

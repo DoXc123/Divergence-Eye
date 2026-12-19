@@ -86,9 +86,9 @@ function send(settings, input) {
   })
 }
 
-function advisory(settings, session) {
+function advisory(settings, session, edit) {
   return new Promise((resolve) => {
-    const child = spawn(settings.python, ["-B", `${settings.repo}/plugins/opencode/advice.py`, `opencode/${session}`],
+    const child = spawn(settings.python, ["-B", `${settings.repo}/plugins/opencode/advice.py`, `opencode/${session}`, ...(edit ? [edit] : [])],
       { env: childEnvironment(settings) })
     let out = ""
     const timer = setTimeout(() => {
@@ -147,7 +147,7 @@ export default {
       if (!settings) return
       enqueue(settings, { hook_event_name: name, cwd: directory, ...fields })
     }
-    const steer = (session) => {
+    const steer = (session, edit) => {
       const settings = configured()
       if (!settings?.steer) return advising
       // One lookup waits at a time. It starts after the events it depends on are recorded.
@@ -156,7 +156,7 @@ export default {
       advising = advising.then(async () => {
         waiting.delete(session)
         await flush()
-        const text = await advisory(settings, session)
+        const text = await advisory(settings, session, edit)
         if (text) await ctx.session.prompt({ sessionID: session, text, delivery: "steer" }).catch(() => {})
       })
       return advising
@@ -170,7 +170,7 @@ export default {
         prompt_id: event.messageID,
       })
     })
-    await ctx.tool.hook("execute.before", (event) => {
+    await ctx.tool.hook("execute.before", async (event) => {
       last = event.messageID || last
       capture("PreToolUse", {
         session_id: event.sessionID,
@@ -178,6 +178,9 @@ export default {
         tool_use_id: event.id,
         tool_input: event.input,
       })
+      // A file poll can see the write before a batched pre-hook is recorded.
+      // Establish its start before OpenCode is allowed to change the file.
+      if (event.tool === "write" || event.tool === "edit") await flush()
     })
     await ctx.tool.hook("execute.after", (event) => {
       last = event.messageID || last
@@ -191,7 +194,7 @@ export default {
         error: failed ? String(event.result ?? event.status) : undefined,
         executed: true,
       })
-      if (!failed) steer(event.sessionID)
+      if (!failed) steer(event.sessionID, event.tool === "write" || event.tool === "edit" ? event.id : undefined)
     })
     const controller = new AbortController()
     void (async () => {

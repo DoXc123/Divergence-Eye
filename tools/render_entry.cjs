@@ -33,7 +33,7 @@ img {width:100%; display:block}
 article:first-child h1+p strong {color:#156861}
 article:first-child main>p:last-child {padding:9pt 12pt; background:#e9f5f2; border-left:3px solid #148378}
 article:nth-child(2) {font-size:11.5pt}
-article:nth-child(3) {font-size:11pt; line-height:1.39}
+article:nth-child(3) {font-size:11pt; line-height:1.34}
 table {border-collapse:collapse; width:100%; margin:12pt 0; font:10.5pt/1.4 'Ubuntu Sans',sans-serif;
  font-variant-numeric:tabular-nums}
 td,th {padding:7pt; border-bottom:1px solid #c9d6df}
@@ -53,7 +53,7 @@ tbody tr:last-child {background:#dff5ee}
     const pages = parts.map((part, i) => `<article><header><span>Divergence-Eye</span>
       <span>${sections[i]} &nbsp; / &nbsp; 0${i + 1}</span></header>
       <main>${render(part).replace('src="media/rolling-register.svg"', 'src="data:image/svg+xml;base64,' + diagram + '"')}</main>
-      <footer><span>Linked sources in docs/COMPETITION.md</span><span>18 Dec 2026</span></footer></article>`);
+      <footer><span>Linked sources in docs/COMPETITION.md</span><span>19 Dec 2026</span></footer></article>`);
     await page.setContent(`<html lang="en"><title>Divergence-Eye | DoXc</title><style>${css}</style><body>${pages.join("")}</body></html>`);
     await page.evaluate(async () => {
       await document.fonts.ready;

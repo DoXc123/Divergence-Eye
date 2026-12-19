@@ -87,7 +87,7 @@ main() {
     for client in claude codex opencode; do
         if command -v "$client" >/dev/null 2>&1; then found="$found $client"; fi
     done
-    [ -n "$found" ] || say "Next, install and sign in to Claude Code, Codex or OpenCode. Divergence-Eye supervises one of them."
+    [ -n "$found" ] || say "No coding assistant found. Use eye open for local file monitoring or eye demo for the offline tour."
     case ":$PATH:" in
         *":$bin:"*) ;;
         *)

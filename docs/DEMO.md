@@ -76,7 +76,7 @@ The snapshot includes counters, event numbers, temporary agent numbers, event ca
 
 ## Verify the presentation
 
-From the repository root with Python 3.12+ and Node.js, run the same offline checks as [CI](../.github/workflows/evidence.yml).
+From the repository root with Python 3.12+ and Node.js, run an offline subset of the checks in [CI](../.github/workflows/evidence.yml).
 
 ```sh
 python3 fixtures/make_fixtures.py --check
@@ -87,7 +87,7 @@ node --check viewer/archive.js && node --check viewer/mission.js && node --check
 EYE_SANDBOX=none python3 -m unittest discover -s tests
 ```
 
-Use the sandbox override only for trusted offline tests. The [coding sandbox](KNOWN-ISSUES.md) lacks network isolation. Tests need a temporary directory outside a repository. If the default temporary path has a `.git` or `CLAUDE.md` ancestor, set `TMPDIR` to an isolated directory for the test command.
+Use the sandbox override only for trusted offline tests. The [test sandbox](KNOWN-ISSUES.md) refuses internet sockets, but inherited sockets and other escapes remain (KI-001). Tests need a temporary directory outside a repository. If the default temporary path has a `.git` or `CLAUDE.md` ancestor, set `TMPDIR` to an isolated directory for the test command.
 
 | Optional action | Command |
 |---|---|

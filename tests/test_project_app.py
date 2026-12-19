@@ -674,9 +674,11 @@ class ProjectAppTest(unittest.TestCase):
         state_home = self.root.parent / "host-state"
         env = dict(os.environ, XDG_STATE_HOME=str(state_home),
                    PYTHONPATH=str(Path(__file__).resolve().parents[1]))
-        script = ("import sys, time\n"
+        # A shell makes its background jobs ignore Ctrl+C, and the child would inherit that from the test run.
+        script = ("import signal, sys, time\n"
                   "from pathlib import Path\n"
                   "from eye import project_app\n"
+                  "signal.signal(signal.SIGINT, signal.default_int_handler)\n"
                   "with project_app.local_supervisor(Path(sys.argv[1])):\n"
                   "    print('ready', flush=True)\n"
                   "    try:\n"
@@ -1119,6 +1121,29 @@ class ProjectAppTest(unittest.TestCase):
         self.assertIn("--big-check", project_app.open_start_argv(self.root, "opencode", dict(preferences, big_check=True)))
         self.assertNotIn("--big-check", project_app.open_start_argv(
             self.root, "opencode", dict(preferences, big_check=True, review_history=False)))
+
+    def test_local_open_skips_client_and_saved_remote_settings(self):
+        args = argparse.Namespace(project=self.root, client=None, no_client=False, goal=None, check=None,
+                                  interview=False, no_cockpit=True, no_browser=True)
+        prefs = dict(remote=True, share=["src/"], review_history=True, steer=True, big_check=True, live_review=True)
+        with patch.object(project_app, "active_workspace", return_value=None), \
+                patch.object(project_app, "has_plan", return_value=True), \
+                patch.object(project_watch, "read_json", return_value=prefs), \
+                patch.object(project_app.shutil, "which", return_value=None), \
+                patch.object(project_app, "start", return_value=0) as start, redirect_stdout(io.StringIO()):
+            for explicit in (False, True):
+                args.no_client = explicit
+                args.client = "codex" if explicit else None
+                self.assertEqual(project_app.open_project(args), 0)
+                parsed = start.call_args.args[0]
+                self.assertTrue(parsed.monitor_only)
+                self.assertIsNone(parsed.client)
+                self.assertFalse(any((parsed.remote_review, parsed.review_history, parsed.share,
+                                      parsed.steer, parsed.live_review, parsed.big_check)))
+            self.assertTrue(prefs["remote"])
+            args.interview = True
+            with self.assertRaisesRegex(ValueError, "planning service"):
+                project_app.open_project(args)
 
     def test_open_uses_only_installed_clients(self):
         with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "host-state")), \
@@ -1586,6 +1611,51 @@ class ProjectAppTest(unittest.TestCase):
             self.assertEqual(receipt["inputs"], ["main.js"])
             self.assertTrue(receipt["git_workspace"])
             self.assertFalse(project.check("export")[0])
+
+    def test_claude_shell_edit_between_polls_gets_same_turn_advice(self):
+        monitor = project_watch.Supervisor(self.root)
+        monitor.scan()
+        database = self.folder / "watch.sqlite"
+        payload = dict(cwd=str(self.root), session_id="shell")
+        claude_watch.capture(dict(payload, hook_event_name="UserPromptSubmit", prompt="Edit"), self.root, database)
+        payload.update(tool_name="Bash", tool_use_id="one",
+                       tool_input=dict(command="sed -i 's/^old$/new/' main.js && git diff && python3 check.py"))
+        claude_watch.capture(dict(payload, hook_event_name="PreToolUse"), self.root, database)
+        self.path.write_text("new\n")
+        monitor.scan()
+        self.assertFalse(monitor.latest["changes"][-1]["events"])
+        claude_watch.capture(dict(payload, hook_event_name="PostToolUse", tool_response=dict(interrupted=False)),
+                             self.root, database)
+        monitor.scan()
+        refs = monitor.latest["changes"][-1]["events"]
+        self.assertEqual(refs, [dict(id=3, session="shell", agent="parent")])
+        with mission.project(self.root) as project:
+            state = project.snapshot()
+        monitor.add_finding(dict(rule="C1", path="main.js", message="Check region", quote="new",
+                                 evidence="working tree", events=refs),
+                            {"main.js": project_files.identity(monitor.files["main.js"])}, state["plan_hash"])
+        monitor.publish(state, "Watching")
+        self.assertIn("main.js", project_advice.take(self.root, database, "shell"))
+        self.assertIsNone(project_advice.take(self.root, database, "shell"))
+
+    def test_shell_attribution_requires_literal_local_completed_edit(self):
+        data = dict(tool_name="Bash", cwd_relative="src", tool_response=dict(interrupted=False))
+        event = dict(source="claude-code", event="PostToolUse", data=data)
+        command = "sed -i 's/a/b/' main.js"
+        for cmd in ("false && " + command, command + " other", command + ".bak*", command + " > out",
+                    "sed -i 's/a/b/' ../../outside", "sed -i 's/a/b/' $file", "cat main.js"):
+            data["tool_input"] = dict(command=cmd)
+            self.assertEqual(project_watch.edited_paths(event, self.root), [], cmd)
+        data["tool_input"] = dict(command=command)
+        self.assertEqual(project_watch.edited_paths(event, self.root), ["src/main.js"])
+        diff = dict(changedFiles=[str(self.path), "../outside", "/outside", "second.js", "second.js", None])
+        data["tool_response"]["bashEditDiff"] = diff
+        self.assertEqual(project_watch.edited_paths(event, self.root), ["main.js", "second.js"])
+        diff["changedFiles"] = []
+        self.assertEqual(project_watch.edited_paths(event, self.root), [])
+        for response in ({}, dict(interrupted=True), dict(interrupted=False, exitCode=1)):
+            data["tool_response"] = response
+            self.assertEqual(project_watch.edited_paths(event, self.root), [])
 
     def test_codex_patch_attribution_links_each_changed_path_to_handoff(self):
         monitor = project_watch.Supervisor(self.root)

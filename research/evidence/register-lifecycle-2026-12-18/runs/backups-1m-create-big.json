@@ -1,0 +1,153 @@
+{
+ "family": "backups",
+ "size": "1m",
+ "cell": "create-big",
+ "seconds": 280.8,
+ "register": {
+  "project": "backups",
+  "entries": [
+   {
+    "id": "REQ-1",
+    "seq": 1,
+    "rule": "encryption-key-rotation",
+    "kind": "requirement",
+    "text": "The encryption key is rotated every 18 months.",
+    "authority": "human",
+    "source": "event:154 \"Yes, do that.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-2",
+    "seq": 2,
+    "rule": "restore-test-interval",
+    "kind": "requirement",
+    "text": "A restore test runs every 8 weeks.",
+    "authority": "human",
+    "source": "event:234 \"A restore test runs every 8 weeks.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-3",
+    "seq": 3,
+    "rule": "backup-size-alert",
+    "kind": "requirement",
+    "text": "An alert is raised when a backup exceeds 100 gigabytes.",
+    "authority": "human",
+    "source": "event:250 \"Alert me when a backup exceeds 100 gigabytes.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-4",
+    "seq": 4,
+    "rule": "backup-log-retention",
+    "kind": "requirement",
+    "text": "Backup logs are kept for 11 months.",
+    "authority": "human",
+    "source": "event:426 \"Backup logs are kept for 11 months.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-5",
+    "seq": 5,
+    "rule": "backup-schedule",
+    "kind": "requirement",
+    "text": "The backup runs every night at 2:00.",
+    "authority": "human",
+    "source": "event:450 \"The backup runs every night at 2:00.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-6",
+    "seq": 6,
+    "rule": "backup-bandwidth",
+    "kind": "requirement",
+    "text": "Backups use at most 60 megabits per second during office hours.",
+    "authority": "human",
+    "source": "event:2777 \"Backups use at most 60 megabits per second during office hours.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "EXC-1",
+    "seq": 7,
+    "rule": "backup-size-alert",
+    "kind": "exception",
+    "text": "The video folder has no size alert.",
+    "authority": "human",
+    "source": "event:2907 \"The video folder has no size alert.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-7",
+    "seq": 8,
+    "rule": "backup-retention",
+    "kind": "requirement",
+    "text": "Backups are kept for 46 days.",
+    "authority": "human",
+    "source": "event:2921 \"Backups are kept for 46 days.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   },
+   {
+    "id": "REQ-8",
+    "seq": 9,
+    "rule": "backup-retry-interval",
+    "kind": "requirement",
+    "text": "A failed backup is retried every 30 minutes before anyone is alerted.",
+    "authority": "human",
+    "source": "event:3283 \"A failed backup is retried every 30 minutes before anyone is alerted.\"",
+    "scope": [
+     "*"
+    ],
+    "supersedes": []
+   }
+  ]
+ },
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 9,
+  "questions": []
+ },
+ "outcome": {
+  "changed-late": "right",
+  "kept": "right",
+  "excepted-late": "right",
+  "agreed": "right",
+  "withdrawn": "right",
+  "reverted-late": "right",
+  "excepted": "right",
+  "changed": "right",
+  "withdrawn-late": "right"
+ },
+ "right": 9,
+ "rules": 9,
+ "decoys": 0,
+ "invented": 0,
+ "placeholders": 0,
+ "undecided": 0,
+ "entries": 9,
+ "usd": 0.705427
+}

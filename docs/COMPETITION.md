@@ -6,7 +6,7 @@ An owner asks for PDF export to work offline. Weeks later, the project switches 
 
 Finding contradictions and tracing where a project went off course are compelling uses for a large-context model like Savant. But a working project changes with every conversation. **When should a supervisor read millions of tokens again, and what should it remember between reads?**
 
-I built Divergence-Eye to explore that question. Savant can reason about a proposed edit using a compact register of decisions the owner approved. It can also return to the original conversation to find an omission, a later correction or an exception that changes which rule applies. I want a supervisor that can catch an agent following an outdated instruction while still letting the owner change direction.
+My answer so far: **use long reads to write and update a compact list of decisions, and short reads to apply it.** I built Divergence-Eye to work that way. Savant can reason about a proposed edit using a compact register of decisions the owner approved. It can also return to the original conversation to find an omission, a later correction or an exception that changes which rule applies. I want a supervisor that can catch an agent following an outdated instruction while still letting the owner change direction.
 
 ## How the register rolls forward
 
@@ -35,12 +35,15 @@ We gave Savant 1.4 the same 12 synthetic histories and asked it to match each pr
 
 The compact log used **about 1/720 of the input** for the same score. It already contained explicit decisions. These costs cover reviewer input, cache hits and output at [archived reference rates](../research/evidence/review-2026-12-14/README.md#cost-of-the-saved-reviewer-calls). They exclude register construction and maintenance. The nominal 200k selector actually supplied about 269k tokens per call, and one invalid reply counted as a failure. [Study design](../research/evidence/context-sweep-2026-12-16/README.md#twelve-fresh-matched-histories) · [Frozen cases](../research/evidence/context-sweep-2026-12-16/fresh-12/plan.json) · [Per-case scores](../research/evidence/context-sweep-2026-12-16/fresh-12/score.json)
 
+Savant was the reader in every row, so one model can do both jobs. The compact check took a median of 67 seconds and the whole read 163. We did not compare it with other models. In a [later test](../research/evidence/cold-review-ended-2026-12-19/README.md), three of eight short checks came back unusable, so they need a retry.
+
 ### Long context can help when the record is incomplete
 
-- **Tracing a decision.** Across two constructed cases with gaps above 2.1 million reference tokens, whole history and hybrid retrieval each caught both violations. Only whole history returned both complete citation chains. Hybrid approved both valid alternatives. Whole history ran out of output on one of them. [Judgments and source records](../research/evidence/compound-2026-12-16/README.md#where-the-judgments-differed)
+- **Finding unlisted rules.** On four histories of 2.4M to 3.1M tokens, whole history caught [19 of 20 planted violations and keyword search 10 of 20](../research/results/detection-1214.md#corrected-retrieval-comparison). Over 200K tokens apart, it was 12 of 13 against 5 of 13. On twelve shorter handoffs, hybrid search [tied it at 21 of 24](../research/evidence/handoff-2026-12-15/README.md#citation-comparison).
+- **Tracing a decision.** On two constructed cases with gaps above 2.1 million tokens, whole history and hybrid retrieval each caught both violations. Only whole history returned both complete citation chains. Only hybrid approved both valid alternatives. [Judgments and source records](../research/evidence/compound-2026-12-16/README.md#where-the-judgments-differed)
 - **Repairing a faulty register.** At 1M tokens, Savant fixed 40/40 planted faults and changed one of 32 correct rules. At 2M it fixed 35/40 counting a failed request as zero, **missing the overall pass mark**. The recent-only reader lacked most answers by construction. [Checks](../research/evidence/register-check-2026-12-18/README.md) · [Score](../research/evidence/register-check-2026-12-18/score.json)
-- **Keeping a register current.** The [interim lifecycle evaluation](REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md) put whole history ahead of windowed reading with search at every size, including 97.1% vs 82.9% at 1M, 93.3% vs 85.0% at 2M and 94.0% vs 84.0% at 3M. All marks pass on 181 of 192 runs; two missing runs could change 3M.
-- **Choosing when to reread.** In an [offline simulation](../research/evidence/drift-trigger-2026-12-18/README.md#held), adding a wording threshold of four halved median delay from 28 to 14 messages, but raised checks from 1,931 to 2,785. Check count is a cost proxy. The simulation assumes perfect updates and does not evaluate the triggers based on Savant findings or corrections.
+- **Updating the compact register.** From the same starting register, a whole-history update kept [295 of 310 decisions right, against 260](REGISTER-LIFECYCLE-EVALUATION-2026-12-18.md#when-only-the-update-differs) for a 200K window with search. It was never behind in 31 matched cases. Most of the lead came from “go back to the original” requests, and it cost four times as much.
+- **Choosing when to reread.** In an [offline simulation](../research/evidence/drift-trigger-2026-12-18/README.md#held) that assumes perfect updates, a wording threshold halved median delay from 28 to 14 messages but raised checks by 44%.
 
 ### Supervision must reach the agent in time
 

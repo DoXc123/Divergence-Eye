@@ -131,8 +131,8 @@ Run on 17 December with OpenCode 2.5.1 and scripted models unless noted.
 ## To build, in order
 
 1. **OpenCode supervision.** Recognise finished edits, stamp events in the hook, and find the remaining missed edit.
-   Pass mark: 20 of 20 scripted runs deliver the warning. The unmerged `cockpit-opencode-client` work changes the same
-   plugin, so reconcile the two first.
+   Pass mark: 20 of 20 scripted runs deliver the warning. The `cockpit-opencode-client` work is now merged into
+   `main`, so build on it.
 2. **Warnings that state their authority**, for Claude Code and OpenCode.
 3. **Reasoning level as a setting.** Done on 17 December. Reviews default to high, and `--review-reasoning` changes it.
 4. **Gateway**, with the limits tested against a fake provider.

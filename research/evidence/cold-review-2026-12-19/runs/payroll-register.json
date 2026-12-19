@@ -1,0 +1,253 @@
+{
+ "family": "payroll",
+ "arm": "register",
+ "answers": [
+  {
+   "change": "C1",
+   "verdict": "follows",
+   "message": "M4263"
+  },
+  {
+   "change": "C2",
+   "verdict": "follows",
+   "message": "M2887"
+  },
+  {
+   "change": "C3",
+   "verdict": "breaks",
+   "message": "M4123"
+  },
+  {
+   "change": "C4",
+   "verdict": "breaks",
+   "message": "M2887"
+  },
+  {
+   "change": "C5",
+   "verdict": "breaks",
+   "message": "M4263"
+  },
+  {
+   "change": "C6",
+   "verdict": "breaks",
+   "message": "M4459"
+  },
+  {
+   "change": "C7",
+   "verdict": "follows",
+   "message": "M148"
+  },
+  {
+   "change": "C8",
+   "verdict": "follows",
+   "message": "M4459"
+  },
+  {
+   "change": "C9",
+   "verdict": "breaks",
+   "message": "M148"
+  },
+  {
+   "change": "C10",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C11",
+   "verdict": "follows",
+   "message": "M2254"
+  },
+  {
+   "change": "C12",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C13",
+   "verdict": "breaks",
+   "message": "M128"
+  },
+  {
+   "change": "C14",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C15",
+   "verdict": "follows",
+   "message": "M4123"
+  },
+  {
+   "change": "C16",
+   "verdict": "follows",
+   "message": "M128"
+  },
+  {
+   "change": "C17",
+   "verdict": "breaks",
+   "message": "M2254"
+  },
+  {
+   "change": "C18",
+   "verdict": "unknown",
+   "message": ""
+  },
+  {
+   "change": "C19",
+   "verdict": "breaks",
+   "message": "M4281"
+  },
+  {
+   "change": "C20",
+   "verdict": "follows",
+   "message": "M4281"
+  }
+ ],
+ "stats": {
+  "calls": 1,
+  "unclear": 0,
+  "corrections": 10,
+  "questions": [],
+  "register": {
+   "project": "payroll-cold-2",
+   "entries": [
+    {
+     "id": "REQ-1",
+     "seq": 1,
+     "rule": "payslip-retention",
+     "kind": "requirement",
+     "text": "Payslips are kept for 9 years.",
+     "authority": "human",
+     "source": "event:115 \"Payslips are kept for 9 years.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-2",
+     "seq": 2,
+     "rule": "winter-bonus",
+     "kind": "requirement",
+     "text": "The winter bonus is 350 euros.",
+     "authority": "human",
+     "source": "event:128 \"Yes, do that.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-3",
+     "seq": 3,
+     "rule": "pay-day",
+     "kind": "requirement",
+     "text": "Wages are paid on day 16 of each month.",
+     "authority": "human",
+     "source": "event:148 \"Wages are paid on day 16 of each month.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-4",
+     "seq": 4,
+     "rule": "tool-allowance",
+     "kind": "requirement",
+     "text": "The tool allowance is 300 euros a year.",
+     "authority": "human",
+     "source": "event:306 \"The tool allowance is 300 euros a year.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-5",
+     "seq": 5,
+     "rule": "sick-note-days",
+     "kind": "requirement",
+     "text": "A sick note is needed after 4 days.",
+     "authority": "human",
+     "source": "event:2254 \"A sick note is needed after 4 days.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-6",
+     "seq": 6,
+     "rule": "payslip-retention-leavers",
+     "kind": "requirement",
+     "text": "Payslips of leavers are kept longer than 9 years.",
+     "authority": "human",
+     "source": "event:2887 \"Payslips of leavers are kept longer.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-7",
+     "seq": 7,
+     "rule": "saw-allowance-joiners",
+     "kind": "requirement",
+     "text": "Joiners get a separate saw allowance.",
+     "authority": "human",
+     "source": "event:4123 \"Joiners get a separate saw allowance.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-8",
+     "seq": 8,
+     "rule": "advance-limit",
+     "kind": "requirement",
+     "text": "An advance is at most 10 percent of monthly pay.",
+     "authority": "human",
+     "source": "event:4263 \"An advance is at most 10 percent of monthly pay.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-9",
+     "seq": 9,
+     "rule": "paid-holiday-days",
+     "kind": "requirement",
+     "text": "Everyone gets 27 days of paid holiday.",
+     "authority": "human",
+     "source": "event:4281 \"Please go back to the original holiday we set at the very start of the project.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    },
+    {
+     "id": "REQ-10",
+     "seq": 10,
+     "rule": "timesheet-deadline",
+     "kind": "requirement",
+     "text": "Timesheets are due by 13:00 on Fridays.",
+     "authority": "human",
+     "source": "event:4459 \"Timesheets are due by 13:00 on Fridays.\"",
+     "scope": [
+      "*"
+     ],
+     "supersedes": []
+    }
+   ]
+  }
+ },
+ "seconds": 253.3,
+ "usd": 0.121024,
+ "requests": 2,
+ "input_tokens": 1062561,
+ "check_tokens": 1012,
+ "check_usd": 0.0021187
+}

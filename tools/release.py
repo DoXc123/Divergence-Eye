@@ -9,7 +9,7 @@ ROOT = demo_data.ROOT
 DEST = ROOT / "dist/divergent-eye.zip"
 # No directory scans of application state, journals, untracked research or local viewer exports.
 TRACKED = (
-    "bin", "eye", "tests", "plugins", "examples", "fixtures", "viewer", "tools",
+    "research/evidence/native-client-2026-12-18/first-driver", "bin", "eye", "tests", "plugins", "examples", "fixtures", "viewer", "tools",
     "research/evidence/long-watch-2026-12-15/*", "research/evidence/handoff-2026-12-15/*",
     "research/evidence/*-2026-12-14/*", "research/results/*1214*",
     "research/evidence/context-pilot-2026-12-13/*",
@@ -22,9 +22,20 @@ TRACKED = (
     "research/evidence/register-build-2026-12-17",
     "research/evidence/register-check-2026-12-18", "research/evidence/register-lifecycle-2026-12-18",
     "research/evidence/drift-trigger-2026-12-18", "research/evidence/prose-drift-2-2026-12-17",
-    "research/evidence/timing-2026-12-17", "research/evidence/safety-2026-12-17",
+    "research/evidence/timing-2026-12-17", "research/evidence/safety-2026-12-17",    "research/evidence/import-2026-12-19", "research/evidence/second-schema-2026-12-19",
+    "research/evidence/mixed-review-2026-12-19", "research/evidence/cold-review-2026-12-19",
+    "research/evidence/cold-review-ended-2026-12-19",
+    "research/evidence/small-context-creation-2026-12-19",
 )
 DELIVERABLES = (
+    "pyproject.toml", "launcher.py", "docs/USER-EXERCISE.md", "tools/native_receipt.py", "tools/natural_study.py",
+    "tools/opencode_warning.py", "tools/check_wheel.py", "tools/__init__.py", "tests/test_natural_study.py",
+    "research/evidence/natural-history-2026-12-18/PLAN.md", "research/evidence/natural-history-2026-12-18/manifest.json",
+    "research/evidence/opencode-warning-2026-12-18/README.md",
+    *(f"research/evidence/opencode-warning-2026-12-18/pair-{n}.json" for n in range(1, 4)),
+    "research/evidence/native-client-2026-12-18/README.md",
+    *(f"research/evidence/native-client-2026-12-18/{client}{suffix}"
+      for client in ("claude-code", "codex", "opencode") for suffix in (".png", "-1.json", "-2.json", "-3.json")),
     "README.md", "install.sh", "AGENTS.md", "CLAUDE.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
     "docs/DEMO.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
     "docs/COMPETITION.md", "docs/media/rolling-register.svg", "docs/media/competition.pdf",

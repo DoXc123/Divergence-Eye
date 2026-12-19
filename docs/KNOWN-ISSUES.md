@@ -21,10 +21,12 @@ not exist yet from the shell, or change Eye's own records in `.eye`. Replacing a
 session also drops its lock. Without bubblewrap, shell writes are only reported. Where: `eye/project_lock.py`,
 [evidence](../research/evidence/safety-2026-12-17/README.md).
 
-## KI-008 · Shell writes have no author  (since 2026-12-17)
-`WRITES` lists only file-editing tools, and `edited_paths` adds Codex `apply_patch` and nothing else. A change made
-by a shell command shows in the monitor from the file scan, with no actor linked to it. Where:
-`eye/watch_evidence.py` (`WRITES`), `eye/project_watch.py` (`edited_paths`).
+## KI-008 · Shell edits without a reported path can still lack an author  (since 2026-12-17)
+The project monitor links Claude Code Bash changes using the completed tool's `bashEditDiff.changedFiles`.
+When that field is unavailable, Eye recognizes a leading `sed -i 's/old/new/' file` with a literal path,
+including one followed by `&&` checks. It only links paths where it observes a change. Other commands without
+file evidence and delayed hooks that miss the attribution window can still leave changes without same-turn advice.
+See `eye/watch_evidence.py` and `eye/project_watch.py`.
 
 ## KI-011 · Timely warnings fall off at 32 synchronized workers  (since 2026-12-17)
 In the audit's burst test, 39 of 64 opportunities were timely at 32 workers, against all of them at 16. One fast
@@ -32,9 +34,10 @@ review runs at a time and its decision expires after two seconds. This is a meas
 harness. Where: `eye/project_live.py` (`FAST_SECONDS`, `LiveReview`), `docs/audit-2026-12-17/capacity.jsonl`.
 
 ## KI-014 · A register can keep outdated or weakened wording  (since 2026-12-17)
-Drafted entries sometimes drop "only" from a restriction, and an exception can still name a value its rule no longer
-has. Read each entry before approving it. Where: `eye/register_build.py` (`add`).
+The draft checker rejects common placeholders, a dropped “only” from a deciding quote, and carried exceptions that repeat a removed numeric or backtick-delimited value. Paraphrases and unquoted values still need owner review. See `eye/register_build.py`.
 
-## KI-015 · OpenCode warnings have not been tested live  (since 2026-12-17)
-Finished OpenCode edits are now recognised and `--steer` switches its warnings on, both checked against recorded
-results. No live OpenCode session has received a warning yet. Where: `plugins/opencode/divergence-eye.js` (`steer`).
+## KI-015 · OpenCode agent response remains untested (narrowed 2026-12-18)
+[Real OpenCode sessions](../research/evidence/opencode-warning-2026-12-18/README.md) delivered the warning to a scripted model in 3/3 enabled sessions. A signed-in agent responding to one remains untested.
+
+## KI-016 · Savant can return part of a register (since 2026-12-19)
+After a long read ran out of output, a second attempt listed only 4 of 10 rules ([evidence](../research/evidence/cold-review-ended-2026-12-19/README.md)). `eye import` asks again only after an empty answer, so a short list reaches the owner unmarked. Look for missing rules before approving. See `eye/register_check.py` and `eye/project_import.py`.
