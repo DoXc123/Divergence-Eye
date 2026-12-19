@@ -21,7 +21,7 @@
     <section class="workspace" aria-labelledby="workspace-title">
       <div>
         <h1 id="workspace-title">Your project</h1>
-        <p id="project-path" class="muted">Choose a project folder to get started.</p>
+        <p id="project-path" class="muted">Choose the folder with your source files. Eye will look for a test command.</p>
       </div>
       <details id="workspace-picker" open>
         <summary>Choose project folder</summary>
@@ -45,37 +45,96 @@
     </section>
     <details id="device-pairing" class="panel" hidden>
       <summary>Pair a device <span class="muted" id="device-status"></span></summary>
-      <p>Use your SSH client to forward the same loopback port on your other device. Replace user@host with this computer’s SSH destination.</p>
-      <code id="device-tunnel"></code>
-      <p>On the other device, open <strong id="device-address"></strong> through that tunnel. Keep the desktop URL private.</p>
-      <p>Access lasts up to eight hours for this run. The device sees file names, findings, milestone status and repair results.</p>
-      <div class="inline">
-        <select id="device-mode" aria-label="Device access">
-          <option value="view">View only</option>
-          <option value="control">Allow repair requests, approved checks and stop</option>
-        </select>
-        <button type="button" id="device-issue">Create pairing code</button>
-        <button type="button" id="device-revoke" class="secondary" hidden>Revoke access</button>
+      <div class="device-steps">
+        <div>
+          <h2>1. Open a private connection</h2>
+          <p>Use a phone with SSH access to this computer. Keep the connection open while you follow the session. To practice here, open the device address in a private window and skip SSH.</p>
+          <details>
+            <summary>Phone SSH app settings</summary>
+            <p>Add a local forward to your saved SSH connection. Set both the listening and destination addresses to <strong>127.0.0.1</strong>. Use port <strong id="device-port"></strong> for both. Start forwarding.</p>
+          </details>
+          <details>
+            <summary>SSH command for a terminal</summary>
+            <p>Replace user@host with this computer’s SSH destination.</p>
+            <code id="device-tunnel"></code>
+            <button type="button" class="secondary" id="copy-tunnel">Copy SSH command</button>
+            <span id="copy-result" role="status"></span>
+          </details>
+          <p>Open <strong id="device-address"></strong> and look for “Connection ready”. If the page won’t open, check the tunnel and port. Keep the desktop URL private.</p>
+          <details id="device-qr">
+            <summary>Show QR for the device address</summary>
+            <canvas hidden aria-label="Private address only"></canvas>
+            <p class="muted">Generated here. Scanning opens the address without granting access.</p>
+          </details>
+        </div>
+        <div>
+          <h2>2. Pair with <span id="device-project"></span></h2>
+          <p>View only shares file names, findings, milestone status and repair results for this run, up to eight hours. Choose control only on a trusted device.</p>
+          <p>Once the phone says “Connection ready”, create a code here and enter it on the phone within two minutes. Or compare the same three words on both screens.</p>
+          <p id="device-pending" hidden>Start a session to enable pairing.</p>
+          <div class="inline" id="device-actions">
+            <select id="device-mode" aria-label="Device access">
+              <option value="view">View only</option>
+              <option value="control">Allow repair requests, approved checks and stop</option>
+            </select>
+            <button type="button" id="device-issue">Create pairing code</button>
+            <button type="button" id="device-invite" class="secondary">Compare phrases</button>
+          </div>
+          <output id="pair-code"></output>
+          <p id="pair-help"></p>
+          <strong id="device-phrase"></strong>
+          <div class="inline">
+            <button type="button" id="device-approve" hidden>Approve</button>
+            <button type="button" id="device-reject" class="secondary" hidden>Reject</button>
+            <button type="button" id="device-revoke" class="secondary" hidden>Revoke access</button>
+          </div>
+        </div>
       </div>
-      <output id="pair-code"></output>
     </details>
     <p id="message" class="message" role="status" hidden></p>
     <div id="board" class="layout" hidden>
+      <details class="guide panel" id="guide">
+        <summary>Quick guide</summary>
+        <div class="guide-steps">
+          <section>
+            <h2 id="guide-title">Start a workflow</h2>
+            <p id="workflow-help"></p>
+            <button type="button" class="guide-link" id="guide-workflow">Choose workflow</button>
+          </section>
+          <section>
+            <h2>Follow the work</h2>
+            <p>See which checks are on in <strong>What is live</strong>. Open <strong>Changes</strong> for file edits and <strong>Runs</strong> for check results.</p>
+            <p><strong>Project progress</strong> shows which milestones passed. Read <strong>Review notes</strong> before accepting work or requesting a repair.</p>
+            <div class="guide-links" id="guide-links" hidden>
+              <button type="button" class="guide-link" data-jump="changes-tab">Changes</button>
+              <button type="button" class="guide-link" data-jump="jobs-tab">Runs</button>
+              <button type="button" class="guide-link" data-jump="findings-tab">Review notes</button>
+            </div>
+          </section>
+          <section>
+            <h2>Connect your phone <small>Optional</small></h2>
+            <p id="phone-help">After starting a session, forward the cockpit port with your phone’s SSH app. Open the private device address, then pair with a one-time code.</p>
+            <button type="button" class="guide-link" id="guide-phone">Show phone setup</button>
+          </section>
+        </div>
+      </details>
       <aside class="panel setup" aria-labelledby="setup-title">
         <div class="panel-heading"><h2 id="setup-title">Supervision</h2></div>
         <form id="settings-form">
           <fieldset id="client-choice">
-            <label for="client">Coding assistant</label>
-            <select id="client"><option value="codex">Codex</option><option value="claude-code">Claude Code</option><option value="opencode">OpenCode</option></select>
+            <label for="client">Workflow</label>
+            <select id="client" aria-describedby="client-hint"><option value="codex">Codex</option><option value="claude-code">Claude Code</option><option value="opencode">OpenCode</option><option value="local">Watch files locally</option></select>
+            <p class="hint" id="client-hint"></p>
           </fieldset>
           <fieldset id="starter-settings" hidden>
             <label for="goal">What should the coding assistant do?</label>
-            <input id="goal" maxlength="500" placeholder="Describe the first task" autocomplete="off">
+            <input id="goal" maxlength="500" placeholder="For example, add CSV export to the report page" autocomplete="off">
             <label for="check">How should it check the work?</label>
             <input id="check" maxlength="1000" placeholder="For example, npm test" autocomplete="off" spellcheck="false">
-            <p class="hint">Starting saves this goal and approves the check command for this project.</p>
+            <p class="hint" id="check-hint">Starting saves this goal and approves the check command for this project.</p>
             <label class="toggle"><span>Use the planning interview instead</span><input id="use-interview" type="checkbox" role="switch"></label>
           </fieldset>
+          <label class="toggle" id="init-label" hidden><span>Initialize Git in this folder when I start</span><input id="init-git" type="checkbox"></label>
           <fieldset id="live-settings">
             <label class="toggle"><span>AI review with Savant</span><input id="remote" type="checkbox" role="switch" aria-describedby="share-explanation"></label>
             <div id="review-settings" hidden>
@@ -84,7 +143,7 @@
             </div>
             <label class="toggle"><span>Run checks when work is handed back</span><input id="auto-check" type="checkbox" role="switch"></label>
           </fieldset>
-          <div class="actions">
+          <div class="actions" id="session-actions">
             <button type="submit" id="primary" hidden>Save settings</button>
             <button id="review-now" type="button" class="secondary" hidden>Review recent work</button>
           </div>
@@ -98,6 +157,7 @@
               <input id="model" placeholder="Provider default" autocomplete="off" spellcheck="false">
             </fieldset>
             <fieldset id="advanced-live">
+              <fieldset id="ai-options">
               <label for="review-scope">Files Savant can review</label>
               <select id="review-scope"><option value="plan">Files listed in the plan</option><option value="custom">Choose specific files</option></select>
               <div id="custom-scope" hidden>
@@ -110,6 +170,7 @@
               <label class="toggle"><span>Check the register against the whole conversation</span><input id="big-check" type="checkbox" role="switch" aria-describedby="big-check-note"></label>
               <p id="big-check-note" class="hint">Now and then sends Savant a redacted copy of every recorded prompt and agent reply in this project, up to about 2M tokens, paid from the review budget. Corrections wait for your approval under Amendment proposals. Needs related conversations.</p>
               <label id="steer-label" class="toggle"><span>In-session alerts</span><input id="steer" type="checkbox" role="switch"></label>
+              </fieldset>
               <label class="toggle"><span>Save workflow measurements</span><input id="measure" type="checkbox" role="switch"></label>
               <label for="protect">Protect these files or folders</label>
               <textarea id="protect" rows="2" placeholder="config/&#10;schema.sql" spellcheck="false"></textarea>

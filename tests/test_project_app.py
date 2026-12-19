@@ -692,9 +692,11 @@ class ProjectAppTest(unittest.TestCase):
         state_home = self.root.parent / "host-state"
         env = dict(os.environ, XDG_STATE_HOME=str(state_home),
                    PYTHONPATH=str(Path(__file__).resolve().parents[1]))
-        script = ("import sys, time\n"
+        # A shell makes its background jobs ignore Ctrl+C, and the child would inherit that from the test run.
+        script = ("import signal, sys, time\n"
                   "from pathlib import Path\n"
                   "from eye import project_app\n"
+                  "signal.signal(signal.SIGINT, signal.default_int_handler)\n"
                   "with project_app.local_supervisor(Path(sys.argv[1])):\n"
                   "    print('ready', flush=True)\n"
                   "    try:\n"
@@ -1117,6 +1119,41 @@ class ProjectAppTest(unittest.TestCase):
             board.save_preferences(dict(client="claude-code"))
             self.assertEqual(board.snapshot()["preferences"]["client"], "claude-code")
 
+    def test_plain_open_goes_straight_to_the_board_without_starting_or_replacing_a_plan(self):
+        nested = self.root / "src"
+        nested.mkdir()
+        args = argparse.Namespace(project=nested, client=None, no_client=False, goal=None, check=None,
+                                  interview=False, no_cockpit=False, no_browser=False, cockpit_port=0)
+        with patch.object(project_board, "serving", return_value=nullcontext(None)) as serve, \
+                patch.object(project_app, "start") as start, patch("builtins.input", side_effect=AssertionError), \
+                patch.object(project_app.shutil, "which", return_value=None), redirect_stdout(io.StringIO()):
+            self.assertEqual(project_app.open_project(args), 0)
+        board = serve.call_args.args[0]
+        self.assertEqual(board.root, self.root)
+        self.assertTrue(board.inline and serve.call_args.kwargs["open"])
+        self.assertEqual(board.snapshot()["preferences"]["client"], "local")
+        self.assertEqual(board.plan()["revision"], mission.digest(self.plan))
+        start.assert_not_called()
+
+    def test_guided_local_launch_requires_git_consent_and_leaves_agent_preferences_alone(self):
+        root = self.root.parent / "plain"
+        root.mkdir()
+        (root / "main.py").touch()
+        with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "state")):
+            board = project_board.Board(root, None, None, inline=True)
+            saved = dict(client="codex", remote=True, review_history=True, share=["main.py"])
+            board.save_preferences(saved)
+            config = dict(client="local", planning_client="subq", starter=True, goal="Check the CLI", check="true")
+            with self.assertRaisesRegex(ValueError, "initialize Git"):
+                board.launch(config, manual=True)
+            self.assertFalse((root / ".git").exists())
+            command = shlex.split(board.launch(dict(config, init_git=True), manual=True))
+            self.assertEqual(command[command.index("--client") + 1], "local")
+            self.assertNotIn("--remote-review", command)
+            self.assertEqual(project_watch.read_json(project_settings.preferences_path(root)), saved)
+            with self.assertRaisesRegex(ValueError, "coding assistant"):
+                board.launch(dict(config, remote=True, share=["main.py"]), manual=True)
+
     def test_open_builds_start_command_from_cockpit_preferences(self):
         preferences = dict(client="opencode", planning_client="codex", measure=False, remote=True,
                            share=["src/"], review_history=True, auto_check=True, steer=True, protect=["config/"])
@@ -1137,6 +1174,29 @@ class ProjectAppTest(unittest.TestCase):
         self.assertIn("--big-check", project_app.open_start_argv(self.root, "opencode", dict(preferences, big_check=True)))
         self.assertNotIn("--big-check", project_app.open_start_argv(
             self.root, "opencode", dict(preferences, big_check=True, review_history=False)))
+
+    def test_local_open_skips_client_and_saved_remote_settings(self):
+        args = argparse.Namespace(project=self.root, client=None, no_client=False, goal=None, check=None,
+                                  interview=False, no_cockpit=True, no_browser=True)
+        prefs = dict(remote=True, share=["src/"], review_history=True, steer=True, big_check=True, live_review=True)
+        with patch.object(project_app, "active_workspace", return_value=None), \
+                patch.object(project_app, "has_plan", return_value=True), \
+                patch.object(project_watch, "read_json", return_value=prefs), \
+                patch.object(project_app.shutil, "which", return_value=None), \
+                patch.object(project_app, "start", return_value=0) as start, redirect_stdout(io.StringIO()):
+            for explicit in (False, True):
+                args.no_client = explicit
+                args.client = "codex" if explicit else None
+                self.assertEqual(project_app.open_project(args), 0)
+                parsed = start.call_args.args[0]
+                self.assertTrue(parsed.monitor_only)
+                self.assertIsNone(parsed.client)
+                self.assertFalse(any((parsed.remote_review, parsed.review_history, parsed.share,
+                                      parsed.steer, parsed.live_review, parsed.big_check)))
+            self.assertTrue(prefs["remote"])
+            args.interview = True
+            with self.assertRaisesRegex(ValueError, "planning service"):
+                project_app.open_project(args)
 
     def test_open_uses_only_installed_clients(self):
         with patch.dict(os.environ, XDG_STATE_HOME=str(self.root.parent / "host-state")), \

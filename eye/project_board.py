@@ -35,9 +35,10 @@ ASSETS = {
     "/device.js": ("device.js", "text/javascript"),
     "/device/notify.js": ("device-notify.js", "text/javascript"),
     "/process-board.css": ("process-board.css", "text/css"),
+    "/uqr.js": ("uqr.js", "text/javascript"),
     "/process-board.js": ("process-board.js", "text/javascript"),
 }
-TERMINALS = (("xdg-terminal-exec", []), ("x-terminal-emulator", ["-e"]),
+TERMINALS: tuple[tuple[str, list[str]], ...] = (("xdg-terminal-exec", []), ("x-terminal-emulator", ["-e"]),
              ("gnome-terminal", ["--"]), ("konsole", ["-e"]), ("xfce4-terminal", ["-x"]),
              ("alacritty", ["-e"]), ("kitty", []), ("xterm", ["-e"]))
 LAUNCH_SECONDS = 15
@@ -48,6 +49,7 @@ def arguments(commands):
     cockpit.add_argument("--project", type=Path, help="select a project on opening the board")
     cockpit.add_argument("--client", choices=project_app.CLIENTS, help="preselect a coding client")
     cockpit.add_argument("--terminal", help="terminal executable and arguments preceding the child command")
+    project_app.add_cockpit_port(cockpit)
     cockpit.add_argument("--no-open", action="store_true", help="print the browser URL")
 
 
@@ -84,7 +86,14 @@ def terminal_env(terminal):
 
 
 class TerminalLaunch:
-    def __init__(self, command, override, title=None):
+    def __init__(self, command, override, title=None, *, inline=False):
+        self.inline = inline
+        if inline:
+            # Keep the original terminal's stdin and job control. Reap the supervisor
+            # even if the browser stops polling or the session is closed via eye stop.
+            self.child = subprocess.Popen(command, cwd=mission.ROOT)
+            threading.Thread(target=self.child.wait, daemon=True).start()
+            return
         # Pass one script path through the terminal. Workspace paths and settings
         # can contain spaces, quotes or Windows Terminal command delimiters.
         self.directory = tempfile.TemporaryDirectory(prefix="divergence-eye-launch-", dir="/tmp")
@@ -116,6 +125,10 @@ class TerminalLaunch:
         self.deadline = time.monotonic() + LAUNCH_SECONDS
 
     def error(self, preparing):
+        if self.inline:
+            if self.child.poll() is not None:
+                return "The session ended before supervision started. Check the terminal where you ran eye open."
+            return None
         try:
             result = self.result.read_text(encoding="utf-8").strip()
         except FileNotFoundError:
@@ -224,7 +237,7 @@ def configuration(data, approved_files=()):
         data = dict(data, share=list(approved_files))
     config = project_settings.runtime(data)
     config["review_scope"] = mode
-    for key, choices in (("client", project_app.CLIENTS), ("planning_client", ("subq", "codex"))):
+    for key, choices in (("client", (*project_app.CLIENTS, "local")), ("planning_client", ("subq", "codex"))):
         value = data.get(key)
         if value not in choices:
             raise ValueError(f"Choose a supported {key.replace('_', ' ')}")
@@ -238,6 +251,8 @@ def configuration(data, approved_files=()):
         if type(value) is not bool:
             raise ValueError(f"Invalid {key} setting")
         config[key] = value
+    if config["client"] == "local" and (config["remote"] or config["auto_check"] or config["steer"]):
+        raise ValueError("Choose a coding assistant for AI review or handoff checks")
     if config["steer"] and not project_clients.supports(config["client"], "steer_flag"):
         raise ValueError("In-session alerts are unavailable for this coding client")
     if config["steer"] and not config["remote"]:
@@ -251,11 +266,12 @@ def configuration(data, approved_files=()):
 
 
 class Board:
-    def __init__(self, path, client, terminal):
+    def __init__(self, path, client, terminal, *, inline=False):
         self.root = None
         self.device = project_device.Device()
-        self.client = client or next((name for name, executable in reversed(project_app.CLIENTS.items())
-                                      if shutil.which(executable)), "codex")
+        self.inline = inline
+        self.installed = [name for name, executable in project_app.CLIENTS.items() if shutil.which(executable)]
+        self.client = self.installed[-1] if self.installed else "local"
         # An explicit --client preselects the client for this window. It stays in
         # front of saved preferences until the user saves a choice in the cockpit.
         self.client_override = client
@@ -281,8 +297,12 @@ class Board:
         if not isinstance(path, (str, Path)) or not str(path).strip() or not str(path).isprintable():
             raise ValueError("Enter a project folder")
         root = Path(path).expanduser().resolve()
+        if root in (Path.home().resolve(), Path(root.anchor)):
+            raise ValueError("Choose a project folder inside your home directory or another workspace")
         if root.exists() and not root.is_dir():
             raise ValueError("Choose a project folder")
+        if root.is_dir() and not project_files.creatable(root):
+            raise ValueError("This folder belongs to a larger Git project. Choose its top-level folder.")
         folder = root / ".eye"
         if folder.is_symlink() or folder.exists() and not folder.is_dir():
             raise ValueError("Use a local .eye folder without symlinks")
@@ -317,7 +337,7 @@ class Board:
                     plan = project.plan()
                     revision = mission.digest(plan)
                     view = register.from_plan(plan, plan_hash=revision)
-                    return dict(version=plan["version"], revision=revision,
+                    return dict(version=plan["version"], revision=revision, vision=plan["vision"],
                                 review_files=len(plan_scope(plan)), outcomes=plan.get("outcomes", []),
                                 register=register.summary(view),
                                 missing=plan_missing(self.root, plan),
@@ -472,24 +492,29 @@ class Board:
                            ("share", "protect", "remote", "auto_check", "review_history") if key in settings}}
             preferences["live_review"] = bool(monitor.get("live_review"))
             preferences["big_check"] = bool((monitor.get("register_check") or {}).get("enabled"))
-            if monitor.get("client"):
-                preferences["client"] = monitor["client"]
+            preferences["client"] = monitor.get("client") or "local"
         preferences.setdefault("client", self.client)
-        if self.client_override:
+        if self.client_override and not live:
             preferences["client"] = self.client_override
+        elif self.inline and not live and preferences["client"] not in self.installed:
+            preferences["client"] = self.client
         preferences.setdefault("planning_client", self.planning_client)
         if live or "measure" not in preferences:
-            preferences["measure"] = project_measure.enabled(self.root / ".eye")
+            folder = self.root / ".eye"
+            preferences["measure"] = (self.inline and not live and not (folder / "measurement.enabled").exists()
+                                      or project_measure.enabled(folder))
         if self.launching:
             self.launch_error = None if live else self.launching.error(active == self.root)
             if live or self.launch_error:
-                self.launching.directory.cleanup()
+                if not self.launching.inline:
+                    self.launching.directory.cleanup()
                 self.launching = None
         pending = project_watch.read_json(project_settings.allowance_path(self.root))
         plan = self.plan()
         can_set_up = not plan and project_files.creatable(self.root)
         return dict(project=str(self.root), active=str(active) if active else None,
-                    device=self.device.info(self.root, monitor),
+                    installed=self.installed, inline=self.inline, needs_git=can_set_up and not (self.root / ".git").exists(),
+                    device=self.device.info(self.root, monitor if live else None),
                     starting=self.launching is not None, launch_error=self.launch_error,
                     live=live, status=monitor, preferences=preferences, plan=plan, applied=self.last_settings,
                     capabilities=project_clients.table(), repairs=self.repairs(), proposals=self.proposals(),
@@ -501,7 +526,8 @@ class Board:
                     coverage=project_watch.coverage(monitor, plan) if live else [])
 
     def save_preferences(self, config):
-        project_watch.save_json(project_settings.preferences_path(self.root), config)
+        if config["client"] != "local":
+            project_watch.save_json(project_settings.preferences_path(self.root), config)
         self.client_override = None
 
     def launch(self, data, *, manual=False):
@@ -517,12 +543,17 @@ class Board:
         if revise and not plan:
             raise ValueError("Approve a plan before revising it")
         proposed = None
+        if not plan and self.inline and not (self.root / ".git").exists() and data.get("init_git") is not True:
+            raise ValueError("Confirm that Eye can initialize Git here or choose another folder")
         if not plan and data.get("starter") is True:
             self.root = project_files.workspace(self.root, init=True)
             proposed = project_app.starter_plan(self.root, data.get("goal"), data.get("check"))
             if allowance:
                 proposed = with_review_allowance(proposed, allowance)
         config = self.configuration(data, proposed)
+        local = config["client"] == "local"
+        if local and (revise or not (proposed or plan)):
+            raise ValueError("Enter a task and check or choose a coding assistant for the interview")
         pending = project_watch.read_json(project_settings.allowance_path(self.root))
         if pending and (not plan or plan["revision"] != pending["revision"]):
             raise ValueError("The plan changed since the queued approval. Approve an allowance for the current plan.")
@@ -533,7 +564,7 @@ class Board:
         if not manual:
             self.check_installation(config, plan or proposed)
         if self.root.is_dir() and any(self.root.iterdir()):
-            project_files.workspace(self.root)
+            project_files.workspace(self.root, init=data.get("init_git") is True and not plan)
         command = ["/usr/bin/env", f"DIVERGENCE_EYE_PYTHON={sys.executable}", "/bin/sh", str(mission.ROOT / "bin/eye"),
                    "start", "--project", str(self.root),
                    "--client", config["client"], "--planning-client", config["planning_client"],
@@ -566,12 +597,12 @@ class Board:
             command.append("--begin")
         elif plan is None and allowance:
             command.extend(("--review-budget-usd", str(data["allowance"])))
-        if pending and not revise:
+        if pending and not revise and not local:
             self.approve_allowance(pending["micros"], pending["revision"])
         self.save_preferences(config)
         if manual:
             return shlex.join(command)
-        self.launching = TerminalLaunch(command, self.terminal, terminal_title(self.root))
+        self.launching = TerminalLaunch(command, self.terminal, terminal_title(self.root), inline=self.inline)
 
     def stop(self, data=None):
         active = project_app.stop_supervisor(self.root)
@@ -631,6 +662,8 @@ class Board:
             raise ValueError(f"Windows could not identify one coding tab for {self.root.name}. Check the terminal tab titles.")
 
     def check_installation(self, config, plan):
+        if config["client"] == "local":
+            return
         if config["remote"]:
             project_review.model_key()
         elif plan is None and config["planning_client"] == "subq":
@@ -823,7 +856,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/device":
             if data.get("operation") == "revoke":
                 return board.device.revoke()
-            if data.get("operation") == "issue":
+            if data.get("operation") in ("approve", "reject"):
+                return board.device.decide(board, data)
+            if data.get("operation") in ("issue", "invite"):
                 return board.device.issue(board, data)
             raise ValueError("Unknown device action")
         actions = {"/api/launch": board.launch, "/api/stop": board.stop, "/api/settings": board.apply,
@@ -842,7 +877,7 @@ class Handler(BaseHTTPRequestHandler):
         actions[self.path](data)
 
 
-def cockpit_guard(root):
+def cockpit_guard(root, *, reopen=False):
     """Hold one cockpit per project, or print the URL of the one already running."""
     folder = project_settings.home() / "cockpit"
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -859,6 +894,8 @@ def cockpit_guard(root):
             existing = ""
         if existing:
             print(f"Divergence-Eye cockpit {existing} (already running)", flush=True)
+            if reopen and re.fullmatch(r"http://127\.0\.0\.1:[0-9]+/#[A-Za-z0-9_-]+", existing):
+                open_browser(existing)
             return None
         raise ValueError(f"A cockpit for {root} is already running. Close it before starting another.") from None
     handle.seek(0)
@@ -869,17 +906,17 @@ def cockpit_guard(root):
 
 
 @contextmanager
-def serving(board, *, open=True):
+def serving(board, *, open=True, port=0):
     """Serve the cockpit on a loopback port until the caller leaves the block."""
     guard = url_path = None
     if board.root:
-        guard = cockpit_guard(board.root)
+        guard = cockpit_guard(board.root, reopen=open)
         if guard is None:
             yield None
             return
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    thread = None
+    server = thread = None
     try:
+        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
         server.board = board
         token = secrets.token_urlsafe(32)
         server.token = token.encode()
@@ -897,7 +934,10 @@ def serving(board, *, open=True):
     finally:
         if thread:
             server.shutdown()
-        server.server_close()
+        if server:
+            server.server_close()
+            with board.lock:
+                board.device.revoke()
         if thread:
             thread.join(timeout=5)
         if url_path:
@@ -910,7 +950,7 @@ def run(args, parser):
     try:
         board = Board(args.project or project_app.active_workspace(), args.client,
                       shlex.split(args.terminal) if args.terminal else None)
-        with serving(board, open=not args.no_open) as url:
+        with serving(board, open=not args.no_open, port=args.cockpit_port) as url:
             if url is None:
                 return 0
             while True:

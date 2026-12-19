@@ -57,6 +57,10 @@ class InstallTest(unittest.TestCase):
         replay = subprocess.check_output([self.command, "demo", "start", "--no-open"], cwd="/", text=True)
         self.assertEqual(replay.strip(), (self.program / "viewer/start.html").resolve().as_uri())
         self.assertIn("export PATH=", first.stdout, "the folder is not on PATH yet, so it says how to add it")
+        setup = next(line for line in first.stdout.splitlines() if "export PATH=" in line)
+        found = subprocess.check_output(["sh", "-c", setup + " && command -v eye"], cwd=self.home,
+                                        env=dict(HOME=str(self.home), PATH=os.defpath), text=True)
+        self.assertEqual(found.strip(), str(self.command))
         helped = subprocess.run([str(self.command), "open", "--help"], cwd="/", capture_output=True, text=True)
         self.assertEqual(helped.returncode, 0, helped.stderr)
         (self.source / "NEW").write_text("2")

@@ -1,7 +1,7 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
-let token = "", timer, busy = false, previous, alerts = false;
+let token = "", claim = "", timer, busy = false, previous, alerts = false;
 let lastRender = "";
 
 function message(value) {
@@ -10,7 +10,11 @@ function message(value) {
 
 function end(text) {
   clearTimeout(timer);
-  token = "";
+  token = claim = "";
+  byId("pending").hidden = true;
+  byId("phrase").textContent = byId("code").value = "";
+  byId("connection").textContent = "";
+  delete byId("connection").dataset.ready;
   delete byId("feedback").dataset.offline;
   previous = null;
   lastRender = "";
@@ -27,8 +31,8 @@ function end(text) {
 
 async function request(action, data = {}) {
   const response = await fetch("/device/" + action, {
-    method:"POST", headers:{"Content-Type":"application/json", "X-Eye-Device": token},
-    cache:"no-store", credentials:"omit", body:JSON.stringify(data),
+    method:"POST", headers:{"Content-Type":"application/json", "X-Eye-Device": action === "claim" ? claim : token},
+    cache:"no-store", credentials:"omit", redirect:"error", body:JSON.stringify(data),
     signal: AbortSignal.timeout(action === "check" ? 120000 : 10000)
   });
   const result = await response.json();
@@ -62,14 +66,18 @@ function control(row, label, action, prompt, data) {
 function signalChange(state) {
   const now = new Map([
     ...state.findings.map(f => ["finding:" + f.id, f.evidence]),
-    ...state.repairs.map(r => ["repair:" + r.id, [r.state, r.verified, r.passed].join("/")]),
-    ...state.milestones.map((m, i) => ["check:" + i, m.status]),
+    ...state.repairs.map(r => ["repair:" + r.id, r.verified ? "verified" : r.passed === false ? "failed" : r.state]),
+    ...state.milestones.map(m => ["check:" + m.id, m.status]),
     ["health", state.health]
   ]);
-  if (previous && (previous.size !== now.size || [...now].some(([key, value]) => previous.get(key) !== value))) {
-    const text = "Findings, repairs or checks changed. Review the current session.";
-    byId("attention").textContent = text;
-    if (alerts) notify(text).catch(() => {
+  if (previous) {
+    const changed = [...now].filter(([key, value]) => previous.get(key) !== value);
+    if (previous.size !== now.size || changed.length) {
+      byId("attention").textContent = "Findings, repairs or checks changed. Review the current session.";
+    }
+    const attention = changed.some(([key, value]) => key.startsWith("finding:") || value === "failed"
+      || (key.startsWith("repair:") && value === "verified"));
+    if (alerts && attention) notify("Session needs attention").catch(() => {
       byId("alert-info").textContent = "System alerts unavailable. Updates still appear in this tab.";
     });
   }
@@ -80,7 +88,7 @@ function render(state) {
   const canAct = state.access.mode === "control" && state.health === "Watching";
   const confirmed = {confirmed:true, candidate:state.candidate, revision:state.revision};
   byId("pair").hidden = true;
-  byId("session").hidden = byId("leave").hidden = false;
+  byId("session").hidden = byId("leave").hidden = document.hidden;
   byId("name").textContent = state.project;
   byId("access").textContent = (state.access.mode === "control" ? "Controls enabled" : "View only")
     + " · " + Math.ceil(state.access.seconds / 60) + " min remaining";
@@ -126,12 +134,34 @@ async function perform(action, data) {
   if (busy) return;
   busy = true;
   clearTimeout(timer);
-  byId("connect").disabled = true;
+  byId("connect").disabled = byId("probe").disabled = byId("compare").disabled = true;
   if (action !== "state") byId("session").inert = true;
   byId("leave").disabled = true;
   try {
-    if (action === "pair") {
-      token = (await request(action, data)).token;
+    if (action === "probe") {
+      const {ready, invited} = await request("probe");
+      byId("connection").dataset.ready = String(ready);
+      byId("connection").textContent = ready
+        ? "Connection ready." + (invited ? " Choose Compare phrases below." : "")
+        : "Tunnel connected. Start or resume a healthy session on the desktop.";
+      return message("");
+    }
+    if (action === "compare") {
+      const result = await request(action);
+      claim = result.claim;
+      byId("phrase").textContent = result.phrase;
+      byId("pair").hidden = true;
+      byId("pending").hidden = false;
+      return message("");
+    }
+    if (action === "pair" || action === "claim") {
+      const result = await request(action, data);
+      if (result.pending) return message("");
+      token = result.token;
+      byId("pair").hidden = true;
+      claim = "";
+      byId("pending").hidden = true;
+      byId("phrase").textContent = "";
       byId("code").value = "";
       message("");
     } else if (action !== "state") {
@@ -146,33 +176,45 @@ async function perform(action, data) {
     delete byId("feedback").dataset.offline;
     render(state);
   } catch (error) {
-    if (token && error.status === 409 && action !== "state") return message(error.message);
+    if (token && error.status === 409 && ["check", "repair", "stop"].includes(action)) {
+      return message(error.message);
+    }
     if (action === "stop" && token) return end("Connection closed. Confirm session status on the development computer.");
-    if (!token && action !== "pair") return;
+    if (claim && error.status === 403) return end("Request rejected, expired or revoked. Start again on the desktop.");
+    if (!token && error.status === 403 && action !== "probe") {
+      if (action === "compare") return message("Choose Compare phrases on the desktop first. Revoke any earlier request.");
+      if (action === "pair") return message("Code incorrect, expired or already used. Check the connection or create a fresh code.");
+      return;
+    }
     if (token) {
       byId("feedback").dataset.offline = "1";
       byId("health").textContent = "Update unavailable · Last known state";
       message("Unable to confirm the update. Retrying status only.");
-    } else message("Could not pair. Check the tunnel and one-time code.");
+    } else if (claim) {
+      message("Connection lost. Restore the tunnel. Checking approval again…");
+    } else {
+      byId("connection").dataset.ready = "false";
+      byId("connection").textContent = error.status
+        ? "Cockpit reached. Check the running session on the desktop."
+        : "Cannot reach the cockpit. Check the SSH tunnel, port and desktop launcher.";
+      message(action === "probe" ? "" : "Pairing unconfirmed. Revoke any pending access before trying again.");
+    }
   } finally {
     busy = false;
     byId("session").inert = !!byId("feedback").dataset.offline;
-    byId("connect").disabled = byId("leave").disabled = false;
+    byId("connect").disabled = byId("probe").disabled = byId("compare").disabled = byId("leave").disabled = false;
+    if (claim) timer = setTimeout(() => perform("claim"), 1200);
     if (token) timer = setTimeout(() => perform("state"), 4000);
   }
 }
 
 async function notify(text) {
+  const session = token;
   const options = {body:text, tag:"eye-private"};
-  // Prefer tab notifications where available. Mobile browsers may require a worker.
   try {
-    new Notification("Divergence-Eye", options);
-    return;
-  } catch (error) {
-    if (!("serviceWorker" in navigator)) throw error;
     const worker = await navigator.serviceWorker.register("/device/notify.js");
-    if (!worker.active) await new Promise((resolve, reject) => {
-      const installing = worker.installing || worker.waiting;
+    if (worker.active?.state !== "activated") await new Promise((resolve, reject) => {
+      const installing = worker.installing || worker.waiting || worker.active;
       const timeout = setTimeout(reject, 5000);
       function ready() {
         if (worker.active?.state === "activated") {
@@ -183,23 +225,37 @@ async function notify(text) {
       installing?.addEventListener("statechange", ready);
       ready();
     });
-    return worker.showNotification("Divergence-Eye", options);
+    if (session === token && alerts) await worker.showNotification("Divergence-Eye", options);
+  } catch {
+    // Desktop browsers may support tab notifications without a service worker.
+    if (session === token && alerts) {
+      const notice = new Notification("Divergence-Eye", options);
+      notice.onclick = () => window.focus();
+    }
   }
 }
 
 byId("alerts").onclick = async () => {
+  const session = token;
+  const button = byId("alerts");
   if (alerts) {
     alerts = false;
-    byId("alerts").textContent = "Enable device alerts";
+    button.textContent = "Enable device alerts";
     return;
   }
+  button.disabled = true;
   try {
     if (await Notification.requestPermission() !== "granted") throw new Error();
-    await notify("Session alerts are on while this tab is connected.");
+    if (!session || session !== token) return;
     alerts = true;
-    byId("alerts").textContent = "Disable device alerts";
+    await notify("Session alerts are on while this tab is connected.");
+    if (session === token) button.textContent = "Disable device alerts";
   } catch {
+    if (session !== token) return;
+    alerts = false;
     byId("alert-info").textContent = "Notifications unavailable. Watch this tab for updates.";
+  } finally {
+    button.disabled = false;
   }
 };
 byId("pair").onsubmit = event => {
@@ -215,5 +271,15 @@ byId("stop").onclick = () => {
   }
 };
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && token) perform("state");
+  if (!token) return;
+  // A notification can outlive a pairing. Recheck access before revealing a background tab.
+  if (document.hidden) {
+    byId("session").hidden = byId("leave").hidden = true;
+  } else {
+    perform("state");
+  }
 });
+
+byId("probe").onclick = () => perform("probe");
+byId("compare").onclick = () => perform("compare");
+perform("probe");

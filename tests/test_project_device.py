@@ -1,5 +1,6 @@
 """Exercise the real loopback server and a disposable, offline supervisor."""
 from contextlib import redirect_stdout
+from argparse import ArgumentTypeError
 import http.client
 import io
 import json
@@ -43,15 +44,109 @@ class Companion(RepairFixture):
         finally:
             conn.close()
 
-    def owner_action(self, operation, mode="view"):
-        return self.post("/api/device", headers={"X-Eye-Token": self.owner}, project=str(self.root),
-                         operation=operation, mode=mode, run=self.run_id)
+    def owner_action(self, operation, mode="view", status=200, **extra):
+        return self.post("/api/device", status, headers={"X-Eye-Token": self.owner}, project=str(self.root),
+                         operation=operation, mode=mode, run=self.run_id, **extra)
 
     def pair(self, mode="view"):
         code = self.owner_action("issue", mode)["pair_code"]
         self.token = self.post("/device/pair", code=code)["token"]
         self.post("/device/pair", 403, code=code)
         return self.post("/device/state")
+
+    def test_explicit_port_is_loopback_only_and_does_not_fall_back(self):
+        for value in ("0", "80", "65536"):
+            with self.assertRaises(ArgumentTypeError):
+                project_app.cockpit_port(value)
+        board = project_board.Board(None, "codex", None)
+        with self.assertRaises(OSError), project_board.serving(board, open=False, port=self.port):
+            self.fail("An occupied port must fail")
+        with redirect_stdout(io.StringIO()), project_board.serving(board, open=False) as address:
+            origin = urlsplit(address)
+            self.assertEqual(origin.hostname, "127.0.0.1")
+        with redirect_stdout(io.StringIO()), project_board.serving(board, open=False, port=origin.port) as second:
+            self.assertEqual(urlsplit(second).netloc, origin.netloc)
+            self.assertNotEqual(urlsplit(second).fragment, origin.fragment)
+
+    def test_alert_pairing_id_is_never_an_access_token(self):
+        first = self.pair()["access"]["pairing"]
+        self.assertEqual(first, self.board.snapshot()["device"]["pairing"])
+        self.post("/device/state", 403, headers={"X-Eye-Device": first})
+        self.post("/device/disconnect")
+        self.assertNotIn("pairing", self.board.snapshot()["device"])
+        second = self.pair()["access"]["pairing"]
+        self.assertNotEqual(first, second)
+        self.board.device.deadline = 0
+        self.assertNotIn("pairing", self.board.snapshot()["device"])
+
+    def test_phrase_with_control_requires_the_same_live_run(self):
+        key = self.compare("control")
+        self.owner_action("approve", "control", invitation=key)
+        path = project_app.lock_path()
+        path.write_text(path.read_text().replace(self.run_id, "new"))
+        self.assertNotIn("pairing", self.board.snapshot()["device"])
+        self.post("/device/claim", 403)
+        self.assertEqual(self.board.device.state, "off")
+
+    def test_connection_probe_only_reports_availability(self):
+        self.assertEqual(self.post("/device/probe"), dict(ready=True, invited=False))
+        self.post("/device/probe", 403, headers={"Origin": "https://example.org"})
+        with patch.object(project_app, "active_workspace", return_value=None):
+            self.assertEqual(self.post("/device/probe"), dict(ready=False, invited=False))
+
+    def compare(self, mode="view"):
+        self.owner_action("invite", mode)
+        self.assertEqual(self.post("/device/probe"), dict(ready=True, invited=True))
+        request = self.post("/device/compare", mode="control")
+        self.assertEqual(set(request), {"phrase", "claim"})
+        self.token = request["claim"]
+        device = self.board.snapshot()["device"]
+        self.assertNotIn(self.token, json.dumps(device))
+        self.assertEqual(request["phrase"], device["phrase"])
+        self.assertEqual(len(request["phrase"].split()), 3)
+        return device["invitation"]
+
+    def test_phrase_requires_matching_desktop_decision_and_one_time_claim(self):
+        self.post("/device/compare", 403)
+        key = self.compare()
+        self.post("/device/compare", 403)
+        self.post("/device/pair", 403, code=self.board.device.phrase)
+        for action in ("state", "stop", "repair", "disconnect"):
+            self.post("/device/" + action, 403, confirmed=True)
+        self.post("/api/device", 403, operation="approve", invitation=key)
+        self.owner_action("approve", "control", 400, invitation=key)
+        self.assertEqual(self.post("/device/claim"), dict(pending=True))
+        self.owner_action("approve", invitation=key)
+        self.post("/device/state", 403)
+        token = self.post("/device/claim")["token"]
+        self.post("/device/claim", 403)
+        self.post("/device/state", 403)
+        self.token = token
+        self.assertEqual(self.post("/device/state")["access"]["mode"], "view")
+        self.post("/device/stop", 403, confirmed=True)
+        self.owner_action("invite", status=400)
+
+    def test_rejection_replacement_and_expiry(self):
+        key = self.compare()
+        self.owner_action("reject", invitation=key)
+        self.post("/device/claim", 403)
+        other = self.compare()
+        self.owner_action("approve", status=400, invitation=key)
+        self.owner_action("approve", invitation=other)
+        self.board.device.deadline = 0
+        self.post("/device/claim", 403)
+        self.compare()
+        for _ in range(project_device.ATTEMPTS):
+            self.post("/device/claim", 403, headers={"X-Eye-Device": "incorrect"})
+        self.post("/device/claim", 403)
+        self.assertEqual(self.board.device.state, "off")
+
+    def test_lock_run_changes_before_monitor_refresh(self):
+        self.pair("control")
+        path = project_app.lock_path()
+        path.write_text(path.read_text().replace(self.run_id, "new"))
+        self.post("/device/state", 403)
+        self.assertFalse(self.post("/device/probe")["ready"])
 
     def test_view_only_and_owner_revocation(self):
         self.post("/api/device", 403, operation="issue")

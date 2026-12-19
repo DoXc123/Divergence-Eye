@@ -13,6 +13,7 @@ const project = path.join(scratch, "new project");
 const stopFile = path.join(scratch, "stop");
 const clientMarker = path.join(scratch, "assistant");
 const python = process.env.EYE_TEST_PYTHON || "python3";
+const guided = process.env.EYE_TEST_OPEN === "1";
 const client = process.env.EYE_TEST_CLIENT || "claude-code";
 const env = {
   ...process.env,
@@ -104,9 +105,9 @@ async function main() {
   prepareProject();
   let browser, server;
   try {
-    server = spawn(python, ["-B", "-m", "eye", "cockpit",
-      "--client", client, "--terminal", path.join(scratch, "terminal"), "--no-open"],
-    {cwd: checkout, env, stdio: ["ignore", "pipe", "pipe"]});
+    const args = guided ? ["open", "--project", project, "--client", client, "--no-browser"]
+      : ["cockpit", "--client", client, "--terminal", path.join(scratch, "terminal"), "--no-open"];
+    server = spawn(python, ["-B", "-m", "eye", ...args], {cwd: checkout, env, stdio: ["ignore", "pipe", "pipe"]});
     server.stderr.on("data", data => process.stderr.write(data));
     const input = readline.createInterface({input: server.stdout});
     const url = await new Promise((resolve, reject) => {
@@ -120,16 +121,26 @@ async function main() {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(url);
-    await page.getByLabel("Project folder").fill(scratch);
-    await page.getByRole("button", {name: "Browse…"}).click();
-    await page.getByRole("button", {name: "new project", exact: true}).click();
-    await page.waitForFunction((path) => document.querySelector("#browse-path")?.textContent === path, project);
-    await page.getByRole("button", {name: "Use this folder"}).click();
-    assert.equal(await page.getByLabel("Project folder").inputValue(), project);
-    await page.getByRole("button", {name: "Open project"}).click();
-    const start = page.getByRole("button", {name: "Start supervised session"});
+    if (!guided) {
+      await page.getByLabel("Project folder").fill(scratch);
+      await page.getByRole("button", {name: "Browse…"}).click();
+      await page.getByRole("button", {name: "new project", exact: true}).click();
+      await page.waitForFunction((path) => document.querySelector("#browse-path")?.textContent === path, project);
+      await page.getByRole("button", {name: "Use this folder"}).click();
+      assert.equal(await page.getByLabel("Project folder").inputValue(), project);
+      await page.getByRole("button", {name: "Open project"}).click();
+    }
+    const start = page.locator("#start-session");
     await start.waitFor();
-    assert((await start.boundingBox()).y < 110, "Start button belongs in the top bar");
+    assert.equal(await page.inputValue("#client"), client);
+    if (guided) {
+      await page.waitForSelector("#guide[open]");
+      await page.check("#use-interview");
+      assert(await page.isVisible("#planning-client"));
+      assert(!await page.isVisible("#goal"));
+      await page.uncheck("#use-interview");
+      await page.getByText("Advanced settings", {exact: true}).click();
+    } else assert((await start.boundingBox()).y < 110, "Start button belongs in the top bar");
     await page.getByLabel("What should the coding assistant do?").fill("Preserve the expected value");
     await page.getByLabel("How should it check the work?").fill("python3 -m unittest discover -s tests");
     await page.getByLabel("Run checks when work is handed back").check();
@@ -159,7 +170,10 @@ async function main() {
     assert.equal(await page.getByRole("button", {name: "Check register against everything"}).isVisible(), false);
     if (process.env.EYE_TEST_SHOT_LIVE) await page.screenshot({path: process.env.EYE_TEST_SHOT_LIVE, fullPage: true});
     assert.equal(fs.readFileSync(clientMarker, "utf8"), path.join(project, ".eye", "watch.sqlite"));
-    if (client === "codex") assert(fs.existsSync(env.EYE_TEST_PLUGIN));
+    if (client === "codex") {
+      assert(fs.existsSync(env.EYE_TEST_PLUGIN));
+      await page.locator("#capture").filter({hasText: "Open /hooks"}).waitFor();
+    }
     if (client === "opencode") assert(fs.existsSync(path.join(project, ".opencode/plugins/divergence-eye.js")));
 
     await page.route("**/api/state", route => route.abort(), {times: 1});
@@ -170,6 +184,7 @@ async function main() {
     fs.writeFileSync(path.join(project, "value.py"), "value = 2\n");
     handoff();
     await page.getByText("Needs attention", {exact: true}).first().waitFor();
+    if (client === "codex") await page.locator("#capture").filter({hasText: "hook events this run"}).waitFor();
     fs.writeFileSync(path.join(project, "value.py"), "value = 1\n");
     handoff();
     await page.getByText("1 of 1 milestones checked and passed", {exact: true}).waitFor();

@@ -18,12 +18,20 @@
     <form class="panel" id="pair">
       <small>Private session</small>
       <h1>Pair this device</h1>
-      <p>Choose <b>Pair a device</b> in your desktop cockpit. Enter the one-time code while your SSH connection is active.</p>
+      <p role="status" id="connection">Checking the private connection…</p>
+      <button type="button" class="secondary" id="probe">Check connection</button>
+      <p>Open <b>Pair a device</b> on the desktop. Create a one-time code or choose <b>Compare phrases</b> there first.</p>
       <label for="code">12-digit code</label>
       <input id="code" autocomplete="one-time-code" inputmode="numeric" required maxlength="16" placeholder="0000 0000 0000">
       <button id="connect">Connect</button>
-      <p class="muted">Access stays in this tab. Reloading requires a new code. Disconnect to revoke access immediately.</p>
+      <button type="button" class="secondary" id="compare">Compare phrases</button>
+      <p class="muted">Access stays in this tab. After a reload, revoke access on the desktop and pair again.</p>
     </form>
+    <section class="panel" id="pending" hidden>
+      <small>Waiting for desktop approval</small>
+      <h1 id="phrase"></h1>
+      <p>Check all three words and the access level on your desktop. Approve only if both screens match. Otherwise choose Reject.</p>
+    </section>
     <div id="session" hidden>
       <small id="access"></small>
       <h1 id="name"></h1>

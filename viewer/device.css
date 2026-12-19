@@ -3,10 +3,12 @@ header { padding: 12px max(16px, calc((100% - 620px) / 2)) }
 main { max-width: 660px; margin-top: 26px; padding-inline: 16px }
 button, input { min-height: 44px; font-size: 16px }
 button { white-space: normal }
-#pair { padding: 24px; max-width: 470px; margin: auto }
+#pair, #pending { padding: 24px; max-width: 470px; margin: auto }
 #pair label { display: block; margin-top: 24px; font-weight: 600 }
 #code { margin: 6px 0 16px; font: 22px ui-monospace, monospace; letter-spacing: .06em }
-#connect { width: 100% }
+#connect, #compare { width: 100% }
+#connection { color: var(--notice) }
+#connection[data-ready="true"] { color: var(--accent) }
 small { color: var(--accent); font-weight: 600; font-size: 14px }
 p, h1, button { margin-top: 10px }
 header button { margin: 0 }

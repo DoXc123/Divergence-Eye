@@ -25,6 +25,7 @@ TRACKED = (
     "research/evidence/timing-2026-12-17", "research/evidence/safety-2026-12-17",
 )
 DELIVERABLES = (
+    "pyproject.toml", "launcher.py", "docs/REMOTE-PLAN.md",
     "README.md", "install.sh", "AGENTS.md", "CLAUDE.md", ".gitignore", ".github/workflows/evidence.yml", "bin/eye",
     "docs/DEMO.md", "docs/REMOTE.md", "docs/MISSION.md", "docs/PROJECT.md", "docs/ROADMAP.md", "docs/AUDIT-2.md",
     "docs/COMPETITION.md", "docs/media/rolling-register.svg", "docs/media/competition.pdf",

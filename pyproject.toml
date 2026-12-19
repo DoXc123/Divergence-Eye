@@ -1,3 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "divergence-eye"
+version = "0.1.0"
+description = "Supervise a Git project against owner-approved decisions and independent checks"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {file = "LICENSE"}
+
+[project.scripts]
+eye = "divergence_eye.launcher:main"
+
+# Keep the client plugins, replay inputs and viewer together under one private
+# package. Never include a generated viewer export, local journal or trial run.
+[tool.hatch.build]
+include = [
+    "/launcher.py", "/bin/eye", "/eye/*.py", "/eye/*/*.py", "/eye/schema.sql", "/eye/tasks/*.json",
+    "/eye/tasks/*/*.py", "/eye/tasks/t4/template/**",
+    "/tools/*.py", "/plugins/**/*.py", "/plugins/**/*.json", "/plugins/opencode/divergence-eye.js",
+    "/viewer/*.js", "/viewer/*.html", "/viewer/*.css", "/examples/mission/*.json",
+    "/research/evidence/*-2026-12-14/**", "/research/evidence/context-pilot-2026-12-13/results.json",
+    "/research/evidence/drift-2026-12-15/*.json", "/research/evidence/mission-2026-12-15/*.json",
+    "/research/evidence/long-watch-2026-12-15/*.json",
+]
+exclude = ["**/__pycache__", "**/.eye", "/viewer/data", "**/.env*"]
+
+[tool.hatch.build.targets.wheel.sources]
+"" = "divergence_eye"
+
 [tool.ruff]
 target-version = "py312"
 line-length = 120

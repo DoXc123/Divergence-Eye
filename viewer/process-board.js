@@ -54,9 +54,11 @@ async function api(path, body) {
 }
 
 function readForm() {
+  const local = get("client").value === "local";
   const lines = id => get(id).value.split("\n").map(line => line.trim()).filter(Boolean);
   return {
     project: state.project,
+    init_git: get("init-git").checked,
     starter: Boolean(state.can_set_up && !state.plan && !get("use-interview").checked),
     goal: get("goal").value.trim(),
     check: get("check").value.trim(),
@@ -64,16 +66,16 @@ function readForm() {
     planning_client: get("planning-client").value,
     model: get("model").value,
     measure: get("measure").checked,
-    auto_check: get("auto-check").checked,
-    remote: get("remote").checked,
-    review_history: get("remote").checked && get("review-history").checked,
-    live_review: get("remote").checked && get("review-history").checked && get("live-review").checked,
-    big_check: get("remote").checked && get("review-history").checked && get("big-check").checked,
-    steer: get("steer").checked && get("remote").checked && Boolean(state.capabilities?.[get("client").value]?.steer_flag),
+    auto_check: !local && get("auto-check").checked,
+    remote: !local && get("remote").checked,
+    review_history: !local && get("remote").checked && get("review-history").checked,
+    live_review: !local && get("remote").checked && get("review-history").checked && get("live-review").checked,
+    big_check: !local && get("remote").checked && get("review-history").checked && get("big-check").checked,
+    steer: !local && get("steer").checked && get("remote").checked && Boolean(state.capabilities?.[get("client").value]?.steer_flag),
     protect: lines("protect"),
     share: lines("share"),
     review_scope: get("review-scope").value,
-    allowance: get("allowance").value.trim(),
+    allowance: local ? "0" : get("allowance").value.trim(),
   };
 }
 
@@ -91,6 +93,68 @@ function fillForm(config) {
   get("review-scope").value = config.review_scope || (config.share?.length ? "custom" : "plan");
 }
 
+function jumpTo(element) {
+  element.focus({preventScroll: true});
+  element.scrollIntoView({block: "center"});
+}
+
+get("guide-workflow").onclick = () => {
+  jumpTo(get("client"));
+};
+for (const link of get("guide-links").querySelectorAll("button")) {
+  link.onclick = () => {
+    const target = get(link.dataset.jump);
+    selectTab(target);
+    jumpTo(target);
+  };
+}
+get("guide-phone").onclick = () => {
+  const panel = get("device-pairing");
+  panel.hidden = false;
+  panel.open = true;
+  panel.querySelector(".device-steps details").open = true;
+  jumpTo(panel.querySelector("summary"));
+};
+
+function renderGuide(local, starter, preparing) {
+  const fresh = !state.plan && !state.live;
+  const ready = state.live && state.status.health === "Watching";
+  get("board").classList.toggle("first-run", fresh);
+  const start = get("start-session");
+  const actions = state.inline && fresh ? get("session-actions") : document.querySelector(".session-controls");
+  if (start.parentElement !== actions) {
+    if (fresh && state.inline) actions.prepend(start);
+    else actions.insertBefore(start, get("stop-session"));
+  }
+  get("setup-title").textContent = fresh ? "Set up your first session" : "Supervision";
+  get("guide-title").textContent = state.live ? "Your session is running"
+    : state.plan ? "Resume your plan" : "Start a workflow";
+  const help = get("workflow-help");
+  if (state.live) {
+    help.textContent = local ? "Save an edit in your project to see it here. Keep the terminal running while you work."
+      : state.status.client === "codex" ? "Open /hooks in Codex to review and trust the Eye hooks. Follow the assignment prompt in the terminal."
+      : "Continue in your coding terminal. When the assistant finishes a turn, check Work handed back for the result.";
+  } else if (state.starting || preparing) {
+    help.textContent = "Keep the terminal open and complete any prompts there. This page updates automatically.";
+  } else if (state.plan) {
+    help.textContent = local ? "Start monitoring with the approved plan shown under Project progress."
+      : "Start with the approved plan under Project progress. Choose Revise plan to discuss changes before starting another assignment.";
+  } else if (local) {
+    help.textContent = "Set a goal and enter a test command you trust. Eye watches edits while you work. Local monitoring skips assistant handoffs and AI review.";
+  } else if (starter) {
+    help.textContent = "Give your assistant one task and a command that proves it works. Turn on handoff checks to run that command automatically after the assistant changes files.";
+  } else {
+    help.textContent = "Choose a planning service in Advanced settings. The terminal interview asks permission to share answers, then proposes milestones and checks for you to approve.";
+  }
+  get("guide-workflow").hidden = state.live || state.starting || preparing;
+  get("guide-links").hidden = !state.live;
+  const paired = state.device?.state === "paired";
+  get("guide-phone").textContent = paired ? "Manage device" : ready ? "Pair my phone" : "Show phone setup";
+  get("phone-help").textContent = paired
+    ? "Your device is paired. Keep its browser tab and SSH connection open. You can revoke access at any time."
+    : "Use an SSH app on your phone to forward the cockpit port. Once the session is live, open the device address or scan its QR code and pair with a one-time code.";
+}
+
 function renderControls() {
   const project = state?.project;
   const currentSession = Boolean(project && state.active === project);
@@ -104,7 +168,29 @@ function renderControls() {
   const legacy = state.live && !state.status.settings;
   const applying = state.live && state.applied && state.applied !== state.status.settings?.applied;
   const canSetUp = state.can_set_up && !state.plan && !currentSession;
+  const local = get("client").value === "local";
+  if (local) get("use-interview").checked = false;
+  const missing = !local && !state.installed?.includes(get("client").value);
   const starter = canSetUp && !get("use-interview").checked;
+  renderGuide(local, starter, preparing);
+  get("client-hint").textContent = missing ? "This assistant was not found. Choose an installed assistant or watch files locally." : local
+    ? (state.installed?.length ? "Monitor edits without launching an assistant." : "No assistant detected. You can monitor edits without a login.")
+    : state.inline ? "Your assistant will use the terminal where you ran eye open." : "Your assistant will open in a coding window.";
+  get("init-label").hidden = !state.needs_git;
+  get("init-git").required = Boolean(state.needs_git);
+  get("use-interview").closest("label").hidden = local;
+  get("goal").labels[0].textContent = local ? "What are you working on?" : "What should the coding assistant do?";
+  get("check").labels[0].textContent = local ? "Which command verifies your work?" : "How should it check the work?";
+  get("goal").hidden = get("goal").labels[0].hidden = !starter;
+  get("check").hidden = get("check").labels[0].hidden = !starter;
+  get("check-hint").hidden = !starter;
+  get("check-hint").textContent = (state.suggested_check ? "Check the suggested command. " : "") +
+    "Starting saves your goal and approves this command. Setup does not run it.";
+  get("live-settings").hidden = local;
+  get("launch-settings").hidden = local;
+  get("ai-options").hidden = local;
+  get("allowance").closest(".allowance").hidden = local;
+  get("show-session").hidden = !currentSession || local;
   get("starter-settings").hidden = !canSetUp;
   get("starter-settings").disabled = Boolean(working || state.starting);
   for (const id of ["goal", "check"]) {
@@ -112,7 +198,7 @@ function renderControls() {
     get(id).required = Boolean(starter);
   }
   get("open-workspace").disabled = Boolean(state.starting || working);
-  get("revise-plan").hidden = !(state.plan && !currentSession);
+  get("revise-plan").hidden = !(state.plan && !currentSession && !local);
   get("revise-plan").disabled = Boolean(working || state.starting || elsewhere || preparing);
   get("launch-settings").disabled = Boolean(state.live || preparing || state.starting || working);
   get("client-choice").disabled = get("launch-settings").disabled;
@@ -135,8 +221,9 @@ function renderControls() {
   get("live-review").disabled = state.live || !get("remote").checked || !get("review-history").checked;
   get("big-check").disabled = get("live-review").disabled;
   get("check-register").disabled = Boolean(working);
-  get("start-session").disabled = Boolean(working || elsewhere || state.starting);
-  get("start-session").textContent = state.starting ? "Opening coding window…" : "Start supervised session";
+  get("start-session").disabled = Boolean(working || elsewhere || state.starting || missing);
+  get("start-session").textContent = state.starting ? "Starting…" : local ? "Start local monitoring"
+    : state.inline && state.plan ? "Resume supervised session" : "Start supervised session";
   get("primary").hidden = !state.live;
   get("primary").disabled = Boolean(working || applying || elsewhere || preparing || state.starting);
   get("manual").hidden = state.live;
@@ -157,11 +244,14 @@ function renderControls() {
   else if (state.starting) hint.textContent = "Opening the terminal…";
   else if (legacy) hint.textContent = "Measurements apply now. Reopen this session from the cockpit for live review and check settings.";
   else if (applying) hint.textContent = "Waiting for the supervisor to apply settings.";
+  else if (local) hint.textContent = state.live ? "Watching file changes. Keep your terminal open." : "";
   else if (state.live) hint.textContent = state.status.remote
     ? "Savant is watching your existing session."
     : "Your session is active. Turn on AI review to have Savant check changes.";
-  else hint.textContent = starter ? "The coding assistant opens in your terminal with this approved assignment."
-    : "The interview and coding assistant open in your terminal.";
+  else hint.textContent = state.plan ? "Starting reuses the approved plan."
+    : starter ? "AI review is optional and requires a SubQ key and review budget."
+    : "Continue the interview in the terminal. Review the proposed plan before approving it.";
+  hint.hidden = !hint.textContent;
   const allowance = state.plan;
   const pending = state.pending_allowance;
   const unsettled = state.status?.unsettled || [];
@@ -246,8 +336,8 @@ function renderPlan(monitor, plan) {
     register.title = view.digest ? `Registry ${view.digest}` : "";
   }
   const vision = get("vision");
-  vision.hidden = !monitor?.vision;
-  vision.textContent = monitor?.vision || "";
+  vision.hidden = !plan?.vision && !monitor?.vision;
+  vision.textContent = plan?.vision || monitor?.vision || "";
   const items = monitor?.milestones || [];
   const key = JSON.stringify(items);
   if (key === lastMilestones) return;
@@ -439,6 +529,9 @@ function renderRepairs(next) {
   if (findings.some(item => item.id === previousFinding)) get("repair-finding").value = previousFinding;
   get("request-repair").disabled = !findings.length;
   const repairs = next.repairs || [];
+  panel.hidden = !findings.length && !repairs.length;
+  get("repair-finding").parentElement.hidden = !findings.length;
+  get("repair-id").parentElement.hidden = !repairs.length;
   const previous = get("repair-id").value;
   get("repair-id").replaceChildren(...repairs.map(item =>
     option(item.id, `${item.id} · ${item.state} · ${item.rule}`)));
@@ -547,6 +640,7 @@ function renderProposals(next) {
   panel.hidden = !next.project;
   if (!next.project) return;
   const rows = next.proposals || [];
+  panel.hidden = !rows.length;
   const previous = get("proposal-id").value;
   get("proposal-id").replaceChildren(...rows.map(item =>
     option(item.proposal, `${item.proposal.slice(0, 12)} · ${item.state} · ${item.entry}`)));
@@ -594,6 +688,7 @@ function renderFindingArchive(next) {
   panel.hidden = !next.project;
   if (!next.project) return;
   const findings = next.status?.findings || [];
+  panel.hidden = !findings.length && !next.finding_archive;
   const select = get("finding-history");
   const previous = select.value;
   select.replaceChildren(...findings.map(item =>
@@ -624,6 +719,7 @@ function renderArchive(next) {
   panel.hidden = !next.project;
   if (!next.project) return;
   const rows = next.archive || [];
+  panel.hidden = !rows.length;
   const select = get("archive-id");
   const previous = select.value;
   select.replaceChildren(...rows.map(item =>
@@ -645,7 +741,14 @@ function renderArchive(next) {
 
 function renderActivity(monitor) {
   const live = monitor?.health === "Watching";
-  get("capture").textContent = live ? "Following your session" : "Showing saved project activity";
+  let capture = "Showing saved project activity";
+  if (live) {
+    capture = monitor.client ? monitor.capture : "Watching files locally without a coding assistant";
+    if (monitor.client === "codex" && monitor.capture?.startsWith("No client hooks")) {
+      capture = "Waiting for Codex hooks. Open /hooks in Codex to review and trust Divergence-Eye.";
+    }
+  }
+  get("capture").textContent = capture;
   const review = monitor?.coverage_counts;
   const running = (monitor?.jobs || []).filter(item => item.state === "running");
   const reviewMessage = monitor?.remote
@@ -701,37 +804,95 @@ function renderDevice(next) {
   const panel = get("device-pairing");
   const info = next.device;
   const off = !info || info.state === "off";
-  panel.hidden = !next.live || !next.status?.run;
+  const ready = next.live && next.status?.run && next.status.health === "Watching";
   if (off && state?.device?.state !== "off") get("device-mode").value = "view";
   if (state?.project !== next.project || state?.status?.run !== next.status?.run) {
-    panel.open = false;
+    if (state?.project !== next.project || state?.live) panel.open = false;
     get("device-mode").value = "view";
     get("pair-code").textContent = "";
   }
-  get("device-address").textContent = location.origin + "/device";
-  get("device-tunnel").textContent =
-    `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:${location.port}:127.0.0.1:${location.port} user@host`;
-  get("device-issue").hidden = !off;
-  get("device-mode").hidden = !off;
-  get("device-revoke").hidden = off;
+  panel.hidden = !next.project || (!next.live && !panel.open);
+  get("device-actions").hidden = !ready;
+  get("device-pending").hidden = Boolean(ready);
+  get("device-project").textContent = next.project?.split("/").at(-1) || "this project";
+  const comparing = info?.state === "comparing";
+  for (const id of ["device-issue", "device-invite", "device-mode"]) get(id).hidden = !off;
+  get("device-approve").hidden = get("device-reject").hidden = !comparing;
+  get("device-revoke").hidden = off || comparing;
   const access = info?.mode === "control" ? "Control" : "View only";
-  get("device-status").textContent = off ? "" : info.state === "waiting"
-    ? `· ${access} · Code expires in ${info.seconds}s`
-    : `· ${access} · Paired for up to ${Math.ceil(info.seconds / 60)} more min`;
+  get("device-status").textContent = off ? "" : info.state === "paired"
+    ? `· ${access} · Paired for up to ${Math.ceil(info.seconds / 60)} more min`
+    : `· ${access} · Expires in ${info.seconds}s`;
+  get("device-phrase").textContent = info?.phrase || "";
+  get("device-approve").textContent = "Approve · " + access;
+  get("pair-help").textContent = ({
+    waiting: "Enter the code on the other device. Five incorrect guesses cancel it.",
+    invited: "Choose Compare phrases on the other device.",
+    comparing: "Check all three words on both screens. Reject any unexpected request or mismatch.",
+    approved: "Approved. Waiting for the device to connect…",
+    paired: "To pair again after a reload, revoke access first."
+  })[info?.state] || "";
   if (info?.state !== "waiting") get("pair-code").textContent = "";
   else if (next.pair_code) get("pair-code").textContent = next.pair_code.match(/.{4}/g).join(" ");
 }
 
-get("device-issue").onclick = () => {
+const deviceAddress = location.origin + "/device";
+get("device-address").textContent = deviceAddress;
+get("device-port").textContent = location.port;
+get("device-tunnel").textContent =
+  `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:${location.port}:127.0.0.1:${location.port} user@host`;
+get("copy-tunnel").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(get("device-tunnel").textContent);
+    get("copy-result").textContent = "Copied. Replace user@host before running.";
+  } catch {
+    get("copy-result").textContent = "Select the command above and copy it manually.";
+  }
+};
+get("device-qr").ontoggle = async event => {
+  const panel = event.target;
+  const canvas = panel.querySelector("canvas");
+  if (!panel.open || !canvas.hidden) return;
+  try {
+    const {encode} = await import("/uqr.js");
+    const {size, data} = encode(deviceAddress, {border:4, ecc:"M"});
+    canvas.width = canvas.height = size * 6;
+    const context = canvas.getContext("2d");
+    data.forEach((row, y) => row.forEach((cell, x) => {
+      context.fillStyle = cell ? "black" : "white";
+      context.fillRect(x * 6, y * 6, 6, 6);
+    }));
+    canvas.hidden = false;
+  } catch {
+    panel.querySelector("p").textContent = "QR unavailable. Open the address above.";
+  }
+};
+
+function issueDevice(operation) {
   const mode = get("device-mode").value;
   if (mode === "control" && !confirm("Allow this device to request repairs, run the plan’s checks for those requests and interrupt this session?")) return;
-  act("device", {project:state.project, run:state.status.run, operation:"issue", mode});
-};
+  act("device", {project:state.project, run:state.status.run, operation, mode});
+}
+get("device-issue").onclick = () => issueDevice("issue");
+get("device-invite").onclick = () => issueDevice("invite");
+for (const operation of ["approve", "reject"]) {
+  get("device-" + operation).onclick = () => {
+    const {invitation, mode, phrase} = state.device;
+    if (operation === "approve" && !confirm(`Does your device show “${phrase}”? Grant ${mode === "control" ? "control" : "view-only access"} to this project?`)) return;
+    act("device", {project:state.project, run:state.status.run, operation, invitation, mode});
+  };
+}
 get("device-revoke").onclick = () => act("device", {project:state.project, operation:"revoke"}, "Device access revoked.");
 
 function render(next) {
   renderDevice(next);
   if (loadSettings || state?.project !== next.project) {
+    get("guide").open = !next.plan && !next.live;
+    get("init-git").checked = false;
+    for (const opt of get("client").options) {
+      opt.disabled = opt.value !== "local" && !next.installed?.includes(opt.value);
+      opt.textContent = opt.textContent.replace(" (not installed)", "") + (opt.disabled ? " (not installed)" : "");
+    }
     get("workspace-path").value = next.project || "";
     fillForm(next.preferences || {});
     get("goal").value = "";
@@ -743,6 +904,11 @@ function render(next) {
     get("folder-browser").hidden = true;
     get("manual-command").hidden = true;
   }
+  if (next.live && !state?.live) {
+    get("client").value = next.status.client || "local";
+    get("advanced").open = false;
+    if (state?.starting) window.scrollTo(0, 0);
+  }
   if (next.active) get("manual-command").hidden = true;
   const revision = JSON.stringify([next.plan?.revision, next.pending_allowance?.micros]);
   if (allowanceRevision !== revision) {
@@ -752,7 +918,7 @@ function render(next) {
   state = next;
   get("board").hidden = !next.project;
   get("workspace-title").textContent = next.project ? next.project.split("/").filter(Boolean).at(-1) || next.project : "Your project";
-  get("project-path").textContent = next.project || "Choose a project folder to get started.";
+  get("project-path").textContent = next.project || "Choose the folder with your source files. Eye will look for a test command.";
   const health = get("health");
   const preparing = next.starting || (next.active && next.active === next.project && !next.live);
   health.dataset.state = next.live ? "live" : preparing ? "starting" : "idle";
@@ -782,6 +948,7 @@ async function act(endpoint, data, feedback) {
   try {
     const next = await api(endpoint, data);
     if (endpoint === "project") loadSettings = true;
+    if (endpoint === "launch") window.scrollTo(0, 0);
     render(next);
     if (endpoint === "project" && next.project && next.can_set_up && !next.plan) get("goal").focus();
     if (next.launch_command) {
@@ -798,7 +965,10 @@ async function act(endpoint, data, feedback) {
     else if (feedback) notice(feedback);
   } catch (error) {
     if (error instanceof TypeError) connectionNotice();
-    else notice(error.message, true);
+    else {
+      notice(error.message, true);
+      get("message").scrollIntoView({block: "center"});
+    }
   } finally {
     working = false;
     renderControls();
@@ -861,6 +1031,7 @@ settingsForm.addEventListener("submit", event => {
     : "");
 });
 settingsForm.addEventListener("change", event => {
+  if (event.target.id === "use-interview" && event.target.checked) get("advanced").open = true;
   if (event.target.id === "remote" && get("remote").checked) {
     const budget = Number(get("allowance").value) || state?.plan?.limit || 0;
     if (!(budget > 0)) get("advanced").open = true;

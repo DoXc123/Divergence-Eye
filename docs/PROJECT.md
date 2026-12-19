@@ -1,28 +1,41 @@
 # Supervise a local project
 
-Use Python 3.12+, Git, and Claude Code, Codex or OpenCode on Linux, macOS, or Windows through WSL. From the checkout or extracted ZIP, open the process board. Use `sh bin/eye cockpit` if your ZIP extractor dropped the executable bit.
+## Install once
 
-```sh
-./bin/eye cockpit
-```
-
-Choose your existing Git project and coding assistant. Enter the first task and the check command you already use, then click **Start supervised session**. The plan is saved on your machine and uses the source and test files in the workspace. The coding window opens with the assignment. For a project where you want a fuller plan, choose **Use the planning interview instead**. On a first Codex launch, review and trust the Divergence-Eye hooks in `/hooks`.
-
-To install the `eye` command for your user, run the line below. Run it again to update.
+Use Git and Python 3.12+ on Linux, macOS or Windows through WSL. From a checkout run `sh install.sh` or `pipx install .`. To install the Git version without a checkout, run the line below. Run it again to update.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/DoXc123/Divergence-Eye/main/install.sh | sh
 ```
 
-Then run `eye open` in your project, or in any folder inside it. From a checkout without installing, `sh bin/divergence --project /path/to/project` does the same. It lists installed coding assistants, starts the chosen one in the current terminal, supervises it, and serves the cockpit view. A project without a plan first gets two questions: the first task, and the command that shows it works. No model or API key is involved, and the command does not run at that point. In a folder without Git, it asks before starting a repository.
+If the installer prints a PATH command, run it once in the same shell. The installer reads `EYE_HOME` (program folder), `EYE_BIN` (command folder), `EYE_SOURCE` (Git URL or path) and `EYE_REF` (branch), and uses `DIVERGENCE_EYE_PYTHON` if you set it.
 
-Flags make it scriptable: `--project PATH`, `--client NAME`, `--goal TASK` with `--check COMMAND` for a first run, `--no-client`, `--no-cockpit`, `--no-browser`. Use `--interview` for the longer planning interview. The installer reads `EYE_HOME` (program folder), `EYE_BIN` (command folder), `EYE_SOURCE` (Git URL or path) and `EYE_REF` (branch), and uses `DIVERGENCE_EYE_PYTHON` if you set it.
+## Open the cockpit
+
+```sh
+eye open
+```
+
+Run this in your project or any folder inside it. From a checkout or ZIP without installing, use `sh bin/eye open --project /path/to/project`. Keep the terminal open. If a browser does not open, use the private URL it prints. From your home directory you can choose the folder in the browser. Outside Git, confirm initialization before starting.
+
+1. **Choose a workflow.** Sign in to a supported assistant and select it, or use **Watch files locally** to observe edits without a login, automatic handoffs or AI review. If Eye finds no installed assistant, it selects local monitoring.
+2. **Set your first task.** Use a folder with source, documentation or tests. Enter a goal and review the suggested check or enter your own. Starting approves the task and check locally. Setup does not run the check or contact a model. For a longer planning conversation with a service, choose **Use the planning interview instead**.
+3. **Start the session.** With an assistant, return to the terminal where you ran `eye open`. On first use of Codex, open `/hooks` to review and trust the Divergence-Eye hooks. For local monitoring, save an edit and open **Changes**. To verify the starter task yourself, run `eye mission --root . check first-assignment` from the project root in another terminal.
+4. **Pair a phone if you want.** Open **Quick guide** and choose **Pair my phone**. Use an SSH app with access to this computer to forward the port shown. Scan the address QR after connecting, then create and enter a pairing code. Start with **View only**. Never share the desktop URL. [Detailed pairing instructions](REMOTE.md)
+
+Close the guide whenever you like. Reopen it from the same page. **Close session** ends supervision and leaves the guided cockpit open. Press Ctrl-C in the launcher terminal to close the cockpit. Running `eye open` again opens your existing cockpit or offers the saved plan for another session.
+
+### Other ways to launch
+
+- `eye open --no-browser` prints the URL for you to open. Use `--project PATH` or `--client NAME` to preselect a project or assistant.
+- `eye open --no-cockpit` keeps setup in the terminal. Passing a first `--goal TASK` with `--check COMMAND`, `--interview` or `--no-client` also uses the direct terminal launch path. With `--no-client`, saved remote review settings stay off for this launch.
+- `eye cockpit` opens the board with a folder picker and launches the assistant in a separate coding window. Use `sh bin/eye cockpit` from an extracted ZIP.
 
 The cockpit shows what has passed its checks, what can be checked next, and what is waiting. The timeline groups project changes, review notes, and verification. **Runs** shows queued, running, and finished reviews and checks. On Windows through WSL, **Show coding window** selects the project's Windows Terminal tab.
 
 Turn on **AI review with Savant** and click **Save settings** in a running session. By default, SubQ can read eligible source, documentation, and test files listed in the approved plan, along with the plan itself. A positive review budget is required. **Advanced settings** lets you change how files are selected, opt into conversation excerpts, or approve a budget. A budget change creates a new plan version and reopens its verification. Closing the browser tab leaves the terminal session running. Exit the coding assistant to end supervision.
 
-The cockpit listens on a private loopback URL printed by the launcher. Pass `--no-open` to copy the URL yourself or `--project ~/projects/my-app` to preselect a workspace. On a headless machine, start in an existing shell using the command below. **Copy terminal command** in **Advanced settings** prepares a command with the current settings for a shell on the same host. To choose another graphical terminal, pass its executable and command option with `--terminal 'alacritty -e'`.
+The cockpit listens on a private loopback URL printed by the launcher. For `eye cockpit`, pass `--no-open` to copy the URL yourself or `--project ~/projects/my-app` to preselect a workspace. On a headless machine, start in an existing shell using the command below. **Copy terminal command** in **Advanced settings** prepares a command with the current settings for a shell on the same host. To choose another graphical terminal, pass its executable and command option with `--terminal 'alacritty -e'`.
 
 For a terminal-only setup on a project without an approved plan, provide its first task and verification command:
 
@@ -149,7 +162,7 @@ The working state keeps the last 200 handoffs. Older ones move to `.eye/supervis
 
 ## Collect measurements
 
-Measurement starts off. Enable it at launch with `--measure` or toggle it while a session is running:
+Local measurement defaults to on for `eye open` and off for `eye start`. Enable it at launch with `--measure` or toggle it while a session is running:
 
 ```sh
 eye measure on --project ~/projects/my-app

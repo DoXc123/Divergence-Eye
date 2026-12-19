@@ -87,18 +87,21 @@ main() {
     for client in claude codex opencode; do
         if command -v "$client" >/dev/null 2>&1; then found="$found $client"; fi
     done
-    [ -n "$found" ] || say "Next, install and sign in to Claude Code, Codex or OpenCode. Divergence-Eye supervises one of them."
+    [ -n "$found" ] || say "No coding assistant found. You can still watch files locally and pair your phone."
     case ":$PATH:" in
         *":$bin:"*) ;;
         *)
             case ${SHELL:-} in */zsh) profile=.zshrc ;; */bash) profile=.bashrc ;; *) profile=.profile ;; esac
             say "Your shell does not look in $bin yet. Run this once:"
-            say "  echo 'export PATH=\"$bin:\$PATH\"' >> ~/$profile && export PATH=\"$bin:\$PATH\""
+            add_path="export PATH=$(quoted "$bin"):\$PATH"
+            say "  printf '%s\\n' $(quoted "$add_path") >> ~/$profile && $add_path"
             ;;
     esac
     say ""
-    say "Try the offline replay first:  eye demo start"
-    say "Go to your project folder and run:  eye open"
+    say "Run this in your project folder to open the guided cockpit"
+    say "  eye open"
+    say "Keep this terminal open while you choose a workflow and optionally connect your phone."
+    say "For an offline replay, run eye demo start."
 }
 
 main "$@"

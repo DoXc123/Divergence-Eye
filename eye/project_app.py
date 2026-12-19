@@ -35,6 +35,18 @@ SOURCE_NAMES = {"Dockerfile", "Makefile", "package.json", "tsconfig.json"}
 GENERATED_DIRS = {"node_modules", "vendor", "__pycache__", "dist", "build", "target"}
 
 
+def cockpit_port(value):
+    port = int(value)
+    if not 1024 <= port <= 65535:
+        raise ArgumentTypeError("Choose a loopback port between 1024 and 65535")
+    return port
+
+
+def add_cockpit_port(parser):
+    parser.add_argument("--cockpit-port", type=cockpit_port, default=0, metavar="PORT",
+                        help="reuse a dedicated loopback port for a private tunnel (default: automatic)")
+
+
 def arguments(commands):
     setup = commands.add_parser("setup", help="save a project goal and approved check without a model interview")
     setup.add_argument("--project", type=Path, default=Path.cwd())
@@ -42,7 +54,7 @@ def arguments(commands):
     setup.add_argument("--check", required=True, help="one verification command, with its arguments")
     start = commands.add_parser("start", help="plan and supervise a local coding project")
     start.add_argument("--project", type=Path, default=Path.cwd())
-    start.add_argument("--client", choices=CLIENTS, default="claude-code")
+    start.add_argument("--client", choices=[*CLIENTS, "local"], default="claude-code")
     start.add_argument("--planning-client", choices=("subq", "codex"), default="subq",
                        help="which service runs the interview and planning (default: subq)")
     start.add_argument("--model", help="model ID for all planning stages unless overridden")
@@ -78,15 +90,18 @@ def arguments(commands):
     start.add_argument("--steer", action="store_true", help="offer cited, session-linked project findings to Claude Code")
     start.add_argument("--measure", action=BooleanOptionalAction,
                        help="turn optional local workflow measurements on or off")
-    opened = commands.add_parser("open", help="choose a project and assistant, then supervise in this terminal")
+    opened = commands.add_parser("open", help="open the guided cockpit and start work in this terminal",
+                                 description="Choose a workflow in the cockpit. Keep this terminal open for the session.")
     opened.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current folder)")
     opened.add_argument("--client", choices=CLIENTS, help="coding assistant to start")
     opened.add_argument("--goal", help="first task for a project without a plan (asked for when left out)")
     opened.add_argument("--check", help="command that shows the first task works (asked for when left out)")
     opened.add_argument("--interview", action="store_true",
                         help="plan a new project with the longer planning interview instead")
-    opened.add_argument("--no-client", action="store_true", help="supervise without starting the coding assistant")
-    opened.add_argument("--no-cockpit", action="store_true", help="do not serve the cockpit view")
+    opened.add_argument("--no-client", action="store_true", help="watch files locally without a client or saved remote review settings")
+    serving = opened.add_mutually_exclusive_group()
+    serving.add_argument("--no-cockpit", action="store_true", help="do not serve the cockpit view")
+    add_cockpit_port(serving)
     opened.add_argument("--no-browser", action="store_true", help="print the cockpit URL without opening a browser")
     status = commands.add_parser("status", help="read the current project monitor")
     status.add_argument("--project", type=Path, default=Path.cwd())
@@ -160,7 +175,7 @@ def lock_path():
     return project_settings.home() / "supervisor.lock"
 
 
-def active_workspace():
+def active_workspace(*, run=None):
     try:
         fd = os.open(lock_path(), os.O_RDONLY | os.O_NOFOLLOW)
     except FileNotFoundError:
@@ -169,7 +184,9 @@ def active_workspace():
         try:
             fcntl.flock(handle, fcntl.LOCK_SH | fcntl.LOCK_NB)
         except BlockingIOError:
-            handle.readline()
+            current = handle.readline().rstrip("\n")
+            if run is not None and run != current:
+                return None
             root = handle.readline().rstrip("\n")
             return Path(root) if root else None
     return None
@@ -263,6 +280,11 @@ def stop_supervisor(root=None, seconds=20):
     pid = supervisor_pid(active)
     if pid is None:
         raise ValueError(f"A supervisor is active for {active}, but its process was not found. Close its terminal.")
+    if pid == os.getpid():
+        # A direct CLI launch can serve the cockpit in the supervisor itself.
+        # Its HTTP thread must release the board lock before shutdown can finish.
+        os.kill(pid, signal.SIGINT)
+        return active
     for number, wait in ((signal.SIGINT, seconds), (signal.SIGTERM, 5), (signal.SIGKILL, 5)):
         if not process_alive(pid):
             break
@@ -492,10 +514,10 @@ def choose_client(root, requested):
     installed = [name for name in CLIENTS if shutil.which(CLIENTS[name])]
     if requested:
         if requested not in installed:
-            raise ValueError(f"Install {CLIENTS[requested]} before opening {root.name}")
+            raise ValueError(f"Install {CLIENTS[requested]} before opening {root.name}, or run eye open --no-client")
         return requested
     if not installed:
-        raise ValueError("Install Codex, Claude Code or OpenCode first")
+        return None
     saved = preferences.get("client")
     default = saved if saved in installed else installed[0]
     if len(installed) == 1 or not sys.stdin.isatty():
@@ -531,20 +553,26 @@ def banner(root, status):
     return "\n".join(lines)
 
 
-def open_root(path):
+def open_root(path, *, browse=False):
     """The project to open: the repository around path, or path itself once the person agrees to start one there."""
     root = Path(path).expanduser().resolve()
     if not root.is_dir():
         raise ValueError(f"Project folder does not exist: {root}")
     home = Path.home().resolve()
+    if browse and root in (home, Path(root.anchor)):
+        return None
     result = project_files.git(root, "rev-parse", "--show-toplevel", check=False)
     if not result.returncode:
         top = Path(os.fsdecode(result.stdout).rstrip("\n")).resolve()
         if top != root:
             if top == home:
+                if browse:
+                    return None
                 raise ValueError(f"{root} belongs to the Git repository of your home folder. Run git init in {root} first")
             print(f"Using the project at {top}", flush=True)
         return project_files.workspace(top)
+    if browse:
+        return root  # The cockpit asks before initializing Git.
     if root == home or root == Path(root.anchor):
         raise ValueError("Go to your project folder first, then run eye open")
     if not sys.stdin.isatty():
@@ -570,7 +598,7 @@ def first_plan(root, goal, check):
         return save_starter_plan(root, starter_plan(root, goal, check))
     if not sys.stdin.isatty():
         raise ValueError("This project has no plan yet. Pass --goal and --check, or run eye open in a terminal")
-    print(f"First time in {root.name}. Two questions, then your coding assistant starts.", flush=True)
+    print(f"First time in {root.name}. Set a goal and a check for this project.", flush=True)
     suggestion = suggested_check(root)
     while True:
         task = goal if goal is not None else input("What should it do first? ").strip()
@@ -594,8 +622,10 @@ def open_start_argv(root, client, preferences, *, monitor_only=False, begin=Fals
     """Build the start command from the same saved settings the cockpit shows."""
     saved = preferences or {}
     planning = saved.get("planning_client")
-    argv = ["start", "--project", str(root), "--client", client,
-            "--planning-client", planning if planning in ("subq", "codex") else "subq"]
+    argv = ["start", "--project", str(root)]
+    if client:
+        argv.extend(["--client", client])
+    argv.extend(["--planning-client", planning if planning in ("subq", "codex") else "subq"])
     argv.append("--measure" if saved.get("measure", True) else "--no-measure")
     share = [path for path in saved.get("share", []) if isinstance(path, str) and path]
     if saved.get("remote") and share:
@@ -620,11 +650,30 @@ def open_start_argv(root, client, preferences, *, monitor_only=False, begin=Fals
 
 
 def open_project(args):
+    if not (args.no_cockpit or args.no_client or args.interview or args.goal is not None or args.check is not None):
+        from . import project_board
+
+        root = open_root(args.project, browse=True)
+        board = project_board.Board(root or active_workspace(), args.client, None, inline=True)
+        with project_board.serving(board, open=not args.no_browser, port=args.cockpit_port) as url:
+            if url:
+                print("Choose a workflow in the cockpit. Keep this terminal open. Ctrl-C closes the cockpit.", flush=True)
+                try:
+                    threading.Event().wait()
+                except KeyboardInterrupt:
+                    pass
+        return 0
     root = open_root(args.project)
     active = active_workspace()
     if active and active != root:
         raise ValueError(f"A supervisor is already active for {active}. Exit it first, or run eye stop.")
-    client = choose_client(root, args.client)
+    client = None if args.no_client else choose_client(root, args.client)
+    local = client is None
+    if local and args.interview:
+        raise ValueError("The interview needs a planning service. For local monitoring use --goal and --check")
+    if local and not active:
+        print("Watching files locally. No coding assistant will start. Saved remote review settings are off for this run.",
+              flush=True)
     new = active is None and not has_plan(root)
     if not new and (args.goal is not None or args.check is not None):
         raise ValueError("This project already has an approved plan. Run eye open without --goal and --check")
@@ -633,14 +682,18 @@ def open_project(args):
     preferences = project_watch.read_json(project_settings.preferences_path(root), default={}) or {}
     parser = ArgumentParser()
     arguments(parser.add_subparsers(dest="command", required=True))
-    parsed = parser.parse_args(open_start_argv(root, client, preferences, monitor_only=args.no_client,
+    if local:
+        preferences = dict(preferences, remote=False)
+    parsed = parser.parse_args(open_start_argv(root, client, preferences, monitor_only=local,
                                                begin=new and not args.interview))
+    if local:
+        parsed.client = None
     if args.no_cockpit:
         return start(parsed)
     from . import project_board
 
     board = project_board.Board(root, client, None)
-    with project_board.serving(board, open=not args.no_browser) as url:
+    with project_board.serving(board, open=not args.no_browser, port=args.cockpit_port) as url:
         if active == root:
             if url is None:
                 return 0
@@ -654,6 +707,11 @@ def open_project(args):
 
 
 def start(args):
+    if args.client == "local":
+        args.monitor_only = True
+        args.client = None
+        if args.remote_review or args.steer or args.revise or not has_plan(project_files.workspace(args.project)):
+            raise ValueError("Local monitoring needs a saved plan and remote review turned off")
     if args.remote_review != bool(args.share):
         raise ValueError("Use --remote-review together with at least one --share scope")
     if args.steer and not project_clients.supports(args.client, "steer_flag"):

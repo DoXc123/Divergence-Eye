@@ -11,6 +11,14 @@ from . import mission, project_app, project_files, project_repair
 PAIR_SECONDS = 120
 ACCESS_SECONDS = 8 * 3600
 ATTEMPTS = 5
+WORDS = """apple arrow atlas bamboo beach bell berry bird
+boat book bridge brush cabin camel candle chair
+cloud comet coral crane daisy drum eagle earth
+fern field flame flute forest fox garden globe
+grape harbor hill honey island kite lake leaf
+lemon lion maple moon ocean olive orchid otter
+panda peach pear pine river rose sail shell
+snow star stone sun tiger tulip whale zebra""".split()
 
 
 def _active(monitor):
@@ -52,30 +60,73 @@ class Device:
 
     def revoke(self):
         self.run = self.root = self.code = self.token = None
-        self.mode = "off"
+        self.state = self.mode = "off"
+        self.claim = self.phrase = self.invitation = self.pairing = None
         self.deadline = 0.0
         self.remaining = 0
 
     def info(self, root, monitor):
         if (time.monotonic() >= self.deadline or self.root != root or not monitor
-                or self.run != monitor.get("run") or monitor.get("health") in ("Stale", "Stopped")):
+                or self.run != monitor.get("run") or monitor.get("health") in ("Stale", "Stopped")
+                or project_app.active_workspace(run=self.run) != self.root):
             self.revoke()
-        return dict(state="waiting" if self.code else "paired" if self.token else "off", mode=self.mode,
-                    seconds=max(0, int(self.deadline - time.monotonic())))
+        info = dict(state=self.state, mode=self.mode, seconds=max(0, int(self.deadline - time.monotonic())))
+        if self.state == "comparing":
+            info.update(phrase=self.phrase, invitation=self.invitation)
+        if self.state == "paired":
+            # Correlate an alert destination with exactly one grant. Never accepted as a credential.
+            info["pairing"] = self.pairing
+        return info
+
+    @staticmethod
+    def live(board, monitor):
+        return bool(board.root and monitor and monitor.get("health") == "Watching" and monitor.get("run")
+                    and project_app.active_workspace(run=monitor["run"]) == board.root)
 
     def issue(self, board, data):
         monitor = board.monitor()
         mode = data.get("mode")
-        if (mode not in ("view", "control") or not monitor or monitor.get("health") != "Watching"
-                or not monitor.get("run") or monitor["run"] != data.get("run")
-                or project_app.active_workspace() != board.root):
+        if (mode not in ("view", "control") or not self.live(board, monitor)
+                or monitor["run"] != data.get("run")):
             raise ValueError("Choose a live session and an access level")
-        self.revoke()
+        if self.info(board.root, monitor)["state"] != "off":
+            raise ValueError("Revoke the current invitation or device first")
         self.root, self.run, self.mode = board.root, monitor["run"], mode
-        self.code = f"{secrets.randbelow(10**12):012d}"
         self.remaining = ATTEMPTS
         self.deadline = time.monotonic() + PAIR_SECONDS
+        if data.get("operation") == "invite":
+            self.state = "invited"
+            return
+        self.state = "waiting"
+        self.code = f"{secrets.randbelow(10**12):012d}"
         return self.code
+
+    def decide(self, board, data):
+        # A stale desktop tab must never approve a different request.
+        monitor = board.monitor()
+        if (self.info(board.root, monitor)["state"] != "comparing" or not self.live(board, monitor)
+                or data.get("run") != self.run or data.get("invitation") != self.invitation
+                or data.get("mode") != self.mode):
+            raise ValueError("Pairing request changed or expired. Compare both screens again.")
+        if data["operation"] == "reject":
+            self.revoke()
+        else:
+            self.state = "approved"
+            self.phrase = self.invitation = None
+
+    def failed_attempt(self):
+        self.remaining -= 1
+        if not self.remaining:
+            self.revoke()
+        raise PermissionError
+
+    def connect(self):
+        self.state = "paired"
+        self.pairing = secrets.token_urlsafe(16)
+        self.code = self.claim = None
+        self.token = secrets.token_urlsafe(32).encode()
+        self.deadline = time.monotonic() + ACCESS_SECONDS
+        return dict(token=self.token.decode())
 
     def handle(self, board, action, data, token):
         with board.lock:
@@ -91,6 +142,7 @@ class Device:
             with mission.project(root) as project:
                 checked = project_repair.check(project, result["id"])
             with board.lock:
+                self.info(board.root, board.monitor() if board.root else None)
                 if not self.token or not compare_digest(self.token, token):
                     raise PermissionError
                 return _pick(checked, "id", "state")
@@ -99,28 +151,43 @@ class Device:
                 self.checking = False
 
     def _dispatch(self, board, action, data, token):
-        if not (self.code or self.token):
-            raise PermissionError
-        if action != "pair" and (not self.token or not compare_digest(self.token, token)):
-            raise PermissionError
-        if action == "pair" and not self.code:
+        if action == "probe":
+            monitor = board.monitor() if board.root else None
+            self.info(board.root, monitor)
+            return dict(ready=self.live(board, monitor), invited=self.state == "invited")
+        if action == "pair":
+            if not self.code:
+                raise PermissionError
+            code = data.get("code")
+            if not isinstance(code, str) or not code.isascii() or not compare_digest(self.code, code):
+                self.failed_attempt()
+        elif action == "compare":
+            if self.state != "invited":
+                raise PermissionError
+        elif action == "claim":
+            if not self.claim:
+                raise PermissionError
+            if not compare_digest(self.claim, token):
+                self.failed_attempt()
+        elif not self.token or not compare_digest(self.token, token):
             raise PermissionError
         monitor = board.monitor() if board.root else None
         info = self.info(board.root, monitor)
-        if info["state"] == "off" or project_app.active_workspace() != self.root:
-            self.revoke()
+        if info["state"] == "off":
             raise PermissionError
-        if action == "pair":
-            code = data.get("code")
-            if not isinstance(code, str) or not compare_digest(self.code.encode(), code.encode()):
-                self.remaining -= 1
-                if not self.remaining:
-                    self.revoke()
+        if action == "compare":
+            self.state = "comparing"
+            self.invitation = secrets.token_urlsafe(16)
+            self.claim = secrets.token_urlsafe(32).encode()
+            self.phrase = " ".join(secrets.choice(WORDS) for _ in range(3))
+            return dict(phrase=self.phrase, claim=self.claim.decode())
+        if action == "claim" and self.state != "approved":
+            return dict(pending=True)
+        if action in ("pair", "claim"):
+            if monitor["health"] != "Watching":
+                self.revoke()
                 raise PermissionError
-            self.code = None
-            self.token = secrets.token_urlsafe(32).encode()
-            self.deadline = time.monotonic() + ACCESS_SECONDS
-            return dict(token=self.token.decode())
+            return self.connect()
         if action == "disconnect":
             self.revoke()
             return dict(disconnected=True)
@@ -180,5 +247,5 @@ class Device:
                     findings=[dict(**_pick(f, "id", "path", "rule", "message"), evidence=mission.digest(f))
                               for f in findings[:20]],
                     changes=[_pick(c, "path", "summary", "at") for c in monitor.get("changes", [])[:8]],
-                    milestones=[_pick(m, "title", "status") for m in monitor.get("milestones", [])],
+                    milestones=[_pick(m, "id", "title", "status") for m in monitor.get("milestones", [])],
                     repairs=repairs)
