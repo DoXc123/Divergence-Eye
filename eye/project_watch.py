@@ -1405,7 +1405,7 @@ class Supervisor:
             status = "Dismissed" if identity in self.dismissed else "Stale" if stale else "Active"
             visible.append(dict({k: v for k, v in row.items() if k != "guard"}, id=identity, status=status))
         capture = (f"{self.capture_count} hook events this run" if self.capture_count
-                   else "No client hooks captured this run")
+                   else "No client hooks captured this run" if self.engine else "Local file monitoring only")
         if self.capture_gaps:
             capture += f" · {self.capture_gaps} capture gap(s)"
         coverage = {path: self.coverage_for(path, state["plan_hash"])

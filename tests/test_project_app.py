@@ -50,6 +50,8 @@ class ProjectAppTest(unittest.TestCase):
         (self.root / ".gitignore").write_text("*.tmp\n", encoding="utf-8")
         (self.root / "ignore.tmp").touch()
         (self.root / "new.js").touch()
+        (self.root / "__pycache__").mkdir()
+        (self.root / "__pycache__" / "main.cpython-312.pyc").touch()
         link = self.root / "link"
         link.symlink_to(self.path)
         after = project_files.snapshot(self.root, before)
@@ -59,9 +61,25 @@ class ProjectAppTest(unittest.TestCase):
         self.assertNotIn(".eye", after)
         self.assertNotIn("ignore.tmp", after)
         self.assertIn("new.js", after)
+        self.assertNotIn("__pycache__/main.cpython-312.pyc", after, "untracked caches are not project changes")
         self.assertIsNone(project_files.text(self.root, "link", after["link"]))
         self.path.unlink()
         self.assertEqual(project_files.snapshot(self.root, after)["main.js"]["kind"], "missing")
+
+    def test_monitoring_only_names_no_client_and_says_what_still_runs(self):
+        self.assertIsNone(project_app.engine_label(argparse.Namespace(monitor_only=True, client="claude-code")))
+        self.assertEqual(project_app.engine_label(argparse.Namespace(monitor_only=False, client="codex")), "codex")
+        text = project_app.banner(self.root, {"client": None})
+        self.assertIn("no coding client", text)
+        self.assertIn("Local monitoring and approved checks still run", text)
+        self.assertNotIn("no coding client", project_app.banner(self.root, {"client": "codex"}))
+        monitor = project_watch.Supervisor(self.root)
+        monitor.scan()
+        self.assertIsNone(monitor.latest["client"])
+        self.assertEqual(monitor.latest["capture"], "Local file monitoring only")
+        attached = project_watch.Supervisor(self.root, engine="codex")
+        attached.scan()
+        self.assertEqual(attached.latest["capture"], "No client hooks captured this run")
 
     def test_monitor_reopens_verification_for_shell_edit_and_toggles_measurement(self):
         with mission.project(self.root) as project:

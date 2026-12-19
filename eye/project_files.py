@@ -4,6 +4,7 @@ import fcntl
 import hashlib
 import os
 from pathlib import Path
+import re
 import stat
 import subprocess
 
@@ -11,6 +12,8 @@ from .watch_capture import SENSITIVE_PATH
 
 
 TEXT_BYTES = 64_000
+# Untracked caches are noise in a first session, never project work.
+CACHE = re.compile(r"(^|/)(__pycache__|\.pytest_cache|\.mypy_cache|\.ruff_cache)(/|$)|\.py[co]$")
 
 
 def git(root, *args, check=True):
@@ -162,7 +165,7 @@ def snapshot(root, previous):
             indexed.setdefault(path, []).append(meta.decode("ascii"))
     for name in git(root, "ls-files", "--others", "--exclude-standard", "-z").stdout.split(b"\0"):
         path = os.fsdecode(name)
-        if valid_path(path):
+        if valid_path(path) and not CACHE.search(path):
             indexed.setdefault(path, [])
     return {path: dict(observe(root, path, previous.get(path, {})), index=indexed[path])
             for path in sorted(indexed)}

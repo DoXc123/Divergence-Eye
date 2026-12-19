@@ -511,16 +511,23 @@ def choose_client(root, requested):
     return installed[int(answer) - 1]
 
 
+def engine_label(args):
+    """The client shown as live. A monitoring-only session starts none."""
+    return None if args.monitor_only else args.client
+
+
 def banner(root, status):
     """What is live and what it covers, in the terminal at launch."""
     with mission.project(root) as session:
         plan = session.plan()
         summary = dict(version=plan["version"], **mission_control.accounting(session, plan),
                        register=register.summary(register.from_plan(plan, plan_hash=mission.digest(plan))))
-    client = (status or {}).get("client") or "no client"
-    lines = [f"Divergence-Eye is live · {client} · {root}"]
+    client = (status or {}).get("client")
+    lines = [f"Divergence-Eye is live · {client or 'no coding client'} · {root}"]
     lines += [f"  {'on ' if item['on'] else 'off'}  {item['name']:<14}{item['detail']}"
               for item in project_watch.coverage(status, summary)]
+    if not client:
+        lines.append("  Local monitoring and approved checks still run. Savant review needs a review allowance.")
     return "\n".join(lines)
 
 
@@ -686,7 +693,7 @@ def start(args):
                 register_client = register_check.client(key)
         supervisor = project_watch.Supervisor(root, protected=args.protect, allowed=args.share,
                                               client=client, auto_check=args.auto_check, run=run,
-                                              engine=args.client, review_history=args.review_history,
+                                              engine=engine_label(args), review_history=args.review_history,
                                               live_clients=live_clients, audit_sample=args.audit_sample,
                                               reasoning=args.review_reasoning, register_client=register_client)
         try:
