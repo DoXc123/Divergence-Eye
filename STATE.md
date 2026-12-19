@@ -1,6 +1,6 @@
 # STATE — Divergence-Eye
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-19 03:27 CET · competition entry, due 08:59 CET. The owner delayed the freeze. Nothing from this night is committed yet (branch `import-history`)
+**Updated:** 2026-12-19 05:00 CET · competition entry, due 08:59 CET. New readers start at [docs/START-HERE.md](docs/START-HERE.md)
 
 ## Now
 The consented natural-history study (separate `natural-study` worktree) is paused until the entry is submitted. The private launcher now stops after Savant. Sonnet and Sol grading is deferred. Keep the frozen worktree unchanged. Check `pgrep -af natural_study` (a manual restart does not show in systemd) and `~/eye-live/natural1/savant-status.json`. Do not start a parallel reader.
@@ -44,10 +44,10 @@ with a last-200k reader was built to lose and says nothing about big against sma
 A supervised build run is designed in [docs/SUPERVISED-RUN.md](docs/SUPERVISED-RUN.md) and is not built. The showcase
 plan ([docs/SHOWCASE.md](docs/SHOWCASE.md)) lists six tests with pass marks. Tests 1 and 3 passed, test 2 missed.
 
-The README and entry now argue that long reads write and update the compact register and short reads apply it.
+The README opens with a claim sheet: long reads write and update the compact register, short reads apply it.
 
 ## Next
-1. Report the open tests, tidy up for presentation, run the full suite, commit without `docs/AUDIT-3.md`, merge, make the repo public, turn on Pages.
+1. After the GitHub checks pass, make the repo public and turn on Pages. The owner approved both.
 2. The owner posts on X and submits the form. Then resume the paused natural study (`kill -CONT`, see the project memory).
 3. Prose review: fewer false alarms still. Write new fresh edits for the next try, since these 60 are now seen.
 4. OpenCode: capture the end of a one-shot turn (KI-003), then a signed-in agent responding to a warning (KI-015).
