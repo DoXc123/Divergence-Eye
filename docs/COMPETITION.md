@@ -1,6 +1,6 @@
 # When should a coding supervisor read the whole history?
 
-**Divergence-Eye · ContexxxtMaxxxing Competition · DoXc**
+**Divergence-Eye · ContextMaxxing Competition · DoXc**
 
 An owner asks for PDF export to work offline. Weeks later, the project switches to a renderer that downloads fonts. A coding agent follows the latest implementation notes perfectly and still ships the wrong thing. In [one of our constructed handoffs](../research/evidence/compound-2026-12-16/README.md#a-small-state-change-across-four-handoffs), a summary preserved both dated records but described the change as an unresolved conflict. Two more handoffs carried that mistake forward.
 
@@ -60,7 +60,7 @@ I see this as early evidence for studying alignment with explicit instructions a
 
 I’d welcome further investigation on real, consented project histories. My first comparison would give a compact reviewer access to search over the same sources, then measure which approach gets more decisions right **before handoff**, including the cost of keeping the register current.
 
-I’d be delighted to earn a spot in the ContexxxtMaxxxing Competition.
+I’d be delighted to earn a spot in the ContextMaxxing Competition.
 
 Regards,
 

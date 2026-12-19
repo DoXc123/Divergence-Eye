@@ -9,9 +9,10 @@ Nothing to install and no login. You can stop after any step.
 | Time | Open | What to look for |
 |---|---|---|
 | 0–2 min | [Interactive demo](https://divergence-eye.copperbud513.chatgpt.site/), or `viewer/start.html` from the [ZIP](https://github.com/DoXc123/Divergence-Eye/archive/refs/heads/main.zip) | An agent rewrites a requirement and reports no deviations. Follow the warning, the repair, the long read and the merge check |
-| 2–3 min | [The annotated cockpit](#the-cockpit-in-one-picture) | Which rule governs, what changed, what the check established |
-| 3–4 min | [Claim sheet](../README.md#claim-sheet) | Each claim with its status and its limit in the same row |
-| 4–5 min | [One result we missed](../research/evidence/cold-review-ended-2026-12-19/README.md) | Short checks got about half the decisions right where a full reread got them all |
+| 2–3 min | [Claim sheet](../README.md#claim-sheet) | Each claim with its status and its limit in the same row |
+| 3–3½ min | [One result we missed](../research/evidence/cold-review-ended-2026-12-19/README.md) | Short checks got about half the decisions right where a full reread got them all. So read a draft before you approve it |
+| 3½–4 min | [The annotated cockpit](#the-cockpit-in-one-picture) | Which rule governs, what changed, what the check established |
+| 4–5 min | [The x-ray on this repository](../research/evidence/xray-2026-12-19/README.md#a-real-repository-this-one) | One read of 442 files found a real mistake in our own docs. We had not planted it |
 
 With Python 3.12, `sh bin/eye verify` checks the saved replays against their source records in a few seconds. It calls no model.
 

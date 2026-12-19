@@ -24,7 +24,7 @@ questions more heavily, and the probe audit reproduced four Critical trust-path 
 | Category | Mine | Repo's | Why |
 |---|---:|---:|---|
 | Originality | 8 | 8 | The authority/evidence chain is genuinely distinctive |
-| Contextmaxxing | 5.5 | 8 | Register ties whole history; delivery latency unresolved; one generator template |
+| ContextMaxxing | 5.5 | 8 | Register ties whole history; delivery latency unresolved; one generator template |
 | Technicality | 6.5 | 7.5 | Strong authority/verification design, but repair/acceptance/sharing have reproduced Critical bugs |
 | Usefulness | 5 | 7 | No powered outcome evidence; usability unmeasured; silent arms repair |
 
@@ -135,4 +135,4 @@ This does not rewrite the 17 December record. It records what moved at `409c282`
 
 **Revised judgment.** The trust-path exposure that dominated the 17 December assessment is addressed in code and tests, pending independent re-probe. The context comparison is stronger: whole history leads even when the short reader already has a 200k window and retrieval. What has not moved is the headline product claim: there is no powered outcome trial, no blinded natural-history adjudication, and no live run in all three clients. Readiness remains **competitive as a research/engineering entry; not yet competitive as a proof of the headline product claim**.
 
-**Indicative four-category view**, same method and scale as above, still judgments rather than measurements: Originality 8 (unchanged), Contextmaxxing 6.5 (was 5.5), Technicality 7.5 (was 6.5), Usefulness 5.5 (was 5) → **27.5/40**, up from 25. The repository's separate 47-repo rubric now reads 35.5/40 in the score plan (`docs/PLAN-SCORE-2026-12-18.md`), with ContextMaxing at 9.5. The two numbers use different scales and should not be compared directly.
+**Indicative four-category view**, same method and scale as above, still judgments rather than measurements: Originality 8 (unchanged), ContextMaxxing 6.5 (was 5.5), Technicality 7.5 (was 6.5), Usefulness 5.5 (was 5) → **27.5/40**, up from 25. The repository's separate 47-repo rubric now reads 35.5/40 in the score plan (`docs/PLAN-SCORE-2026-12-18.md`), with ContextMaxxing at 9.5. The two numbers use different scales and should not be compared directly.

@@ -2,7 +2,7 @@
 
 > **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
 
-**17 December 2026.** These scores are not updated. They assess `72b7768`, before the [17 December audit](audit-2026-12-17/README.md) and the [claim sheet](CLAIMS.md). The audit found four trust-path faults, now fixed, and the claim sheet marks whole history against a compact register as not established (claim C3). Read the Contextmaxxing and Usefulness reasons below with those two documents.
+**17 December 2026.** These scores are not updated. They assess `72b7768`, before the [17 December audit](audit-2026-12-17/README.md) and the [claim sheet](CLAIMS.md). The audit found four trust-path faults, now fixed, and the claim sheet marks whole history against a compact register as not established (claim C3). Read the ContextMaxxing and Usefulness reasons below with those two documents.
 
 16 December 2026 · Assessment of `72b7768` and the published evidence · **30.5/40**
 
@@ -11,7 +11,7 @@ This is my assessment of the repository as a working product and research submis
 | Rank | Criterion | Score | Main reason |
 |---|---|---:|---|
 | 1= | Originality | 8/10 | A replacement lead can trace a disputed change through scoped authority, observed actions and expiring verification evidence. |
-| 1= | Contextmaxxing | 8/10 | Real multi-million-token comparisons and candid counterevidence. The incremental value over good compact memory remains unresolved. |
+| 1= | ContextMaxxing | 8/10 | Real multi-million-token comparisons and candid counterevidence. The incremental value over good compact memory remains unresolved. |
 | 3 | Technicality | 7.5/10 | Strong handling of plan revisions, evidence freshness and replay. Native delivery and cross-worker attribution are uneven. |
 | 4 | Usefulness | 7/10 | Users can supervise an existing project. There is little measured evidence that they finish closer to their intended product. |
 
@@ -21,7 +21,7 @@ The strongest idea is a decision that survives a change of personnel. [Mission](
 
 **To reach 9**, give two replacement leads the same history, search, checks and time. One gets a strong shared decision log, the other gets Eye's resolved scope, dependency state and stale receipts. Include a revoked exception, a valid exception and an obsolete pass. Score correct accept, repair or escalate decisions, evidence quality and final work. Publish situations where the log alone suffices.
 
-### Contextmaxxing · 8/10
+### ContextMaxxing · 8/10
 
 [Whole history beat windows and interactive search](../research/results/detection-1214.md) on planted coding faults. Yet only [three distinct matched single faults](ROADMAP.md#how-much-evidence-is-actually-2m-tokens-apart) span at least two million estimated tokens. [Whole and hybrid](../research/evidence/handoff-2026-12-15/README.md) tied at 21/24 exact pairs on shorter synthetic histories. Whole consumed about 18 times the input. [The rolling watcher](../research/evidence/long-watch-2026-12-15/README.md) reused 99.86% of a prefix and still lagged edits by 173 seconds in one observation.
 

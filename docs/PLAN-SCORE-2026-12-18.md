@@ -3,8 +3,8 @@
 > **Dated record or plan, not the current status.** [Which page is current](START-HERE.md#which-page-is-current)
 
 **Date:** 2026-12-18 · **Source:** external ranking of 47 `BuiltWithSavant` repos (same rubric as the competition)
-**Current:** Usability 8 · ContextMaxing 9.5 · Originality 9 · Technicality 9 → 35.5/40 *(re-audited 18 Dec: six Wave 1 items closed or verified; ContextMaxing moved after the lifecycle comparison)*
-**Target:** Usability 10 · ContextMaxing 10 · Technicality 10 (Originality is not the bottleneck)
+**Current:** Usability 8 · ContextMaxxing 9.5 · Originality 9 · Technicality 9 → 35.5/40 *(re-audited 18 Dec: six Wave 1 items closed or verified; ContextMaxxing moved after the lifecycle comparison)*
+**Target:** Usability 10 · ContextMaxxing 10 · Technicality 10 (Originality is not the bottleneck)
 
 Scores are re-derived, not self-assigned: each item below names the evidence that would move the number.
 
@@ -13,7 +13,7 @@ Scores are re-derived, not self-assigned: each item below names the evidence tha
 | Axis | 10 means |
 |---|---|
 | Usability | A stranger on a fresh machine completes the main job unaided in minutes: no manual hook trust, a live client verified, the repo's own five-user bar passed, no known broken path. |
-| ContextMaxing | A pre-registered, blinded, natural-history comparison across distance, position and dependency count, with published negatives, cost per correct decision, and a stated answer to "is a bigger window actually better?" (either answer is acceptable). |
+| ContextMaxxing | A pre-registered, blinded, natural-history comparison across distance, position and dependency count, with published negatives, cost per correct decision, and a stated answer to "is a bigger window actually better?" (either answer is acceptable). |
 | Technicality | CI fully green from a fresh clone in every supported environment, no owed human passes, independent isolation review done, artifacts and evidence links current, real-client integration covered. |
 
 ## Baseline already in place (don't rebuild)
@@ -39,7 +39,7 @@ Scores are re-derived, not self-assigned: each item below names the evidence tha
 | U8 | Native delivery rerun | 10/12 timely acknowledgements on the approved budget | Trial receipt | owner budget |
 | U9 | Limitations page | Every published negative result linked from one page (timing miss, unbounded reopening, reranking, campaign stop) | `docs/LIMITS.md` | nothing |
 
-## ContextMaxing 9 → 10
+## ContextMaxxing 9 → 10
 
 | ID | Item | Acceptance | Evidence to commit | Depends on |
 |---|---|---|---|---|
@@ -90,7 +90,7 @@ Scores are re-derived, not self-assigned: each item below names the evidence tha
 
 ## How to re-score
 
-Re-run the same four criteria after Wave 1+2. Expected: Usability 10 after U1–U5, ContextMaxing 9.5 after C1–C4/C6 (10 only after C3–C5 or a pre-registered bounded-memory result), Technicality 10 after T1–T4.
+Re-run the same four criteria after Wave 1+2. Expected: Usability 10 after U1–U5, ContextMaxxing 9.5 after C1–C4/C6 (10 only after C3–C5 or a pre-registered bounded-memory result), Technicality 10 after T1–T4.
 
 ## Re-audit · 18 December 2026
 
@@ -110,4 +110,4 @@ Re-derived from the workspace, not self-assigned. Checks: `sh bin/eye verify` pa
 
 Re-verified on 18 December after the branch fold: `python3 -m unittest discover -s tests` ran 1510 tests, OK with 1 skipped; `ruff check .` passed; the scoped mypy gate passed; coverage was 70%. U5 concerns `my-app`, not this repository: the only `baseline_fr20.jsonl` reference here is a label the natural-context trial expects to be missing.
 
-**Metric.** Usability stays 8: it still needs U1–U4 and U6. Technicality stays 9: it still owes T2, T5, the full T3 gate and the human passes. ContextMaxing moves from 9 to 9.5. The lifecycle trial is the fair big-vs-small comparison, and its windowed arm already uses a 200k window with search, so the lead is against a strong retrieval baseline rather than a small-context straw man. Whole history led on matched projects at all four sizes: 14.0, 14.3, 8.3 and 10.0 points. Under its preset scoring, 1M and 2M clear the 15-point bar. 3M clears it on the 181 recorded runs, but two missing runs could still change that. It is not 10: the histories are synthetic, one model and one windowed implementation were used, there was no blinded adjudication, and the overall pass is open. Originality stays 9. The sub-item distribution moved; the headline is 35.5/40.
+**Metric.** Usability stays 8: it still needs U1–U4 and U6. Technicality stays 9: it still owes T2, T5, the full T3 gate and the human passes. ContextMaxxing moves from 9 to 9.5. The lifecycle trial is the fair big-vs-small comparison, and its windowed arm already uses a 200k window with search, so the lead is against a strong retrieval baseline rather than a small-context straw man. Whole history led on matched projects at all four sizes: 14.0, 14.3, 8.3 and 10.0 points. Under its preset scoring, 1M and 2M clear the 15-point bar. 3M clears it on the 181 recorded runs, but two missing runs could still change that. It is not 10: the histories are synthetic, one model and one windowed implementation were used, there was no blinded adjudication, and the overall pass is open. Originality stays 9. The sub-item distribution moved; the headline is 35.5/40.
